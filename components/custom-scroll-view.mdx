@@ -1,0 +1,103 @@
+﻿---
+description: Компонент надає смузі прокручування єдиного вигляду на різних платформах.
+tags: layout
+title: CustomScrollView
+canonical_url: https://spaces-ui.github.io/ui/components/custom-scroll-view/
+---
+
+# CustomScrollView \[tag:component]
+
+Компонент надає смузі прокручування єдиного вигляду на різних платформах.
+
+> Компонент оформлює смугу прокручування засобами браузера. У Firefox до версії 64 смуга зберігає стандартний вигляд.
+
+```jsx
+<CustomScrollView>
+  {['Say', 'Hello', 'To', 'My', 'Little', 'Friend'].map((item) => (
+    <Cell key={item} before={<Avatar />}>
+      {item}
+    </Cell>
+  ))}
+</CustomScrollView>
+```
+
+## Прокручуваний вміст
+
+Передайте прокручуваний вміст у `children`.
+
+## Параметри прокручування
+
+### `overscrollBehavior`
+
+Властивість `overscrollBehavior` задає поведінку після досягнення краю прокручуваної області. Можливі значення описано в [документації `overscroll-behavior`](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior).
+
+### `scrollBehavior`
+
+Властивість `scrollBehavior` задає анімацію прокручування. Можливі значення описано в [документації `scroll-behavior`](https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior).
+
+### Приховування смуги прокручування
+
+Властивість `scrollbarHidden` дає змогу керувати видимістю смуги прокручування.
+
+* `true` — смугу прокручування приховано;
+* `false` — смугу прокручування видно (типово).
+
+## Горизонтальна смуга прокручування
+
+Властивість `enableHorizontalScroll` дає змогу показувати горизонтальну смугу прокручування.
+
+* `true` — горизонтальну смугу прокручування видно;
+* `false` — горизонтальну смугу прокручування приховано (типово).
+
+```jsx
+<CustomScrollView enableHorizontalScroll>
+  <Flex gap="m" noWrap>
+    {Array.from({ length: 20 }).map((_, index) => (
+      <Avatar key={index} size={56} />
+    ))}
+  </Flex>
+</CustomScrollView>
+```
+
+## Обробники подій
+
+Передайте обробник події `scroll` в `onScroll`.
+
+## useCustomScrollViewTint
+
+Хук додає тінь через CSS-маску (`maskImage`) біля країв, за якими лишився вміст.
+
+Хук повертає об’єкт із трьома властивостями, які треба передати прокручуваному елементу:
+
+* `getRootRef` — посилання на прокручуваний елемент;
+* `onScroll` — обробник події `scroll`;
+* `style` — об’єкт зі стилями `maskImage` і `maskComposite`.
+
+```jsx
+const { getRootRef, onScroll, style } = useCustomScrollViewTint();
+
+return (
+  <CustomScrollView getRootRef={getRootRef} onScroll={onScroll} style={style}>
+    {['Say', 'Hello', 'To', 'My', 'Little', 'Friend'].map((item) => (
+      <Cell key={item} before={<Avatar />}>
+        {item}
+      </Cell>
+    ))}
+  </CustomScrollView>
+);
+```
+
+## Властивості й методи \[#api]
+
+| Властивість              | Тип                             | Типово  | Опис                                                                                                                |
+| ------------------------ | ------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| `enableHorizontalScroll` | `boolean`                       | `false` | Enables the horizontal scrollbar.                                                                                   |
+| `getRootRef`             | `Ref<HTMLDivElement>`           | `-`     |                                                                                                                     |
+| `overscrollBehavior`     | `"none" \| "auto" \| "contain"` | `auto`  | Overscroll behavior, see the [documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior). |
+| `ref`                    | `Ref<HTMLDivElement>`           | `-`     |                                                                                                                     |
+| `scrollbarHidden`        | `boolean`                       | `false` | Hides the scrollbar.  > Below Firefox 64 the scrollbar is visible.                                                  |
+| `scrollBehavior`         | `"auto" \| "smooth"`            | `auto`  | Scroll behavior, see the [documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior).         |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

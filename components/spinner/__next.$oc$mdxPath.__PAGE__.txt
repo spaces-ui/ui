@@ -1,0 +1,186 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Tecf,---
+description: Індикатор завантаження для асинхронних операцій.
+tags: loading
+---
+
+<Overview group="feedback">
+
+# Spinner [tag:component]
+
+`Spinner` показує, що асинхронна операція ще виконується.
+
+Пов’язані компоненти:
+
+- [`ScreenSpinner`](/components/screen-spinner)
+
+</Overview>
+
+{/* @example-description: Базовий індикатор завантаження `Spinner`. */}
+<Playground>
+  ```jsx
+  <Spinner />
+  ```
+</Playground>
+
+## Налаштування відображення
+
+### Розміри
+
+Розмір індикатора задає властивість `size`.
+
+{/* @example-description: Порівняння розмірів `Spinner`: `xl`, `l`, `m`, `s`. */}
+<Playground aria-busy={true} aria-live="polite">
+  ```jsx
+  <Spinner size="xl" />
+  <Spinner size="l" />
+  <Spinner size="m" />
+  <Spinner size="s" />
+  ```
+</Playground>
+
+### Анімація
+
+Щоб вимкнути анімацію, передайте `disableAnimation`.
+
+{/* @example-description: `Spinner` з вимкненою анімацією через `disableAnimation`. */}
+<Playground>
+  ```jsx
+  <Spinner disableAnimation />
+  ```
+</Playground>
+
+### Колір
+
+Типово індикатор використовує колір `--spaces--color_icon_medium`. Щоб успадкувати `color` батьківського елемента, передайте `noColor`.
+
+{/* @example-description: `Spinner` з користувацьким кольором контейнера й `noColor`. */}
+<Playground>
+  ```jsx
+  <div style={{ color: "#FF0000" }}>
+    <Spinner noColor />
+  </div>
+  ```
+</Playground>
+
+## Коли використовувати
+
+- Під час завантаження даних.
+- Під час фонових операцій.
+- У кнопках і формах, поки виконується дія.
+
+## Альтернатива
+
+Для повного блокування інтерфейсу використовуйте [`ScreenSpinner`](/components/screen-spinner):
+
+```jsx
+<ScreenSpinner state="loading" />
+```
+
+## Доступність (a11y) [#a11y]
+
+### Базові вимоги
+
+Щоб скрінрідер повідомляв про завантаження, додайте атрибути [`aria-busy`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy)
+та [`aria-live`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live) контейнеру, вміст якого оновлюється.
+
+```jsx
+<div aria-busy={true} aria-live="polite">
+  <Spinner />
+</div>
+```
+
+### Користувацький текст для скрінрідерів
+
+Щоб замінити текст, який прочитає скрінрідер, передайте його в `children`.
+Індикатор приховає текст з екрана й лишить доступним для асистивних технологій.
+
+```jsx
+<Spinner>
+  <VisuallyHidden>Триває завантаження профілю...</VisuallyHidden>
+</Spinner>
+```
+
+## unstable_ExpressiveSpinner
+
+Нестабільний індикатор завантаження в стилі
+[M3 Expressive](https://m3.material.io/components/loading-indicator/overview).
+Приймає ті самі властивості, що й `Spinner`. На платформі `ios` відображається звичайний `Spinner`.
+
+<Playground>
+  ```jsx
+  import { unstable_ExpressiveSpinner as ExpressiveSpinner} from "@spaces-ui/ui";
+
+  <ExpressiveSpinner size="xl" />
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Spinner" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Індикатор завантаження для асинхронних операцій.","tags":"loading","title":"Spinner","filePath":"content/components/spinner.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/spinner","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Spinner | Spaces UI"}],["$","meta","1",{"name":"description","content":"Індикатор завантаження для асинхронних операцій."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/spinner/"}],["$","meta","3",{"property":"og:title","content":"Spinner"}],["$","meta","4",{"property":"og:description","content":"Індикатор завантаження для асинхронних операцій."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/spinner/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Spinner"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Spinner"}],["$","meta","12",{"name":"twitter:description","content":"Індикатор завантаження для асинхронних операцій."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Spinner"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+20:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+37:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+38:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Spinner\",\"description\":\"Індикатор завантаження для асинхронних операцій.\",\"url\":\"https://spaces-ui.github.io/ui/components/spinner/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"feedback"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"Spinner"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Spinner"}]," показує, що асинхронна операція ще виконується."]}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Пов’язані компоненти:"}],["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/components/screen-spinner","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ScreenSpinner"}]}]}],"\n"]}]]]}],"\n","\n",["$","$L20",null,{"code":"<Spinner />","previewId":"af5ed1cc9ec79da8ac5abfe9"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"nalashtuvannya-vidobrazhennya","children":["$","a",null,{"href":"#nalashtuvannya-vidobrazhennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Налаштування відображення»","children":["Налаштування відображення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"rozmiry","children":["$","a",null,{"href":"#rozmiry","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Розміри»","children":["Розміри",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Розмір індикатора задає властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}],"."]}],"\n","\n",["$","$L20",null,{"aria-busy":true,"aria-live":"polite","code":"<Spinner size=\"xl\" />\n<Spinner size=\"l\" />\n<Spinner size=\"m\" />\n<Spinner size=\"s\" />","previewId":"53981ad68b7a433cd4f71e84"}],"\n",["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"animatsiya","children":["$","a",null,{"href":"#animatsiya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Анімація»","children":["Анімація",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n","$L21","\n","\n","$L22","\n","$L23","\n","$L24","\n","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36"]
+12:["$","$L37",null,{"toc":[{"value":"Налаштування відображення","id":"nalashtuvannya-vidobrazhennya","depth":2},{"value":"Розміри","id":"rozmiry","depth":3},{"value":"Анімація","id":"animatsiya","depth":3},{"value":"Колір","id":"kolir","depth":3},{"value":"Коли використовувати","id":"koly-vykorystovuvaty","depth":2},{"value":"Альтернатива","id":"alternatyva","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Базові вимоги","id":"bazovi-vymohy","depth":3},{"value":"Користувацький текст для скрінрідерів","id":"korystuvatskyy-tekst-dlya-skrinrideriv","depth":3},{"value":"unstable_ExpressiveSpinner","id":"unstableexpressivespinner","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+13:["$","$L38",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]
+1c:true
+3a:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+3b:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+21:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб вимкнути анімацію, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disableAnimation"}],"."]}]
+22:["$","$L20",null,{"code":"<Spinner disableAnimation />","previewId":"00764daf65c2575ecb4ae83e"}]
+23:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"kolir","children":["$","a",null,{"href":"#kolir","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Колір»","children":["Колір",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+24:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Типово індикатор використовує колір ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"--spaces--color_icon_medium"}],". Щоб успадкувати ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"color"}]," батьківського елемента, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"noColor"}],"."]}]
+25:["$","$L20",null,{"code":"<div style={{ color: \"#FF0000\" }}>\n  <Spinner noColor />\n</div>","previewId":"5d2d592c41d939f208086528"}]
+26:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"koly-vykorystovuvaty","children":["$","a",null,{"href":"#koly-vykorystovuvaty","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Коли використовувати»","children":["Коли використовувати",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+27:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"Під час завантаження даних."}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"Під час фонових операцій."}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"У кнопках і формах, поки виконується дія."}],"\n"]}]
+28:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"alternatyva","children":["$","a",null,{"href":"#alternatyva","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Альтернатива»","children":["Альтернатива",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+29:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Для повного блокування інтерфейсу використовуйте ",["$","$L1f",null,{"href":"/components/screen-spinner","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ScreenSpinner"}]}],":"]}]
+2a:["$","$L3a",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"ScreenSpinner"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" state"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"loading\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" />"}]]}]}],"copy":true,"wrap":false}]
+2b:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2c:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"bazovi-vymohy","children":["$","a",null,{"href":"#bazovi-vymohy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Базові вимоги»","children":["Базові вимоги",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб скрінрідер повідомляв про завантаження, додайте атрибути ",["$","$L1f",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-busy"}]}],"\nта ",["$","$L1f",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-live"}]}]," контейнеру, вміст якого оновлюється."]}]
+2e:["$","$L3a",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"div"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" aria-busy"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"true"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"} "}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"aria-live"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"polite\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Spinner"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" />"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"div"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]]}],"copy":true,"wrap":false}]
+2f:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"korystuvatskyy-tekst-dlya-skrinrideriv","children":["$","a",null,{"href":"#korystuvatskyy-tekst-dlya-skrinrideriv","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Користувацький текст для скрінрідерів»","children":["Користувацький текст для скрінрідерів",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+30:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб замінити текст, який прочитає скрінрідер, передайте його в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}],".\nІндикатор приховає текст з екрана й лишить доступним для асистивних технологій."]}]
+31:["$","$L3a",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Spinner"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"VisuallyHidden"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Триває завантаження профілю...</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"VisuallyHidden"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Spinner"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]]}],"copy":true,"wrap":false}]
+32:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"unstableexpressivespinner","children":["$","a",null,{"href":"#unstableexpressivespinner","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «unstable_ExpressiveSpinner»","children":["unstable_ExpressiveSpinner",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+33:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Нестабільний індикатор завантаження в стилі\n",["$","$L1f",null,{"href":"https://m3.material.io/components/loading-indicator/overview","children":"M3 Expressive"}],".\nПриймає ті самі властивості, що й ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Spinner"}],". На платформі ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ios"}]," відображається звичайний ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Spinner"}],"."]}]
+34:["$","$L20",null,{"code":"import { unstable_ExpressiveSpinner as ExpressiveSpinner} from \"@spaces-ui/ui\";\n\n<ExpressiveSpinner size=\"xl\" />","previewId":"340d06da7b205f0ab894490c"}]
+35:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+36:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L3b",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","Spinner"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@3c","$@3d","$@3e","$@3f","$@40","$@41"]}]]}]}]
+39:null
+7:C
+3c:["$","tr","disableAnimation",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disableAnimation"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Disables the animation."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3d:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLSpanElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3e:["$","tr","noColor",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"noColor"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"The color can be set with the parent’s color property."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3f:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLSpanElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+40:["$","tr","size",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"s\" | \"m\" | \"l\" | \"xl\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Spinner size."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+41:["$","tr","visibilityDelay",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"visibilityDelay"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"number"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Delays rendering the element by the given number of milliseconds."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

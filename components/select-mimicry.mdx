@@ -1,0 +1,69 @@
+﻿---
+description: Кнопка, оформлена як випадний список.
+tags: selection
+title: SelectMimicry
+canonical_url: https://spaces-ui.github.io/ui/components/select-mimicry/
+---
+
+# SelectMimicry \[tag:component]
+
+Кнопка, оформлена як випадний список.
+Використовуйте, коли елемент має виглядати як [`Select`](/components/select) і виконувати свою дію після натискання, наприклад відкривати модальне вікно.
+
+```jsx
+<SelectMimicry>Значення</SelectMimicry>
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і показує, що він недоступний.
+
+```jsx
+<SelectMimicry placeholder="Виберіть значення" disabled />
+```
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Використовуйте `"error"` для помилки й `"valid"` для успішної перевірки.
+
+> Якщо ви використовуєте `SelectMimicry` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+```jsx
+<SelectMimicry status="error">Значення</SelectMimicry>
+<SelectMimicry status="valid">Значення</SelectMimicry>
+```
+
+## Стан завантаження
+
+Передайте `Skeleton` у `children` і `after`, щоб замінити вибране значення й стрілку.
+
+```jsx
+<SelectMimicry after={<Skeleton width={16} />} aria-busy>
+  <Skeleton width={120} />
+</SelectMimicry>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Компонент приймає стандартні атрибути `aria-*`.
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                               | Типово             | Опис                                                                                                                                                                                                                                     |
+| ------------ | --------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `after`      | `ReactNode`                       | `<DropdownIcon />` | Adds an icon on the right.  Recommendations:  - Use the following icon sizes: `12` \| `16` \| `20` \| `24` \| `28`. - Use [IconButton](https://spaces-ui.github.io/ui/components/icon-button) if you need an icon that reacts to clicks. |
+| `align`      | `AlignType`                       | `-`                |                                                                                                                                                                                                                                          |
+| `before`     | `ReactNode`                       | `-`                | Adds an icon on the left.  Recommendations:  - Use the following icon sizes: `12` \| `16` \| `20` \| `24` \| `28`. - Use [IconButton](https://spaces-ui.github.io/ui/components/icon-button) if you need an icon that reacts to clicks.  |
+| `disabled`   | `boolean`                         | `-`                | Disables interaction with the component.                                                                                                                                                                                                 |
+| `getRootRef` | `Ref<HTMLElement>`                | `-`                |                                                                                                                                                                                                                                          |
+| `multiline`  | `boolean`                         | `-`                | Enables multiline display mode.                                                                                                                                                                                                          |
+| `ref`        | `Ref<HTMLElement>`                | `-`                |                                                                                                                                                                                                                                          |
+| `selectType` | `SelectType`                      | `default`          | Select type that affects the component look.                                                                                                                                                                                             |
+| `status`     | `"default" \| "error" \| "valid"` | `-`                | Field display status in a form.                                                                                                                                                                                                          |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,105 @@
+﻿---
+description: Список карток Card з горизонтальним прокручуванням.
+tags: card
+title: CardScroll
+canonical_url: https://spaces-ui.github.io/ui/components/card-scroll/
+---
+
+# CardScroll \[tag:component]
+
+Список карток [`Card`](/components/card) з горизонтальним прокручуванням. Компонент задає ширину карток і дає змогу вибрати тег списку.
+
+Пов’язані компоненти:
+
+* [Card](/components/card)
+* [ContentCard](/components/content-card)
+
+```jsx
+<CardScroll size="s">
+  <Card mode="shadow">
+    <AspectRatio ratio={100 / 66}>
+      <div />
+    </AspectRatio>
+  </Card>
+  <Card mode="shadow">
+    <AspectRatio ratio={100 / 66}>
+      <div />
+    </AspectRatio>
+  </Card>
+  <Card mode="shadow">
+    <AspectRatio ratio={100 / 66}>
+      <div />
+    </AspectRatio>
+  </Card>
+  <Card mode="shadow">
+    <AspectRatio ratio={100 / 66}>
+      <div />
+    </AspectRatio>
+  </Card>
+</CardScroll>
+```
+
+## Розмір карток
+
+Властивість `size` задає ширину карток. Рекомендовані пропорції залежать від розміру.
+Щоб задати пропорції карток, використовуйте [`AspectRatio`](/components/aspect-ratio), як у прикладі вище.
+
+| Розмір  | Пропорції                       | Особливості                 |
+| ------- | ------------------------------- | --------------------------- |
+| `s`     | висота 66% (≈1:1.5) від ширини  | Компактні елементи          |
+| `m`     | висота 42% (≈1:2.38) від ширини | Універсальний розмір        |
+| `l`     | висота 29% (≈1:3.45) від ширини | Широкі елементи             |
+| `false` | Авто                            | Ширина визначається вмістом |
+
+## Керування видимістю стрілок
+
+Властивість `showArrows` задає, коли показувати стрілки прокручування. Значення ті самі, що й у [`HorizontalScroll`](/components/horizontal-scroll).
+
+```jsx
+<CardScroll size="m" showArrows="always">
+  <Card mode="shadow">
+    <AspectRatio ratio={100 / 42}>
+      <div />
+    </AspectRatio>
+  </Card>
+  <Card mode="shadow">
+    <AspectRatio ratio={100 / 42}>
+      <div />
+    </AspectRatio>
+  </Card>
+  <Card mode="shadow">
+    <AspectRatio ratio={100 / 42}>
+      <div />
+    </AspectRatio>
+  </Card>
+  <Card mode="shadow">
+    <AspectRatio ratio={100 / 42}>
+      <div />
+    </AspectRatio>
+  </Card>
+</CardScroll>
+```
+
+## Доступність (a11y) \[#a11y]
+
+* Типово використовується семантичний список (`<ul>`).
+* Для структур, що не є списками, змінюйте тег через властивість `CardsListComponent`.
+
+## Властивості й методи \[#api]
+
+| Властивість          | Тип                                                                                                   | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| -------------------- | ----------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CardsListComponent` | `ElementType<any, keyof IntrinsicElements>`                                                           | `ul`    | Changes the tag used to wrap the cards.                                                                                                                                                                                                                                                        |
+| `Component`          | `ElementType<any, keyof IntrinsicElements>`                                                           | `-`     |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`         | `Ref<HTMLDivElement>`                                                                                 | `-`     |                                                                                                                                                                                                                                                                                                |
+| `nextButtonTestId`   | `string`                                                                                              | `-`     | **Deprecated**: Use `slotProps={ nextArrow: { 'data-testid': ... } }` instead. Sets the `data-testid` attribute of the button that scrolls towards the next item.                                                                                                                              |
+| `padding`            | `boolean`                                                                                             | `false` | Adds left and right edge paddings.                                                                                                                                                                                                                                                             |
+| `prevButtonTestId`   | `string`                                                                                              | `-`     | **Deprecated**: Use `slotProps={ prevArrow: { 'data-testid': ... } }` instead. Sets the `data-testid` attribute of the button that scrolls towards the previous item.                                                                                                                          |
+| `ref`                | `Ref<HTMLDivElement>`                                                                                 | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`             | `((props: AllHTMLAttributes<HTMLDivElement> & Omit<HasRootRef<HTMLDivElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `showArrows`         | `boolean \| "always"`                                                                                 | `true`  | Whether to show the arrows.                                                                                                                                                                                                                                                                    |
+| `size`               | `false \| "s" \| "m" \| "l"`                                                                          | `s`     | With `size=false` the `Card` width depends on its content. Otherwise it is set explicitly in percent.                                                                                                                                                                                          |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

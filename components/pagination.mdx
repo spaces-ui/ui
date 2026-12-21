@@ -1,0 +1,141 @@
+﻿---
+description: Навігація між пронумерованими сторінками.
+tags: search
+title: Pagination
+canonical_url: https://spaces-ui.github.io/ui/components/pagination/
+---
+
+# Pagination \[tag:component]
+
+Навігація між пронумерованими сторінками.
+
+```jsx
+<Pagination currentPage={5} totalPages={10} />
+```
+
+## Стиль кнопок навігації
+
+Властивість `navigationButtonsStyle` визначає, що показують кнопки «Назад» і «Вперед».
+
+```jsx
+<Pagination navigationButtonsStyle="icon" currentPage={5} totalPages={10} />
+<Pagination navigationButtonsStyle="caption" currentPage={5} totalPages={10} />
+<Pagination navigationButtonsStyle="both" currentPage={5} totalPages={10} />
+```
+
+## Кастомізація елементів
+
+Щоб змінити кнопки, передайте функції рендерингу.
+
+* `renderPageButton` малює кнопку з номером сторінки й отримує об’єкт `CustomPaginationPageButtonProps` із властивостями [`Tappable`](/components/tappable).
+* `renderNavigationButton` малює кнопку переходу назад або вперед і отримує об’єкт `CustomPaginationNavigationButton` із властивостями [`Button`](/components/button).
+
+У прикладі кнопка з номером показує підказку під час наведення.
+
+```jsx
+const [currentPage, setCurrentPage] = React.useState(5);
+
+return (
+  <Pagination
+    onChange={setCurrentPage}
+    renderPageButton={(props) => (
+      <Tooltip title={`Сторінка ${props['data-page']}`}>
+        <Tappable {...props} />
+      </Tooltip>
+    )}
+    renderNavigationButton={(props) => <Button {...props} mode="primary" />}
+    currentPage={currentPage}
+    totalPages={10}
+  />
+);
+```
+
+## Хук `usePagination` \[#use-pagination]
+
+Хук `usePagination` дає змогу відмалювати навігацію самостійно.
+
+```jsx
+const items = usePagination({
+  totalPages: 10,
+  currentPage: 5,
+});
+
+// items → [1, 'start-ellipsis', 4, 5, 6, 'end-ellipsis', 10]
+
+return (
+  <nav>
+    {items.map((item) =>
+      item === 'start-ellipsis' || item === 'end-ellipsis' ? (
+        <span key={item}>...</span>
+      ) : (
+        <button key={item}>{item}</button>
+      ),
+    )}
+  </nav>
+);
+```
+
+### Коли використовувати хук
+
+* Для власного оформлення навігації.
+* Для інтеграції з логікою застосунку.
+* Для налаштування анімації переходів.
+
+## Доступність (a11y) \[#a11y]
+
+Компонент пов’язує область `<nav role="navigation">` з міткою через `aria-labelledby`.
+
+* Якщо на сторінці кілька компонентів `Pagination`, задайте кожному свою мітку через `navigationLabel`.
+
+  ```jsx
+  // ❌ Погано (мітки повторюються)
+  <Pagination navigationLabel="Сторінки" />
+  <Pagination navigationLabel="Сторінки" />
+
+  // ✅ Добре
+  <Pagination navigationLabel="Сторінки статей" />
+  <Pagination navigationLabel="Сторінки коментарів" />
+  ```
+
+* Вибирайте мітки, які описують вміст, наприклад «Сторінки». Скрінрідер окремо оголошує роль області — «Навігація».
+
+## Властивості й методи \[#api]
+
+### Pagination \[#pagination-api]
+
+| Властивість                | Тип                                                                                                               | Типово                    | Опис                                                                                                                                                                                                                                                                                                                            |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `boundaryCount`            | `number`                                                                                                          | `1`                       | Number of always visible pages at the start and at the end.                                                                                                                                                                                                                                                                     |
+| `currentPage`              | `number`                                                                                                          | `1`                       | Current page.                                                                                                                                                                                                                                                                                                                   |
+| `disabled`                 | `boolean`                                                                                                         | `-`                       | Disables interaction with the component.                                                                                                                                                                                                                                                                                        |
+| `getPageLabel`             | `((isCurrent: boolean) => string)`                                                                                | `-`                       | \[a11y] Function to override and/or localize the page button label.  > Note: avoid it if possible, since the component already puts the page number in the markup, which is enough for screen reader users. Extra information is likely to be redundant, since it would be read for every button while moving through the list. |
+| `getRootRef`               | `Ref<HTMLElement>`                                                                                                | `-`                       |                                                                                                                                                                                                                                                                                                                                 |
+| `navigationButtonsStyle`   | `"caption" \| "both" \| "icon"`                                                                                   | `icon`                    | Sets the style of the navigation buttons.  - `icon` – show only the icon; - `caption` – show only the caption; - `both` – show both the icon and the caption.                                                                                                                                                                   |
+| `navigationLabel`          | `string`                                                                                                          | `Pages`                   | \[a11y] Label of the navigation block.                                                                                                                                                                                                                                                                                          |
+| `navigationLabelComponent` | `ElementType<any, keyof IntrinsicElements>`                                                                       | `h2`                      | Element type used to render the navigation block.                                                                                                                                                                                                                                                                               |
+| `nextButtonCaption`        | `string`                                                                                                          | `Forward`                 | Decorative text of the forward navigation button.  > Note: screen readers use `nextButtonLabel`.                                                                                                                                                                                                                                |
+| `nextButtonLabel`          | `string`                                                                                                          | `Go to the next page`     | \[a11y] Label of the forward navigation button.                                                                                                                                                                                                                                                                                 |
+| `nextButtonTestId`         | `string`                                                                                                          | `-`                       | Sets the `data-testid` attribute of the `next` button.                                                                                                                                                                                                                                                                          |
+| `onChange`                 | `((page: number, event: MouseEvent<HTMLElement, MouseEvent>) => void)`                                            | `-`                       | Selected page change handler.                                                                                                                                                                                                                                                                                                   |
+| `pageButtonTestId`         | `((day: PaginationPageType, active: boolean) => string) \| undefined`                                             | `-`                       | Sets the `data-testid` attribute of the page buttons.                                                                                                                                                                                                                                                                           |
+| `prevButtonCaption`        | `string`                                                                                                          | `Back`                    | Decorative text of the back navigation button.  > Note: screen readers use `prevButtonLabel`.                                                                                                                                                                                                                                   |
+| `prevButtonLabel`          | `string`                                                                                                          | `Go to the previous page` | \[a11y] Label of the back navigation button.                                                                                                                                                                                                                                                                                    |
+| `prevButtonTestId`         | `string`                                                                                                          | `-`                       | Sets the `data-testid` attribute of the `prev` button.                                                                                                                                                                                                                                                                          |
+| `ref`                      | `Ref<HTMLElement>`                                                                                                | `-`                       |                                                                                                                                                                                                                                                                                                                                 |
+| `renderNavigationButton`   | `((props: ButtonProps & { 'data-page': number; 'data-testid': string \| undefined; }) => ReactNode) \| undefined` | `-`                       | Function for custom rendering of the `prev` and `next` navigation buttons.   > Note: `CustomPaginationNavigationButton` inherits the [Button](https://spaces-ui.github.io/ui/components/button) API.                                                                                                                            |
+| `renderPageButton`         | `((props: TappableOmitProps & { 'data-page': number; }) => ReactNode)`                                            | `-`                       | Function for custom rendering of page buttons.  > Note: `CustomPaginationPageButtonProps` inherits the [Tappable](https://spaces-ui.github.io/ui/components/tappable) API.                                                                                                                                                      |
+| `siblingCount`             | `number`                                                                                                          | `1`                       | Number of always visible pages on each side of the current page.                                                                                                                                                                                                                                                                |
+| `totalPages`               | `number`                                                                                                          | `1`                       | Total number of pages.                                                                                                                                                                                                                                                                                                          |
+
+### usePagination \[#use-pagination-api]
+
+| Властивість     | Тип      | Типово | Опис                                                             |
+| --------------- | -------- | ------ | ---------------------------------------------------------------- |
+| `boundaryCount` | `number` | `1`    | Number of always visible pages at the start and at the end.      |
+| `currentPage`   | `number` | `1`    | Current page.                                                    |
+| `siblingCount`  | `number` | `1`    | Number of always visible pages on each side of the current page. |
+| `totalPages`    | `number` | `1`    | Total number of pages.                                           |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

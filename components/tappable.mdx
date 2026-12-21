@@ -1,0 +1,179 @@
+﻿---
+description: Основа інтерактивних компонентів з обробкою наведення, натискання й фокусу.
+tags: buttons
+title: Tappable
+canonical_url: https://spaces-ui.github.io/ui/components/tappable/
+---
+
+# Tappable \[tag:component]
+
+`Tappable` вибирає HTML-тег за переданими властивостями й обробляє наведення, натискання та фокус.
+Компонент підтримує:
+
+* підсвічування фону;
+* ефект хвилі під час натискання на Android;
+* автоматичне встановлення `cursor: pointer`.
+
+На `Tappable` побудовано інтерактивні компоненти, наприклад [`Button`](/components/button),
+[`Cell`](/components/cell) і [`ActionSheetItem`](/components/action-sheet#action-sheet-item).
+
+```jsx
+<Tappable onClick={() => alert('Обробник натискання')}>
+  <Text>Я — кнопка</Text>
+</Tappable>
+```
+
+## Логіка вибору елемента
+
+HTML-тег залежить від переданих властивостей.
+
+| Умови                | Тег     | Роль/Атрибути                   | Особливості                        |
+| -------------------- | ------- | ------------------------------- | ---------------------------------- |
+| Передано `Component` | Власний | Успадковує передані властивості | Потребує ручного налаштування a11y |
+| Указано `href`       | `<a>`   | `role="link"` з `disabled`      | Блокування через `aria-disabled`   |
+| Указано `onClick`    | `<div>` | `role="button" tabIndex="0"`    | Обробка клавіш Space/Enter         |
+| Без `href`/`onClick` | `<div>` | -                               | Неінтерактивний контейнер          |
+
+## Особливості станів
+
+### Наведення
+
+* `hasHover` керує реакцією на наведення.
+* `hovered` вмикає стан наведення.
+* `hoverMode` задає оформлення наведення. Якщо передати довільний рядок, компонент додасть його як CSS-клас під час наведення.
+
+### Натискання
+
+* `hasActive` керує реакцією на натискання.
+* `activated` вмикає стан натискання.
+* `activeMode` задає оформлення натискання. Якщо передати довільний рядок, компонент додасть його як CSS-клас під час натискання. Властивість `activeClassName` застаріла.
+* `activeEffectDelay` задає тривалість підсвічування в мілісекундах.
+
+### Focus (фокус)
+
+Властивість `focusVisibleMode` задає оформлення фокусу. Якщо передати довільний рядок, компонент додасть його як CSS-клас у стані `:focus-visible`.
+
+## Заокруглення кутів
+
+Властивість `borderRadiusMode` керує заокругленням.
+
+* `auto` — адаптивний режим (без заокруглень на мобільних);
+* `inherit` — успадковує заокруглення від батьківського елемента.
+
+## Взаємодія з дочірніми елементами
+
+### Групове підсвічування
+
+```jsx
+// Батьківський елемент зберігає hover під час наведення на дочірні
+<Tappable hasHoverWithChildren>
+  <IconButton />
+  <IconButton />
+</Tappable>
+```
+
+### Передавання стану
+
+```jsx
+// Дочірній елемент активує hover батьківського
+<Tappable>
+  <IconButton unlockParentHover />
+</Tappable>
+```
+
+## Доступність (a11y) \[#a11y]
+
+### Основні принципи
+
+* **Автоматична семантика**
+
+  Компонент сам вибирає відповідний HTML-тег:
+
+  * `<a>`, якщо передано `href`;
+  * `<div role="button">` за наявності `onClick`;
+  * в інших випадках `<div>`.
+
+* **Блокування елементів**
+
+  З `disabled`:
+
+  * Для посилань: `aria-disabled="true"` + видалення `href`
+  * Для кнопок: `aria-disabled="true"` + `tabIndex="-1"`
+
+* **Клавіатурні події**
+
+  Кнопки (`role="button"`) обробляють:
+
+  * Натискання клавіш `Space`/`Enter`
+  * Фокус через клавішу `Tab`
+
+### Критичні правила
+
+* **Іконки без тексту**
+
+  Завжди додавайте текстову мітку:
+
+  ```jsx
+  // Погано
+  <Tappable><Icon16Close /></Tappable>
+
+  // Добре
+  <Tappable aria-label="Закрити">
+    <Icon16Close />
+  </Tappable>
+  ```
+
+* **Змішування href і onClick**
+
+  Уникайте поєднання `href` і `onClick`, щоб зберегти семантику елемента.
+
+  ```jsx
+  // Антипатерн
+  <Tappable href="/page" onClick={handleClick} />
+
+  // Правильно
+  <Tappable href="/page">Посилання</Tappable>
+  <Tappable onClick={handleClick}>Кнопка</Tappable>
+  ```
+
+* **Власні елементи**
+
+  Для нестандартних тегів явно вкажіть:
+
+  ```jsx
+  <Tappable Component="span" role="button" tabIndex={0} aria-label="Дія" />
+  ```
+
+### Візуальний фокус
+
+* Налаштовуйте оформлення фокусу через `focusVisibleMode`.
+* Не перевизначайте `:focus-visible` без вагомої причини.
+
+## Властивості й методи \[#api]
+
+| Властивість            | Тип                                                                                             | Типово       | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`          | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`          | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`          | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `background` | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `baseClassName`        | `string \| false`                                                                               | `-`          | Base class.                                                                                                                                                                                                                                                                                    |
+| `baseStyle`            | `CSSProperties`                                                                                 | `-`          | Base styles.                                                                                                                                                                                                                                                                                   |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `auto`       | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`          |                                                                                                                                                                                                                                                                                                |
+| `DefaultComponent`     | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`          | Component used when `onClick` is passed. Default: `"div"`.                                                                                                                                                                                                                                     |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`          | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`          |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`          | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`          | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`          | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`          | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`          | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `background` | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`          |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`          | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`          | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

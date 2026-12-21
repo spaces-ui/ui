@@ -1,0 +1,217 @@
+﻿---
+other:
+  hidden: true
+  parent: ActionSheet
+description: Пункт спливного меню ActionSheet.
+title: ActionSheetItem
+canonical_url: https://spaces-ui.github.io/ui/components/action-sheet/
+---
+
+# ActionSheetItem \[tag:component]
+
+Пункт спливного меню [`ActionSheet`](/components/action-sheet).
+Підтримує іконки, підзаголовки, режим вибору й деструктивні дії.
+
+Пункт спливного меню [`ActionSheet`](/components/action-sheet). Для кожного пункту можна налаштувати колір, додати іконки й метадані.
+
+```jsx
+<ActionSheetItem>Зберегти</ActionSheetItem>
+```
+
+### Колір
+
+Задається властивістю `mode`.
+
+#### `"default"`
+
+Стандартний колір тексту для дій, які не треба виділяти.
+
+```jsx
+<ActionSheetItem>Зберегти</ActionSheetItem>
+```
+
+#### `"destructive"`
+
+Колір критичних дій (найчастіше червоний). Щоб такі дії були помітнішими, розміщуйте їх на початку списку.
+
+```jsx
+<ActionSheetItem mode="destructive">Видалити</ActionSheetItem>
+```
+
+#### ~~`"cancel"`~~
+
+> **@deprecated** Значення `"cancel"` застаріло й буде видалене в одній із наступних мажорних версій.
+> Використовуйте компонент [`ActionSheetDefaultIosCloseItem`](/components/action-sheet#action-sheet-default-ios-close-item) або передайте властивості через `slotProps.iosCloseItem` в `ActionSheet`.
+
+Колір дії скасування.
+
+```jsx
+<ActionSheetItem mode="cancel">Скасувати</ActionSheetItem>
+```
+
+### ~~Кнопка "Скасувати"~~
+
+> **@deprecated** Властивість `isCancelItem` застаріла й буде видалена в одній із наступних мажорних версій.
+> Використовуйте компонент [`ActionSheetDefaultIosCloseItem`](/components/action-sheet#action-sheet-default-ios-close-item) або передайте властивості через `slotProps.iosCloseItem` в `ActionSheet`.
+
+Властивість `isCancelItem` позначає пункт як дію «Скасувати».
+
+Apple радить додати в `ActionSheet` кнопку «Скасувати», яка закриває меню без виконання інших дій.
+
+> Передайте кнопку «Скасувати» в `iosCloseItem` компонента `ActionSheet`, щоб візуально відокремити її від інших пунктів.
+
+Докладніше про кнопку «Скасувати» читайте на сторінці [`ActionSheet`](/components/action-sheet#cancel-item).
+
+### Текстові елементи
+
+Передайте текст заголовка в `children`.
+
+```jsx
+<ActionSheetItem>Швидкість відтворення</ActionSheetItem>
+```
+
+Властивість `subtitle` задає текст під заголовком.
+
+```jsx
+<ActionSheetItem subtitle="Звичайна">Швидкість відтворення</ActionSheetItem>
+```
+
+Властивість `meta` додає пояснення або індикатор поруч із заголовком.
+
+```jsx
+<ActionSheetItem meta={<Icon12Circle fill="var(--spaces--color_icon_negative)" />}>
+  Закріпити запис
+</ActionSheetItem>
+```
+
+#### Багаторядковий режим
+
+Типово кожен текстовий елемент займає один рядок. Якщо текст не вміщується, компонент обрізає його й додає три крапки. Щоб увімкнути перенесення рядків в усіх текстових елементах, передайте `multiline`.
+
+```jsx
+<ActionSheetItem multiline>
+  Дуже довгий заголовок просто для прикладу, намагайтеся уникати такого
+</ActionSheetItem>
+```
+
+### Вміст на початку/в кінці
+
+Передайте іконку, аватар або інший вміст у `before`, щоб розмістити його ліворуч від тексту, або в `after`, щоб розмістити праворуч.
+
+Дизайн-система радить іконки розміром `20px` для настільних пристроїв (режим `compact`) і `28px` для мобільних (режим `regular`). Для автоматичного вибору розміру використовуйте [`AdaptiveIconRenderer`](/components/adaptive-icon-renderer).
+
+```jsx
+<ActionSheetItem
+  before={
+    <AdaptiveIconRenderer IconCompact={Icon20WriteOutline} IconRegular={Icon28EditOutline} />
+  }
+>
+  Редагувати профіль
+</ActionSheetItem>
+```
+
+### Стани
+
+#### `disabled`
+
+Властивість `disabled` вимикає взаємодію з пунктом меню.
+
+```jsx
+<ActionSheetItem subtitle="Відсутні" disabled>
+  Субтитри
+</ActionSheetItem>
+```
+
+#### `selectable`
+
+З `selectable` пункт меню виглядає й працює як радіокнопка. Можна передати стандартні властивості радіокнопок.
+
+* `name` — ім’я групи радіокнопок.
+* `value` — значення радіокнопки.
+* `defaultChecked` — типовий вибір.
+* `checked` і [`onChange`](/components/action-sheet#onchange) — керування вибором у контрольованому режимі.
+
+```jsx
+const [filter, setFilter] = useState('Нормальна');
+
+const onChange = (e) => {
+  // e.target.value дорівнюватиме значенню, переданому у `value` вибраного компонента `ActionSheetItem`
+  setFilter(e.target.value);
+};
+
+return ['0.25x', '0.5x', '0.75x', 'Нормальна', '1.25x', '1.5x', '2x', '3x'].map((speed) => (
+  <ActionSheetItem
+    key={speed}
+    onChange={onChange}
+    checked={filter === speed}
+    name="filter"
+    value={speed}
+    selectable
+  >
+    {speed}
+  </ActionSheetItem>
+));
+```
+
+Щоб замінити стандартну іконку вибраного пункту, передайте `iconChecked`.
+
+```jsx
+<ActionSheetItem
+  defaultChecked
+  selectable
+  iconChecked={
+    // квадратні іконки вибору
+    <AdaptiveIconRenderer IconCompact={Icon20CheckBoxOn} IconRegular={Icon24CheckBoxOn} />
+  }
+>
+  0.75x
+</ActionSheetItem>
+```
+
+### Обробники подій
+
+#### `onClick`/ `onImmediateClick`
+
+Типово компонент викликає `onClick` після анімації закриття меню й виклику `onClosed`. На цей момент `currentTarget` в об’єкті події вже недоступний. Щоб отримати подію в момент натискання, використовуйте `onImmediateClick`.
+
+> Типово натискання на пункт закриває меню й викликає `onClosed` в `ActionSheet`. Щоб закривати меню вручну, передайте `autoCloseDisabled`.
+
+#### `onChange`
+
+З `selectable={true}` обробляйте вибір пункту через `onChange`. Див. [приклад вибору пункту](/components/action-sheet#selectable).
+
+### Посилання
+
+Якщо передати `href`, компонент відобразиться як посилання `<a>`. Для посилання можна задати `target`.
+
+```jsx
+<ActionSheetItem href="https://example.com" target="_blank">
+  Перейти на сайт
+</ActionSheetItem>
+```
+
+## Властивості й методи \[#api]
+
+### ActionSheetItem \[#action-sheet-item-api]
+
+| Властивість         | Тип                                      | Типово    | Опис                                                                                                                                                                                                                                                      |
+| ------------------- | ---------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `after`             | `ReactNode`                              | `-`       | Icon or another React element shown after the main content.                                                                                                                                                                                               |
+| `autoCloseDisabled` | `boolean`                                | `false`   | By default, clicking an option calls the `onClose` function passed to `ActionSheet`; this prop disables that behavior.                                                                                                                                    |
+| `before`            | `ReactNode`                              | `-`       | Icon or another React element shown before the main content.                                                                                                                                                                                              |
+| `disabled`          | `boolean`                                | `-`       | Disables interaction with the component.                                                                                                                                                                                                                  |
+| `href`              | `string`                                 | `-`       | If set, the item is used as a link.                                                                                                                                                                                                                       |
+| `iconChecked`       | `ReactNode`                              | `-`       | Icon for the `selectable` mode.                                                                                                                                                                                                                           |
+| `isCancelItem`      | `boolean`                                | `-`       | **Deprecated**: The prop is deprecated and will be removed in a future major version. Use the `ActionSheetDefaultIosCloseItem` component or pass props through `slotProps.iosCloseItem` in `ActionSheet`.                                                 |
+| `meta`              | `ReactNode`                              | `-`       | Additional information shown next to the main content.                                                                                                                                                                                                    |
+| `mode`              | `"default" \| "destructive" \| "cancel"` | `default` | Defines the look of the action item.  > The `"cancel"` value is deprecated and will be removed in a future major version. > Use the `ActionSheetDefaultIosCloseItem` component or pass props through `slotProps.iosCloseItem` in `ActionSheet`.           |
+| `multiline`         | `boolean`                                | `false`   | All text elements take several lines if needed.                                                                                                                                                                                                           |
+| `onClick`           | `MouseEventHandler<HTMLElement>`         | `-`       | By default, `onClick` is called after the hide animation ends and after `onClose` is called. As a result, fields like `currentTarget` in the event object are undefined. If you need the event object at the moment of the click, use `onImmediateClick`. |
+| `onImmediateClick`  | `MouseEventHandler<HTMLElement>`         | `-`       | Click handler called at the moment of the click (unlike `onClick`).                                                                                                                                                                                       |
+| `selectable`        | `boolean`                                | `-`       | Makes the item selectable (shows a radio button).                                                                                                                                                                                                         |
+| `subtitle`          | `ReactNode`                              | `-`       | Slot for a hint or helper text.                                                                                                                                                                                                                           |
+| `target`            | `string`                                 | `-`       | The `target` attribute of the `<a>` tag.                                                                                                                                                                                                                  |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

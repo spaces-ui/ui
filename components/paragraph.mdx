@@ -1,0 +1,46 @@
+﻿---
+description: Основний текст для абзаців і довгих описів.
+tags: body
+title: Paragraph
+canonical_url: https://spaces-ui.github.io/ui/components/paragraph/
+---
+
+# Paragraph \[tag:component]
+
+Використовуйте `Paragraph` для абзаців і довгих описів. Для коротших текстових блоків підходить [`Text`](/components/text).
+
+```jsx
+<Paragraph>
+  Основний текст абзацу. Використовуйте цей компонент для довгих описів і багаторядкового вмісту.
+</Paragraph>
+```
+
+## Особливості
+
+### normalize типово false
+
+Типово `normalize` вимкнено, тому з `Component="p"` зберігаються стандартні відступи браузера. Щоб скинути відступи, передайте `normalize`.
+
+```jsx
+<Paragraph Component="p" normalize>
+  Текст без браузерних відступів тега &lt;p&gt;
+</Paragraph>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість       | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `align`           | `"start" \| "center" \| "end"`                                                                  | `-`     | Text alignment. Has no effect with inline=\{true}.                                                                                                                                                                                                                                             |
+| `Component`       | `ElementType<any, keyof IntrinsicElements>`                                                     | `span`  |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`      | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `inline`          | `boolean`                                                                                       | `false` | Makes the block inline.                                                                                                                                                                                                                                                                        |
+| `normalize`       | `boolean`                                                                                       | `false` | Removes the outer margins.                                                                                                                                                                                                                                                                     |
+| `ref`             | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`          | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `useAccentWeight` | `boolean`                                                                                       | `-`     | Enables the accent font weight. The fontWeightAccent\[1, 2, 3] tokens are used Used only together with `weight`.                                                                                                                                                                               |
+| `weight`          | `"1" \| "2" \| "3"`                                                                             | `-`     | Sets a font weight other than the default.                                                                                                                                                                                                                                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

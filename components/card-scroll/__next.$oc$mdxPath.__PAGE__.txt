@@ -1,0 +1,160 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Te36,---
+description: Список карток Card з горизонтальним прокручуванням.
+tags: card
+---
+
+<Overview group="layout">
+
+# CardScroll [tag:component]
+
+Список карток [`Card`](/components/card) з горизонтальним прокручуванням. Компонент задає ширину карток і дає змогу вибрати тег списку.
+
+Пов’язані компоненти:
+
+- [Card](/components/card)
+- [ContentCard](/components/content-card)
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Горизонтальне прокручування карток розміру `s` з єдиним співвідношенням сторін. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <CardScroll size="s">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 66}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 66}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 66}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 66}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardScroll>
+  ```
+</Playground>
+
+## Розмір карток
+
+Властивість `size` задає ширину карток. Рекомендовані пропорції залежать від розміру.
+Щоб задати пропорції карток, використовуйте [`AspectRatio`](/components/aspect-ratio), як у прикладі вище.
+
+| Розмір  | Пропорції                       | Особливості                  |
+| ------- | ------------------------------ | ----------------------------- |
+| `s`     | висота 66% (≈1:1.5) від ширини  | Компактні елементи           |
+| `m`     | висота 42% (≈1:2.38) від ширини | Універсальний розмір         |
+| `l`     | висота 29% (≈1:3.45) від ширини | Широкі елементи              |
+| `false` | Авто                            | Ширина визначається вмістом  |
+
+## Керування видимістю стрілок
+
+Властивість `showArrows` задає, коли показувати стрілки прокручування. Значення ті самі, що й у [`HorizontalScroll`](/components/horizontal-scroll).
+
+{/* @example-description: `CardScroll` з постійно видимими стрілками навігації через `showArrows="always"`. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <CardScroll size="m" showArrows="always">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 42}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 42}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 42}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 42}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardScroll>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+- Типово використовується семантичний список (`<ul>`).
+- Для структур, що не є списками, змінюйте тег через властивість `CardsListComponent`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="CardScroll" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Список карток Card з горизонтальним прокручуванням.","tags":"card","title":"CardScroll","filePath":"content/components/card-scroll.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/card-scroll","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"CardScroll | Spaces UI"}],["$","meta","1",{"name":"description","content":"Список карток Card з горизонтальним прокручуванням."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/card-scroll/"}],["$","meta","3",{"property":"og:title","content":"CardScroll"}],["$","meta","4",{"property":"og:description","content":"Список карток Card з горизонтальним прокручуванням."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/card-scroll/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"CardScroll"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"CardScroll"}],["$","meta","12",{"name":"twitter:description","content":"Список карток Card з горизонтальним прокручуванням."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"CardScroll"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+20:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+21:I[66369,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"BlockWrapper"]
+2d:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+2e:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"CardScroll\",\"description\":\"Список карток Card з горизонтальним прокручуванням.\",\"url\":\"https://spaces-ui.github.io/ui/components/card-scroll/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"layout"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"CardScroll"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Список карток ",["$","$L1f",null,{"href":"/components/card","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Card"}]}]," з горизонтальним прокручуванням. Компонент задає ширину карток і дає змогу вибрати тег списку."]}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Пов’язані компоненти:"}],["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/components/card","children":"Card"}]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/components/content-card","children":"ContentCard"}]}],"\n"]}]]]}],"\n","\n","\n",["$","$L20",null,{"Wrapper":"$21","code":"<CardScroll size=\"s\">\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 66}>\n      <div />\n    </AspectRatio>\n  </Card>\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 66}>\n      <div />\n    </AspectRatio>\n  </Card>\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 66}>\n      <div />\n    </AspectRatio>\n  </Card>\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 66}>\n      <div />\n    </AspectRatio>\n  </Card>\n</CardScroll>","previewId":"58cc35551948e87231e943de"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rozmir-kartok","children":["$","a",null,{"href":"#rozmir-kartok","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Розмір карток»","children":["Розмір карток",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}]," задає ширину карток. Рекомендовані пропорції залежать від розміру.\nЩоб задати пропорції карток, використовуйте ",["$","$L1f",null,{"href":"/components/aspect-ratio","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AspectRatio"}]}],", як у прикладі вище."]}],"\n",["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Розмір","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Пропорції","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Особливості","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"s"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"висота 66% (≈1:1.5) від ширини","className":"Table_td__c_uAy"}],["$","td",null,{"children":"Компактні елементи","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"m"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"висота 42% (≈1:2.38) від ширини","className":"Table_td__c_uAy"}],["$","td",null,{"children":"Універсальний розмір","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":"$L22","className":"Table_td__c_uAy"}],"$L23","$L24"],"className":"Table_tr__kThW0"}],"$L25"]}]],"className":"Table_table__bFSl4"}]}],"\n","$L26","\n","$L27","\n","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c"]
+12:["$","$L2d",null,{"toc":[{"value":"Розмір карток","id":"rozmir-kartok","depth":2},{"value":"Керування видимістю стрілок","id":"keruvannya-vydymistyu-strilok","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+13:["$","$L2e",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+1c:true
+30:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+22:["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"l"}]
+23:["$","td",null,{"children":"висота 29% (≈1:3.45) від ширини","className":"Table_td__c_uAy"}]
+24:["$","td",null,{"children":"Широкі елементи","className":"Table_td__c_uAy"}]
+25:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Авто","className":"Table_td__c_uAy"}],["$","td",null,{"children":"Ширина визначається вмістом","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]
+26:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"keruvannya-vydymistyu-strilok","children":["$","a",null,{"href":"#keruvannya-vydymistyu-strilok","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Керування видимістю стрілок»","children":["Керування видимістю стрілок",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+27:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"showArrows"}]," задає, коли показувати стрілки прокручування. Значення ті самі, що й у ",["$","$L1f",null,{"href":"/components/horizontal-scroll","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"HorizontalScroll"}]}],"."]}]
+28:["$","$L20",null,{"Wrapper":"$21","code":"<CardScroll size=\"m\" showArrows=\"always\">\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 42}>\n      <div />\n    </AspectRatio>\n  </Card>\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 42}>\n      <div />\n    </AspectRatio>\n  </Card>\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 42}>\n      <div />\n    </AspectRatio>\n  </Card>\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 42}>\n      <div />\n    </AspectRatio>\n  </Card>\n</CardScroll>","previewId":"afddd7a0a75a47ac71010712"}]
+29:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2a:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Типово використовується семантичний список (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<ul>"}],")."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Для структур, що не є списками, змінюйте тег через властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CardsListComponent"}],"."]}],"\n"]}]
+2b:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2c:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L30",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","CardScroll"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@31","$@32","$@33","$@34","$@35","$@36","$@37","$@38","$@39","$@3a"]}]]}]}]
+2f:null
+7:C
+31:["$","tr","CardsListComponent",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CardsListComponent"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Changes the tag used to wrap the cards."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ul"}]]}]]}]],"className":"Table_tr__kThW0"}]
+32:["$","tr","Component",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+33:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+34:["$","tr","nextButtonTestId",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"nextButtonTestId"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Use ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"slotProps={ nextArrow: { 'data-testid': ... } }"}]," instead.\nSets the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," attribute of the button that scrolls towards the next item."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+35:["$","tr","padding",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"padding"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Adds left and right edge paddings."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]]}]]}]],"className":"Table_tr__kThW0"}]
+36:["$","tr","prevButtonTestId",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"prevButtonTestId"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Use ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"slotProps={ prevArrow: { 'data-testid': ... } }"}]," instead.\nSets the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," attribute of the button that scrolls towards the previous item."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+37:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+38:["$","tr","render",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"render"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"((props: AllHTMLAttributes<HTMLDivElement> & Omit<HasRootRef<HTMLDivElement>, \"ref\">) => ReactNode)"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets you override the component render, receiving the assembled props\n(including the computed ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"className"}]," and ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"style"}],"). Used instead of ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}],"."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Lets you combine several components flexibly without creating\nintermediate DOM nodes and without remounting the subtree on every render."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+39:["$","tr","showArrows",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"showArrows"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean | \"always\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Whether to show the arrows."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"true"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3a:["$","tr","size",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false | \"s\" | \"m\" | \"l\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["With ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=false"}]," the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Card"}]," width depends on its content. Otherwise it is set explicitly in percent."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"s"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

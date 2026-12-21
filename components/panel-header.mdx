@@ -1,0 +1,358 @@
+﻿---
+description: Шапка панелі із заголовком і додатковими елементами.
+keywords:
+  - PanelHeaderButton
+  - PanelHeaderBack
+  - PanelHeaderClose
+  - PanelHeaderEdit
+  - PanelHeaderSubmit
+  - PanelHeaderContent
+title: PanelHeader
+canonical_url: https://spaces-ui.github.io/ui/components/panel-header/
+---
+
+# PanelHeader \[tag:component]
+
+Шапка [`Panel`](/components/panel) із заголовком і додатковими елементами.
+
+Пов’язані компоненти:
+
+* [`Panel`](/components/panel)
+* [`PanelHeaderContext`](/components/panel-header-context)
+
+```jsx
+<PanelHeader before={<PanelHeaderClose />} after={<Avatar size={36} />} delimiter="none">
+  Стартовий екран
+</PanelHeader>
+```
+
+## Заголовок
+
+Передайте заголовок у `children`. На iOS заголовок вирівнюється за центром, на інших платформах — за лівим краєм.
+
+Через `typographyProps` можна, наприклад, змінити тег заголовка властивістю `Component` або додати атрибути `data-*`. Типово заголовок використовує тег `span`.
+
+> Для заголовка з підзаголовком, іконкою або аватаром передайте в `children` підкомпонент [`PanelHeaderContent`](#panel-header-content).
+
+## Вміст на початку
+
+У `before` передайте елементи ліворуч від заголовка, наприклад іконки «Назад» або «Закрити», текстові кнопки для iOS чи `Avatar` розміром `28px` або `36px`.
+
+## Вміст у кінці
+
+В `after` передайте елементи праворуч від заголовка, наприклад іконки або `Avatar` розміром `28px` чи `36px`. Шапка автоматично додасть відступи між іконками.
+
+## Вигляд
+
+### Прозорий фон
+
+Щоб зробити фон прозорим, передайте `transparent`.
+
+```jsx
+<PanelHeader
+  before={<PanelHeaderClose />}
+  after={<Avatar size={36} />}
+  transparent
+  delimiter="none"
+>
+  Стартовий екран
+</PanelHeader>
+```
+
+## Позиціонування
+
+### Плаваюча шапка
+
+З `float` вміст панелі розміщується без урахування висоти шапки.
+
+Властивість `fixed` керує положенням шапки під час прокручування.
+
+* З `true` шапка лишається зверху під час прокручування вмісту.
+* З `false` шапка прокручується разом із вмістом.
+
+На платформі `web` типове значення — `false`, на інших — `true`.
+
+## Роздільник
+
+Властивість `delimiter` керує роздільником під шапкою.
+
+* `"none"` прибирає роздільник.
+* `"separator"` додає лінію на платформі `web` і на мобільних пристроях з Android або iOS.
+* `"spacing"` додає відступ на планшетах і комп’ютерах на платформах `android` та `ios`.
+* `"auto"` автоматично вибирає лінію або відступ за умовами для `"separator"` і `"spacing"`.
+
+Передайте `delimiter="spacing"`, якщо шапку вже відокремлює від вмісту інший елемент. Наприклад, усередині `PanelHeader` може бути [`Search`](/components/search) або [`Tabs`](/components/tabs), а одразу після нього — `Search` або [`Banner`](/components/banner). На мобільних пристроях лінії не буде, а на планшетах і комп’ютерах збережеться відступ.
+
+```jsx
+<Panel>
+  <PanelHeader delimiter="spacing" before={<PanelHeaderClose />} after={<Avatar size={36} />}>
+    Стартовий екран
+  </PanelHeader>
+  <Group layoutMode="plain" separator="hide">
+    <Box padding="system">
+      <Text>Вміст</Text>
+    </Box>
+  </Group>
+</Panel>
+```
+
+## PanelHeaderButton \[#panel-header-button] \[tag:component]
+
+Кнопка для шапки [`PanelHeader`](/components/panel-header). Передайте її в `before` або `after`.
+
+```jsx
+<PanelHeaderButton aria-label="Сповіщення">
+  <Icon28Notifications />
+</PanelHeaderButton>
+```
+
+### Вміст
+
+Передайте [іконку](https://spaces-ui.github.io/icons/) або текст у `children`. Текстові кнопки частіше використовують на iOS, іноді й на Android.
+
+Для планшетів і настільних пристроїв рекомендований розмір іконки — `24px`, для мобільних — `28px`. Для вибору розміру можна використати [`AdaptiveIconRenderer`](/components/adaptive-icon-renderer).
+
+Щоб розмістити кілька кнопок у ряд, об’єднайте їх у `React.Fragment`.
+
+```jsx
+<React.Fragment>
+  <PanelHeaderButton aria-label="Налаштування">
+    <Icon28SettingsOutline />
+  </PanelHeaderButton>
+  <PanelHeaderButton aria-label="Сповіщення">
+    <Icon28Notifications />
+  </PanelHeaderButton>
+</React.Fragment>
+```
+
+### Пресети
+
+#### PanelHeaderBack \[#panel-header-back]
+
+Кнопка повернення на попередній екран усередині [`View`](/components/view). Компонент вибирає іконку за платформою. Текст із `label` видно на `web` та iOS. На Android він доступний скрінрідерам. Властивості `hideLabelOnWeb` і `hideLabelOnIOS` приховують текст візуально на відповідних платформах, зберігаючи його для скрінрідерів.
+
+```jsx
+<PanelHeaderBack />
+```
+
+#### PanelHeaderClose \[#panel-header-close]
+
+Кнопка «Скасувати». Передайте в `onClick` обробник, який закриє модальне вікно або перемкне активний [`View`](/components/view) у [`Root`](/components/root).
+
+На iOS кнопка показує текст із `label`. На Android і настільних пристроях вона показує `<Icon28CancelOutline />` або `<Icon24CancelOutline />`, а текст із `label` доступний скрінрідерам.
+
+```jsx
+<PanelHeaderClose />
+```
+
+#### PanelHeaderEdit \[#panel-header-edit]
+
+Кнопка редагування. Властивість `isActive` показує, чи ввімкнено режим редагування. Щоб змінити підписи, передайте `editLabel` і `doneLabel`. На iOS підписи видно, а на Android і настільних пристроях вони доступні скрінрідерам.
+
+```jsx
+<PanelHeaderEdit />
+```
+
+#### PanelHeaderSubmit \[#panel-header-submit]
+
+Кнопка «Готово» для збереження результату й закриття поточного модального вікна або поточного [`View`](/components/view) усередині [`Root`](/components/root). На iOS кнопка показує текст із `label`. На Android і настільних пристроях вона показує `<Icon28DoneOutline />` або `<Icon24DoneOutline />`, а текст із `label` доступний скрінрідерам.
+
+```jsx
+<PanelHeaderSubmit />
+```
+
+## PanelHeaderContent \[#panel-header-content] \[tag:component]
+
+Додає в [`PanelHeader`](/components/panel-header) заголовок, підзаголовок і додатковий вміст, наприклад аватар.
+
+```jsx
+<Box inlineSize={270}>
+  <PanelHeaderContent subtitle="був у мережі сьогодні о 18:46" before={<Avatar size={36} />}>
+    Жук Петрович
+  </PanelHeaderContent>
+</Box>
+```
+
+```jsx
+<PanelHeaderContent subtitle="був у мережі сьогодні о 18:46" before={<Avatar size={36} />}>
+  Жук Петрович
+</PanelHeaderContent>
+```
+
+### Текстові елементи
+
+#### Заголовок
+
+Передайте заголовок у `children`.
+
+#### Додатковий вміст заголовка
+
+Щоб розмістити вміст праворуч від заголовка, передайте його в `aside`. Для цього часто використовують іконку розміром `12px`.
+
+#### Підзаголовок
+
+Передайте підзаголовок у `subtitle`.
+
+### Вміст на початку
+
+Щоб додати вміст перед заголовком, передайте його в `before`. Якщо використовуєте `Avatar`, рекомендований розмір на мобільних пристроях — `36px`, на планшетах і настільних пристроях — `32px`.
+
+### Обробники подій
+
+Якщо передати `onClick`, уся шапка стає інтерактивним елементом з `role="button"`. Щоб зберегти доступність, уникайте вкладених кнопок і посилань.
+
+## Властивості й методи \[#api]
+
+### PanelHeader \[#panel-header-api]
+
+| Властивість       | Тип                                                               | Типово  | Опис                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ----------------- | ----------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `after`           | `ReactNode`                                                       | `-`     | Adds an element on the right.  With several elements, adds gaps between them.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `before`          | `ReactNode`                                                       | `-`     | Adds an element on the left.                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `delimiter`       | `"none" \| "separator" \| "auto" \| "spacing"`                    | `auto`  | Type of separator under the header.  - `"none"` means no separator is needed - `"separator"` enables the separator if:      - the platform is `web`      - or the platform is `android`/`ios` with `<AdaptivityProvider viewWidth={ViewWidth.MOBILE} />` - `"spacing"` enables a gap if the platform is `android`/`ios` with `<AdaptivityProvider viewWidth={ViewWidth.SMALL_TABLET} />` - `"auto"` automatically picks `"separator"` or `"spacing"` based on their conditions. |
+| `fixed`           | `boolean`                                                         | `-`     | If `false`, the header stays in the flow. Default: `true`, but `false` on the web platform.                                                                                                                                                                                                                                                                                                                                                                                     |
+| `float`           | `boolean`                                                         | `false` | The panel content ignores the header height.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `getRef`          | `Ref<HTMLDivElement>`                                             | `-`     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `getRootRef`      | `Ref<HTMLDivElement>`                                             | `-`     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ref`             | `Ref<HTMLDivElement>`                                             | `-`     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `shadow`          | `boolean`                                                         | `-`     | **Deprecated**: Will be removed in a future major version.                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `transparent`     | `boolean`                                                         | `false` | Transparent component background.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `typographyProps` | `(HasComponent & HTMLAttributes<HTMLElement> & HasDataAttribute)` | `{}`    | `span` is used as `Component` by default.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+
+### PanelHeaderButton \[#panel-header-button-api]
+
+| Властивість            | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`     | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `200`   | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`     | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`     | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`     |                                                                                                                                                                                                                                                                                                |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`     | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`     | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`     | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`     | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`     | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`     | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `label`                | `ReactNode`                                                                                     | `-`     | Button text or content.                                                                                                                                                                                                                                                                        |
+| `primary`              | `boolean`                                                                                       | `false` | Marks the button as primary Affects the button styling.                                                                                                                                                                                                                                        |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`     | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+### PanelHeaderBack \[#panel-header-back-api]
+
+| Властивість            | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`     | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`     | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`     | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`     | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`     |                                                                                                                                                                                                                                                                                                |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`     | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`     | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`     | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`     | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hideLabelOnIOS`       | `boolean`                                                                                       | `false` | Hide the label on the `ios` platform.                                                                                                                                                                                                                                                          |
+| `hideLabelOnWeb`       | `boolean`                                                                                       | `false` | Hide the label on the `web` platform.                                                                                                                                                                                                                                                          |
+| `hoverClassName`       | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`     | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`     | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `label`                | `ReactNode`                                                                                     | `Back`  | Button text or content.                                                                                                                                                                                                                                                                        |
+| `primary`              | `boolean`                                                                                       | `-`     | Marks the button as primary Affects the button styling.                                                                                                                                                                                                                                        |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`     | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+### PanelHeaderClose \[#panel-header-close-api]
+
+| Властивість            | Тип                                                                                             | Типово   | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`      | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`      | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`      | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`      | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`      | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`      |                                                                                                                                                                                                                                                                                                |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`      | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`      |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`      | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`      | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`      | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`      | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`      | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`      | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `label`                | `ReactNode`                                                                                     | `Cancel` | Button text or content.                                                                                                                                                                                                                                                                        |
+| `primary`              | `boolean`                                                                                       | `-`      | Marks the button as primary Affects the button styling.                                                                                                                                                                                                                                        |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`      |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`      | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`      | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+### PanelHeaderEdit \[#panel-header-edit-api]
+
+| Властивість            | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`     | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`     | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`     | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`     | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`     |                                                                                                                                                                                                                                                                                                |
+| `doneLabel`            | `string`                                                                                        | `Done`  | Button text in edit mode, used to leave it. Visually hidden everywhere except iOS.                                                                                                                                                                                                             |
+| `editLabel`            | `string`                                                                                        | `Edit`  | Button text when edit mode is off. Visually hidden everywhere except iOS.                                                                                                                                                                                                                      |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`     | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`     | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`     | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`     | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`     | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`     | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `isActive`             | `boolean`                                                                                       | `false` | Whether edit mode is on.                                                                                                                                                                                                                                                                       |
+| `primary`              | `boolean`                                                                                       | `-`     | Marks the button as primary Affects the button styling.                                                                                                                                                                                                                                        |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`     | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+### PanelHeaderSubmit \[#panel-header-submit-api]
+
+| Властивість            | Тип                                                                                             | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`    | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`    | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`    | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`    | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`    | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`    |                                                                                                                                                                                                                                                                                                |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`    | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`    | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`    | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`    | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`    | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`    | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`    | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `label`                | `ReactNode`                                                                                     | `Done` | Button text or content.                                                                                                                                                                                                                                                                        |
+| `primary`              | `boolean`                                                                                       | `-`    | Marks the button as primary Affects the button styling.                                                                                                                                                                                                                                        |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`    | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+### PanelHeaderContent \[#panel-header-content-api]
+
+| Властивість  | Тип                   | Типово | Опис                                |
+| ------------ | --------------------- | ------ | ----------------------------------- |
+| `aside`      | `ReactNode`           | `-`    | Component shown after the content.  |
+| `before`     | `ReactNode`           | `-`    | Component shown before the content. |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`    |                                     |
+| `ref`        | `Ref<HTMLDivElement>` | `-`    |                                     |
+| `subtitle`   | `ReactNode`           | `-`    | Caption below the main text.        |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

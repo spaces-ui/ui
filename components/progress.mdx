@@ -1,0 +1,73 @@
+﻿---
+description: Індикатор виконання завдання.
+tags: loading
+title: Progress
+canonical_url: https://spaces-ui.github.io/ui/components/progress/
+---
+
+# Progress \[tag:component]
+
+Індикатор виконання завдання. Колір і висоту індикатора можна налаштувати.
+
+```jsx
+<Progress value={25} />
+```
+
+## Попередньо встановлені кольори
+
+```jsx
+<FormItem id="progresslabel" top="Прогрес">
+  <Progress aria-labelledby="progresslabel" value={40} />
+</FormItem>
+<FormItem id="progresslabelNegative" top="Помилка">
+  <Progress appearance="negative" aria-labelledby="progresslabelNegative" value={75} />
+</FormItem>
+<FormItem id="progresslabelPositive" top="Завершено">
+  <Progress appearance="positive" aria-labelledby="progresslabelPositive" value={100} />
+</FormItem>
+```
+
+## Користувацькі кольори
+
+Щоб налаштувати колір смуги прогресу, передайте HEX-код або CSS-змінну в `appearance`.
+
+### HEX-коди
+
+```jsx
+<Progress appearance="#FFA500" value={45} />
+```
+
+### CSS-змінні
+
+```jsx
+<div style={{ '--custom-progress': '#00FF00' }}>
+  <Progress appearance="var(--custom-progress)" value={80} />
+</div>
+```
+
+## Прозорий фон
+
+Щоб прибрати фон смуги прогресу, передайте `trackDisable`.
+
+```jsx
+<Progress appearance="#FFA500" trackDisable value={65} />
+```
+
+## Доступність (a11y) \[#a11y]
+
+Компонент використовує роль `progressbar` для позначення перебігу виконання завдання. [Опис ролі у WAI-ARIA](https://www.w3.org/TR/wai-aria-1.2/#progressbar).
+
+## Властивості й методи \[#api]
+
+| Властивість    | Тип                                                                            | Типово   | Опис                                |
+| -------------- | ------------------------------------------------------------------------------ | -------- | ----------------------------------- |
+| `appearance`   | `"accent" \| "positive" \| "negative" \| `var(--$\{string})`\|`#$\{string}\`\` | `accent` | Progress bar style.                 |
+| `getRootRef`   | `Ref<HTMLDivElement>`                                                          | `-`      |                                     |
+| `height`       | `number`                                                                       | `-`      | Element height.                     |
+| `ref`          | `Ref<HTMLDivElement>`                                                          | `-`      |                                     |
+| `trackDisable` | `boolean`                                                                      | `false`  | Makes the progress bar transparent. |
+| `value`        | `number`                                                                       | `0`      | Progress value.                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-DclU3Yl9.js";import{i as n,n as r,t as i}from"./constants-2RT9JEP0.js";import{n as a,t as o}from"./createStoryParameters-CR1WVSgf.js";import{n as s,t as c}from"./Skeleton-CgHPwgjG.js";import{n as l,t as u}from"./getFormFieldIconsPresets-DSMAj4n_.js";import{n as d,t as f}from"./SelectMimicry-vbGDts0U.js";var p,m,h,g,_,v;function y(){return(y=e((()=>{n(),l(),a(),s(),d(),p=t(),m=u(),h={title:`Forms/SelectMimicry`,component:f,parameters:o(`SelectMimicry`,i,r),argTypes:{children:{description:`To show the selected value`,table:{type:{summary:`string`}},control:{type:`select`},options:[`Poland`,`Italy`,`England`]},after:m,before:m},tags:[`Forms and inputs`]},g=e=>(0,p.jsx)(f,{...e}),_=()=>(0,p.jsx)(f,{style:{width:300},after:(0,p.jsx)(c,{width:16}),"aria-busy":!0,children:(0,p.jsx)(c,{width:120})}),v=[`Playground`,`SkeletonExample`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`(args: StorySelectMimicryProps) => (
+  <SelectMimicry {...args} />
+)`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`() => (
+  <SelectMimicry style={{ width: 300 }} after={<Skeleton width={16} />} aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+)`,..._.parameters?.docs?.source}}}})))()}y();export{g as Playground,_ as SkeletonExample,v as __namedExportsOrder,h as default};

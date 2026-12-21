@@ -1,0 +1,3 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./jsx-runtime-DclU3Yl9.js";import{i as r,n as i,t as a}from"./constants-2RT9JEP0.js";import{n as o,t as s}from"./createStoryParameters-CR1WVSgf.js";import{n as c,t as l}from"./ScrollArrow-CKoLALCm.js";var u=t({Playground:()=>p,__namedExportsOrder:()=>m,default:()=>f}),d,f,p,m;function h(){return(h=e((()=>{r(),o(),c(),d=n(),f={title:`Utils/ScrollArrow`,component:l,parameters:s(`ScrollArrow`,a,i),tags:[`Utilities`]},p=e=>(0,d.jsx)(l,{...e}),m=[`Playground`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`(props: ScrollArrowProps) => (
+  <ScrollArrow {...props} />
+)`,...p.parameters?.docs?.source}}}})))()}export{u as n,h as r,p as t};

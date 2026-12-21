@@ -1,0 +1,84 @@
+﻿---
+description: Spaces UI змінює розміри, верстку й поведінку компонентів з
+  урахуванням розмірів вікна та наявності точного вказівника.
+title: Адаптивність
+canonical_url: https://spaces-ui.github.io/ui/overview/adaptivity/
+---
+
+# Адаптивність
+
+Компоненти Spaces UI підлаштовуються під розміри вікна й враховують наявність точного вказівника, наприклад миші або стилуса. Ці умови впливають на розміри елементів, верстку й поведінку. Ви можете перевизначити параметри адаптивності для всього застосунку або його частини та використовувати їх у власних компонентах.
+
+## Параметри адаптивності \[#adaptivity-props]
+
+| Що змінюється                            | Параметр                   |
+| ---------------------------------------- | -------------------------- |
+| [Розміри елементів інтерфейсу](#density) | `density`                  |
+| [Верстка](#breakpoints)                  | `viewWidth` і `viewHeight` |
+| [Поведінка](#pointer)                    | `hasPointer`               |
+
+### Розміри елементів інтерфейсу \[#density]
+
+> Властивості `sizeX` і `sizeY` застаріли. Їх видалять в одній із наступних мажорних версій. Використовуйте `density` замість `sizeY`, `viewWidth={ViewWidth.MOBILE}` замість `sizeX="compact"` і `viewWidth={ViewWidth.SMALL_TABLET}` замість `sizeX="regular"`.
+
+Властивість `density` керує щільністю інтерфейсу. Більшість компонентів має два режими.
+
+* `compact` — елементи менші, тому їх уміщується більше.
+* `regular` — елементи більші, тому по них легше влучати пальцем.
+
+Якщо `density` не задано, Spaces UI вибирає режим за умовами в таблиці. У CSS бібліотека перевіряє їх через `@media`, а в JavaScript — через `matchMedia()`. [`@media`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media) · [`matchMedia()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia)
+
+| Значення  | Умова                                                                                                                   |
+| --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `compact` | `висота < 415px`,або`миша / стилус` і `ширина >= 768px`                                                                 |
+| `regular` | `висота >= 415px` і `сенсорний екран`,або`висота >= 415px` і `немає вказівника`,або`висота >= 415px` і `ширина < 768px` |
+
+### Розміри екрана \[#breakpoints]
+
+Компонент може змінювати верстку залежно від розмірів вікна. Наприклад, на смартфоні `ModalPage` виїжджає знизу, а на комп’ютері відкривається по центру. [`ModalPage`](/components/modal-page)
+
+Властивість `viewWidth` відповідає брейкпоінтам за шириною, а `viewHeight` — за висотою. У CSS Spaces UI перевіряє їх через `@media`, а в JavaScript — через `matchMedia()`. [`@media`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media) · [`matchMedia()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia)
+
+Наразі бібліотека не дозволяє перевизначати брейкпоінти.
+
+#### `viewWidth`
+
+| Брейкпоінт    | Умова              |
+| ------------- | ------------------ |
+| DESKTOP       | `ширина >= 1280px` |
+| TABLET        | `ширина >= 1024px` |
+| SMALL\_TABLET | `ширина >= 768px`  |
+| MOBILE        | `ширина >= 320px`  |
+| SMALL\_MOBILE | `ширина < 320px`   |
+
+#### `viewHeight`
+
+| Брейкпоінт   | Умова             |
+| ------------ | ----------------- |
+| MEDIUM       | `висота >= 720px` |
+| SMALL        | `висота >= 415px` |
+| EXTRA\_SMALL | `висота < 415px`  |
+
+### Наявність точного вказівника \[#pointer]
+
+Властивість `hasPointer` показує, чи доступний точний вказівник. Наприклад, з мишею `Avatar.Overlay` з’являється під час наведення, а на сенсорному екрані без точного вказівника видимий постійно. [`Avatar.Overlay`](/components/avatar#overlay)
+
+#### `hasPointer`
+
+У CSS Spaces UI перевіряє наявність точного вказівника через `@media (pointer: fine)`, а в JavaScript — через `hasMouse` з пакета `@spaces-ui/utils`. [Медіавираз `pointer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer#fine) · [`@spaces-ui/utils`](https://www.npmjs.com/package/@spaces-ui/utils)
+
+## Перевизначення адаптивності \[#override]
+
+Щоб зафіксувати параметри адаптивності, задайте їх в `AdaptivityProvider`. Провайдер можна розмістити в корені застосунку або навколо окремої частини інтерфейсу. [`AdaptivityProvider`](/components/adaptivity-provider) · [Глобальне перевизначення](/components/adaptivity-provider#override-global) · [Локальне перевизначення](/components/adaptivity-provider#override-local)
+
+## Утиліти для створення адаптивних інтерфейсів \[#utils]
+
+Вибирайте утиліту за завданням. Список наведено в порядку пріоритету.
+
+1. Показати або приховати елемент за брейкпоінтом — [`useAdaptivityConditionalRender`](/components/use-adaptivity-conditional-render).
+2. Вибрати розмір іконки для `compact` або `regular` — [`AdaptiveIconRenderer`](/components/adaptive-icon-renderer).
+3. Показати або приховати елемент у спливному вікні — [`useAdaptivityWithJSMediaQueries`](/components/use-adaptivity-with-js-media-queries). [Адаптивність під час серверного рендерингу](/overview/ssr#adaptivity-note)
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

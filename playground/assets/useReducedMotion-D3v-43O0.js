@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./useMediaQueryMatch-O25vdXRj.js";var r,i;function a(){return(a=e((()=>{n(),r=`screen and (prefers-reduced-motion: reduce)`,i=()=>t(r)})))()}export{i as n,a as t};

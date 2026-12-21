@@ -1,0 +1,86 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+10:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+11:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+20:"ViewportBoundary"
+21:I[31872,[],"$20"]
+22:"MetadataBoundary"
+23:I[31872,[],"$22"]
+24:"$Sreact.suspense"
+25:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T77e,Додає в [`PanelHeader`](/components/panel-header) заголовок, підзаголовок і додатковий вміст, наприклад аватар.
+
+<Playground hide>
+  ```jsx
+  <Box inlineSize={270}>
+    <PanelHeaderContent subtitle="був у мережі сьогодні о 18:46" before={<Avatar size={36} />}>
+      Жук Петрович
+    </PanelHeaderContent>
+  </Box>
+  ```
+</Playground>
+
+{/* @example-description: `PanelHeaderContent` з аватаром і підзаголовком у складі шапки. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <PanelHeaderContent subtitle="був у мережі сьогодні о 18:46" before={<Avatar size={36} />}>
+    Жук Петрович
+  </PanelHeaderContent>
+  ```
+</Playground>
+
+### Текстові елементи
+
+#### Заголовок
+
+Передайте заголовок у `children`.
+
+#### Додатковий вміст заголовка
+
+Щоб розмістити вміст праворуч від заголовка, передайте його в `aside`. Для цього часто використовують іконку розміром `12px`.
+
+#### Підзаголовок
+
+Передайте підзаголовок у `subtitle`.
+
+### Вміст на початку
+
+Щоб додати вміст перед заголовком, передайте його в `before`. Якщо використовуєте `Avatar`, рекомендований розмір на мобільних пристроях — `36px`, на планшетах і настільних пристроях — `32px`.
+
+### Обробники подій
+
+Якщо передати `onClick`, уся шапка стає інтерактивним елементом з `role="button"`. Щоб зберегти доступність, уникайте вкладених кнопок і посилань.8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"title":"Panel Header Content Content","filePath":"content/components/_partials/panel-header-content-content.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Panel Header Content Content\",\"description\":\"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків.\",\"url\":\"https://spaces-ui.github.io/ui/components/_partials/panel-header-content-content/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Додає в ",["$","$L10",null,{"href":"/components/panel-header","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"PanelHeader"}]}]," заголовок, підзаголовок і додатковий вміст, наприклад аватар."]}],"\n",["$","$L11",null,{"hide":true,"code":"<Box inlineSize={270}>\n  <PanelHeaderContent subtitle=\"був у мережі сьогодні о 18:46\" before={<Avatar size={36} />}>\n    Жук Петрович\n  </PanelHeaderContent>\n</Box>","previewId":"e6b932e8a523da3bca9a13de"}],"\n","\n",["$","$L11",null,{"style":{"width":270},"code":"<PanelHeaderContent subtitle=\"був у мережі сьогодні о 18:46\" before={<Avatar size={36} />}>\n  Жук Петрович\n</PanelHeaderContent>","previewId":"60e6acb49686e0d97fcfa925"}],"\n",["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"tekstovi-elementy","children":["$","a",null,{"href":"#tekstovi-elementy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Текстові елементи»","children":["Текстові елементи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined","$L12"]]}]]}]}],"\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c"]]}],"$L1d"],null,"$L1e"]}],"p":"$@1f","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/_partials/panel-header-content-content","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L21",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L23",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$24",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Panel Header Content Content | Spaces UI"}],["$","meta","1",{"name":"description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/_partials/panel-header-content-content/"}],["$","meta","3",{"property":"og:title","content":"Panel Header Content Content"}],["$","meta","4",{"property":"og:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/_partials/panel-header-content-content/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Panel Header Content Content"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Panel Header Content Content"}],["$","meta","12",{"name":"twitter:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Panel Header Content Content"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L25","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@26","v":null,"s":"$7"}},"u":"$@27","b":"BhXiLbwBTF67TF6KInchC"}
+28:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+29:I[31872,[],"OutletBoundary"]
+12:["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]
+13:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"zaholovok","children":["$","a",null,{"href":"#zaholovok","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Заголовок»","children":["Заголовок",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+14:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Передайте заголовок у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}],"."]}]
+15:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"dodatkovyy-vmist-zaholovka","children":["$","a",null,{"href":"#dodatkovyy-vmist-zaholovka","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Додатковий вміст заголовка»","children":["Додатковий вміст заголовка",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+16:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб розмістити вміст праворуч від заголовка, передайте його в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aside"}],". Для цього часто використовують іконку розміром ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12px"}],"."]}]
+17:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"pidzaholovok","children":["$","a",null,{"href":"#pidzaholovok","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Підзаголовок»","children":["Підзаголовок",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+18:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Передайте підзаголовок у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"subtitle"}],"."]}]
+19:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"vmist-na-pochatku","children":["$","a",null,{"href":"#vmist-na-pochatku","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Вміст на початку»","children":["Вміст на початку",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб додати вміст перед заголовком, передайте його в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}],". Якщо використовуєте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Avatar"}],", рекомендований розмір на мобільних пристроях — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"36px"}],", на планшетах і настільних пристроях — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"32px"}],"."]}]
+1b:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"obrobnyky-podiy","children":["$","a",null,{"href":"#obrobnyky-podiy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Обробники подій»","children":["Обробники подій",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1c:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо передати ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onClick"}],", уся шапка стає інтерактивним елементом з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"role=\"button\""}],". Щоб зберегти доступність, уникайте вкладених кнопок і посилань."]}]
+1d:["$","$L28",null,{"toc":[{"value":"Текстові елементи","id":"tekstovi-elementy","depth":3},{"value":"Заголовок","id":"zaholovok","depth":4},{"value":"Додатковий вміст заголовка","id":"dodatkovyy-vmist-zaholovka","depth":4},{"value":"Підзаголовок","id":"pidzaholovok","depth":4},{"value":"Вміст на початку","id":"vmist-na-pochatku","depth":3},{"value":"Обробники подій","id":"obrobnyky-podiy","depth":3}]}]
+1e:["$","$L29",null,{"children":["$","$24",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+27:true
+7:300
+2a:null
+7:C
+5:"$undefined"
+26:"$undefined"
+1f:"$undefined"

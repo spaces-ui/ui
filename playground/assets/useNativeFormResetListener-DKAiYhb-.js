@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./useIsomorphicLayoutEffect-BS_2Ck2P.js";var r;function i(){return(i=e((()=>{n(),r=(e,n)=>{t(()=>{if(!e.current)return;let t=e.current.closest(`form`);if(t)return t.addEventListener(`reset`,n),()=>{t.removeEventListener(`reset`,n)}},[e,n])}})))()}export{r as n,i as t};

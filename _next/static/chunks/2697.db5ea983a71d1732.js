@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[2697],{32697:(e,s,c)=>{c.r(s),c.d(s,{Preview_3583944f5b7fcdaf1a7c6f7c:()=>i});var r=c(73365),n=c(95826),f=c(95738);function i(){return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(n.Text,{children:"Текст над відступом"}),(0,r.jsx)(f.K,{size:"4xl"}),(0,r.jsx)(n.Text,{children:"Текст під відступом"})]})}}}]);

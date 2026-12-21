@@ -1,0 +1,108 @@
+﻿---
+other:
+  hidden: true
+  parent: Tabs
+description: Вкладка всередині Tabs.
+title: TabsItem
+canonical_url: https://spaces-ui.github.io/ui/components/tabs/
+---
+
+# TabsItem \[tag:component]
+
+Вкладка всередині [`Tabs`](/components/tabs). Успадковує від нього режим відображення (`mode`).
+
+Елемент вкладки. Автоматично успадковує режим відображення (`mode`) від батьківського компонента [`Tabs`](/components/tabs).
+
+```jsx
+<TabsItem>Фото</TabsItem>
+```
+
+### Стани
+
+#### `selected`
+
+Властивість `selected` позначає вкладку вибраною.
+
+```jsx
+<TabsItem selected>Фото</TabsItem>
+```
+
+#### `disabled`
+
+Властивість `disabled` робить вкладку недоступною й змінює її вигляд.
+
+```jsx
+<TabsItem disabled>Фото</TabsItem>
+```
+
+### Додатковий вміст
+
+#### Іконки
+
+* `before` — іконка перед текстом:
+  * Для `mode="default"` використовуйте іконки `24px`;
+  * Для інших режимів (`accent`, `secondary`) — іконки `20px`.
+* `after` — іконка після тексту (наприклад, `<Icon16Dropdown />`).
+
+```jsx
+<TabsItem before={<Icon24BugOutline />} after={<Icon16Dropdown />}>
+  Фото
+</TabsItem>
+```
+
+#### Статус
+
+Передайте в `status` число або компонент, щоб показати стан вкладки.
+
+* `React.ReactElement` — компонент `Badge` або `Counter` (з `size="s"`).
+* `number` — показує текстовий блок із числом.
+
+```jsx
+<TabsItem
+  status={
+    <Counter mode="primary" appearance="accent-red" size="s">
+      12
+    </Counter>
+  }
+>
+  Фото
+</TabsItem>
+```
+
+### Стани взаємодії
+
+Компонент підтримує всі стандартні стани з [`Tappable`](/components/tappable):
+
+* `hoverMode` — стиль під час наведення;
+* `activeMode` — стиль під час активації;
+* `focusVisibleMode` — стиль під час фокусу.
+
+### Особливості використання
+
+Використовуйте `TabsItem` усередині [`Tabs`](/components/tabs). Укажіть `id` вкладки й зв’яжіть її з вмістом через `aria-controls`. Див. документацію [`Tabs`](/components/tabs).
+
+## Властивості й методи \[#api]
+
+### TabsItem \[#tabs-item-api]
+
+| Властивість        | Тип                                                                               | Типово         | Опис                                                                                                                                                                                                                                                                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`        | `boolean`                                                                         | `-`            | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                                                                              |
+| `activeMode`       | `StateModeLiteral`                                                                | `-`            | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                                                                    |
+| `after`            | `ReactNode`                                                                       | `-`            | Adds an icon on the right.  For example, `<Icon16Dropdown />`.                                                                                                                                                                                                                                                                                    |
+| `before`           | `ReactNode`                                                                       | `-`            | Adds an icon on the left.  - For `mode="default"` use size 24 icons. - For all other `mode`s use size 20 icons.                                                                                                                                                                                                                                   |
+| `Component`        | `ElementType<any, keyof IntrinsicElements>`                                       | `-`            |                                                                                                                                                                                                                                                                                                                                                   |
+| `disabled`         | `boolean`                                                                         | `-`            | Disables interaction with the component.                                                                                                                                                                                                                                                                                                          |
+| `focusVisibleMode` | `FocusVisibleMode`                                                                | `inside`       | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                                                                        |
+| `getRootRef`       | `Ref<HTMLElement>`                                                                | `-`            |                                                                                                                                                                                                                                                                                                                                                   |
+| `hasActive`        | `boolean`                                                                         | `false`        | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                                                                               |
+| `hasHover`         | `boolean`                                                                         | `-`            | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                                                                                |
+| `hovered`          | `boolean`                                                                         | `-`            | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                                                                                |
+| `hoverMode`        | `StateModeLiteral`                                                                | `styles.hover` | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                                                                    |
+| `ref`              | `Ref<HTMLElement>`                                                                | `-`            |                                                                                                                                                                                                                                                                                                                                                   |
+| `selected`         | `boolean`                                                                         | `false`        | Shows the selected state.                                                                                                                                                                                                                                                                                                                         |
+| `status`           | `string \| number \| ReactElement<unknown, string \| JSXElementConstructor<any>>` | `-`            | Adds an element to the left of `after`.  - `React.ReactElement` – either a [`Badge`](https://spaces-ui.github.io/ui/components/badge) with `mode="prominent"`,   or a [`Counter`](https://spaces-ui.github.io/ui/components/counter) with `mode="prominent" size="s"`. - `string \| number` – shows a text block with the given string or number. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

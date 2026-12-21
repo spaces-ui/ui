@@ -1,0 +1,62 @@
+﻿---
+description: Горизонтальний або вертикальний роздільник.
+title: Separator
+canonical_url: https://spaces-ui.github.io/ui/components/separator/
+---
+
+# Separator \[tag:component]
+
+Горизонтальний або вертикальний роздільник. Колір і відступи роздільника можна налаштувати.
+
+## Основне використання
+
+### Горизонтальний роздільник
+
+```jsx
+<Separator />
+```
+
+### Вертикальний роздільник
+
+Помістіть вертикальний роздільник у `flex`-контейнер.
+
+```jsx
+<Link href="#news">Новини</Link>
+<Separator direction="vertical" size="xl" />
+<Link href="#calls">Дзвінки</Link>
+<Separator direction="vertical" size="xl" />
+<Link href="#friends">Друзі</Link>
+```
+
+## Відступи
+
+Щоб додати відступи навколо роздільника, передайте в `size` значення з дизайн-системи (наприклад, `"s"`, `"m"`, `"l"`), число або CSS-змінну.
+
+```jsx
+<Separator size="xs" /> // 4px
+<Separator size={32} /> // 32px
+<Separator size="var(--custom-spacing)" /> // Власна CSS-змінна
+```
+
+## Властивості компонентів розкладки
+
+> `Separator` приймає ті самі властивості `flex`, що й [`Box`](/components/box/#flex-props).
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                                           | Типово       | Опис                                                                                                        |
+| ------------ | --------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------- |
+| `align`      | `"start" \| "center" \| "end"`                | `center`     | Separator alignment in the container.                                                                       |
+| `appearance` | `"primary" \| "secondary" \| "primary-alpha"` | `primary`    | Separator style.                                                                                            |
+| `direction`  | `"horizontal" \| "vertical"`                  | `horizontal` | Separator direction.                                                                                        |
+| `flexBasis`  | `FlexBasisProp`                               | `-`          | Initial size of the flex item.                                                                              |
+| `flexGrow`   | `FlexGrowProp`                                | `-`          | How much the element grows relative to other flex items.                                                    |
+| `flexShrink` | `FlexShrinkProp`                              | `-`          | How much the element shrinks relative to other flex items.                                                  |
+| `getRootRef` | `Ref<HTMLDivElement>`                         | `-`          |                                                                                                             |
+| `padding`    | `boolean`                                     | `false`      | Adds standard separator paddings.                                                                           |
+| `ref`        | `Ref<HTMLDivElement>`                         | `-`          |                                                                                                             |
+| `size`       | `SpacingSizeProp`                             | `-`          | Size of the container the separator is nested in.  Accepts design system values, numbers and css variables. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

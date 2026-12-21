@@ -1,0 +1,66 @@
+﻿---
+other:
+  hidden: true
+  parent: PanelHeader
+description: Заголовок PanelHeader з аватаром і підзаголовком.
+title: PanelHeaderContent
+canonical_url: https://spaces-ui.github.io/ui/components/panel-header/
+---
+
+# PanelHeaderContent \[tag:component]
+
+Додає в заголовок [`PanelHeader`](/components/panel-header) аватар і підзаголовок.
+
+Додає в [`PanelHeader`](/components/panel-header) заголовок, підзаголовок і додатковий вміст, наприклад аватар.
+
+```jsx
+<Box inlineSize={270}>
+  <PanelHeaderContent subtitle="був у мережі сьогодні о 18:46" before={<Avatar size={36} />}>
+    Жук Петрович
+  </PanelHeaderContent>
+</Box>
+```
+
+```jsx
+<PanelHeaderContent subtitle="був у мережі сьогодні о 18:46" before={<Avatar size={36} />}>
+  Жук Петрович
+</PanelHeaderContent>
+```
+
+### Текстові елементи
+
+#### Заголовок
+
+Передайте заголовок у `children`.
+
+#### Додатковий вміст заголовка
+
+Щоб розмістити вміст праворуч від заголовка, передайте його в `aside`. Для цього часто використовують іконку розміром `12px`.
+
+#### Підзаголовок
+
+Передайте підзаголовок у `subtitle`.
+
+### Вміст на початку
+
+Щоб додати вміст перед заголовком, передайте його в `before`. Якщо використовуєте `Avatar`, рекомендований розмір на мобільних пристроях — `36px`, на планшетах і настільних пристроях — `32px`.
+
+### Обробники подій
+
+Якщо передати `onClick`, уся шапка стає інтерактивним елементом з `role="button"`. Щоб зберегти доступність, уникайте вкладених кнопок і посилань.
+
+## Властивості й методи \[#api]
+
+### PanelHeaderContent \[#panel-header-content-api]
+
+| Властивість  | Тип                   | Типово | Опис                                |
+| ------------ | --------------------- | ------ | ----------------------------------- |
+| `aside`      | `ReactNode`           | `-`    | Component shown after the content.  |
+| `before`     | `ReactNode`           | `-`    | Component shown before the content. |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`    |                                     |
+| `ref`        | `Ref<HTMLDivElement>` | `-`    |                                     |
+| `subtitle`   | `ReactNode`           | `-`    | Caption below the main text.        |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

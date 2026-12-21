@@ -1,0 +1,269 @@
+﻿---
+description: Модальне вікно для важливих повідомлень і підтвердження дій.
+tags: notification
+title: Alert
+canonical_url: https://spaces-ui.github.io/ui/components/alert/
+---
+
+# Alert \[tag:component]
+
+Модальне вікно для важливих повідомлень і підтвердження дій.
+Наприклад, покажіть його, щоб попередити про видалення даних і запитати підтвердження.
+Вигляд залежить від платформи. На iOS вікно поводиться як [нативне сповіщення](https://developer.apple.com/design/human-interface-guidelines/alerts).
+
+```jsx
+<Alert
+  onClosed={() => {}}
+  dismissLabel="Скасувати"
+  actions={[
+    { title: 'Скасувати', mode: 'cancel' },
+    { title: 'Видалити', mode: 'destructive' },
+  ]}
+  title="Видалення документа"
+  description="Ви впевнені, що хочете видалити цей документ?"
+/>
+```
+
+```jsx
+const [alert, setAlert] = React.useState(null);
+
+const showAlert = () => {
+  if (alert) return;
+  setAlert(
+    <Alert
+      onClosed={() => setAlert(null)}
+      dismissLabel="Скасувати"
+      actions={[
+        { title: 'Скасувати', mode: 'cancel' },
+        { title: 'Видалити', mode: 'destructive' },
+      ]}
+      title="Видалення документа"
+      description="Ви впевнені, що хочете видалити цей документ?"
+    />,
+  );
+};
+
+return (
+  <>
+    <Button onClick={showAlert}>Показати сповіщення</Button>
+    {alert}
+  </>
+);
+```
+
+## Обов’язкові властивості
+
+### `onClosed`
+
+Компонент викликає `onClosed` після завершення анімації закриття. Видаліть `Alert` із DOM у цьому обробнику, інакше вікно й далі заважатиме взаємодії зі сторінкою та повторному відкриттю.
+
+## Шапка
+
+Передайте заголовок сповіщення в `title`, а опис — у `description`.
+
+```jsx
+<Alert title="Видалення документа" description="Ви впевнені, що хочете видалити цей документ?" />
+```
+
+## Кнопки дій
+
+Передайте в `actions` масив об’єктів, що описують кнопки.
+
+```jsx
+const actions = [
+  { title: 'Скасувати', mode: 'cancel' },
+  {
+    title: 'Видалити',
+    mode: 'destructive',
+    action: () => console.log('Документ видалено.'),
+  },
+];
+
+<Alert
+  actions={actions}
+  dismissLabel="Скасувати"
+  onClosed={closePopout}
+  title="Видалення документа"
+  description="Ви впевнені, що хочете видалити цей документ?"
+/>;
+```
+
+Для кожної кнопки можна вказати текст, тип і додаткові параметри.
+Кнопки можуть бути посиланнями (передайте `href`) або іншим компонентом (передайте `Component`).
+
+Властивість `mode` відповідає за вигляд кнопки:
+
+* `"default"` — стандартний стиль відображення тексту;
+* `"destructive"` — стиль критичних дій (найчастіше червоний);
+* `"cancel"` — стиль дії скасування.
+
+Використовуйте `"cancel"` для кнопки, яка закриває вікно й повертає користувача до попереднього стану без виконання дії. Додавайте одну таку кнопку на `Alert` і розміщуйте її ліворуч або знизу.
+
+Використовуйте `"destructive"` для дії з руйнівними наслідками, яких користувач явно не вибирав.
+
+У всіх інших випадках використовуйте стиль `"default"`.
+
+Властивість `title` задає текст кнопки. Назвіть дію, яка відбудеться після натискання, наприклад «Видалити» або «Скасувати підписку». За підписами «Так» і «Ні» важче зрозуміти результат.
+Підпис кнопки в стилі `"cancel"` можна уточнити, щоб користувач бачив різницю між скасуванням і підтвердженням.
+
+```jsx
+const actions = [
+  { title: 'Не зараз', mode: 'cancel' },
+  {
+    title: 'Скасувати підписку',
+    mode: 'destructive',
+    action: () => console.log('Підписку скасовано.'),
+  },
+];
+
+<Alert
+  actions={actions}
+  dismissLabel="Не зараз"
+  onClosed={closePopout}
+  title="Скасування підписки"
+  description="Ви впевнені, що хочете скасувати підписку?"
+/>;
+```
+
+Передайте обробник натискання в `action`. Якщо ввімкнути `autoCloseDisabled`, обробник отримає об’єкт із функцією `close` для закриття `Alert` вручну.
+
+Типово натискання на кнопку закриває вікно й викликає `onClosed`. Щоб вимкнути автоматичне закриття, передайте `autoCloseDisabled`.
+
+Властивість `actionsAlign` задає вирівнювання кнопок.
+
+* `"left"` — вирівнювання за лівим краєм;
+* `"center"` — вирівнювання за центром;
+* `"right"` — вирівнювання за правим краєм (типово).
+
+> Властивість недоступна на платформі iOS.
+
+Властивість `actionsLayout` задає розташування кнопок.
+
+* `"horizontal"` — горизонтальне розташування (типово).
+* `"vertical"` — вертикальне розташування;
+
+> На платформі `web` можливе лише горизонтальне розташування.
+
+### Користувацькі кнопки
+
+Властивість `renderAction` дає змогу показати власні кнопки, наприклад щоб вони виглядали однаково на всіх платформах.
+
+```jsx
+const renderAction = ({ mode, ...restProps }) => {
+  return <Button mode={mode === 'cancel' ? 'secondary' : 'primary'} size="m" {...restProps} />;
+};
+
+<Alert
+  actions={[
+    { title: 'Позбавити прав', mode: 'destructive' },
+    { title: 'Скасувати', mode: 'cancel' },
+  ]}
+  dismissLabel="Скасувати"
+  renderAction={renderAction}
+  title="Підтвердьте дію"
+  description="Ви впевнені, що хочете позбавити користувача права на модерацію вмісту?"
+/>;
+```
+
+## Кнопка закриття
+
+Властивість `dismissButtonMode` задає положення кнопки закриття.
+
+* `"outside"` — кнопка закриття розташована зовні елемента (типово);
+* `"inside"` — кнопка закриття розташована всередині елемента;
+* `"none"` — кнопка закриття не відображається.
+
+> **Зверніть увагу**
+>
+> Кнопка закриття не відображається на платформі iOS і в мобільному поданні (режим `regular`)
+
+Див. рекомендації щодо [доступних імен кнопок](#a11y-buttons).
+
+## Керування фокусом
+
+### `autoFocus`
+
+Під час відкриття вікна компонент типово переводить фокус на перший інтерактивний елемент. Щоб вимкнути автоматичне встановлення фокусу, передайте `autoFocus={false}`.
+
+Щоб перевести фокус на контейнер вікна, передайте `autoFocus="root"`. Так можна уникнути появи підказки в першого інтерактивного елемента одразу під час відкриття.
+
+### `restoreFocus`
+
+Після закриття вікна компонент типово повертає фокус на останній активний елемент. Щоб вимкнути відновлення фокусу, передайте `restoreFocus={false}`.
+
+У `restoreFocus` також можна передати функцію. Поверніть `HTMLElement`, щоб перевести фокус на цей елемент, `false`, щоб не відновлювати його, або `true`, щоб застосувати типову поведінку.
+
+## Керування порталами
+
+Spaces UI використовує [портали](https://react.dev/reference/react-dom/createPortal) для рендерингу `Alert`.
+
+Властивість `usePortal` дає змогу налаштовувати портали:
+
+* `true` — розміщує вікно в `AppRoot.portalRoot`, а якщо контейнер не задано, то в `document.body`. Це типова поведінка.
+* `false` або `null` — розміщує вікно за місцем оголошення компонента.
+
+Також можна вказати конкретний `DOM`-елемент (отриманий, наприклад, через `document.getElementById`)
+або посилання на `DOM`-елемент ([`ref`-об’єкт](https://react.dev/learn/manipulating-the-dom-with-refs)).
+
+## Браузерні події
+
+### Click Event
+
+Типово подія `click` не спливає, що дає змогу ізолювати компонент від решти застосунку.
+Якщо треба обробляти цю подію (наприклад, є глобальний обробник кліку для аналітики), використовуйте властивість `allowClickPropagation`.
+
+## Тестування (e2e) \[#e2e]
+
+Для тестування доступні властивості з постфіксом `*TestId` — вони допомагають знаходити потрібні частини компонента:
+
+* `titleTestId` — `id` для заголовка;
+* `descriptionTestId` — `id` для опису;
+* `dismissButtonTestId` — `id` для кнопки закриття.
+
+## Доступність (a11y) \[#a11y]
+
+Задайте модальному вікну `Alert` (`role="dialog"`) доступне ім’я, щоб користувачі скрінрідерів розуміли його призначення. Для цього використовуйте `title`, `aria-label` або `aria-labelledby`.
+
+### Доступні імена кнопок \[#a11y-buttons]
+
+Давайте однакові імена кнопкам, які виконують ту саму дію. Якщо кнопка «Скасувати» лише закриває `Alert`, задайте кнопці закриття те саме ім’я через `dismissLabel`.
+
+```jsx
+<Alert
+  dismissLabel="Скасувати"
+  actions={[
+    { title: 'Скасувати', mode: 'cancel' },
+    { title: 'Видалити', mode: 'destructive', action: () => addActionLogItem('Документ видалено.') },
+  ]}
+  title="Видалення документа"
+  description="Ви впевнені, що хочете видалити цей документ?"
+/>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість             | Тип                                                                | Типово                                                 | Опис                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`               | `AlertActionInterface[]`                                           | `-`                                                    | List of actions.                                                                                                                                                                                                                                                                                                                                                        |
+| `actionsAlign`          | `AlignType`                                                        | `-`                                                    | Actions alignment.                                                                                                                                                                                                                                                                                                                                                      |
+| `actionsLayout`         | `"horizontal" \| "vertical"`                                       | `-`                                                    | Actions layout: vertical or horizontal.                                                                                                                                                                                                                                                                                                                                 |
+| `allowClickPropagation` | `boolean`                                                          | `-`                                                    | By default, the onClick event does not bubble.                                                                                                                                                                                                                                                                                                                          |
+| `autoFocus`             | `boolean \| "root"`                                                | `true`                                                 | Controls autofocus when the popup appears. With `true`, focus moves to the first item. With `root`, focus moves to the root.                                                                                                                                                                                                                                            |
+| `description`           | `ReactNode`                                                        | `-`                                                    | Modal description.                                                                                                                                                                                                                                                                                                                                                      |
+| `descriptionTestId`     | `string`                                                           | `-`                                                    | Sets the `data-testid` attribute of the description.                                                                                                                                                                                                                                                                                                                    |
+| `dismissButtonMode`     | `"none" \| "inside" \| "outside"`                                  | `-`                                                    | Close button placement (inside or outside the popout) Available only in `compact` mode, not shown on `iOS`.  ⚠️ WARNING: `none` hides the close cross, which hurts the user experience.                                                                                                                                                                                 |
+| `dismissButtonTestId`   | `string`                                                           | `-`                                                    | Sets the `data-testid` attribute of the close button.                                                                                                                                                                                                                                                                                                                   |
+| `dismissLabel`          | `string`                                                           | `-`                                                    | Close button text. Makes the button accessible to assistive technologies.                                                                                                                                                                                                                                                                                               |
+| `getRootRef`            | `Ref<HTMLDivElement>`                                              | `-`                                                    |                                                                                                                                                                                                                                                                                                                                                                         |
+| `onClose`               | `((reason: AlertCloseReason) => void)`                             | `-`                                                    | Modal close handler.                                                                                                                                                                                                                                                                                                                                                    |
+| `**onClosed** \*`       | `VoidFunction`                                                     | `-`                                                    | Modal close handler called after the animation ends.                                                                                                                                                                                                                                                                                                                    |
+| `ref`                   | `Ref<HTMLDivElement>`                                              | `-`                                                    |                                                                                                                                                                                                                                                                                                                                                                         |
+| `renderAction`          | `((props: AlertActionProps) => ReactNode)`                         | `-`                                                    | Function that renders an action.                                                                                                                                                                                                                                                                                                                                        |
+| `restoreFocus`          | `boolean \| (() => boolean \| HTMLElement)`                        | `true`                                                 | Controls returning focus when the popup closes.                                                                                                                                                                                                                                                                                                                         |
+| `title`                 | `ReactNode`                                                        | `-`                                                    | Modal title.                                                                                                                                                                                                                                                                                                                                                            |
+| `titleTestId`           | `string`                                                           | `-`                                                    | Sets the `data-testid` attribute of the title.                                                                                                                                                                                                                                                                                                                          |
+| `usePortal`             | `boolean \| HTMLElement \| RefObject<HTMLElement \| null> \| null` | `true (uses `document.body` as the portal by default)` | Portal settings for rendering the component.  `true` - uses `portalRoot` from the `AppRoot` context (if available) or `document.body`; `false` - disables the portal; `HTMLElement` - a specific DOM element to use as the portal; `React.RefObject<HTMLElement \| null>` - a ref to a DOM element to use as the portal; `null` - same as `false`, disables the portal. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

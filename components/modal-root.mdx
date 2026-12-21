@@ -1,0 +1,166 @@
+﻿---
+description: Менеджер модальних вікон.
+tags: modals
+title: ModalRoot
+canonical_url: https://spaces-ui.github.io/ui/components/modal-root/
+---
+
+> Компонент застарів і буде **видалений** у наступних мажорних оновленнях.
+>
+> Для керування модальними вікнами використовуйте хук [`useModalManager`](/components/use-modal-manager).
+
+# ModalRoot \[tag:component]
+
+Менеджер модальних вікон.
+
+```jsx
+const [activeModal, setActiveModal] = React.useState(null);
+
+const close = () => setActiveModal(null);
+
+const modalRoot = (
+  <ModalRoot activeModal={activeModal} onClose={close}>
+    <ModalPage id="modal1" onClose={close}>
+      <Placeholder
+        action={
+          <ButtonGroup mode="vertical" align="center">
+            <Button onClick={() => setActiveModal("modal2")}>
+              Відкрити картку
+            </Button>
+            <Button onClick={close}>Закрити</Button>
+          </ButtonGroup>
+        }
+      />
+    </ModalPage>
+    <ModalCard id="modal2" onClose={close}>
+      <Placeholder
+        action={
+          <ButtonGroup mode="vertical" align="center">
+            <Button onClick={() => setActiveModal("modal1")}>
+              Повернутися назад
+            </Button>
+            <Button onClick={close}>Закрити</Button>
+          </ButtonGroup>
+        }
+      />
+    </ModalCard>
+  </ModalRoot>
+);
+
+return (
+  <>
+    {modalRoot}
+    <Button onClick={() => setActiveModal("modal1")}>Відкрити вікно</Button>
+  </>
+);
+```
+
+## Специфікація
+
+Передайте в `children` компоненти [`ModalPage`](/components/modal-page) або [`ModalCard`](/components/modal-card) з унікальними `id`.
+
+Після зміни `activeModal` компонент плавно перемикається між вікнами. Якщо передати `activeModal={null}`, поточне вікно закриється.
+
+Після змахування вниз, натискання на кнопку закриття або на підкладку `ModalRoot` викликає `onClose` з ідентифікатором активного вікна. Щоб повернутися до попереднього вікна, передайте його ідентифікатор в `activeModal`. Щоб закрити поточне вікно, передайте `null`. Поведінку окремого вікна можна перевизначити його обробником `onClose`.
+
+`ModalRoot` створює спільну підкладку `ModalOverlay`, щоб під час перемикання вікон вона не блимала.
+
+> **Safari на iOS**
+>
+> У Safari до версії 16 змахування вниз для закриття вікна може спричинити оновлення сторінки. Спроба заблокувати оновлення може порушити прокручування.
+>
+> У Safari 16 і новіших `overscroll-behavior-y: none` блокує оновлення сторінки змахуванням униз. Під час відкриття вікна бібліотека додає цю властивість елементу `html`, а під час закриття видаляє. [Опис властивості в MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior-y).
+
+## Хук `useModalManager`
+
+Щоб керувати модальними вікнами, скористайтеся хуком [`useModalManager`](/components/use-modal-manager).
+
+## FAQ
+
+### Створення обгорток для `ModalPage` / `ModalCard`
+
+`ModalRoot` передає `activeModal` через контекст. `ModalPage` і `ModalCard` монтуються, коли `activeModal` збігається з їхнім `id` або `nav`, і розмонтовуються після зміни активного вікна.
+
+Якщо ви огортаєте вікно у власний компонент, запускайте логіку під час монтування вмісту вікна або перевіряйте `activeModal` за допомогою `useModalRootContext()`.
+
+```jsx
+const SomeAsyncEffect = () => {
+  const [data, setData] = useState({});
+  useEffect(function fetchData() {
+    // Тут логіка, яка має викликатися під час показу вікна
+    fetch("...")
+      .then((r) => r.json())
+      .then(setData);
+  }, []);
+  return <div>{data}</div>;
+};
+
+const ModalPageWrapper = ({ id, ...restProps }) => {
+  const { activeModal } = useModalRootContext();
+
+  useEffect(
+    function enableSomeEffect() {
+      if (id === activeModal) {
+        // Тут логіка, яка має викликатися під час показу вікна
+      }
+    },
+    [id, activeModal],
+  );
+
+  return (
+    <ModalPage id={id} {...restProps}>
+      <SomeAsyncEffect />
+    </ModalPage>
+  );
+};
+
+const App = () => {
+  return (
+    <ModalRoot activeModal="example-1">
+      <ModalPageWrapper id="example-1" />
+      {/* або */}
+      <ModalPage id="example-2">
+        <SomeAsyncEffect />
+      </ModalPage>
+    </ModalRoot>
+  );
+};
+```
+
+> З `keepMounted` вміст `ModalPage` або `ModalCard` лишається змонтованим навіть із закритим вікном. Для логіки, яка має виконуватися лише у відкритому вікні, перевіряйте `activeModal`.
+
+### Вимкнення заднього фону в конкретного модального вікна
+
+Щоб приховати підкладку для одного вікна, передавайте `disableModalOverlay`, коли активне це вікно.
+
+```jsx
+<ModalRoot
+  activeModal={activeModal}
+  disableModalOverlay={activeModal === "modal-1"}
+>
+  <ModalPage id="modal-1" />
+  <ModalPage id="modal-2" />
+</ModalRoot>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість             | Тип                                                                | Типово | Опис                                                                                                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeModal`           | `ModalRootActiveModal`                                             | `-`    | Opens the modal with the given id.                                                                                                                                                     |
+| `disableCloseAnimation` | `boolean`                                                          | `-`    | Disables the modal close animation.                                                                                                                                                    |
+| `disableModalOverlay`   | `boolean`                                                          | `-`    | Disables showing and interacting with the modal backdrop.                                                                                                                              |
+| `disableOpenAnimation`  | `boolean`                                                          | `-`    | Disables the appear animation.                                                                                                                                                         |
+| `modalOverlayTestId`    | `string`                                                           | `-`    | `data-testid` for the mask.                                                                                                                                                            |
+| `noFocusToDialog`       | `boolean`                                                          | `-`    | Disables focusing the dialog container on open.  > Make sure to set focus somewhere in the modal after it opens with the `onOpened` event, otherwise closing with `Esc` will not work. |
+| `onClose`               | `ModalRootCallbackFunction`                                        | `-`    | Called with its id when the active modal starts closing.                                                                                                                               |
+| `onClosed`              | `ModalRootCallbackFunction`                                        | `-`    | Called with its id when the active modal has fully closed.                                                                                                                             |
+| `onOpen`                | `ModalRootCallbackFunction`                                        | `-`    | Called with its id when the active modal starts opening.                                                                                                                               |
+| `onOpened`              | `ModalRootCallbackFunction`                                        | `-`    | Called with its id when the active modal has fully opened.                                                                                                                             |
+| `onOverlayClosed`       | `(() => void)`                                                     | `-`    |                                                                                                                                                                                        |
+| `onOverlayShowed`       | `(() => void)`                                                     | `-`    |                                                                                                                                                                                        |
+| `usePortal`             | `boolean \| HTMLElement \| RefObject<HTMLElement \| null> \| null` | `-`    |                                                                                                                                                                                        |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

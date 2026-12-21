@@ -1,0 +1,144 @@
+﻿---
+description: Кнопка у вигляді рядка для списку дій або меню налаштувань.
+tags: list
+title: CellButton
+canonical_url: https://spaces-ui.github.io/ui/components/cell-button/
+---
+
+# CellButton \[tag:component]
+
+Кнопка у вигляді рядка для списку дій або меню налаштувань.
+
+Пов’язані компоненти:
+
+* [`CellButtonGroup`](/components/cell-button-group)
+
+```jsx
+<CellButton onClick={() => {}}>Додати родича</CellButton>
+```
+
+## Візуальне оформлення
+
+### Колір
+
+Задається властивістю `appearance`.
+
+#### `"neutral"`
+
+Нейтральний колір кнопки. Його можна використовувати як альтернативний акцентний колір.
+
+```jsx
+<CellButton onClick={() => {}} appearance="neutral">
+  Приховати розділ
+</CellButton>
+```
+
+#### `"accent"`
+
+Акцентний колір залежить від колірної схеми.
+
+```jsx
+<CellButton onClick={() => {}} appearance="accent">
+  Додати родича
+</CellButton>
+```
+
+#### `"negative"`
+
+Колір критичних дій (найчастіше червоний).
+
+```jsx
+<CellButton onClick={() => {}} appearance="negative">
+  Видалити бесіду
+</CellButton>
+```
+
+### Вирівнювання
+
+Передайте `centered`, щоб вирівняти вміст кнопки за центром.
+
+```jsx
+<CellButton onClick={() => {}} centered before={<Icon24Add />}>
+  Центрована кнопка
+</CellButton>
+```
+
+### Додатковий вміст
+
+Приклад із додатковим вмістом:
+
+```jsx
+<CellButton
+  before={<Icon28WalletOutline />}
+  subtitle="Баланс: 500 балів"
+  after={<Counter>3</Counter>}
+  onClick={() => {}}
+>
+  Гаманець
+</CellButton>
+```
+
+## Доступність (a11y) \[#a11y]
+
+* Для іконок без тексту використовуйте `aria-label`.
+
+* Поєднуйте із семантичними тегами:
+
+  ```jsx
+  <CellButton Component="a" href="/settings">
+    Налаштування
+  </CellButton>
+  ```
+
+* Для скрінрідерів:
+
+  ```jsx
+  <CellButton>
+    Створити документ
+    <VisuallyHidden>Натисніть Enter для активації</VisuallyHidden>
+  </CellButton>
+  ```
+
+* Також варто ознайомитися з рекомендаціями щодо доступності компонента [`SimpleCell`](/components/simple-cell#a11y)
+
+## Властивості й методи \[#api]
+
+| Властивість            | Тип                                                                                             | Типово   | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`      | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`      | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`      | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`      | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `after`                | `ReactNode`                                                                                     | `-`      | An icon 24\|28 or `<Switch />`. Placed to the right of `indicator`.                                                                                                                                                                                                                            |
+| `appearance`           | `"accent" \| "negative" \| "neutral"`                                                           | `accent` | > `centered` mode overrides the token for the `"accent"` theme.                                                                                                                                                                                                                                |
+| `badgeAfterSubtitle`   | `ReactNode`                                                                                     | `-`      | An icon 12. Added to the right of the `subtitle` text.                                                                                                                                                                                                                                         |
+| `badgeAfterTitle`      | `ReactNode`                                                                                     | `-`      | An icon 12 or `<Badge />`. Added to the right of the `children` text.                                                                                                                                                                                                                          |
+| `badgeBeforeSubtitle`  | `ReactNode`                                                                                     | `-`      | An icon 12. Added to the left of the `subtitle` text.                                                                                                                                                                                                                                          |
+| `badgeBeforeTitle`     | `ReactNode`                                                                                     | `-`      | An icon 12 or `<Badge />`. Added to the left of the `children` text.                                                                                                                                                                                                                           |
+| `before`               | `ReactNode`                                                                                     | `-`      | An icon 28 or `<Avatar size={28\|32\|40\|48\|72} />`.                                                                                                                                                                                                                                          |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`      | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `centered`             | `boolean`                                                                                       | `false`  | Centers the component content.                                                                                                                                                                                                                                                                 |
+| `chevron`              | `"auto" \| "always"`                                                                            | `-`      | Controls visibility of the chevron icon `›`.  - `auto` - adds a chevron on the right only on the `ios` platform; - `always` - always shows the chevron.                                                                                                                                        |
+| `chevronSize`          | `"s" \| "m"`                                                                                    | `m`      | Chevron size.                                                                                                                                                                                                                                                                                  |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`      |                                                                                                                                                                                                                                                                                                |
+| `disabled`             | `boolean`                                                                                       | `-`      | Disables interaction with the component.                                                                                                                                                                                                                                                       |
+| `extraSubtitle`        | `ReactNode`                                                                                     | `-`      | Extra line of text below `children` and `subtitle`.                                                                                                                                                                                                                                            |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`      | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`      |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`      | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`      | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`      | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`      | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`      | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`      | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `indicator`            | `ReactNode`                                                                                     | `-`      | Container for text to the right of `children`.                                                                                                                                                                                                                                                 |
+| `multiline`            | `boolean`                                                                                       | `-`      | Enables multiline mode for the text.                                                                                                                                                                                                                                                           |
+| `overTitle`            | `ReactNode`                                                                                     | `-`      | Extra line of text above `children`.                                                                                                                                                                                                                                                           |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`      |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`      | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `subtitle`             | `ReactNode`                                                                                     | `-`      | Extra line of text below `children`.                                                                                                                                                                                                                                                           |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`      | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,137 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+10:"OverviewHeaderLinks"
+11:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$10",1]
+12:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+25:"ViewportBoundary"
+26:I[31872,[],"$25"]
+27:"MetadataBoundary"
+28:I[31872,[],"$27"]
+29:"$Sreact.suspense"
+2a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Tb4c,---
+description: Групує кнопки й керує їхнім розташуванням.
+tags: buttons
+---
+
+<Overview group="layout">
+
+# ButtonGroup [tag:component]
+
+Розташовує кнопки [`Button`](/components/button) по горизонталі або вертикалі. Дає змогу задавати вирівнювання й відступи між кнопками.
+
+Пов’язані компоненти:
+
+- [`Button`](/components/button)
+
+</Overview>
+
+{/* @example-description: Базова горизонтальна група з кількох кнопок. */}
+<Playground>
+  ```jsx
+  <ButtonGroup>
+    <Button>Button</Button>
+    <Button>Button</Button>
+    <Button>Button</Button>
+  </ButtonGroup>
+  ```
+</Playground>
+
+## Особливості використання
+
+- Розмір, колір і стан задавайте на самих кнопках.
+- `stretched` розтягує групу. Якщо треба розтягнути вкладені кнопки або групи, задайте це окремо.
+
+## Вкладені `ButtonGroup`
+
+Групи можна вкладати одну в одну, наприклад щоб розмістити ряд кнопок усередині вертикальної групи.
+
+{/* @example-description: Вертикальна група з вкладеною горизонтальною підгрупою дій. */}
+<Playground>
+  ```jsx
+  <ButtonGroup mode="vertical" gap="m">
+    <Button size="l" appearance="accent" stretched>
+      Дозволити
+    </Button>
+    <Button size="l" appearance="accent" stretched>
+      Завершити
+    </Button>
+    <ButtonGroup mode="horizontal" gap="s" stretched>
+      <Button size="l" appearance="negative" stretched>
+        Не зараз
+      </Button>
+      <Button size="l" appearance="positive" stretched>
+        Продовжити
+      </Button>
+    </ButtonGroup>
+  </ButtonGroup>
+  ```
+</Playground>
+
+## Вирівнювання кнопок
+
+Щоб вирівняти кнопки по горизонталі в розтягнутій групі (`stretched`), задайте `align`.
+
+{/* @example-description: Вирівнювання розтягнутої групи кнопок за правим краєм контейнера. */}
+<Playground>
+  ```jsx
+  <ButtonGroup gap="s" stretched align="right">
+    <Button before={<Icon12Add />} aria-label="Додати" />
+    <Button before={<Icon12Favorite />} aria-label="До вибраного" />
+  </ButtonGroup>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+`ButtonGroup` типово використовує `role="group"`. Зважайте на рекомендації з доступності для кожної кнопки в групі.
+
+## Властивості й методи [#api]
+
+<PropsTable name="ButtonGroup" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Групує кнопки й керує їхнім розташуванням.","tags":"buttons","title":"ButtonGroup","filePath":"content/components/button-group.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"ButtonGroup\",\"description\":\"Групує кнопки й керує їхнім розташуванням.\",\"url\":\"https://spaces-ui.github.io/ui/components/button-group/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L11",null,{"group":"layout"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"ButtonGroup"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Розташовує кнопки ",["$","$L12",null,{"href":"/components/button","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Button"}]}]," по горизонталі або вертикалі. Дає змогу задавати вирівнювання й відступи між кнопками."]}],"$L13","$L14"]]}],"\n","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","\n","$L1a","\n","$L1b","\n","$L1c","\n","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21"]]}],"$L22"],null,"$L23"]}],"p":"$@24","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/button-group","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L26",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L28",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$29",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ButtonGroup | Spaces UI"}],["$","meta","1",{"name":"description","content":"Групує кнопки й керує їхнім розташуванням."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/button-group/"}],["$","meta","3",{"property":"og:title","content":"ButtonGroup"}],["$","meta","4",{"property":"og:description","content":"Групує кнопки й керує їхнім розташуванням."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/button-group/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"ButtonGroup"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"ButtonGroup"}],["$","meta","12",{"name":"twitter:description","content":"Групує кнопки й керує їхнім розташуванням."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"ButtonGroup"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L2a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@2b","v":null,"s":"$7"}},"u":"$@2c","b":"BhXiLbwBTF67TF6KInchC"}
+2d:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+2e:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+35:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+36:I[31872,[],"OutletBoundary"]
+13:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Пов’язані компоненти:"}]
+14:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L12",null,{"href":"/components/button","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Button"}]}]}],"\n"]}]
+15:["$","$L2d",null,{"code":"<ButtonGroup>\n  <Button>Button</Button>\n  <Button>Button</Button>\n  <Button>Button</Button>\n</ButtonGroup>","previewId":"d6a46bc0a3e5cbb395963eea"}]
+16:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"osoblyvosti-vykorystannya","children":["$","a",null,{"href":"#osoblyvosti-vykorystannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Особливості використання»","children":["Особливості використання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+17:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"Розмір, колір і стан задавайте на самих кнопках."}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"stretched"}]," розтягує групу. Якщо треба розтягнути вкладені кнопки або групи, задайте це окремо."]}],"\n"]}]
+18:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"вкладені-buttongroup","children":["$","a",null,{"href":"#вкладені-buttongroup","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":[["Вкладені ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ButtonGroup"}]],["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+19:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Групи можна вкладати одну в одну, наприклад щоб розмістити ряд кнопок усередині вертикальної групи."}]
+1a:["$","$L2d",null,{"code":"<ButtonGroup mode=\"vertical\" gap=\"m\">\n  <Button size=\"l\" appearance=\"accent\" stretched>\n    Дозволити\n  </Button>\n  <Button size=\"l\" appearance=\"accent\" stretched>\n    Завершити\n  </Button>\n  <ButtonGroup mode=\"horizontal\" gap=\"s\" stretched>\n    <Button size=\"l\" appearance=\"negative\" stretched>\n      Не зараз\n    </Button>\n    <Button size=\"l\" appearance=\"positive\" stretched>\n      Продовжити\n    </Button>\n  </ButtonGroup>\n</ButtonGroup>","previewId":"c727679b859100ed1c5e9a14"}]
+1b:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vyrivnyuvannya-knopok","children":["$","a",null,{"href":"#vyrivnyuvannya-knopok","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Вирівнювання кнопок»","children":["Вирівнювання кнопок",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1c:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб вирівняти кнопки по горизонталі в розтягнутій групі (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"stretched"}],"), задайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"align"}],"."]}]
+1d:["$","$L2d",null,{"code":"<ButtonGroup gap=\"s\" stretched align=\"right\">\n  <Button before={<Icon12Add />} aria-label=\"Додати\" />\n  <Button before={<Icon12Favorite />} aria-label=\"До вибраного\" />\n</ButtonGroup>","previewId":"45e6836ea627494db93426b8"}]
+1e:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1f:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ButtonGroup"}]," типово використовує ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"role=\"group\""}],". Зважайте на рекомендації з доступності для кожної кнопки в групі."]}]
+20:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+21:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L2e",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","ButtonGroup"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@2f","$@30","$@31","$@32","$@33","$@34"]}]]}]}]
+22:["$","$L35",null,{"toc":[{"value":"Особливості використання","id":"osoblyvosti-vykorystannya","depth":2},{"value":"$18:props:children:props:children:0","id":"вкладені-buttongroup","depth":2},{"value":"Вирівнювання кнопок","id":"vyrivnyuvannya-knopok","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+23:["$","$L36",null,{"children":["$","$29",null,{"name":"Next.MetadataOutlet","children":"$@37"}]}]
+2c:true
+7:300
+2f:["$","tr","align",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"align"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AlignType"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Horizontal alignment of items inside the group."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"left"}]]}]]}]],"className":"Table_tr__kThW0"}]
+30:["$","tr","gap",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"gap"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"s\" | \"none\" | \"m\" | \"space\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Sets the vertical or horizontal gap depending on ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"m"}]]}]]}]],"className":"Table_tr__kThW0"}]
+31:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+32:["$","tr","mode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"horizontal\" | \"vertical\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Sets the layout of items inside the group: vertical or horizontal."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"horizontal"}]]}]]}]],"className":"Table_tr__kThW0"}]
+33:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+34:["$","tr","stretched",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"stretched"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Stretches the component to the full container width."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Note: define the matching behavior for children yourself where needed."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]]}]]}]],"className":"Table_tr__kThW0"}]
+37:null
+7:C
+5:"$undefined"
+2b:"$undefined"
+24:"$undefined"

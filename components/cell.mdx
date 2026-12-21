@@ -1,0 +1,199 @@
+﻿---
+description: Розширена версія SimpleCell з підтримкою видалення, перетягування й
+  вибору елементів.
+tags: list
+keywords:
+  - Cell.Checkbox
+  - List
+title: Cell
+canonical_url: https://spaces-ui.github.io/ui/components/cell/
+---
+
+# Cell \[tag:component]
+
+Розширена версія [`SimpleCell`](/components/simple-cell) з підтримкою видалення, перетягування й вибору елементів.
+
+```jsx
+<Cell name="selected-user" mode="selectable" before={<Avatar />}>
+  Петро Коваленко
+</Cell>
+```
+
+## Основні режими
+
+### `mode="removable"`
+
+Додає кнопку видалення:
+
+```jsx
+<Cell
+  mode="removable"
+  before={<Avatar />}
+  onRemove={() => alert('Обробник видалення')}
+>
+  Петро Коваленко
+</Cell>
+```
+
+### `mode="selectable"`
+
+Додає чекбокс вибору:
+
+```jsx
+<Cell mode="selectable" before={<Avatar />}>
+  Петро Коваленко
+</Cell>
+```
+
+### `draggable`
+
+Вмикає перетягування. Використовуйте `Cell` з `draggable` усередині [`List`](#list).
+
+### Обмеження
+
+* Перетягування працює лише всередині `List`.
+* Не змінює порядок `DOM`-елементів автоматично.
+
+## Комбінування режимів
+
+Перетягування можна поєднувати з одним із режимів — `mode="removable"` або `mode="selectable"`.
+
+## Cell.Checkbox \[tag:component]
+
+Передайте `Cell.Checkbox` у `before` або `after`, щоб розмістити чекбокс збоку. Підкомпонент дає змогу змінити й вигляд чекбокса.
+
+```jsx
+<Cell Component="label" after={<Cell.Checkbox />}>
+  Елемент із чекбоксом
+</Cell>
+```
+
+### Доступність (a11y) \[#a11y]
+
+* З `mode="selectable"` компонент використовує тег `label`, щоб зв’язати комірку з чекбоксом.
+* Кнопка для перетягування має текст для скрінрідера, його можна перевизначити за допомогою властивості `draggerLabel`.
+* Також варто ознайомитися з [рекомендаціями щодо доступності компонента `SimpleCell`](/components/simple-cell#a11y).
+
+## List \[#list] \[tag:component]
+
+Контейнер для списку з елементами, які можна перетягувати, `<Cell draggable />`. Підходить і для звичайних `Cell`, якщо потрібна семантика списку.
+
+```jsx
+const [draggingList, updateDraggingList] = React.useState([
+  'Say',
+  'Hello',
+  'To',
+  'My',
+  'Little',
+  'Friend',
+]);
+
+const onDragFinish = ({ from, to }) => {
+  const _list = [...draggingList];
+  _list.splice(from, 1);
+  _list.splice(to, 0, draggingList[from]);
+  updateDraggingList(_list);
+};
+
+return (
+  <List gap={5}>
+    {draggingList.map((item) => (
+      <Cell key={item} before={<Avatar />} draggable onDragFinish={onDragFinish}>
+        {item}
+      </Cell>
+    ))}
+  </List>
+);
+```
+
+### Відступи між елементами
+
+Властивість `gap` задає відстань між елементами.
+
+```jsx
+<List gap={16}>
+  <Cell before={<Icon28User />}>Профіль</Cell>
+  <Cell before={<Icon28Settings />}>Налаштування</Cell>
+</List>
+```
+
+### Доступність (a11y) \[#list-a11y]
+
+`List` автоматично додає `role="list"`.
+
+## Стан завантаження
+
+Збережіть розмір аватара й кількість рядків тексту. Передайте заглушки в `before`, `subtitle` і `children`.
+
+```jsx
+<Group layoutMode="card" separator="hide">
+  <Cell
+    before={<Skeleton width={48} height={48} borderRadius="50%" />}
+    subtitle={<Skeleton width={90} />}
+  >
+    <Skeleton width={140} />
+  </Cell>
+</Group>
+```
+
+## Властивості й методи \[#api]
+
+### Cell \[#cell-api]
+
+| Властивість            | Тип                                                                                             | Типово      | Опис                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`         | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                                                                    |
+| `activeClassName`      | `string`                                                                                        | `-`         | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                                                                  |
+| `activeEffectDelay`    | `number`                                                                                        | `-`         | Duration of the `active` state.                                                                                                                                                                                                                                                                                                         |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`         | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                                                          |
+| `after`                | `ReactNode`                                                                                     | `-`         | An icon 24\|28 or `<Switch />`. Placed to the right of `indicator`.                                                                                                                                                                                                                                                                     |
+| `badgeAfterSubtitle`   | `ReactNode`                                                                                     | `-`         | An icon 12. Added to the right of the `subtitle` text.                                                                                                                                                                                                                                                                                  |
+| `badgeAfterTitle`      | `ReactNode`                                                                                     | `-`         | An icon 12 or `<Badge />`. Added to the right of the `children` text.                                                                                                                                                                                                                                                                   |
+| `badgeBeforeSubtitle`  | `ReactNode`                                                                                     | `-`         | An icon 12. Added to the left of the `subtitle` text.                                                                                                                                                                                                                                                                                   |
+| `badgeBeforeTitle`     | `ReactNode`                                                                                     | `-`         | An icon 12 or `<Badge />`. Added to the left of the `children` text.                                                                                                                                                                                                                                                                    |
+| `before`               | `ReactNode`                                                                                     | `-`         | An icon 28 or `<Avatar size={28\|32\|40\|48\|72} />`.                                                                                                                                                                                                                                                                                   |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`         | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                                                                  |
+| `checked`              | `boolean`                                                                                       | `-`         | In `selectable` mode, reacts to incoming `checked` values as a controlled component.                                                                                                                                                                                                                                                    |
+| `chevron`              | `"auto" \| "always"`                                                                            | `-`         | Controls visibility of the chevron icon `›`.  - `auto` - adds a chevron on the right only on the `ios` platform; - `always` - always shows the chevron.                                                                                                                                                                                 |
+| `chevronSize`          | `"s" \| "m"`                                                                                    | `-`         | Chevron size.                                                                                                                                                                                                                                                                                                                           |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`         |                                                                                                                                                                                                                                                                                                                                         |
+| `defaultChecked`       | `boolean`                                                                                       | `-`         | In `selectable` mode, reacts to incoming `defaultChecked` values as an uncontrolled component.                                                                                                                                                                                                                                          |
+| `disabled`             | `boolean`                                                                                       | `-`         | Disables interaction with the component.                                                                                                                                                                                                                                                                                                |
+| `draggable`            | `boolean`                                                                                       | `-`         | In drag mode the cell stops reacting to clicks, i.e. The passed `onClick` is not called.                                                                                                                                                                                                                                                |
+| `draggerLabel`         | `string`                                                                                        | `Move cell` | Text of the cell drag button.                                                                                                                                                                                                                                                                                                           |
+| `draggerTestId`        | `string`                                                                                        | `-`         | Sets the `data-testid` attribute of the cell drag button.                                                                                                                                                                                                                                                                               |
+| `extraSubtitle`        | `ReactNode`                                                                                     | `-`         | Extra line of text below `children` and `subtitle`.                                                                                                                                                                                                                                                                                     |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`         | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                                                              |
+| `getRootRef`           | `Ref<HTMLDivElement>`                                                                           | `-`         |                                                                                                                                                                                                                                                                                                                                         |
+| `hasActive`            | `boolean`                                                                                       | `-`         | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                                                                     |
+| `hasHover`             | `boolean`                                                                                       | `-`         | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                                                                      |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`         | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                                                                       |
+| `hoverClassName`       | `string`                                                                                        | `-`         | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                                                                   |
+| `hovered`              | `boolean`                                                                                       | `-`         | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                                                                      |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`         | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                                                          |
+| `indicator`            | `ReactNode`                                                                                     | `-`         | Container for text to the right of `children`.                                                                                                                                                                                                                                                                                          |
+| `mode`                 | `"selectable" \| "removable"`                                                                   | `-`         | Cell display mode:  - "removable": adds a remove button - "selectable": adds a checkbox for selection.                                                                                                                                                                                                                                  |
+| `multiline`            | `boolean`                                                                                       | `-`         | Enables multiline mode for the text.                                                                                                                                                                                                                                                                                                    |
+| `name`                 | `string`                                                                                        | `-`         | Name of the `input` in `selectable` mode.                                                                                                                                                                                                                                                                                               |
+| `onDragFinish`         | `((swappedItemRange: SwappedItemRange) => void)`                                                | `-`         | Handler called when dragging ends. **Important:** drag mode does not change the order of cells in the DOM. The handler receives an object with `from` and `to` fields. These numbers tell the developer from which index to which the item moved. The sandbox has a working example that handles these numbers and re-renders the list. |
+| `onRemove`             | `((e: MouseEvent<Element, MouseEvent>, rootEl?: HTMLElement \| null) => void) \| undefined`     | `-`         | Handler called when the remove control is clicked.                                                                                                                                                                                                                                                                                      |
+| `overTitle`            | `ReactNode`                                                                                     | `-`         | Extra line of text above `children`.                                                                                                                                                                                                                                                                                                    |
+| `ref`                  | `Ref<HTMLDivElement>`                                                                           | `-`         |                                                                                                                                                                                                                                                                                                                                         |
+| `removeButtonTestId`   | `string`                                                                                        | `-`         | Sets the `data-testid` attribute of the remove button.                                                                                                                                                                                                                                                                                  |
+| `removePlaceholder`    | `ReactNode`                                                                                     | `Delete`    | Text of the cell remove button. Visually hidden everywhere except iOS. On iOS it appears in the sliding remove button.                                                                                                                                                                                                                  |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`         | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render.                                          |
+| `subtitle`             | `ReactNode`                                                                                     | `-`         | Extra line of text below `children`.                                                                                                                                                                                                                                                                                                    |
+| `toggleButtonTestId`   | `string`                                                                                        | `-`         | Sets the `data-testid` attribute of the button that reveals the remove button (iOS only).                                                                                                                                                                                                                                               |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`         | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                                                                |
+
+### List \[#list-api]
+
+| Властивість  | Тип                   | Типово | Опис                        |
+| ------------ | --------------------- | ------ | --------------------------- |
+| `gap`        | `number`              | `0`    | Sets the gap between items. |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`    |                             |
+| `ref`        | `Ref<HTMLDivElement>` | `-`    |                             |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

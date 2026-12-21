@@ -1,0 +1,233 @@
+﻿---
+description: Обгортка для поля форми із заголовком, підказкою та статусом перевірки.
+title: FormItem
+canonical_url: https://spaces-ui.github.io/ui/components/form-item/
+---
+
+# FormItem \[tag:component]
+
+Обгортка для поля форми. Додає заголовок і підказку, показує результат перевірки.
+Використовуйте її для всіх полів форми. Якщо [`Radio`](/components/radio) або [`Checkbox`](/components/checkbox) не мають окремого заголовка й опису, обгортка їм не потрібна.
+
+```jsx
+const id = React.useId();
+
+return (
+  <FormItem htmlFor={id} top="E-mail">
+    <Input type="email" id={id} name="email" autoComplete="email" />
+  </FormItem>
+);
+```
+
+## Структура компонента
+
+Вміст `FormItem` задають три властивості:
+
+* `top` — заголовок елемента форми;
+* `children` — основний вміст (поле введення);
+* `bottom` — підказка або повідомлення про статус валідації.
+
+```jsx
+const id = React.useId()
+const bottomId = React.useId()
+
+return (
+  <FormItem
+    htmlFor={id}
+    top="E-mail"
+    bottom="Ми не передаємо вашу пошту третім особам"
+    bottomId={bottomId}
+  >
+    <Input type="email" id={id} name="email" autoComplete="email" aria-labelledby={bottomId} />
+  </FormItem>
+);
+```
+
+### Підкомпоненти
+
+Щоб зібрати заголовок поля з кількох частин і налаштувати їхню доступність, використовуйте підкомпоненти.
+
+* `<FormItem.Top>` огортає складений заголовок, вирівнює його вміст і задає відступи;
+* `<FormItem.TopLabel>` виводить заголовок. Якщо передано `htmlFor`, типово використовується тег `<label>`. Його можна змінити через `Component`;
+* `<FormItem.TopAside>` розміщує додатковий вміст праворуч від заголовка.
+
+```jsx
+const id = React.useId()
+
+return (
+  <FormItem
+    top={
+      <FormItem.Top>
+        <FormItem.TopLabel htmlFor={id}>Додаткова інформація</FormItem.TopLabel>
+        <FormItem.TopAside>0/100</FormItem.TopAside>
+      </FormItem.Top>
+    }
+  >
+    <Textarea id={id} name="about" />
+  </FormItem>
+);
+```
+
+## Стани
+
+#### `disabled`
+
+Властивість `disabled` змінює оформлення й блокує дії на кшталт видалення поля.
+
+> Властивість `disabled` у `FormItem` блокує кнопку [видалення](#removable). Щоб вимкнути введення, передайте `disabled` самому полю.
+
+```jsx
+const id = React.useId()
+
+return (
+  <FormItem htmlFor={id} top="E-mail" disabled>
+    <Input type="email" id={id} name="email" autoComplete="email" disabled />
+  </FormItem>
+);
+```
+
+## Валідація
+
+Задається властивістю `status`.
+
+* `"default"` — звичайний стан (типово);
+* `"error"` — дані не пройшли перевірку;
+* `"valid"` — дані пройшли перевірку, зокрема після виправлення помилки.
+
+У разі помилки додайте пояснення, наприклад через `bottom`. За потреби повідомте й про успішну перевірку.
+
+```jsx
+const emailId = React.useId()
+const emailBottomId = React.useId()
+const textId = React.useId()
+
+return (
+  <>
+    <FormItem
+      htmlFor={emailId}
+      top="E-mail"
+      status="error"
+      bottom="Будь ласка, введіть e-mail"
+      bottomId={emailBottomId}
+      required
+      noPadding
+    >
+      <Input aria-labelledby={emailBottomId} id={emailId} type="email" name="email" autoComplete="email" required />
+    </FormItem>
+    <FormItem htmlFor={textId} top="Опис" status="valid" noPadding>
+      <Input id={textId} name="text" />
+    </FormItem>
+  </>
+);
+```
+
+## Обов’язковість поля
+
+Властивість `required` додає візуальну позначку обов’язкового поля. Передайте `required` і самому полю, щоб зробити його обов’язковим для заповнення.
+
+```jsx
+<FormItem top="Email" required>
+  <Input type="email" name="email" autoComplete="email" required />
+</FormItem>
+```
+
+## Видалення поля \[#removable]
+
+Властивість `removable` додає кнопку видалення в стилі поточної платформи. Значення `"indent"` додає відступ, щоб вирівняти поле за сусідніми полями з кнопкою видалення.
+
+З `removable={true}` доступні такі властивості:
+
+* `removePlaceholder` — підпис кнопки видалення (типово `Delete`). Скрінрідер озвучує його, на iOS він відображається під час взаємодії з кнопкою.
+* `onRemove` — обробник натискання на кнопку видалення.
+
+```jsx
+const id = React.useId()
+const bottomId = React.useId()
+
+return (
+  <FormItem
+    htmlFor={id}
+    removable
+    onRemove={() => alert('Обробник видалення')}
+    top="По батькові"
+    bottom="Якщо ви не маєте по батькові — видаліть цей пункт"
+    bottomId={bottomId}
+  >
+    <Input id={id} aria-labelledby={bottomId} />
+  </FormItem>
+);
+```
+
+## Відступи
+
+Типово компонент додає відступи за правилами дизайн-системи, наприклад у разі використання в `Group`. Щоб прибрати відступи, передайте `noPadding`.
+
+## Тестування (e2e) \[#e2e]
+
+Для пошуку елементів у тестах задайте ідентифікатори через властивості:
+
+* `removeButtonTestId` — `id` кнопки видалення з `removable={true}`;
+* `toggleButtonTestId` — `id` кнопки підтвердження видалення (**лише для iOS**).
+
+## Доступність (a11y) \[#a11y]
+
+Зв’яжіть підпис і підказку з полем, щоб скрінрідер міг їх озвучити.
+
+* Передайте текст підпису в `top`, а ідентифікатор поля — в `htmlFor`. Саме поле повинно мати такий самий `id`.
+* Якщо передаєте підказку в `bottom`, задайте однакове значення для `bottomId` у `FormItem` і `aria-describedby` у поля.
+
+## Властивості й методи \[#api]
+
+### FormItem \[#form-item-api]
+
+| Властивість          | Тип                                                                                             | Типово    | Опис                                                                                                                                                                                                                                                                                           |
+| -------------------- | ----------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bottom`             | `ReactNode`                                                                                     | `-`       | Extra element shown below the content.                                                                                                                                                                                                                                                         |
+| `bottomId`           | `string`                                                                                        | `-`       | Passed when `bottom` is used.  Must match the `aria-describedby` passed to the component that handles user input.                                                                                                                                                                              |
+| `Component`          | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`       |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`         | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `noPadding`          | `boolean`                                                                                       | `-`       | Removes the outer margins around the component.                                                                                                                                                                                                                                                |
+| `onRemove`           | `((e: MouseEvent<Element, MouseEvent>, rootEl?: HTMLElement \| null) => void) \| undefined`     | `-`       | Handler called when the remove control is clicked.                                                                                                                                                                                                                                             |
+| `ref`                | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `removable`          | `boolean \| "indent"`                                                                           | `-`       | Allows removing `FormItem`. Recommended only for `Input` or `Select`.  The `indent` mode is for visual indentation.                                                                                                                                                                            |
+| `removeButtonTestId` | `string`                                                                                        | `-`       | Sets the `data-testid` attribute of the remove button.                                                                                                                                                                                                                                         |
+| `removePlaceholder`  | `ReactNode`                                                                                     | `Delete`  | Text of the cell remove button. Visually hidden everywhere except iOS. On iOS it appears in the sliding remove button.                                                                                                                                                                         |
+| `render`             | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`       | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `required`           | `boolean`                                                                                       | `false`   | Marks the field as required.                                                                                                                                                                                                                                                                   |
+| `status`             | `"default" \| "error" \| "valid"`                                                               | `default` | Status that affects the component style.                                                                                                                                                                                                                                                       |
+| `toggleButtonTestId` | `string`                                                                                        | `-`       | Sets the `data-testid` attribute of the button that reveals the remove button (iOS only).                                                                                                                                                                                                      |
+| `top`                | `ReactNode`                                                                                     | `-`       | Extra element shown above the content.                                                                                                                                                                                                                                                         |
+| `topComponent`       | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`       | Changes the tag used for top. If left empty, the top tag is span. If left empty and htmlFor is used, the top tag is label.                                                                                                                                                                     |
+| `topId`              | `string`                                                                                        | `-`       | Passed when `top` is used.  `id` for `top`.                                                                                                                                                                                                                                                    |
+| `topMultiline`       | `boolean`                                                                                       | `false`   | Multiline title. By default, the text does not wrap on overflow.                                                                                                                                                                                                                               |
+
+### FormItem.Top \[#form-item-top-api]
+
+| Властивість  | Тип                                                                                                   | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Component`  | `ElementType<any, keyof IntrinsicElements>`                                                           | `-`    |                                                                                                                                                                                                                                                                                                |
+| `getRootRef` | `Ref<HTMLDivElement>`                                                                                 | `-`    |                                                                                                                                                                                                                                                                                                |
+| `ref`        | `Ref<HTMLDivElement>`                                                                                 | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`     | `((props: AllHTMLAttributes<HTMLDivElement> & Omit<HasRootRef<HTMLDivElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+### FormItem.TopLabel \[#form-item-top-label-api]
+
+| Властивість  | Тип                                                                                             | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Component`  | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`    |                                                                                                                                                                                                                                                                                                |
+| `getRootRef` | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `ref`        | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`     | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+### FormItem.TopAside \[#form-item-top-aside-api]
+
+| Властивість  | Тип                                                                                             | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Component`  | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`    |                                                                                                                                                                                                                                                                                                |
+| `getRootRef` | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `ref`        | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`     | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

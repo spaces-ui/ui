@@ -1,0 +1,95 @@
+﻿---
+description: Область для завантаження файлів перетягуванням.
+title: DropZone
+canonical_url: https://spaces-ui.github.io/ui/components/drop-zone/
+---
+
+# DropZone \[tag:component]
+
+Область для завантаження файлів перетягуванням.
+
+```jsx
+<DropZone.Grid>
+  <DropZone
+    onDragOver={(event) => {
+      event.preventDefault();
+    }}
+    onDrop={(event) => {
+      event.preventDefault();
+
+      const files = event.dataTransfer.files;
+      const fileNames = Array.from(files).map((file) => file.name);
+      alert(`Файли: \n${fileNames.join('\n')}`);
+    }}
+  >
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+</DropZone.Grid>
+```
+
+## Структура
+
+`DropZone.Grid` розміщує кілька зон завантаження в сітці. Властивість `direction` задає напрямок — рядок або стовпець. У стовпці перша зона займає всю доступну ширину.
+
+```jsx
+<DropZone.Grid direction="row">
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+</DropZone.Grid>
+```
+
+## Функція-рендер
+
+Передайте функцію в `children`, щоб змінювати оформлення зони під час перетягування. Параметр `active` показує, чи перебуває файл над зоною.
+
+```jsx
+<DropZone
+  onDragOver={(event) => {
+    event.preventDefault();
+  }}
+  onDrop={(event) => {
+    event.preventDefault();
+  }}
+>
+  {({ active }) => (
+    <Placeholder
+      icon={<Icon56CameraOutline fill={active ? 'var(--spaces--color_icon_accent)' : undefined} />}
+      title="Завантаження файлів"
+    >
+      {active ? 'Відпустіть файли тут.' : 'Перетягніть файл сюди.'}
+    </Placeholder>
+  )}
+</DropZone>
+```
+
+## Властивості й методи \[#api]
+
+### DropZone \[#drop-zone-api]
+
+| Властивість  | Тип                                                                     | Типово | Опис                                                                 |
+| ------------ | ----------------------------------------------------------------------- | ------ | -------------------------------------------------------------------- |
+| `children`   | `ReactNode \| ((renderProps: DropZonePropsChildrenProps) => ReactNode)` | `-`    | Component content. You can pass a function that renders the content. |
+| `getRootRef` | `Ref<HTMLDivElement>`                                                   | `-`    |                                                                      |
+| `ref`        | `Ref<HTMLDivElement>`                                                   | `-`    |                                                                      |
+
+### DropZone.Grid \[#drop-zone-grid-api]
+
+| Властивість  | Тип                   | Типово   | Опис                           |
+| ------------ | --------------------- | -------- | ------------------------------ |
+| `direction`  | `"row" \| "column"`   | `column` | Direction of child components. |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`      |                                |
+| `ref`        | `Ref<HTMLDivElement>` | `-`      |                                |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

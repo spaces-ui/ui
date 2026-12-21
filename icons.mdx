@@ -1,0 +1,90 @@
+﻿---
+title: Іконки
+description: Набір SVG-іконок у вигляді React-компонентів.
+canonical_url: https://spaces-ui.github.io/ui/icons/
+---
+
+# Іконки
+
+Набір SVG-іконок у вигляді React-компонентів.
+
+## Використання іконок
+
+Встановіть пакет `@spaces-ui/icons`:
+
+```sh
+npm i --save @spaces-ui/icons
+```
+
+```sh
+yarn add @spaces-ui/icons
+```
+
+```sh
+pnpm add @spaces-ui/icons
+```
+
+Імпортуйте іконку й використовуйте її як React-компонент:
+
+```tsx
+import { Icon24Cancel } from "@spaces-ui/icons";
+
+<Icon24Cancel />;
+```
+
+## Стилізація
+
+Щоб змінити колір іконки, задайте CSS-властивість `color` самій іконці або батьківському елементу. Заливка SVG використовує `fill: currentColor` і приймає цей колір.
+
+```tsx
+const [color, setColor] = React.useState("#447bba");
+const inputOnChange = (event) => setColor(event.target.value);
+
+return (
+
+<Box>
+  <Flex padding="m" justify="center" style={{ color }}>
+    <Icon56PaletteOutline />
+  </Flex>
+
+  <FormItem htmlFor="color" top="Колір">
+    <Input
+      after={
+        <input
+          id="color"
+          type="color"
+          style={{
+            border: 'none',
+            background: 'none',
+            width: 24,
+            height: 24,
+          }}
+          value={color}
+          onChange={inputOnChange}
+        />
+      }
+      value={color}
+      onChange={inputOnChange}
+      />
+  </FormItem>
+</Box>
+)
+```
+
+## Розміри іконок
+
+Число в назві компонента задає розмір іконки в пікселях. Наприклад, `Icon24FolderAdd` розрахована на 24 × 24 пікселі.
+
+Вибирайте іконку потрібного розміру з набору. Її контури вирівняно за піксельною сіткою. Під час масштабування вони можуть опинитися між пікселями: іконка стане розмитою, а обведення матиме нерівномірний вигляд.
+
+```tsx
+<Icon24FolderAdd />
+```
+
+```tsx
+<Icon24FolderAdd width={32} height={32} />
+```
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

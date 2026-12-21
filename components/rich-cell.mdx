@@ -1,0 +1,159 @@
+﻿---
+description: Комірка з кількома текстовими блоками й діями.
+tags: list
+title: RichCell
+canonical_url: https://spaces-ui.github.io/ui/components/rich-cell/
+---
+
+# RichCell \[tag:component]
+
+Комірка з кількома текстовими блоками й діями. Підходить для карток користувачів, списків транзакцій та інших елементів із додатковими відомостями.
+
+```jsx
+<RichCell
+  before={<Avatar size={72} />}
+  overTitle="Команда Spaces UI"
+  subtitle="Львів"
+  actions={
+    <ButtonGroup mode="horizontal" gap="s" stretched>
+      <Button mode="primary" size="s">
+        Прийняти
+      </Button>
+      <Button mode="secondary" size="s">
+        Відхилити
+      </Button>
+    </ButtonGroup>
+  }
+>
+  Ілля Гриценко
+</RichCell>
+```
+
+## Основні можливості
+
+### Візуальні блоки
+
+#### Вміст на початку/в кінці
+
+У `before` передайте елементи ліворуч від основного вмісту, в `after` — праворуч.
+
+Для `before` радимо аватари `Avatar` розміром `40px`, `48px` і `72px`. Для `after` — іконки `RichCell.Icon` розміром `28px` або короткі значення, наприклад суми й відсотки.
+
+> Щоб показати додаткові відомості всередині основного блока, використовуйте `meta` і `submeta`.
+
+### Текстові елементи
+
+Компонент підтримує такі текстові елементи:
+
+* `overTitle` — надзаголовок;
+* `subtitle` — основний підзаголовок;
+* `extraSubtitle` — додатковий опис;
+* `meta` — текст після основного вмісту (усередині центрального блока);
+* `submeta` — текст під `meta`.
+
+### Інтерактивні елементи
+
+Для групи кнопок (`actions`) радимо:
+
+* використовувати кнопки розміру `s`;
+* застосовувати режими `primary` і `secondary`.
+
+## Вирівнювання елементів
+
+### Властивості вирівнювання
+
+Компонент підтримує такі властивості:
+
+* `beforeAlign` — вертикальне вирівнювання лівого блока;
+* `contentAlign` — вертикальне вирівнювання основного вмісту;
+* `afterAlign` — вертикальне вирівнювання правого блока.
+
+```jsx
+<RichCell
+  beforeAlign="center"
+  contentAlign="center"
+  afterAlign="center"
+  before={<Icon56WalletOutline />}
+  after="+5%"
+>
+  <Text weight="2">Преміум-статус</Text>
+  <Text>Активний до 12.12.2024</Text>
+</RichCell>
+```
+
+## Багаторядковий режим
+
+Передайте `multiline`, щоб дозволити перенесення довгого тексту.
+
+### Поведінка під час перенесення тексту \[#specifics]
+
+Текст переноситься в усіх текстових блоках. Комірка підлаштовує висоту під вміст і зберігає вертикальні відступи.
+
+```jsx
+<RichCell
+  multiline
+  subtitle="Довгий опис новини, який не має обрізатися й потребує перенесення на кілька рядків, щоб повністю показати інформацію користувачеві"
+  meta="15:30"
+  submeta="Час публікації"
+>
+  Важливе оновлення правил платформи
+</RichCell>
+```
+
+## Стан завантаження
+
+Збережіть розмір аватара в `before` і використовуйте окрему заглушку для кожного рядка тексту.
+
+```jsx
+<Group layoutMode="card" separator="hide">
+  <RichCell
+    before={<Skeleton width={72} height={72} borderRadius="50%" />}
+    overTitle={<Skeleton width={80} />}
+    subtitle={<Skeleton width={160} />}
+    extraSubtitle={<Skeleton width={120} />}
+  >
+    <Skeleton width={140} />
+  </RichCell>
+</Group>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість            | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`              | `ReactNode`                                                                                     | `-`     | Action buttons. Takes [`Button`](https://spaces-ui.github.io/ui/components/button) with:  - `mode="primary" size="s"` - `mode="secondary" size="s"`.  For a set of buttons, use [`ButtonGroup`](https://spaces-ui.github.io/ui/components/button-group) with:  - `mode="horizontal" gap="s" stretched`. |
+| `activated`            | `boolean`                                                                                       | `-`     | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                                    |
+| `activeClassName`      | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                                  |
+| `activeEffectDelay`    | `number`                                                                                        | `-`     | Duration of the `active` state.                                                                                                                                                                                                                                                                         |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`     | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                          |
+| `after`                | `ReactNode`                                                                                     | `-`     | An icon 28 or text after the central content.                                                                                                                                                                                                                                                           |
+| `afterAlign`           | `Align`                                                                                         | `start` | Vertical alignment of the after component.  > Works only for `after` and `afterCaption`.                                                                                                                                                                                                                |
+| `afterCaption`         | `ReactNode`                                                                                     | `-`     | **Deprecated**: Will be removed in a future major version. Use the `submeta` prop instead.                                                                                                                                                                                                              |
+| `before`               | `ReactNode`                                                                                     | `-`     | `<Avatar size={40\|48\|72} />`.                                                                                                                                                                                                                                                                         |
+| `beforeAlign`          | `Align`                                                                                         | `start` | Vertical alignment of the before component.                                                                                                                                                                                                                                                             |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`     | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                                  |
+| `bottom`               | `ReactNode`                                                                                     | `-`     | Container for content below `caption`. For example `<UsersStack size="m" />`.                                                                                                                                                                                                                           |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`     |                                                                                                                                                                                                                                                                                                         |
+| `contentAlign`         | `Align`                                                                                         | `start` | Vertical alignment of the central content.                                                                                                                                                                                                                                                              |
+| `disabled`             | `boolean`                                                                                       | `-`     | Disables interaction with the component. Removes the press animation.                                                                                                                                                                                                                                   |
+| `extraSubtitle`        | `ReactNode`                                                                                     | `-`     | Container for text below `subtitle`.                                                                                                                                                                                                                                                                    |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`     | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                              |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                         |
+| `hasActive`            | `boolean`                                                                                       | `-`     | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                                     |
+| `hasHover`             | `boolean`                                                                                       | `-`     | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                                      |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`     | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                                       |
+| `hoverClassName`       | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                                   |
+| `hovered`              | `boolean`                                                                                       | `-`     | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                                      |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`     | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                          |
+| `meta`                 | `ReactNode`                                                                                     | `-`     | Text after the main content.                                                                                                                                                                                                                                                                            |
+| `multiline`            | `boolean`                                                                                       | `-`     | Enables multiline mode for `subhead`, `children`, `text` and `caption`.                                                                                                                                                                                                                                 |
+| `overTitle`            | `ReactNode`                                                                                     | `-`     | Container for text above `children`.                                                                                                                                                                                                                                                                    |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                         |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render.          |
+| `submeta`              | `ReactNode`                                                                                     | `-`     | Text below `meta`.                                                                                                                                                                                                                                                                                      |
+| `subtitle`             | `ReactNode`                                                                                     | `-`     | Container for text below `children`.                                                                                                                                                                                                                                                                    |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`     | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                                |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

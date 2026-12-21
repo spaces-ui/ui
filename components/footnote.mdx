@@ -1,0 +1,37 @@
+﻿---
+description: Компонент для підписів, підказок до полів форми й приміток під
+  основним вмістом.
+tags: caption, secondary
+title: Footnote
+canonical_url: https://spaces-ui.github.io/ui/components/footnote/
+---
+
+# Footnote \[tag:component]
+
+Компонент для підписів, підказок до полів форми й приміток під основним вмістом.
+
+```jsx
+<Flex direction="column">
+  <Footnote>Додатковий підпис до елемента</Footnote>
+  <Footnote caps>Підпис у верхньому регістрі</Footnote>
+</Flex>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість       | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `align`           | `"start" \| "center" \| "end"`                                                                  | `-`     | Text alignment. Has no effect with inline=\{true}.                                                                                                                                                                                                                                             |
+| `caps`            | `boolean`                                                                                       | `-`     | Shows the text in uppercase.                                                                                                                                                                                                                                                                   |
+| `Component`       | `ElementType<any, keyof IntrinsicElements>`                                                     | `span`  |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`      | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `inline`          | `boolean`                                                                                       | `false` | Makes the block inline.                                                                                                                                                                                                                                                                        |
+| `normalize`       | `boolean`                                                                                       | `true`  | Removes the outer margins.                                                                                                                                                                                                                                                                     |
+| `ref`             | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`          | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `useAccentWeight` | `boolean`                                                                                       | `-`     | Enables the accent font weight. The fontWeightAccent\[1, 2, 3] tokens are used Used only together with `weight`.                                                                                                                                                                               |
+| `weight`          | `"1" \| "2" \| "3"`                                                                             | `-`     | Sets a font weight other than the default.                                                                                                                                                                                                                                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

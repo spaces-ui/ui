@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-DclU3Yl9.js";import{n,t as r}from"./AdaptivityProvider-CIm0tjKp.js";import{n as i,r as a}from"./useAdaptivityConditionalRender-CvE6CAO-.js";import{i as o,n as s,t as c}from"./constants-2RT9JEP0.js";import{n as l,t as u}from"./createStoryParameters-CR1WVSgf.js";var d,f,p,m,h;function g(){return(g=e((()=>{i(),o(),l(),n(),d=t(),f={title:`Configuration/AdaptivityProvider`,component:r,parameters:u(`AdaptivityProvider`,c,s),tags:[`Configuration`]},p=()=>{let{density:e}=a();return(0,d.jsxs)(d.Fragment,{children:[e.compact&&(0,d.jsx)(`div`,{style:{padding:5},children:`Density: Compact`}),e.regular&&(0,d.jsx)(`div`,{style:{padding:5},children:`Density: Regular`})]})},m=e=>(0,d.jsx)(r,{...e,children:(0,d.jsx)(p,{})}),m.parameters={liveCodeEditor:{scope:{DisplayAdaptivityProvider:p}}},h=[`Playground`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`(args: AdaptivityProviderProps) => {
+  return (
+    <AdaptivityProvider {...args}>
+      <DisplayAdaptivityProvider />
+    </AdaptivityProvider>
+  );
+}`,...m.parameters?.docs?.source}}}})))()}g();export{m as Playground,h as __namedExportsOrder,f as default};

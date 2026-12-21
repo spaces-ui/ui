@@ -1,0 +1,328 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T1f59,---
+description: Компонент для виділення статусів, категорій і лічильників поруч з елементами інтерфейсу.
+tags: status
+---
+
+<Overview group="data-display">
+
+# ContentBadge [tag:component]
+
+Компонент для виділення статусів, категорій і лічильників поруч з елементами інтерфейсу.
+Використовується в комірках, кнопках і навігації.
+
+</Overview>
+
+{/* @example-description: Базовий `ContentBadge` для короткої статусної мітки. */}
+<Playground>
+  ```jsx
+  <ContentBadge>Новинка</ContentBadge>
+  ```
+</Playground>
+
+## Режим відображення
+
+Визначається властивістю `mode`:
+
+- `primary` — суцільна заливка для важливих статусів і міток.
+- `secondary` — фонова підкладка для другорядних міток.
+- `outline` — контур для нейтральних станів і підказок.
+
+## Візуальне оформлення
+
+### Колір
+
+Визначається властивістю `appearance`.
+
+#### `"accent"`
+
+Акцентний колір залежить від колірної схеми.
+
+{/* @example-description: Колірна схема `accent` в усіх режимах `ContentBadge`. */}
+<Playground>
+  ```jsx
+  <ContentBadge mode="primary" appearance="accent">
+    Новинка
+  </ContentBadge>
+  <ContentBadge mode="secondary" appearance="accent">
+    Новинка
+  </ContentBadge>
+  <ContentBadge mode="outline" appearance="accent">
+    Новинка
+  </ContentBadge>
+  ```
+</Playground>
+
+#### `"neutral"`
+
+`neutral` задає нейтральний колір. Його можна використовувати як альтернативний акцент.
+
+{/* @example-description: Нейтральна колірна схема `ContentBadge` для різних режимів відображення. */}
+<Playground>
+  ```jsx
+  <ContentBadge mode="primary" appearance="neutral">
+    Немає в наявності
+  </ContentBadge>
+  <ContentBadge mode="secondary" appearance="neutral">
+    Немає в наявності
+  </ContentBadge>
+  <ContentBadge mode="outline" appearance="neutral">
+    Немає в наявності
+  </ContentBadge>
+  ```
+</Playground>
+
+#### `"accent-green"`
+
+Колір для позитивних статусів, зазвичай зелений.
+
+{/* @example-description: Позитивна колірна схема `accent-green` для статусних бейджів. */}
+<Playground>
+  ```jsx
+  <ContentBadge mode="primary" appearance="accent-green">
+    Активно
+  </ContentBadge>
+  <ContentBadge mode="secondary" appearance="accent-green">
+    Активно
+  </ContentBadge>
+  <ContentBadge mode="outline" appearance="accent-green">
+    Активно
+  </ContentBadge>
+  ```
+</Playground>
+
+#### `"accent-red"`
+
+Колір для термінових статусів, зазвичай червоний.
+
+{/* @example-description: Акцентна червона схема `accent-red` для пріоритетних міток. */}
+<Playground>
+  ```jsx
+  <ContentBadge mode="primary" appearance="accent-red">
+    70%
+  </ContentBadge>
+  <ContentBadge mode="secondary" appearance="accent-red">
+    70%
+  </ContentBadge>
+  <ContentBadge mode="outline" appearance="accent-red">
+    70%
+  </ContentBadge>
+  ```
+</Playground>
+
+#### `"overlay"`
+
+Колір для міток поверх кольорових елементів або фотографій.
+
+import { OverlayButtonWrapper } from '@/components/wrappers';
+
+{/* @example-description: Варіанти `ContentBadge` поверх медіавмісту з `appearance="overlay"`. */}
+<Playground Wrapper={OverlayButtonWrapper}>
+  ```jsx
+  <ContentBadge mode="primary" appearance="overlay">
+    Немає в наявності
+  </ContentBadge>
+  <ContentBadge mode="secondary" appearance="overlay">
+    Немає в наявності
+  </ContentBadge>
+  <ContentBadge mode="outline" appearance="overlay">
+    Немає в наявності
+  </ContentBadge>
+  ```
+</Playground>
+
+## Користувацькі кольори
+
+В `appearance` можна передати HEX-код або CSS-змінну.
+
+### HEX-коди
+
+{/* @example-description: Користувацький колір `ContentBadge` через HEX-значення в `appearance`. */}
+<Playground>
+  ```jsx
+  <ContentBadge mode="primary" appearance="#FF6699">
+    Новинка
+  </ContentBadge>
+  <ContentBadge mode="secondary" appearance="#FF6699">
+    Новинка
+  </ContentBadge>
+  <ContentBadge mode="outline" appearance="#FF6699">
+    Новинка
+  </ContentBadge>
+  ```
+</Playground>
+
+### CSS-змінні
+
+{/* @example-description: Користувацький колір `ContentBadge` через CSS-змінну в `appearance`. */}
+<Playground>
+  ```jsx
+  <div style={{ '--custom-badge-color': '#7B61FF' }}>
+    <ContentBadge mode="primary" appearance="var(--custom-badge-color)">
+      Новинка
+    </ContentBadge>
+    <ContentBadge mode="secondary" appearance="var(--custom-badge-color)">
+      Новинка
+    </ContentBadge>
+    <ContentBadge mode="outline" appearance="var(--custom-badge-color)">
+      Новинка
+    </ContentBadge>
+  </div>
+  ```
+</Playground>
+
+### Заокруглення
+
+Властивість `capsule` сильніше заокруглює краї з `size="m"` і `size="l"`. Для `size="s"` властивість не діє.
+
+{/* @example-description: Заокруглені бейджі з `capsule` для розмірів `m` і `l`. */}
+<Playground>
+  ```jsx
+  <ContentBadge capsule size="m">
+    Новинка
+  </ContentBadge>
+  <ContentBadge capsule size="l">
+    Новинка
+  </ContentBadge>
+  ```
+</Playground>
+
+## Розмір
+
+Визначається властивістю `size`:
+
+- `s` — компактний (лише текст, без іконок);
+- `m` — стандартний із підтримкою іконок;
+- `l` — великий із підтримкою іконок.
+
+{/* @example-description: Порівняння розмірів `s`, `m` і `l` для `ContentBadge`. */}
+<Playground>
+  ```jsx
+  <ContentBadge size="s">Новинка</ContentBadge>
+  <ContentBadge size="m">Новинка</ContentBadge>
+  <ContentBadge size="l">Новинка</ContentBadge>
+  ```
+</Playground>
+
+## Робота з іконками
+
+Використовуйте `ContentBadge.IconSlot` для вставлення окремої іконки:
+
+
+- для `size="s"` — іконки не підтримуються;
+- для `size="m"` — рекомендований розмір `12px` за наявності тексту, для окремої іконки `16px`;
+- для `size="l"` — рекомендований розмір `16px` за наявності тексту, для окремої іконки `20px`.
+
+{/* @example-description: Використання `ContentBadge.IconSlot` з текстом і у форматі іконки без тексту. */}
+<Playground>
+  ```jsx
+  <ContentBadge size="m" appearance="accent-green">
+    <ContentBadge.IconSlot>
+      <Icon12Tag />
+    </ContentBadge.IconSlot>
+    Доступно зі знижкою
+  </ContentBadge>
+  <ContentBadge size="l" appearance="neutral">
+    Заблоковано
+    <ContentBadge.IconSlot>
+      <Icon16LockOutline />
+    </ContentBadge.IconSlot>
+  </ContentBadge>
+  <ContentBadge size="l" appearance="accent-red">
+    <ContentBadge.IconSlot>
+      <Icon20CrownVerified />
+    </ContentBadge.IconSlot>
+  </ContentBadge>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="ContentBadge">
+### ContentBadge [#content-badge-api]
+
+### ContentBadge.IconSlot [#content-badge-icon-slot-api]
+
+</PropsTable>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Компонент для виділення статусів, категорій і лічильників поруч з елементами інтерфейсу.","tags":"status","title":"ContentBadge","filePath":"content/components/content-badge.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/content-badge","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ContentBadge | Spaces UI"}],["$","meta","1",{"name":"description","content":"Компонент для виділення статусів, категорій і лічильників поруч з елементами інтерфейсу."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/content-badge/"}],["$","meta","3",{"property":"og:title","content":"ContentBadge"}],["$","meta","4",{"property":"og:description","content":"Компонент для виділення статусів, категорій і лічильників поруч з елементами інтерфейсу."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/content-badge/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"ContentBadge"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"ContentBadge"}],["$","meta","12",{"name":"twitter:description","content":"Компонент для виділення статусів, категорій і лічильників поруч з елементами інтерфейсу."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"ContentBadge"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+43:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+44:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"ContentBadge\",\"description\":\"Компонент для виділення статусів, категорій і лічильників поруч з елементами інтерфейсу.\",\"url\":\"https://spaces-ui.github.io/ui/components/content-badge/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"data-display"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"ContentBadge"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Компонент для виділення статусів, категорій і лічильників поруч з елементами інтерфейсу.\nВикористовується в комірках, кнопках і навігації."}]]]}],"\n","\n",["$","$L1f",null,{"code":"<ContentBadge>Новинка</ContentBadge>","previewId":"a295dc2523f6e9d48532134f"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rezhym-vidobrazhennya","children":["$","a",null,{"href":"#rezhym-vidobrazhennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Режим відображення»","children":["Режим відображення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Визначається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}],":"]}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"primary"}]," — суцільна заливка для важливих статусів і міток."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"secondary"}]," — фонова підкладка для другорядних міток."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"outline"}]," — контур для нейтральних станів і підказок."]}],"\n"]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vizualne-oformlennya","children":["$","a",null,{"href":"#vizualne-oformlennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Візуальне оформлення»","children":["Візуальне оформлення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"kolir","children":["$","a",null,{"href":"#kolir","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Колір»","children":["Колір",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n","$L20","\n","$L21","\n","$L22","\n","\n","$L23","\n","$L24","\n","$L25","\n","\n","$L26","\n","$L27","\n","$L28","\n","\n","$L29","\n","$L2a","\n","$L2b","\n","\n","$L2c","\n","$L2d","\n","$L2e","\n","\n","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","\n","$L33","\n","$L34","\n","\n","$L35","\n","$L36","\n","$L37","\n","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","\n","$L40","\n","$L41","\n","$L42"]
+12:["$","$L43",null,{"toc":[{"value":"Режим відображення","id":"rezhym-vidobrazhennya","depth":2},{"value":"Візуальне оформлення","id":"vizualne-oformlennya","depth":2},{"value":"Колір","id":"kolir","depth":3},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"accent\""}],"id":"accent","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"neutral\""}],"id":"neutral","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"accent-green\""}],"id":"accent-green","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"accent-red\""}],"id":"accent-red","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"overlay\""}],"id":"overlay","depth":4},{"value":"Користувацькі кольори","id":"korystuvatski-kolory","depth":2},{"value":"HEX-коди","id":"hex-kody","depth":3},{"value":"CSS-змінні","id":"css-zminni","depth":3},{"value":"Заокруглення","id":"zaokruhlennya","depth":3},{"value":"Розмір","id":"rozmir","depth":2},{"value":"Робота з іконками","id":"robota-z-ikonkamy","depth":2},{"value":"Властивості й методи","id":"api","depth":2},{"value":"ContentBadge","id":"content-badge-api","depth":3},{"value":"ContentBadge.IconSlot","id":"content-badge-icon-slot-api","depth":3}]}]
+13:["$","$L44",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@45"}]}]
+1c:true
+46:"OverlayButtonWrapper"
+47:I[79775,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$46"]
+48:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+20:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Визначається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"appearance"}],"."]}]
+21:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"accent","children":["$","a",null,{"href":"#accent","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:3:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+22:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Акцентний колір залежить від колірної схеми."}]
+23:["$","$L1f",null,{"code":"<ContentBadge mode=\"primary\" appearance=\"accent\">\n  Новинка\n</ContentBadge>\n<ContentBadge mode=\"secondary\" appearance=\"accent\">\n  Новинка\n</ContentBadge>\n<ContentBadge mode=\"outline\" appearance=\"accent\">\n  Новинка\n</ContentBadge>","previewId":"44917ad23d620cbc8e1deab7"}]
+24:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"neutral","children":["$","a",null,{"href":"#neutral","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:4:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+25:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"neutral"}]," задає нейтральний колір. Його можна використовувати як альтернативний акцент."]}]
+26:["$","$L1f",null,{"code":"<ContentBadge mode=\"primary\" appearance=\"neutral\">\n  Немає в наявності\n</ContentBadge>\n<ContentBadge mode=\"secondary\" appearance=\"neutral\">\n  Немає в наявності\n</ContentBadge>\n<ContentBadge mode=\"outline\" appearance=\"neutral\">\n  Немає в наявності\n</ContentBadge>","previewId":"75325d46fef4d2f60552817b"}]
+27:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"accent-green","children":["$","a",null,{"href":"#accent-green","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:5:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+28:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Колір для позитивних статусів, зазвичай зелений."}]
+29:["$","$L1f",null,{"code":"<ContentBadge mode=\"primary\" appearance=\"accent-green\">\n  Активно\n</ContentBadge>\n<ContentBadge mode=\"secondary\" appearance=\"accent-green\">\n  Активно\n</ContentBadge>\n<ContentBadge mode=\"outline\" appearance=\"accent-green\">\n  Активно\n</ContentBadge>","previewId":"802242c352e05d034032a982"}]
+2a:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"accent-red","children":["$","a",null,{"href":"#accent-red","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:6:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2b:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Колір для термінових статусів, зазвичай червоний."}]
+2c:["$","$L1f",null,{"code":"<ContentBadge mode=\"primary\" appearance=\"accent-red\">\n  70%\n</ContentBadge>\n<ContentBadge mode=\"secondary\" appearance=\"accent-red\">\n  70%\n</ContentBadge>\n<ContentBadge mode=\"outline\" appearance=\"accent-red\">\n  70%\n</ContentBadge>","previewId":"fff05ae4cd7e20aea732c128"}]
+2d:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"overlay","children":["$","a",null,{"href":"#overlay","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:7:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2e:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Колір для міток поверх кольорових елементів або фотографій."}]
+2f:["$","$L1f",null,{"Wrapper":"$47","code":"<ContentBadge mode=\"primary\" appearance=\"overlay\">\n  Немає в наявності\n</ContentBadge>\n<ContentBadge mode=\"secondary\" appearance=\"overlay\">\n  Немає в наявності\n</ContentBadge>\n<ContentBadge mode=\"outline\" appearance=\"overlay\">\n  Немає в наявності\n</ContentBadge>","previewId":"1188dd51b99ab80aaf15c690"}]
+30:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"korystuvatski-kolory","children":["$","a",null,{"href":"#korystuvatski-kolory","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Користувацькі кольори»","children":["Користувацькі кольори",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+31:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["В ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"appearance"}]," можна передати HEX-код або CSS-змінну."]}]
+32:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"hex-kody","children":["$","a",null,{"href":"#hex-kody","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «HEX-коди»","children":["HEX-коди",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+33:["$","$L1f",null,{"code":"<ContentBadge mode=\"primary\" appearance=\"#FF6699\">\n  Новинка\n</ContentBadge>\n<ContentBadge mode=\"secondary\" appearance=\"#FF6699\">\n  Новинка\n</ContentBadge>\n<ContentBadge mode=\"outline\" appearance=\"#FF6699\">\n  Новинка\n</ContentBadge>","previewId":"1244d1da7bc8dad636cb81c1"}]
+34:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"css-zminni","children":["$","a",null,{"href":"#css-zminni","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «CSS-змінні»","children":["CSS-змінні",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+35:["$","$L1f",null,{"code":"<div style={{ '--custom-badge-color': '#7B61FF' }}>\n  <ContentBadge mode=\"primary\" appearance=\"var(--custom-badge-color)\">\n    Новинка\n  </ContentBadge>\n  <ContentBadge mode=\"secondary\" appearance=\"var(--custom-badge-color)\">\n    Новинка\n  </ContentBadge>\n  <ContentBadge mode=\"outline\" appearance=\"var(--custom-badge-color)\">\n    Новинка\n  </ContentBadge>\n</div>","previewId":"2747aaae7621080b2e2c6a0a"}]
+36:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"zaokruhlennya","children":["$","a",null,{"href":"#zaokruhlennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Заокруглення»","children":["Заокруглення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+37:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"capsule"}]," сильніше заокруглює краї з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"m\""}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"l\""}],". Для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"s\""}]," властивість не діє."]}]
+38:["$","$L1f",null,{"code":"<ContentBadge capsule size=\"m\">\n  Новинка\n</ContentBadge>\n<ContentBadge capsule size=\"l\">\n  Новинка\n</ContentBadge>","previewId":"d6a150f9c6a21bf1e2561269"}]
+39:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rozmir","children":["$","a",null,{"href":"#rozmir","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Розмір»","children":["Розмір",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Визначається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}],":"]}]
+3b:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"s"}]," — компактний (лише текст, без іконок);"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"m"}]," — стандартний із підтримкою іконок;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"l"}]," — великий із підтримкою іконок."]}],"\n"]}]
+3c:["$","$L1f",null,{"code":"<ContentBadge size=\"s\">Новинка</ContentBadge>\n<ContentBadge size=\"m\">Новинка</ContentBadge>\n<ContentBadge size=\"l\">Новинка</ContentBadge>","previewId":"9bc638527e68581de6434787"}]
+3d:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"robota-z-ikonkamy","children":["$","a",null,{"href":"#robota-z-ikonkamy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Робота з іконками»","children":["Робота з іконками",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3e:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ContentBadge.IconSlot"}]," для вставлення окремої іконки:"]}]
+3f:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"s\""}]," — іконки не підтримуються;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"m\""}]," — рекомендований розмір ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12px"}]," за наявності тексту, для окремої іконки ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16px"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"l\""}]," — рекомендований розмір ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16px"}]," за наявності тексту, для окремої іконки ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"20px"}],"."]}],"\n"]}]
+40:["$","$L1f",null,{"code":"<ContentBadge size=\"m\" appearance=\"accent-green\">\n  <ContentBadge.IconSlot>\n    <Icon12Tag />\n  </ContentBadge.IconSlot>\n  Доступно зі знижкою\n</ContentBadge>\n<ContentBadge size=\"l\" appearance=\"neutral\">\n  Заблоковано\n  <ContentBadge.IconSlot>\n    <Icon16LockOutline />\n  </ContentBadge.IconSlot>\n</ContentBadge>\n<ContentBadge size=\"l\" appearance=\"accent-red\">\n  <ContentBadge.IconSlot>\n    <Icon20CrownVerified />\n  </ContentBadge.IconSlot>\n</ContentBadge>","previewId":"aecd36e35743601e8847d7fb"}]
+41:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+42:[["$","div","ContentBadge/.0",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"content-badge-api","children":["$","a",null,{"href":"#content-badge-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «ContentBadge»","children":["ContentBadge",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L48",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","ContentBadge"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@49","$@4a","$@4b","$@4c","$@4d","$@4e","$@4f"]}]]}]}]]}],["$","div","ContentBadge.IconSlot/.1",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"content-badge-icon-slot-api","children":["$","a",null,{"href":"#content-badge-icon-slot-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «ContentBadge.IconSlot»","children":["ContentBadge.IconSlot",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L48",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","ContentBadge.IconSlot"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@50","$@51"]}]]}]}]]}]]
+45:null
+7:C
+49:["$","tr","appearance",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"appearance"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ContentBadgeAppearance"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Color."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Besides the preset values, accepts a custom color as\na CSS variable (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"var(--my-token)"}],") or HEX (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"#RRGGBB"}],")."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"How a custom color applies per mode:"}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode=\"primary\""}]," — background = the custom color, text/icon = ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"--spaces--color_text_contrast"}]," / ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"--spaces--color_icon_contrast"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode=\"secondary\""}]," — background = the custom color at 16% opacity (as a separate layer), text and icon = the custom color;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode=\"outline\""}]," — border, text and icon = the custom color."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"accent"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4a:["$","tr","capsule",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"capsule"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Makes the corner radius closer to a circle."}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Note: ignored with size=“s”."}],"\n"]}]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4b:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4c:["$","tr","mode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ContentBadgeModeType"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Display style."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"primary"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4d:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4e:["$","tr","size",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ContentBadgeSizeType"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Defines the paddings and text size."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Icon sizes in the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<ContentBadge.IconSlot />"}]," slot:"]}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"size=“s” – ⚠️ icons are not supported;"}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["size=“m” – ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16x16"}]," for a ",["$","strong",null,{"className":"mdx_strong__UwNMs","children":"single"}]," icon, ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12x12"}]," otherwise;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["size=“l” – ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"20x20"}]," for a ",["$","strong",null,{"className":"mdx_strong__UwNMs","children":"single"}]," icon, ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16x16"}]," otherwise."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"m"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4f:["$","tr","weight",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"weight"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"1\" | \"2\" | \"3\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Sets a font weight other than the default."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"2"}]]}]]}]],"className":"Table_tr__kThW0"}]
+50:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+51:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

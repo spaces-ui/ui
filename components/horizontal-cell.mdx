@@ -1,0 +1,88 @@
+﻿---
+description: Картка для списку з горизонтальним прокручуванням.
+tags: list
+title: HorizontalCell
+canonical_url: https://spaces-ui.github.io/ui/components/horizontal-cell/
+---
+
+# HorizontalCell \[tag:component]
+
+Картка для [`HorizontalScroll`](/components/horizontal-scroll). Враховує відступи поточної платформи й підтримує кілька розмірів.
+
+Пов’язані компоненти:
+
+* [`HorizontalScroll`](/components/horizontal-scroll)
+
+```jsx
+<HorizontalCell size="l" title="Awesome Mix Vol.2" subtitle="New Tribute Kings">
+  <Image size={128} src="https://placehold.co/400x400/png" />
+</HorizontalCell>
+```
+
+## Вміст
+
+Виберіть `size` за вмістом картки й потрібною шириною.
+
+| Розмір (`size`)  | Рекомендований вміст           | Макс. ширина   |
+| ---------------- | ------------------------------ | -------------- |
+| `s`              | `<Avatar size={56} />`         | `56px`         |
+| `m`              | `<Image size={88} />`          | `88px`         |
+| `l`              | `<Image size={128} />`         | `128px`        |
+| `xl`             | Широкі зображення              | `220px`        |
+| `auto`           | Вміст довільної ширини         | не обмежена    |
+| Числове значення | Будь-які користувацькі розміри | задається явно |
+
+## Стан завантаження
+
+Покажіть кілька `HorizontalCell` із заглушками зображення й заголовка, щоб зберегти розміри елементів списку.
+
+```jsx
+<Group layoutMode="card" separator="hide" style={{ width: '100%' }}>
+  <HorizontalScroll>
+    <Flex>
+      {[1, 2, 3, 4].map((item) => (
+        <HorizontalCell key={item} title={<Skeleton width={48} />}>
+          <Skeleton
+            width={56}
+            height={56}
+            borderRadius="var(--spaces--size_border_radius--regular)"
+          />
+        </HorizontalCell>
+      ))}
+    </Flex>
+  </HorizontalScroll>
+</Group>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість            | Тип                                                                                             | Типово                              | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`                                 | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`                                 | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`                                 | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`                                 | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`                                 |                                                                                                                                                                                                                                                                                                |
+| `extraSubtitle`        | `ReactNode`                                                                                     | `-`                                 | Extra line of text below `children` and `subtitle`.                                                                                                                                                                                                                                            |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`                                 | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRef`               | `Ref<HTMLDivElement>`                                                                           | `-`                                 |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`           | `Ref<HTMLDivElement>`                                                                           | `-`                                 |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`                                 | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`                                 | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`                                 | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`                                 | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`                                 | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`                                 | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `noPadding`            | `boolean`                                                                                       | `false`                             | Disables the paddings of the edge items.  Useful in multiline lists.                                                                                                                                                                                                                           |
+| `ref`                  | `Ref<HTMLDivElement>`                                                                           | `-`                                 |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`                                 | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `size`                 | `LiteralUnion<HorizontalCellSizes, number>`                                                     | `s`                                 | Component width.  The `'s' \| 'm' \| 'l' \| 'xl'` values are defined by the design system. `auto` sets a dynamic width defined by the content. A custom width can be set with a number.                                                                                                        |
+| `subtitle`             | `ReactNode`                                                                                     | `-`                                 | Extra line of text below `children`.                                                                                                                                                                                                                                                           |
+| `textAlign`            | `"start" \| "center" \| "end"`                                                                  | `size === 's' ? 'center' : 'start'` | Sets the typography alignment. Default: `center` for `size=s`, otherwise `start`.                                                                                                                                                                                                              |
+| `title`                | `ReactNode`                                                                                     | `-`                                 | Title.                                                                                                                                                                                                                                                                                         |
+| `TitleComponent`       | `ElementType<any, keyof IntrinsicElements>`                                                     | `size === 's' ? Caption : Subhead`  | Lets you pass the typography component used for `title`. Default: `Caption` for `size=s`, otherwise `Subhead`.                                                                                                                                                                                 |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`                                 | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,224 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T1864,---
+description: Обгортка для полів введення з іконками й статусом перевірки.
+---
+
+<Overview group="forms">
+
+# FormField [tag:component]
+
+Обгортка для полів введення, яка додає іконки й показує статус перевірки. На `FormField` побудовано [`Input`](/components/input), [`Select`](/components/select) і [`Textarea`](/components/textarea). Використовуйте її також для власних полів.
+
+</Overview>
+
+{/* @example-description: Базовий `FormField` із власним полем введення на основі `UnstyledTextField`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField>
+    <UnstyledTextField
+      as="input"
+      name="location"
+      placeholder="Введіть локацію"
+      style={{ padding: 8 }}
+    />
+  </FormField>
+  ```
+</Playground>
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+- `"default"` — стандартний режим відображення з фоном, обведенням і текстом-підказкою;
+- `"plain"` — спрощений режим із текстом-підказкою без фону й обведення.
+
+{/* @example-description: Порівняння режимів `FormField`: стандартний `default` і спрощений `plain`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField before={<Icon20LocationMapOutline />} mode="default">
+    <UnstyledTextField as="input" name="location" placeholder="Введіть локацію" />
+  </FormField>
+  <FormField before={<Icon20LocationMapOutline />} mode="plain">
+    <UnstyledTextField as="input" name="location" placeholder="Введіть локацію" />
+  </FormField>
+  ```
+</Playground>
+
+## Вміст на початку/в кінці
+
+Властивості `before` і `after` додають елементи до й після поля введення. Зазвичай у них передають іконки.
+
+Дотримуйтеся таких рекомендацій:
+
+- використовуйте іконки таких розмірів: `12px`, `16px`, `20px`, `24px` і `28px`;
+- для інтерактивних іконок використовуйте компонент [`IconButton`](/components/icon-button).
+
+{/* @example-description: Поле з іконкою ліворуч та інтерактивною кнопкою праворуч через `before/after`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField
+    before={<Icon20LocationMapOutline />}
+    after={
+      <IconButton aria-label="Вибрати локацію" onClick={() => alert('Діалог із локаціями')}>
+        <Icon16DropdownOutline />
+      </IconButton>
+    }
+  >
+    <UnstyledTextField as="input" name="location" placeholder="Введіть локацію" />
+  </FormField>
+  ```
+</Playground>
+
+### Вирівнювання іконок
+
+Вертикальне вирівнювання іконок задають дві властивості:
+
+- `beforeAlign` — вирівнювання лівої іконки;
+- `afterAlign` — вирівнювання правої іконки.
+
+Доступні значення:
+
+- `"center"` — за центром (типове значення);
+- `"start"` — за верхнім краєм;
+- `"end"` — за нижнім краєм.
+
+{/* @example-description: Налаштування вертикального вирівнювання іконки в `after` для багаторядкового поля. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField after={<Icon20CopyOutline />} afterAlign="center">
+    <UnstyledTextField
+      as="textarea"
+      name="location"
+      rows={3}
+      placeholder="Введіть локацію"
+      style={{ padding: 8 }}
+    />
+  </FormField>
+  ```
+</Playground>
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і змінює його вигляд.
+
+{/* @example-description: `FormField` у стані `disabled` без можливості редагування. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField disabled>
+    <UnstyledTextField
+      as="input"
+      name="location"
+      placeholder="Введіть локацію"
+      style={{ padding: 8 }}
+    />
+  </FormField>
+  ```
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Значення `"error"` позначає помилку, `"valid"` — успішну перевірку.
+
+> Якщо ви використовуєте `FormField` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+{/* @example-description: Валідація `FormField` зі статусами `valid` і `error`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField status="valid">
+    <UnstyledTextField
+      as="input"
+      name="location"
+      defaultValue="Львів"
+      style={{ padding: 8 }}
+    />
+  </FormField>
+  <FormField status="error">
+    <UnstyledTextField as="input" name="location" defaultValue="Київ" style={{ padding: 8 }} />
+  </FormField>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+`FormField` змінює оформлення під час наведення й отримання фокусу. Компонент підтримує стандартні атрибути доступності HTML.
+
+Додайте підпис до поля через `top` у `FormItem` або огорніть `FormField` в HTML-тег `<label>`. Якщо треба пояснити помилку або підтвердити успішну перевірку, використовуйте `bottom` у `FormItem` або зв’яжіть поле з поясненням через `aria-describedby`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="FormField" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Обгортка для полів введення з іконками й статусом перевірки.","title":"FormField","filePath":"content/components/form-field.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/form-field","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"FormField | Spaces UI"}],["$","meta","1",{"name":"description","content":"Обгортка для полів введення з іконками й статусом перевірки."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/form-field/"}],["$","meta","3",{"property":"og:title","content":"FormField"}],["$","meta","4",{"property":"og:description","content":"Обгортка для полів введення з іконками й статусом перевірки."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/form-field/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"FormField"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FormField"}],["$","meta","12",{"name":"twitter:description","content":"Обгортка для полів введення з іконками й статусом перевірки."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"FormField"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+20:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+38:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+39:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"FormField\",\"description\":\"Обгортка для полів введення з іконками й статусом перевірки.\",\"url\":\"https://spaces-ui.github.io/ui/components/form-field/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"forms"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"FormField"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Обгортка для полів введення, яка додає іконки й показує статус перевірки. На ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormField"}]," побудовано ",["$","$L1f",null,{"href":"/components/input","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Input"}]}],", ",["$","$L1f",null,{"href":"/components/select","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Select"}]}]," і ",["$","$L1f",null,{"href":"/components/textarea","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Textarea"}]}],". Використовуйте її також для власних полів."]}]]]}],"\n","\n",["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormField>\n  <UnstyledTextField\n    as=\"input\"\n    name=\"location\"\n    placeholder=\"Введіть локацію\"\n    style={{ padding: 8 }}\n  />\n</FormField>","previewId":"75215c91531cb611fbe59334"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rezhymy-vidobrazhennya","children":["$","a",null,{"href":"#rezhymy-vidobrazhennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Режими відображення»","children":["Режими відображення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Задається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}],"."]}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"default\""}]," — стандартний режим відображення з фоном, обведенням і текстом-підказкою;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"plain\""}]," — спрощений режим із текстом-підказкою без фону й обведення."]}],"\n"]}],"\n","\n",["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormField before={<Icon20LocationMapOutline />} mode=\"default\">\n  <UnstyledTextField as=\"input\" name=\"location\" placeholder=\"Введіть локацію\" />\n</FormField>\n<FormField before={<Icon20LocationMapOutline />} mode=\"plain\">\n  <UnstyledTextField as=\"input\" name=\"location\" placeholder=\"Введіть локацію\" />\n</FormField>","previewId":"b316b776068c5c5adfa3e1f5"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vmist-na-pochatkuv-kintsi","children":["$","a",null,{"href":"#vmist-na-pochatkuv-kintsi","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Вміст на початку/в кінці»","children":["Вміст на початку/в кінці",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n","$L21","\n","$L22","\n","$L23","\n","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37"]
+12:["$","$L38",null,{"toc":[{"value":"Режими відображення","id":"rezhymy-vidobrazhennya","depth":2},{"value":"Вміст на початку/в кінці","id":"vmist-na-pochatkuv-kintsi","depth":2},{"value":"Вирівнювання іконок","id":"vyrivnyuvannya-ikonok","depth":3},{"value":"Стани","id":"stany","depth":2},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}],"id":"disabled","depth":3},{"value":"Валідація","id":"validatsiya","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+13:["$","$L39",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@3a"}]}]
+1c:true
+3b:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+21:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивості ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]," додають елементи до й після поля введення. Зазвичай у них передають іконки."]}]
+22:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Дотримуйтеся таких рекомендацій:"}]
+23:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["використовуйте іконки таких розмірів: ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12px"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16px"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"20px"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"24px"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"28px"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["для інтерактивних іконок використовуйте компонент ",["$","$L1f",null,{"href":"/components/icon-button","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"IconButton"}]}],"."]}],"\n"]}]
+24:["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormField\n  before={<Icon20LocationMapOutline />}\n  after={\n    <IconButton aria-label=\"Вибрати локацію\" onClick={() => alert('Діалог із локаціями')}>\n      <Icon16DropdownOutline />\n    </IconButton>\n  }\n>\n  <UnstyledTextField as=\"input\" name=\"location\" placeholder=\"Введіть локацію\" />\n</FormField>","previewId":"1a2cc72752fcdc734cad9250"}]
+25:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"vyrivnyuvannya-ikonok","children":["$","a",null,{"href":"#vyrivnyuvannya-ikonok","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Вирівнювання іконок»","children":["Вирівнювання іконок",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+26:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Вертикальне вирівнювання іконок задають дві властивості:"}]
+27:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"beforeAlign"}]," — вирівнювання лівої іконки;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"afterAlign"}]," — вирівнювання правої іконки."]}],"\n"]}]
+28:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Доступні значення:"}]
+29:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"center\""}]," — за центром (типове значення);"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"start\""}]," — за верхнім краєм;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"end\""}]," — за нижнім краєм."]}],"\n"]}]
+2a:["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormField after={<Icon20CopyOutline />} afterAlign=\"center\">\n  <UnstyledTextField\n    as=\"textarea\"\n    name=\"location\"\n    rows={3}\n    placeholder=\"Введіть локацію\"\n    style={{ padding: 8 }}\n  />\n</FormField>","previewId":"f731703185437ec5d4b7a0ab"}]
+2b:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"stany","children":["$","a",null,{"href":"#stany","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Стани»","children":["Стани",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2c:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"disabled","children":["$","a",null,{"href":"#disabled","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:4:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]," блокує взаємодію з компонентом і змінює його вигляд."]}]
+2e:["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormField disabled>\n  <UnstyledTextField\n    as=\"input\"\n    name=\"location\"\n    placeholder=\"Введіть локацію\"\n    style={{ padding: 8 }}\n  />\n</FormField>","previewId":"be6daa9b26ff6472022ceb02"}]
+2f:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"validatsiya","children":["$","a",null,{"href":"#validatsiya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Валідація»","children":["Валідація",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+30:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"status"}]," показує результат перевірки поля. Значення ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"error\""}]," позначає помилку, ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"valid\""}]," — успішну перевірку."]}]
+31:["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо ви використовуєте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormField"}]," разом із ",["$","$L1f",null,{"href":"/components/form-item","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]}],", вам достатньо вказати властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"status"}]," лише у\n",["$","$L1f",null,{"href":"/components/form-item","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]}],"."]}],"\n"]}]}]
+32:["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormField status=\"valid\">\n  <UnstyledTextField\n    as=\"input\"\n    name=\"location\"\n    defaultValue=\"Львів\"\n    style={{ padding: 8 }}\n  />\n</FormField>\n<FormField status=\"error\">\n  <UnstyledTextField as=\"input\" name=\"location\" defaultValue=\"Київ\" style={{ padding: 8 }} />\n</FormField>","previewId":"647979174a65f3c6f654e951"}]
+33:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+34:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormField"}]," змінює оформлення під час наведення й отримання фокусу. Компонент підтримує стандартні атрибути доступності HTML."]}]
+35:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Додайте підпис до поля через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"top"}]," у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]," або огорніть ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormField"}]," в HTML-тег ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<label>"}],". Якщо треба пояснити помилку або підтвердити успішну перевірку, використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"bottom"}]," у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]," або зв’яжіть поле з поясненням через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-describedby"}],"."]}]
+36:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+37:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L3b",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","FormField"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@3c","$@3d","$@3e","$@3f","$@40","$@41","$@42","$@43","$@44","$@45","$@46","$@47"]}]]}]}]
+3a:null
+7:C
+3c:["$","tr","after",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Adds an icon on the right."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Recommendations:"}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Use the following icon sizes: ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"20"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"24"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"28"}],"."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Use ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/icon-button","children":"IconButton"}]," if you need an icon that reacts to clicks."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3d:["$","tr","afterAlign",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"afterAlign"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FieldIconsAlign"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Vertical alignment of the right icon."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"center"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3e:["$","tr","before",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Adds an icon on the left."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Recommendations:"}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Use the following icon sizes: ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"20"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"24"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"28"}],"."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Use ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/icon-button","children":"IconButton"}]," if you need an icon that reacts to clicks."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3f:["$","tr","beforeAlign",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"beforeAlign"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FieldIconsAlign"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Vertical alignment of the left icon."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"center"}]]}]]}]],"className":"Table_tr__kThW0"}]
+40:["$","tr","Component",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"span"}]]}]]}]],"className":"Table_tr__kThW0"}]
+41:["$","tr","disabled",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Disables interaction with the component."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+42:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+43:["$","tr","maxHeight",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"maxHeight"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"number"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Maximum field height."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+44:["$","tr","mode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"default\" | \"plain\""}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Display mode."}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"default"}]," — shows the background, the border and the placeholder text, if any."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"plain"}]," — shows only the placeholder text."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"default"}]]}]]}]],"className":"Table_tr__kThW0"}]
+45:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+46:["$","tr","slotProps",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"slotProps"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"{ scrollContainer?: (AllHTMLAttributes<HTMLDivElement> & HasRootRef<HTMLDivElement>); } | undefined"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Props that can be passed into the component:"}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scrollContainer"}],": props passed to the inner scroll container."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+47:["$","tr","status",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"status"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"default\" | \"error\" | \"valid\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Field display status in a form."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"default"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

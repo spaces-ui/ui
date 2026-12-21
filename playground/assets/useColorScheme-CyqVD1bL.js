@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./react-Dl6wxFMh.js";import{o as r,t as i}from"./ConfigProviderSubContexts-DYDwEYKs.js";import{r as a}from"./colorScheme-jLZGqg-K.js";function o(){return s.useContext(i)??`light`}var s;function c(){return(c=t((()=>{s=e(n(),1),r(),a()})))()}export{o as n,c as t};

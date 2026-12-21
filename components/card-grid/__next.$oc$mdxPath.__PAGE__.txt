@@ -1,0 +1,143 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+10:"OverviewHeaderLinks"
+11:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$10",1]
+21:"ViewportBoundary"
+22:I[31872,[],"$21"]
+23:"MetadataBoundary"
+24:I[31872,[],"$23"]
+25:"$Sreact.suspense"
+26:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Tbb9,---
+description: Адаптивна сітка карток Card.
+tags: card
+---
+
+<Overview group="layout">
+
+# CardGrid [tag:component]
+
+Адаптивна сітка карток [`Card`](/components/card). Розмір визначає кількість карток у ряду.
+
+Пов’язані компоненти:
+
+- [Card](/components/card)
+- [ContentCard](/components/content-card)
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базова сітка `CardGrid` розміру `s` з трьома картками однакових пропорцій. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <CardGrid size="s">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 92}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 92}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 92}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardGrid>
+  ```
+</Playground>
+
+## Розмір карток
+
+Властивість `size` задає кількість карток у ряду. Рекомендовані пропорції залежать від розміру.
+Щоб задати пропорції карток, використовуйте [`AspectRatio`](/components/aspect-ratio), як у прикладі вище.
+
+| Розмір | Пропорції                      | Сітка      | Типове застосування   |
+| :----: | ------------------------------ | ---------- | ----------------------- |
+|  `s`   | висота 92% (≈1:1.08) від ширини | Три в ряд  | Квадратні елементи   |
+|  `m`   | висота 62% (≈1:1.61) від ширини | Дві в ряд  | Горизонтальні картки |
+|  `l`   | висота 30% (≈1:3.33) від ширини | Одна в ряд | Широкі банери        |
+
+{/* @example-description: Порівняння розмірів сітки `m` і `l` для різних сценаріїв компонування карток. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <CardGrid size="m">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 62}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 62}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardGrid>
+  <CardGrid size="l">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 30}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardGrid>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+- Типово використовується семантичний тег `<ul>`.
+- Для окремих сіток поза списками змінюйте тег через `Component`.
+- Додавайте `ARIA`-ролі за потреби.
+
+## Властивості й методи [#api]
+
+<PropsTable name="CardGrid" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Адаптивна сітка карток Card.","tags":"card","title":"CardGrid","filePath":"content/components/card-grid.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"CardGrid\",\"description\":\"Адаптивна сітка карток Card.\",\"url\":\"https://spaces-ui.github.io/ui/components/card-grid/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L11",null,{"group":"layout"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"CardGrid"}],"$L12","$L13","$L14"]]}],"\n","\n","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d"]]}],"$L1e"],null,"$L1f"]}],"p":"$@20","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/card-grid","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L22",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$25",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"CardGrid | Spaces UI"}],["$","meta","1",{"name":"description","content":"Адаптивна сітка карток Card."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/card-grid/"}],["$","meta","3",{"property":"og:title","content":"CardGrid"}],["$","meta","4",{"property":"og:description","content":"Адаптивна сітка карток Card."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/card-grid/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"CardGrid"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"CardGrid"}],["$","meta","12",{"name":"twitter:description","content":"Адаптивна сітка карток Card."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"CardGrid"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L26","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@27","v":null,"s":"$7"}},"u":"$@28","b":"BhXiLbwBTF67TF6KInchC"}
+29:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+2a:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+2b:I[66369,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"BlockWrapper"]
+2c:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+33:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+34:I[31872,[],"OutletBoundary"]
+12:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Адаптивна сітка карток ",["$","$L29",null,{"href":"/components/card","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Card"}]}],". Розмір визначає кількість карток у ряду."]}]
+13:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Пов’язані компоненти:"}]
+14:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L29",null,{"href":"/components/card","children":"Card"}]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L29",null,{"href":"/components/content-card","children":"ContentCard"}]}],"\n"]}]
+15:["$","$L2a",null,{"Wrapper":"$2b","code":"<CardGrid size=\"s\">\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 92}>\n      <div />\n    </AspectRatio>\n  </Card>\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 92}>\n      <div />\n    </AspectRatio>\n  </Card>\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 92}>\n      <div />\n    </AspectRatio>\n  </Card>\n</CardGrid>","previewId":"663aba7c858b63dd6a30f4fc"}]
+16:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rozmir-kartok","children":["$","a",null,{"href":"#rozmir-kartok","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Розмір карток»","children":["Розмір карток",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+17:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}]," задає кількість карток у ряду. Рекомендовані пропорції залежать від розміру.\nЩоб задати пропорції карток, використовуйте ",["$","$L29",null,{"href":"/components/aspect-ratio","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AspectRatio"}]}],", як у прикладі вище."]}]
+18:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","style":{"textAlign":"center"},"children":"Розмір","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Пропорції","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Сітка","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Типове застосування","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"center"},"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"s"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"висота 92% (≈1:1.08) від ширини","className":"Table_td__c_uAy"}],["$","td",null,{"children":"Три в ряд","className":"Table_td__c_uAy"}],["$","td",null,{"children":"Квадратні елементи","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"center"},"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"m"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"висота 62% (≈1:1.61) від ширини","className":"Table_td__c_uAy"}],["$","td",null,{"children":"Дві в ряд","className":"Table_td__c_uAy"}],["$","td",null,{"children":"Горизонтальні картки","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"center"},"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"l"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"висота 30% (≈1:3.33) від ширини","className":"Table_td__c_uAy"}],["$","td",null,{"children":"Одна в ряд","className":"Table_td__c_uAy"}],["$","td",null,{"children":"Широкі банери","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]]}]],"className":"Table_table__bFSl4"}]}]
+19:["$","$L2a",null,{"Wrapper":"$2b","code":"<CardGrid size=\"m\">\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 62}>\n      <div />\n    </AspectRatio>\n  </Card>\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 62}>\n      <div />\n    </AspectRatio>\n  </Card>\n</CardGrid>\n<CardGrid size=\"l\">\n  <Card mode=\"shadow\">\n    <AspectRatio ratio={100 / 30}>\n      <div />\n    </AspectRatio>\n  </Card>\n</CardGrid>","previewId":"a4260071b68b73625df40863"}]
+1a:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1b:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Типово використовується семантичний тег ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<ul>"}],"."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Для окремих сіток поза списками змінюйте тег через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}],"."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Додавайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ARIA"}],"-ролі за потреби."]}],"\n"]}]
+1c:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1d:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L2c",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","CardGrid"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@2d","$@2e","$@2f","$@30","$@31","$@32"]}]]}]}]
+1e:["$","$L33",null,{"toc":[{"value":"Розмір карток","id":"rozmir-kartok","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+1f:["$","$L34",null,{"children":["$","$25",null,{"name":"Next.MetadataOutlet","children":"$@35"}]}]
+28:true
+7:300
+2d:["$","tr","Component",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ul"}]]}]]}]],"className":"Table_tr__kThW0"}]
+2e:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+2f:["$","tr","padding",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"padding"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"If true, the component has standard top/bottom and left/right paddings."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]]}]]}]],"className":"Table_tr__kThW0"}]
+30:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+31:["$","tr","render",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"render"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"((props: AllHTMLAttributes<HTMLDivElement> & Omit<HasRootRef<HTMLDivElement>, \"ref\">) => ReactNode)"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets you override the component render, receiving the assembled props\n(including the computed ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"className"}]," and ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"style"}],"). Used instead of ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}],"."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Lets you combine several components flexibly without creating\nintermediate DOM nodes and without remounting the subtree on every render."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+32:["$","tr","size",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"s\" | \"m\" | \"l\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Card size."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"s"}]]}]]}]],"className":"Table_tr__kThW0"}]
+35:null
+7:C
+5:"$undefined"
+27:"$undefined"
+20:"$undefined"

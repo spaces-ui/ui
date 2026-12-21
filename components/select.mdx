@@ -1,0 +1,276 @@
+﻿---
+description: Адаптивний випадний список для вибору одного значення.
+tags: selection
+title: Select
+canonical_url: https://spaces-ui.github.io/ui/components/select/
+---
+
+# Select \[tag:component]
+
+Адаптивний випадний список для вибору одного значення. На мобільних пристроях використовує [`NativeSelect`](/components/native-select), в інших випадках — [`CustomSelect`](/components/custom-select).
+
+Пов’язані компоненти:
+
+* [`NativeSelect`](/components/native-select)
+* [`CustomSelect`](/components/custom-select)
+
+```jsx
+<FormItem top="Опція" htmlFor="select-input-1">
+  <Select
+    id="select-input-1"
+    name="adaptive-option"
+    defaultValue="2"
+    options={[
+      { value: '1', label: 'Опція 1' },
+      { value: '2', label: 'Опція 2' },
+      { value: '3', label: 'Опція 3' },
+    ]}
+  />
+</FormItem>
+```
+
+## Режим роботи
+
+* У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте `defaultValue`.
+* У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+Докладніше про режими роботи в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+```jsx
+const colors = [
+  {
+    value: 'red',
+    label: 'Червоний',
+  },
+  {
+    value: 'green',
+    label: 'Зелений',
+  },
+  {
+    value: 'blue',
+    label: 'Синій',
+  },
+];
+
+// Неконтрольований стан
+<Select options={colors} defaultValue="red" />;
+
+// Контрольований стан
+const [color, setColor] = React.useState('red');
+
+<Select options={colors} value={color} onChange={(_, newColor) => setColor(newColor)} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і показує, що він недоступний.
+
+```jsx
+<FormItem top="Колір" htmlFor="select-input-2" disabled>
+  <Select
+    name="select-option-2"
+    id="select-input-2"
+    options={[{ value: 'red', label: 'Червоний' }]}
+    defaultValue="red"
+    disabled
+  />
+</FormItem>
+```
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Використовуйте `"error"` для помилки й `"valid"` для успішної перевірки.
+
+> Якщо ви використовуєте `Select` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+```jsx
+<FormItem top="Колір" htmlFor="select-input-3" status="error">
+  <Select
+    name="select-option-3"
+    id="select-input-3"
+    options={[{ value: 'red', label: 'Червоний' }]}
+    defaultValue="red"
+  />
+</FormItem>
+<FormItem top="Колір" htmlFor="select-input-4" status="valid">
+  <Select
+    name="select-option-4"
+    id="select-input-4"
+    options={[{ value: 'green', label: 'Зелений' }]}
+    defaultValue="green"
+  />
+</FormItem>
+```
+
+## Тестування (e2e) \[#e2e]
+
+Якщо `Select` використовує `NativeSelect`, передайте тестовий ідентифікатор через атрибут `data-*`. Якщо використовується `CustomSelect`, дотримуйтеся рекомендацій розділу [«Тестування (e2e)»](/components/custom-select#e2e).
+
+```jsx
+<View activePanel="select">
+  <Panel id="select">
+    <PanelHeader>Select</PanelHeader>
+    <Group>
+      <FormItem
+        top="Адміністратор"
+        htmlFor="select-id"
+        bottom="Приклад використання Select для вибору адміністратора зі списку"
+      >
+        <Select
+          id="select-id"
+          placeholder="Не вибрано"
+          options={getRandomUsers(10).map((user) => ({
+            label: user.name,
+            value: user.id,
+            avatar: user.photo_100,
+          }))}
+          renderOption={({ option, ...restProps }) => (
+            <CustomSelectOption
+              {...restProps}
+              key={option.value}
+              before={<Avatar size={24} src={option.avatar} />}
+            />
+          )}
+        />
+      </FormItem>
+    </Group>
+  </Panel>
+</View>
+```
+
+## Стан завантаження
+
+Поки варіанти завантажуються, покажіть `SelectMimicry` зі `Skeleton`. Так поле збереже вигляд і висоту після зміни щільності інтерфейсу.
+
+```jsx
+<SelectMimicry after={<Skeleton width={16} />} aria-busy>
+  <Skeleton width={120} />
+</SelectMimicry>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Зв’яжіть список із текстовою міткою, щоб скрінрідер оголошував його призначення.
+
+* Якщо мітку задано елементом `label`, передайте `id` списку в `htmlFor`. Натискання на мітку переведе фокус на список.
+* Якщо мітку не можна оформити як `label`, передайте її `id` списку в [`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby).
+* Якщо в дизайні немає видимої мітки, додайте її за допомогою `VisuallyHidden`, щоб вона лишалася доступною скрінрідерам. Якщо це неможливо, задайте ім’я через [`aria-label`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label).
+* Якщо список розташований у `FormItem`, дотримуйтеся рекомендацій його розділу [«Доступність»](/components/form-item#a11y).
+
+Радимо передавати `placeholder`, щоб показати підказку до вибору значення.
+
+Приклади текстових міток для `Select`.
+
+* разом із `label`
+
+```jsx
+<label htmlFor="select-id">Колір</label>
+<Select
+  id="select-id"
+  placeholder="Не вибрано"
+  options={[ id: 'red', name: 'Червоний' ]}
+/>
+```
+
+* разом із `FormItem`
+
+```jsx
+<FormItem top="Колір" htmlFor="select-id">
+  <Select id="select-id" placeholder="Не вибрано" options={[ id: 'red', name: 'Червоний' ]} />
+</FormItem>
+```
+
+* разом із `VisuallyHidden` (використовуючи `label` і `htmlFor`)
+
+```jsx
+<VisuallyHidden Component="label" htmlFor="select-id">Колір</VisuallyHidden>
+<Select
+  id="select-id"
+  placeholder="Не вибрано"
+  options={[ id: 'red', name: 'Червоний' ]}
+/>
+```
+
+* разом з [aria-labelledby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby)
+
+```jsx
+<span id="select-label-id">Колір</span>
+<Select
+  aria-labelledby="select-label-id"
+  placeholder="Не вибрано"
+  options={[ id: 'red', name: 'Червоний' ]}
+/>
+```
+
+* разом із `VisuallyHidden` (використовуючи [aria-labelledby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby))
+
+```jsx
+<VisuallyHidden Component="span" id="select-label-id">Колір</VisuallyHidden>
+<Select
+  aria-labelledby="select-label-id"
+  placeholder="Не вибрано"
+  options={[ id: 'red', name: 'Червоний' ]}
+/>
+```
+
+* разом з [aria-label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label)
+
+```jsx
+<Select aria-label="Колір" placeholder="Не вибрано" options={[ id: 'red', name: 'Червоний' ]} />
+```
+
+## Властивості й методи \[#api]
+
+| Властивість               | Тип                                                                                                                                                                                                                           | Типово | Опис                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `accessible`              | `boolean`                                                                                                                                                                                                                     | `-`    | **Deprecated**: Will be removed in a future major version.  Enables the mode in which screen readers read the selected `CustomSelect` value correctly. In this mode the value typed in the input is not reset on blur.                                                                                                                                                                                         |
+| `after`                   | `ReactNode`                                                                                                                                                                                                                   | `-`    | Adds an icon on the right.  Recommendations:  - Use the following icon sizes: `12` \| `16` \| `20` \| `24` \| `28`. - Use [IconButton](https://spaces-ui.github.io/ui/components/icon-button) if you need an icon that reacts to clicks.                                                                                                                                                                       |
+| `afterAlign`              | `FieldIconsAlign`                                                                                                                                                                                                             | `-`    | Vertical alignment of the right icon.                                                                                                                                                                                                                                                                                                                                                                          |
+| `align`                   | `AlignType`                                                                                                                                                                                                                   | `-`    |                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `allowClearButton`        | `boolean`                                                                                                                                                                                                                     | `-`    | If `true`, a clear button is shown on the right.                                                                                                                                                                                                                                                                                                                                                               |
+| `before`                  | `ReactNode`                                                                                                                                                                                                                   | `-`    | Adds an icon on the left.  Recommendations:  - Use the following icon sizes: `12` \| `16` \| `20` \| `24` \| `28`. - Use [IconButton](https://spaces-ui.github.io/ui/components/icon-button) if you need an icon that reacts to clicks.                                                                                                                                                                        |
+| `beforeAlign`             | `FieldIconsAlign`                                                                                                                                                                                                             | `-`    | Vertical alignment of the left icon.                                                                                                                                                                                                                                                                                                                                                                           |
+| `ClearButton`             | `ComponentType<CustomSelectClearButtonProps>`                                                                                                                                                                                 | `-`    | Custom clear button. Must accept the required `onClick` prop.                                                                                                                                                                                                                                                                                                                                                  |
+| `clearButtonTestId`       | `string`                                                                                                                                                                                                                      | `-`    | Sets the `data-testid` attribute of the clear button.                                                                                                                                                                                                                                                                                                                                                          |
+| `defaultValue`            | `SelectValue`                                                                                                                                                                                                                 | `-`    | See `value`.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `dropdownAutoWidth`       | `boolean`                                                                                                                                                                                                                     | `-`    | The dropdown width depends on its content.                                                                                                                                                                                                                                                                                                                                                                     |
+| `dropdownOffsetDistance`  | `number`                                                                                                                                                                                                                      | `-`    | Dropdown offset.                                                                                                                                                                                                                                                                                                                                                                                               |
+| `emptyText`               | `string`                                                                                                                                                                                                                      | `-`    | Text shown when `options` is empty.                                                                                                                                                                                                                                                                                                                                                                            |
+| `fetching`                | `boolean`                                                                                                                                                                                                                     | `-`    | If `true`, a spinner is drawn in the dropdown instead of the options. With both `renderDropdown` and `fetching: true`, `renderDropdown` "wins".                                                                                                                                                                                                                                                                |
+| `fetchingCompletedLabel`  | `string \| ((optionsCount: number) => string)`                                                                                                                                                                                | `-`    | Text label announcing the end of data loading to screen reader users. Default: `"Options loaded: ${options.length}"`.                                                                                                                                                                                                                                                                                          |
+| `fetchingInProgressLabel` | `string`                                                                                                                                                                                                                      | `-`    | Text label announcing data loading to screen reader users. Default: `"Loading options..."`.                                                                                                                                                                                                                                                                                                                    |
+| `filterFn`                | `false \| FilterFn<OptionT>`                                                                                                                                                                                                  | `-`    | Custom filter function. By default, the search uses `option.label`.                                                                                                                                                                                                                                                                                                                                            |
+| `forceDropdownPortal`     | `boolean`                                                                                                                                                                                                                     | `-`    | Use a Portal to render the dropdown.                                                                                                                                                                                                                                                                                                                                                                           |
+| `getRef`                  | `Ref<HTMLSelectElement>`                                                                                                                                                                                                      | `-`    | **Deprecated**: Use `slotProps={ select: { getRootRef: ... } }` instead.                                                                                                                                                                                                                                                                                                                                       |
+| `getRootRef`              | `Ref<HTMLDivElement>`                                                                                                                                                                                                         | `-`    |                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `getSelectInputRef`       | `Ref<HTMLInputElement>`                                                                                                                                                                                                       | `-`    | **Deprecated**: Use `slotProps={ input: { getRootRef: ... } }` instead.  Ref to the inner input component.                                                                                                                                                                                                                                                                                                     |
+| `icon`                    | `ReactNode`                                                                                                                                                                                                                   | `-`    | Dropdown icon.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `labelTextTestId`         | `string`                                                                                                                                                                                                                      | `-`    | Sets the `data-testid` attribute of the element showing the selected `CustomSelect` option text or the placeholder.                                                                                                                                                                                                                                                                                            |
+| `mode`                    | `"default" \| "plain"`                                                                                                                                                                                                        | `-`    | **Deprecated**: Will be removed in a future major version, use `selectType`.  Display mode.  - `default` — shows the background, the border and the placeholder text, if any. - `plain` — shows only the placeholder text.                                                                                                                                                                                     |
+| `multiline`               | `boolean`                                                                                                                                                                                                                     | `-`    | Enables multiline mode.                                                                                                                                                                                                                                                                                                                                                                                        |
+| `nativeSelectTestId`      | `string`                                                                                                                                                                                                                      | `-`    | **Deprecated**: Use `slotProps={ select: { 'data-testid': ... } }` instead.  Sets the `data-testid` attribute of the native `select` element.                                                                                                                                                                                                                                                                  |
+| `noMaxHeight`             | `boolean`                                                                                                                                                                                                                     | `-`    | Disables the default max height.                                                                                                                                                                                                                                                                                                                                                                               |
+| `onChange`                | `((e: ChangeEvent<HTMLSelectElement, Element>, newValue: SelectValue) => void)`                                                                                                                                               | `-`    | Handler called when the selected value changes. The new value is passed as the second argument.  > ⚠️ Prefer using the second argument when working with the component.                                                                                                                                                                                                                                        |
+| `onClose`                 | `VoidFunction`                                                                                                                                                                                                                | `-`    | Dropdown close handler.                                                                                                                                                                                                                                                                                                                                                                                        |
+| `onInputChange`           | `((e: ChangeEvent<HTMLInputElement, Element>) => void)`                                                                                                                                                                       | `-`    | Text field change event.                                                                                                                                                                                                                                                                                                                                                                                       |
+| `onInputKeyDown`          | `((e: KeyboardEvent<Element>, isOpen: boolean) => void)`                                                                                                                                                                      | `-`    | `keyDown` event handler of the input.                                                                                                                                                                                                                                                                                                                                                                          |
+| `onOpen`                  | `VoidFunction`                                                                                                                                                                                                                | `-`    | Dropdown open handler.                                                                                                                                                                                                                                                                                                                                                                                         |
+| `**options** \*`          | `OptionT[]`                                                                                                                                                                                                                   | `-`    | List of options.                                                                                                                                                                                                                                                                                                                                                                                               |
+| `overscrollBehavior`      | `"none" \| "auto" \| "contain"`                                                                                                                                                                                               | `-`    | Overscroll behavior, see the [documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior).                                                                                                                                                                                                                                                                                            |
+| `placeholder`             | `string`                                                                                                                                                                                                                      | `-`    | Placeholder text shown when nothing is selected.                                                                                                                                                                                                                                                                                                                                                               |
+| `popupDirection`          | `PopupDirection`                                                                                                                                                                                                              | `-`    | Dropdown opening direction.                                                                                                                                                                                                                                                                                                                                                                                    |
+| `ref`                     | `Ref<HTMLDivElement>`                                                                                                                                                                                                         | `-`    |                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `renderDropdown`          | `({ defaultDropdownContent, }: { defaultDropdownContent: ReactNode; }) => ReactNode`                                                                                                                                          | `-`    | Render prop for custom rendering of the dropdown content. `defaultDropdownContent` contains the list of options as a scrollable block.                                                                                                                                                                                                                                                                         |
+| `renderOption`            | `(props: CustomSelectRenderOption<OptionT>) => ReactNode`                                                                                                                                                                     | `-`    | Render prop for custom option rendering. The argument object contains the [option props](https://spaces-ui.github.io/ui/components/custom-select#custom-select-option-api).  > ⚠️  Important: the option `disabled` prop must be set only through the `options` prop. > Do not set the `disabled` prop on options bypassing `options`, otherwise `CustomSelect` will not know the current state of the option. |
+| `searchable`              | `boolean`                                                                                                                                                                                                                     | `-`    | If `true`, clicking `CustomSelect` shows a text field for searching `options`. By default, the search uses `option.label`.                                                                                                                                                                                                                                                                                     |
+| `selectType`              | `SelectType`                                                                                                                                                                                                                  | `-`    | Select type that affects its look.                                                                                                                                                                                                                                                                                                                                                                             |
+| `slotProps`               | `({ root?: (Omit<HTMLAttributes<HTMLDivElement>, "children"> & HasDataAttribute & HasRootRef<HTMLDivElement>); select?: (NativeHTMLSelectProps & ... 1 more ... & HasDataAttribute) \| undefined; } & { ...; }) \| undefined` | `-`    | Props that can be passed into the component: - `root`: props passed to the component root; - `select`: props passed to the native `select`; - `input`: props passed to the native `input`.                                                                                                                                                                                                                     |
+| `status`                  | `"default" \| "error" \| "valid"`                                                                                                                                                                                             | `-`    | Field display status in a form.                                                                                                                                                                                                                                                                                                                                                                                |
+| `value`                   | `SelectValue`                                                                                                                                                                                                                 | `-`    | Selected value.  > ⚠️  Important: when `undefined` is passed, the component is treated as `Uncontrolled`. > > Do not use `undefined` to show the unselected state. Use `null` instead.                                                                                                                                                                                                                         |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

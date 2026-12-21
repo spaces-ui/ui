@@ -1,0 +1,84 @@
+﻿---
+description: Стрілка для прокручування вмісту.
+tags: layout, overlay
+title: ScrollArrow
+canonical_url: https://spaces-ui.github.io/ui/components/scroll-arrow/
+---
+
+# ScrollArrow \[tag:component]
+
+Стрілка для прокручування вмісту.
+Використовується всередині [`HorizontalScroll`](/components/horizontal-scroll) і [`Gallery`](/components/gallery).
+
+```jsx
+<ScrollArrow direction="up" />
+```
+
+## Обов’язкові властивості
+
+### Напрямок стрілки
+
+Передайте напрямок у `direction`.
+
+```jsx
+<ScrollArrow direction="up" />
+<ScrollArrow direction="right" />
+<ScrollArrow direction="down" />
+<ScrollArrow direction="left" />
+```
+
+## Вертикальне зміщення
+
+Передайте вертикальне зміщення в `offsetY` числом або рядком.
+
+```jsx
+<ScrollArrow direction="up" offsetY="-5px" label="Прокрутити на початок" />
+```
+
+## Користувацькі іконки
+
+Щоб замінити стандартну стрілку, передайте власну іконку в `children`.
+
+```jsx
+<ScrollArrow direction="left">
+  <Icon24ArrowLeftSquareOutline />
+</ScrollArrow>
+```
+
+## Особливості
+
+* Компонент враховує напрямок письма справа наліво (`RTL`).
+* Компонент приймає властивості HTML-елемента `<button>`.
+
+## Доступність (a11y) \[#a11y]
+
+### Обов’язкові параметри
+
+Щоб скрінрідер оголошував призначення кнопки, передайте в `label` назву дії, наприклад «Попередній слайд».
+
+```jsx
+<ScrollArrow direction="left" label="Попередній слайд" />
+```
+
+### Автоматичні мітки
+
+Якщо `label` не вказано, використовується типовий текст залежно від значення `direction`:
+
+* `left` і `up` — `Back`.
+* `right` і `down` — `Forward`.
+
+## Властивості й методи \[#api]
+
+| Властивість        | Тип                                   | Типово | Опис                                                                                                                                                                                                 |
+| ------------------ | ------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `**direction** \*` | `"right" \| "left" \| "up" \| "down"` | `-`    | Arrow direction.                                                                                                                                                                                     |
+| `getRootRef`       | `Ref<HTMLButtonElement>`              | `-`    |                                                                                                                                                                                                      |
+| `label`            | `string`                              | `-`    | \[a11y]: Used by assistive technologies.                                                                                                                                                             |
+| `offsetX`          | `string \| number`                    | `-`    | Shifts the navigation button icon horizontally. For `direction="left"` it applies to `left` (in LTR) or `right` (in RTL). For `direction="right"` it applies to `right` (in LTR) or `left` (in RTL). |
+| `offsetY`          | `string \| number`                    | `-`    | Shifts the navigation button icon vertically.                                                                                                                                                        |
+| `ref`              | `Ref<HTMLButtonElement>`              | `-`    |                                                                                                                                                                                                      |
+| `size`             | `"s" \| "m"`                          | `m`    | Arrow size.                                                                                                                                                                                          |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

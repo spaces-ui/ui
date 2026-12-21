@@ -1,0 +1,50 @@
+﻿---
+description: Елемент із текстом і необов’язковою кнопкою видалення.
+tags: status
+title: Chip
+canonical_url: https://spaces-ui.github.io/ui/components/chip/
+---
+
+# Chip \[tag:component]
+
+Елемент із текстом і необов’язковою кнопкою видалення.
+Використовується для показу вибраних значень у [`ChipsInput`](/components/chips-input) і [`ChipsSelect`](/components/chips-select).
+
+```jsx
+<Chip onRemove={() => alert('Обробник видалення')}>Drummatix</Chip>
+```
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+* `"primary"` — основний режим. Використовується для стандартного показу елементів;
+* `"secondary"` — другорядний режим зі зниженою контрастністю. Використовується для менш важливої інформації або коли треба візуально відокремити її від фону.
+
+## Доступність (a11y) \[#a11y]
+
+З `readOnly` компонент встановлює `aria-readonly`, з `disabled` — `aria-disabled`.
+
+Компонент формує доступне ім’я кнопки видалення з тексту в `removeLabel` і `children`.
+
+## Властивості й методи \[#api]
+
+| Властивість   | Тип                                                                                             | Типово    | Опис                                                                                                                                                                                                                                                                                           |
+| ------------- | ----------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `after`       | `ReactNode`                                                                                     | `-`       | Content after the main content.                                                                                                                                                                                                                                                                |
+| `before`      | `ReactNode`                                                                                     | `-`       | Content before the main content.                                                                                                                                                                                                                                                               |
+| `Component`   | `ElementType<any, keyof IntrinsicElements>`                                                     | `span`    |                                                                                                                                                                                                                                                                                                |
+| `disabled`    | `boolean`                                                                                       | `-`       | Disables interaction with the chip.                                                                                                                                                                                                                                                            |
+| `getRootRef`  | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `mode`        | `"primary" \| "secondary"`                                                                      | `primary` | Display mode of the component.                                                                                                                                                                                                                                                                 |
+| `onRemove`    | `((event: MouseEvent<Element, MouseEvent>, value: ChipOptionValue) => void)`                    | `-`       | Chip remove handler.                                                                                                                                                                                                                                                                           |
+| `readOnly`    | `boolean`                                                                                       | `-`       | Read-only mode.                                                                                                                                                                                                                                                                                |
+| `ref`         | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `removable`   | `boolean`                                                                                       | `true`    | Whether the chip can be removed.                                                                                                                                                                                                                                                               |
+| `removeLabel` | `string`                                                                                        | `Delete`  | Remove button text.                                                                                                                                                                                                                                                                            |
+| `render`      | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`       | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `value`       | `ChipOptionValue`                                                                               | `-`       | Chip value.                                                                                                                                                                                                                                                                                    |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

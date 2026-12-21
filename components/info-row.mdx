@@ -1,0 +1,87 @@
+﻿---
+description: Рядок для статичної інформації у форматі «заголовок — значення».
+tags: list
+title: InfoRow
+canonical_url: https://spaces-ui.github.io/ui/components/info-row/
+---
+
+# InfoRow \[tag:component]
+
+Рядок для статичної інформації у форматі «заголовок — значення».
+Радимо розміщувати всередині [`SimpleCell`](/components/simple-cell) та інших комірок.
+
+Пов’язані компоненти:
+
+* [`SimpleCell`](/components/simple-cell)
+
+```jsx
+<InfoRow header="Загальний бюджет">3000 балів</InfoRow>
+```
+
+## Групи елементів
+
+Пов’язані рядки можна об’єднати в [`Group`](/components/group) зі спільним заголовком.
+
+```jsx
+<Group header={<Header mode="secondary">Профіль</Header>}>
+  <SimpleCell>
+    <InfoRow header="Посада">Frontend-розробник</InfoRow>
+  </SimpleCell>
+  <SimpleCell>
+    <InfoRow header="Стаж">5 років</InfoRow>
+  </SimpleCell>
+</Group>
+```
+
+## Багаторядковий вміст
+
+```jsx
+<SimpleCell multiline>
+  <InfoRow header="Опис">
+    Розробка інтерфейсів для вебу з використанням React і TypeScript
+  </InfoRow>
+</SimpleCell>
+```
+
+## Коли використовувати
+
+* Показ статичних даних.
+* Картки профілів.
+* Деталізація записів.
+* Списки характеристик.
+
+```jsx
+// ❌ Неправильно (інтерактивний елемент)
+<InfoRow header="Налаштування">
+  <Switch checked={value} />
+</InfoRow>
+
+// ✅ Правильно (лише статичний вміст)
+<InfoRow header="Статус">
+  <Text>Активний</Text>
+</InfoRow>
+```
+
+## Стан завантаження
+
+Передайте окремі заглушки для заголовка в `header` і для значення в `children`.
+
+```jsx
+<Group layoutMode="card" separator="hide">
+  <InfoRow header={<Skeleton width={80} />} aria-busy>
+    <Skeleton width={120} />
+  </InfoRow>
+</Group>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість     | Тип                   | Типово | Опис                             |
+| --------------- | --------------------- | ------ | -------------------------------- |
+| `getRootRef`    | `Ref<HTMLDivElement>` | `-`    |                                  |
+| `**header** \*` | `ReactNode`           | `-`    | Element shown above the content. |
+| `ref`           | `Ref<HTMLDivElement>` | `-`    |                                  |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

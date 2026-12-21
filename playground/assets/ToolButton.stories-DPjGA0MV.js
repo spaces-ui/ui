@@ -1,0 +1,5 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./jsx-runtime-DclU3Yl9.js";import{n as r,pr as i,ti as a}from"./dist-y5V6ia7r.js";import{i as o,t as s}from"./constants-2RT9JEP0.js";import{n as c,t as l}from"./createStoryParameters-CR1WVSgf.js";import{i as u,t as d}from"./src-CzXxgt7p.js";import{n as f,t as p}from"./ToolButton-BbfSNRJc.js";var m=t({Playground:()=>_,__namedExportsOrder:()=>v,default:()=>g}),h,g,_,v;function y(){return(y=e((()=>{d(),r(),o(),c(),f(),h=n(),g={title:`Buttons/ToolButton`,component:p,parameters:l(`ToolButton`,s),decorators:[u],tags:[`Buttons`]},_=e=>(0,h.jsx)(`div`,{children:(0,h.jsx)(p,{...e,IconCompact:a,IconRegular:i})}),_.args={children:`ToolButton`},v=[`Playground`],_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`(props: ToolButtonProps) => (
+  <div>
+    <ToolButton {...props} IconCompact={Icon20Add} IconRegular={Icon24Add} />
+  </div>
+)`,..._.parameters?.docs?.source}}}})))()}export{m as n,y as r,_ as t};

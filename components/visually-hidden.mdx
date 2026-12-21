@@ -1,0 +1,31 @@
+﻿---
+description: Візуально прихований вміст, доступний асистивним технологіям.
+tags: accessibility
+title: VisuallyHidden
+canonical_url: https://spaces-ui.github.io/ui/components/visually-hidden/
+---
+
+# VisuallyHidden \[tag:component]
+
+`VisuallyHidden` приховує вміст з екрана, лишаючи його доступним асистивним технологіям.
+Типово компонент виводить вміст у `span`.
+
+```jsx
+<Text>Тут є ще текст для скрінрідера</Text>
+<VisuallyHidden>Доступно лише для скрінрідерів</VisuallyHidden>
+```
+
+> Щоб приховати вміст і з екрана, і від асистивних технологій, використовуйте CSS-властивості `display: none` або `visibility: hidden`.
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                                                                         | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ------------ | --------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Component`  | `ElementType<any, keyof IntrinsicElements>`                                 | `span` |                                                                                                                                                                                                                                                                                                |
+| `getRootRef` | `Ref<T>`                                                                    | `-`    |                                                                                                                                                                                                                                                                                                |
+| `ref`        | `Ref<T>`                                                                    | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`     | `((props: AllHTMLAttributes<T> & Omit<HasRootRef<T>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

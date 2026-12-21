@@ -1,0 +1,69 @@
+﻿---
+other:
+  hidden: true
+  parent: Epic
+description: Нижня панель навігації для Epic.
+title: Tabbar
+canonical_url: https://spaces-ui.github.io/ui/components/epic/
+---
+
+# Tabbar \[tag:component]
+
+Панель навігації закріплено внизу екрана. Передайте її у властивість `tabbar` компонента [`Epic`](/components/epic).
+
+Закріплює пункти навігації ([`TabbarItem`](/components/epic#tabbar-item)) біля нижнього краю екрана. Передайте `Tabbar` у властивість `tabbar` компонента [`Epic`](/components/epic).
+
+```jsx
+<Tabbar>
+  <TabbarItem label="Новини">
+    <Icon28NewsfeedOutline />
+  </TabbarItem>
+  <TabbarItem label="Профіль" selected>
+    <Icon28UserCircleOutline />
+  </TabbarItem>
+</Tabbar>
+```
+
+```jsx
+<Tabbar>
+  <TabbarItem label="Новини">
+    <Icon28NewsfeedOutline />
+  </TabbarItem>
+  <TabbarItem label="Профіль" selected>
+    <Icon28UserCircleOutline />
+  </TabbarItem>
+</Tabbar>
+```
+
+### Вирівнювання \[#tabbar-align]
+
+Якщо в `Tabbar` один або два елементи [`TabbarItem`](/components/epic#tabbar-item), їхній вміст розташовується горизонтально. Якщо елементів більше, вміст розташовується вертикально. Щоб задати напрямок незалежно від кількості елементів, передайте `mode`.
+
+* `"vertical"` — вертикальне розташування.
+* `"horizontal"` — горизонтальне розташування.
+
+```jsx
+<Tabbar mode="vertical">
+  <TabbarItem label="Новини">
+    <Icon28NewsfeedOutline />
+  </TabbarItem>
+  <TabbarItem label="Профіль" selected>
+    <Icon28UserCircleOutline />
+  </TabbarItem>
+</Tabbar>
+```
+
+## Властивості й методи \[#api]
+
+### Tabbar \[#tabbar-api]
+
+| Властивість  | Тип                                    | Типово  | Опис                                         |
+| ------------ | -------------------------------------- | ------- | -------------------------------------------- |
+| `getRootRef` | `Ref<HTMLDivElement>`                  | `-`     |                                              |
+| `mode`       | `"auto" \| "horizontal" \| "vertical"` | `-`     | Sets the item layout (vertical/horizontal).  |
+| `plain`      | `boolean`                              | `false` | Hides the shadow (Android) or borders (iOS). |
+| `ref`        | `Ref<HTMLDivElement>`                  | `-`     |                                              |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

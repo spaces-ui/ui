@@ -1,0 +1,92 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+10:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+11:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+12:I[66369,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"BlockWrapper"]
+1b:"ViewportBoundary"
+1c:I[31872,[],"$1b"]
+1d:"MetadataBoundary"
+1e:I[31872,[],"$1d"]
+1f:"$Sreact.suspense"
+20:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T857,import { FixedLayoutWrapper, BlockWrapper } from '@/components/wrappers';
+
+Закріплює пункти навігації ([`TabbarItem`](/components/epic#tabbar-item)) біля нижнього краю екрана. Передайте `Tabbar` у властивість `tabbar` компонента [`Epic`](/components/epic).
+
+<Playground hide Wrapper={BlockWrapper}>
+  ```jsx
+  <Tabbar>
+    <TabbarItem label="Новини">
+      <Icon28NewsfeedOutline />
+    </TabbarItem>
+    <TabbarItem label="Профіль" selected>
+      <Icon28UserCircleOutline />
+    </TabbarItem>
+  </Tabbar>
+  ```
+</Playground>
+
+{/* @example-description: Базовий `Tabbar` з двома пунктами й активним розділом. */}
+<Playground Wrapper={FixedLayoutWrapper} style={{ height: 60 }}>
+  ```jsx
+  <Tabbar>
+    <TabbarItem label="Новини">
+      <Icon28NewsfeedOutline />
+    </TabbarItem>
+    <TabbarItem label="Профіль" selected>
+      <Icon28UserCircleOutline />
+    </TabbarItem>
+  </Tabbar>
+  ```
+</Playground>
+
+### Вирівнювання [#tabbar-align]
+
+Якщо в `Tabbar` один або два елементи [`TabbarItem`](/components/epic#tabbar-item), їхній вміст розташовується горизонтально. Якщо елементів більше, вміст розташовується вертикально. Щоб задати напрямок незалежно від кількості елементів, передайте `mode`.
+
+- `"vertical"` — вертикальне розташування.
+- `"horizontal"` — горизонтальне розташування.
+
+{/* @example-description: Примусове вертикальне вирівнювання елементів `Tabbar` через `mode="vertical"`. */}
+<Playground Wrapper={FixedLayoutWrapper} style={{ height: 60 }}>
+  ```jsx
+  <Tabbar mode="vertical">
+    <TabbarItem label="Новини">
+      <Icon28NewsfeedOutline />
+    </TabbarItem>
+    <TabbarItem label="Профіль" selected>
+      <Icon28UserCircleOutline />
+    </TabbarItem>
+  </Tabbar>
+  ```
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"title":"Tabbar Content","filePath":"content/components/_partials/tabbar-content.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Tabbar Content\",\"description\":\"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків.\",\"url\":\"https://spaces-ui.github.io/ui/components/_partials/tabbar-content/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Закріплює пункти навігації (",["$","$L10",null,{"href":"/components/epic#tabbar-item","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"TabbarItem"}]}],") біля нижнього краю екрана. Передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Tabbar"}]," у властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"tabbar"}]," компонента ",["$","$L10",null,{"href":"/components/epic","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Epic"}]}],"."]}],"\n",["$","$L11",null,{"hide":true,"Wrapper":"$12","code":"<Tabbar>\n  <TabbarItem label=\"Новини\">\n    <Icon28NewsfeedOutline />\n  </TabbarItem>\n  <TabbarItem label=\"Профіль\" selected>\n    <Icon28UserCircleOutline />\n  </TabbarItem>\n</Tabbar>","previewId":"ddafa4204990cc204d8609f1"}],"\n","\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","\n","$L17"]]}],"$L18"],null,"$L19"]}],"p":"$@1a","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/_partials/tabbar-content","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Tabbar Content | Spaces UI"}],["$","meta","1",{"name":"description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/_partials/tabbar-content/"}],["$","meta","3",{"property":"og:title","content":"Tabbar Content"}],["$","meta","4",{"property":"og:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/_partials/tabbar-content/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Tabbar Content"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Tabbar Content"}],["$","meta","12",{"name":"twitter:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Tabbar Content"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L20","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$7"}},"u":"$@22","b":"BhXiLbwBTF67TF6KInchC"}
+23:"FixedLayoutWrapper"
+24:I[67071,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$23"]
+25:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+26:I[31872,[],"OutletBoundary"]
+13:["$","$L11",null,{"Wrapper":"$24","style":{"height":60},"code":"<Tabbar>\n  <TabbarItem label=\"Новини\">\n    <Icon28NewsfeedOutline />\n  </TabbarItem>\n  <TabbarItem label=\"Профіль\" selected>\n    <Icon28UserCircleOutline />\n  </TabbarItem>\n</Tabbar>","previewId":"ddafa4204990cc204d8609f1"}]
+14:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"tabbar-align","children":["$","a",null,{"href":"#tabbar-align","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Вирівнювання»","children":["Вирівнювання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+15:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Tabbar"}]," один або два елементи ",["$","$L10",null,{"href":"/components/epic#tabbar-item","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"TabbarItem"}]}],", їхній вміст розташовується горизонтально. Якщо елементів більше, вміст розташовується вертикально. Щоб задати напрямок незалежно від кількості елементів, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}],"."]}]
+16:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"vertical\""}]," — вертикальне розташування."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"horizontal\""}]," — горизонтальне розташування."]}],"\n"]}]
+17:["$","$L11",null,{"Wrapper":"$24","style":{"height":60},"code":"<Tabbar mode=\"vertical\">\n  <TabbarItem label=\"Новини\">\n    <Icon28NewsfeedOutline />\n  </TabbarItem>\n  <TabbarItem label=\"Профіль\" selected>\n    <Icon28UserCircleOutline />\n  </TabbarItem>\n</Tabbar>","previewId":"746c1a468b652ed34396188a"}]
+18:["$","$L25",null,{"toc":[{"value":"Вирівнювання","id":"tabbar-align","depth":3}]}]
+19:["$","$L26",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+22:true
+7:300
+27:null
+7:C
+5:"$undefined"
+21:"$undefined"
+1a:"$undefined"

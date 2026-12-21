@@ -1,0 +1,179 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Te69,---
+description: Читання координат прокручування і прокручування в режимах contain і global.
+---
+
+<Overview type="hook" forcedPath="components/AppRoot/ScrollContext.tsx">
+
+# useScroll
+
+`useScroll` читає координати прокручування й прокручує сторінку або контейнер залежно від налаштування `AppRoot`. Хук враховує блокування через `useScrollLock`.
+
+</Overview>
+
+## Обов’язкові умови
+
+> Огорніть застосунок в [`AppRoot`](/components/app-root). Він надає хуку контекст для керування прокручуванням.
+
+## API
+
+### Значення, що повертається
+
+Об’єкт із методами:
+
+| Метод       | Тип                                                        | Опис                                    |
+| ----------- | ---------------------------------------------------------- | --------------------------------------- |
+| `getScroll` | `(options?: GetScrollOptions) => { x: number; y: number }` | Повертає поточні координати прокручування |
+| `scrollTo`  | `(x?: number, y?: number) => void`                         | Прокручує до вказаних координат         |
+
+## Особливості роботи
+
+### Параметр `scroll` в `AppRoot`
+
+Властивість `scroll` в `AppRoot` визначає, чим керує хук.
+
+| `scroll`    | Поведінка                                               |
+| ----------- | ------------------------------------------------------- |
+| `"contain"` | Керує прокручуванням внутрішнього контейнера застосунку. |
+| `"global"`  | Керує прокручуванням сторінки у вікні браузера. |
+
+## Практичний приклад
+
+{/* @example-description: Програмне прокручування через `useScroll`. */}
+<Playground direction="column" align="stretch" scroll="global">
+  ```jsx
+  const [opened, setOpened] = React.useState(false);
+  const { getScroll, scrollTo } = useScroll();
+
+  // Блокуємо прокручування, поки відкрито popout.
+  useScrollLock(opened);
+
+  const scrollDown = () => {
+    const currentY = getScroll().y;
+    scrollTo(0, currentY + 120);
+  };
+
+  const scrollUp = () => {
+    const currentY = getScroll().y;
+    scrollTo(0, currentY - 120);
+  };
+
+  return (
+    <Box position="relative" inlineSize="100%">
+      <Flex direction="column" align="start" gap="m">
+        <Button onClick={() => setOpened(true)}>Відкрити popout</Button>
+      </Flex>
+
+      {opened && (
+        <PopoutWrapper onClick={() => setOpened(false)}>
+          <Card>
+            <Flex direction="column" gap="xl" padding="system">
+              <Title level="3">
+                Popout
+              </Title>
+              <Caption level="1">
+                Під час блокування можна програмно прокручувати вміст через useScroll.
+              </Caption>
+              <Flex gap="s">
+                <Button onClick={scrollDown}>Прокрутити вниз</Button>
+                <Button onClick={scrollUp}>Прокрутити вгору</Button>
+                <Button mode="secondary" onClick={() => setOpened(false)}>
+                  Закрити
+                </Button>
+              </Flex>
+            </Flex>
+          </Card>
+        </PopoutWrapper>
+      )}
+    </Box>
+  );
+  ```
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Читання координат прокручування і прокручування в режимах contain і global.","title":"useScroll","filePath":"content/components/use-scroll.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/use-scroll","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"useScroll | Spaces UI"}],["$","meta","1",{"name":"description","content":"Читання координат прокручування і прокручування в режимах contain і global."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/use-scroll/"}],["$","meta","3",{"property":"og:title","content":"useScroll"}],["$","meta","4",{"property":"og:description","content":"Читання координат прокручування і прокручування в режимах contain і global."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/use-scroll/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"useScroll"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"useScroll"}],["$","meta","12",{"name":"twitter:description","content":"Читання координат прокручування і прокручування в режимах contain і global."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"useScroll"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+28:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+29:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"useScroll\",\"description\":\"Читання координат прокручування і прокручування в режимах contain і global.\",\"url\":\"https://spaces-ui.github.io/ui/components/use-scroll/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"type":"hook","forcedPath":"components/AppRoot/ScrollContext.tsx"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","children":"useScroll"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useScroll"}]," читає координати прокручування й прокручує сторінку або контейнер залежно від налаштування ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AppRoot"}],". Хук враховує блокування через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useScrollLock"}],"."]}]]]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"obovyazkovi-umovy","children":["$","a",null,{"href":"#obovyazkovi-umovy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Обов’язкові умови»","children":["Обов’язкові умови",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Огорніть застосунок в ",["$","$L1f",null,{"href":"/components/app-root","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AppRoot"}]}],". Він надає хуку контекст для керування прокручуванням."]}],"\n"]}]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «API»","children":["API",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"znachennya-shcho-povertayetsya","children":["$","a",null,{"href":"#znachennya-shcho-povertayetsya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Значення, що повертається»","children":["Значення, що повертається",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","\n","$L27"]
+12:["$","$L28",null,{"toc":[{"value":"Обов’язкові умови","id":"obovyazkovi-umovy","depth":2},{"value":"API","id":"api","depth":2},{"value":"Значення, що повертається","id":"znachennya-shcho-povertayetsya","depth":3},{"value":"Особливості роботи","id":"osoblyvosti-roboty","depth":2},{"value":["Параметр ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scroll"}]," в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AppRoot"}]],"id":"параметр-scroll-в-approot","depth":3},{"value":"Практичний приклад","id":"praktychnyy-pryklad","depth":2}]}]
+13:["$","$L29",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+1c:true
+2b:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+7:300
+20:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Об’єкт із методами:"}]
+21:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Метод","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Тип","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getScroll"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(options?: GetScrollOptions) => { x: number; y: number }"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Повертає поточні координати прокручування","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scrollTo"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(x?: number, y?: number) => void"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Прокручує до вказаних координат","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]]}]],"className":"Table_table__bFSl4"}]}]
+22:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"osoblyvosti-roboty","children":["$","a",null,{"href":"#osoblyvosti-roboty","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Особливості роботи»","children":["Особливості роботи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+23:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"параметр-scroll-в-approot","children":["$","a",null,{"href":"#параметр-scroll-в-approot","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:4:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+24:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scroll"}]," в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AppRoot"}]," визначає, чим керує хук."]}]
+25:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scroll"}],"className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Поведінка","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"contain\""}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Керує прокручуванням внутрішнього контейнера застосунку.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"global\""}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Керує прокручуванням сторінки у вікні браузера.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]]}]],"className":"Table_table__bFSl4"}]}]
+26:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"praktychnyy-pryklad","children":["$","a",null,{"href":"#praktychnyy-pryklad","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Практичний приклад»","children":["Практичний приклад",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2c:T58b,const [opened, setOpened] = React.useState(false);
+const { getScroll, scrollTo } = useScroll();
+
+// Блокуємо прокручування, поки відкрито popout.
+useScrollLock(opened);
+
+const scrollDown = () => {
+  const currentY = getScroll().y;
+  scrollTo(0, currentY + 120);
+};
+
+const scrollUp = () => {
+  const currentY = getScroll().y;
+  scrollTo(0, currentY - 120);
+};
+
+return (
+  <Box position="relative" inlineSize="100%">
+    <Flex direction="column" align="start" gap="m">
+      <Button onClick={() => setOpened(true)}>Відкрити popout</Button>
+    </Flex>
+
+    {opened && (
+      <PopoutWrapper onClick={() => setOpened(false)}>
+        <Card>
+          <Flex direction="column" gap="xl" padding="system">
+            <Title level="3">
+              Popout
+            </Title>
+            <Caption level="1">
+              Під час блокування можна програмно прокручувати вміст через useScroll.
+            </Caption>
+            <Flex gap="s">
+              <Button onClick={scrollDown}>Прокрутити вниз</Button>
+              <Button onClick={scrollUp}>Прокрутити вгору</Button>
+              <Button mode="secondary" onClick={() => setOpened(false)}>
+                Закрити
+              </Button>
+            </Flex>
+          </Flex>
+        </Card>
+      </PopoutWrapper>
+    )}
+  </Box>
+);27:["$","$L2b",null,{"direction":"column","align":"stretch","scroll":"global","code":"$2c","previewId":"46ff1809e6f72875459c53d9"}]
+2a:null
+7:C
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

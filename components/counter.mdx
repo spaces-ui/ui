@@ -1,0 +1,177 @@
+﻿---
+description: Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу.
+tags: status
+title: Counter
+canonical_url: https://spaces-ui.github.io/ui/components/counter/
+---
+
+# Counter \[tag:component]
+
+Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу.
+Приймає відформатовані числа й текст для скрінрідерів.
+
+```jsx
+<Counter mode="primary">21</Counter>
+```
+
+## Використання
+
+Передавайте число (`5`) або рядок із відформатованим числом (`"1,234"`, `"5k"`).
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+* `"primary"` — акцентний індикатор для важливих сповіщень;
+* `"contrast"` — індикатор контрастного кольору, заданого дизайн-системою (у стандартних темах — білий);
+* `"tertiary"` — індикатор без фону для сповіщень, які не треба виділяти;
+* `"inherit"` — режим залежить від батьківського компонента.
+
+## Візуальне оформлення
+
+### Колір
+
+Задається властивістю `appearance`.
+
+#### `"accent"`
+
+Значення задає індикатору акцентний колір, який може змінюватися залежно від світлої або темної схеми.
+
+```jsx
+<Counter appearance="accent" mode="primary">
+  4
+</Counter>
+<Counter appearance="accent" mode="contrast">
+  4
+</Counter>
+<Counter appearance="accent" mode="tertiary">
+  4
+</Counter>
+<Counter appearance="accent" mode="inherit">
+  4
+</Counter>
+```
+
+#### `"neutral"`
+
+Нейтральний колір можна використовувати як альтернативний акцент.
+
+```jsx
+<Counter appearance="neutral" mode="primary">
+  8
+</Counter>
+<Counter appearance="neutral" mode="contrast">
+  8
+</Counter>
+<Counter appearance="neutral" mode="tertiary">
+  8
+</Counter>
+<Counter appearance="neutral" mode="inherit">
+  8
+</Counter>
+```
+
+#### `"accent-green"`
+
+Колір для позитивних сповіщень, зазвичай зелений.
+
+```jsx
+<Counter appearance="accent-green" mode="primary">
+  7
+</Counter>
+<Counter appearance="accent-green" mode="contrast">
+  7
+</Counter>
+<Counter appearance="accent-green" mode="tertiary">
+  7
+</Counter>
+<Counter appearance="accent-green" mode="inherit">
+  7
+</Counter>
+```
+
+#### `"negative"`
+
+Колір для критичних сповіщень, зазвичай червоний.
+
+```jsx
+<Counter appearance="accent-red" mode="primary">
+  3
+</Counter>
+<Counter appearance="accent-red" mode="contrast">
+  3
+</Counter>
+<Counter appearance="accent-red" mode="tertiary">
+  3
+</Counter>
+<Counter appearance="accent-red" mode="inherit">
+  3
+</Counter>
+```
+
+## Користувацький колір
+
+Укажіть `appearance="custom"` і передайте колір у властивість `color`.
+
+* У режимі `"primary"` змінюється колір фону.
+* У режимах `"contrast"` і `"tertiary"` змінюється колір тексту.
+* У режимі `"inherit"`, увімкненому типово, налаштування кольору не діє.
+
+```jsx
+<Counter appearance="custom" mode="primary" color="#FFA500">
+  12
+</Counter>
+<Counter appearance="custom" mode="contrast" color="#FFA500">
+  12
+</Counter>
+<Counter appearance="custom" mode="tertiary" color="#FFA500">
+  12
+</Counter>
+```
+
+## Індикатор у кнопці
+
+У кнопці індикатор підлаштовується під її оформлення за правилами дизайн-системи.
+
+```jsx
+<Button mode="secondary" size="m" after={<Counter>16</Counter>}>
+  Secondary medium
+</Button>
+<Button mode="tertiary" after={<Counter size="s">6</Counter>}>
+  Tertiary small
+</Button>
+<Button mode="outline" size="m" after={<Counter>20</Counter>}>
+  Outline medium
+</Button>
+<Button mode="primary" appearance="positive" size="m" after={<Counter>4</Counter>}>
+  Commerce medium
+</Button>
+<Button size="l" after={<Counter>8</Counter>}>
+  Primary large
+</Button>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Для скрінрідерів можна додати пояснювальний текст:
+
+```jsx
+<Counter mode="primary" size="m">
+  5<VisuallyHidden>нових повідомлень</VisuallyHidden>
+</Counter>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                                                                   | Типово    | Опис                                                                                                                                                                                                                                     |
+| ------------ | --------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `appearance` | `"custom" \| "accent" \| "neutral" \| "accent-green" \| "accent-red"` | `-`       | Counter appearance.                                                                                                                                                                                                                      |
+| `color`      | `string`                                                              | `-`       | Custom color (works only with appearance="custom") - With mode="primary" - changes the background - With mode="contrast" - changes the text color - With mode="tertiary" - changes the text color - With mode="inherit" - has no effect. |
+| `getRootRef` | `Ref<HTMLSpanElement>`                                                | `-`       |                                                                                                                                                                                                                                          |
+| `mode`       | `"inherit" \| "primary" \| "tertiary" \| "contrast"`                  | `inherit` | Counter display mode.                                                                                                                                                                                                                    |
+| `ref`        | `Ref<HTMLSpanElement>`                                                | `-`       |                                                                                                                                                                                                                                          |
+| `size`       | `"s" \| "m"`                                                          | `m`       | Counter size.                                                                                                                                                                                                                            |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

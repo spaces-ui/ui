@@ -1,0 +1,128 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T1101,Кнопка для шапки [`PanelHeader`](/components/panel-header). Передайте її в `before` або `after`.
+
+{/* @example-description: Базовий `PanelHeaderButton` з іконкою дії в шапці. */}
+<Playground>
+  ```jsx
+  <PanelHeaderButton aria-label="Сповіщення">
+    <Icon28Notifications />
+  </PanelHeaderButton>
+  ```
+</Playground>
+
+### Вміст
+
+Передайте [іконку](https://spaces-ui.github.io/icons/) або текст у `children`. Текстові кнопки частіше використовують на iOS, іноді й на Android.
+
+Для планшетів і настільних пристроїв рекомендований розмір іконки — `24px`, для мобільних — `28px`. Для вибору розміру можна використати [`AdaptiveIconRenderer`](/components/adaptive-icon-renderer).
+
+Щоб розмістити кілька кнопок у ряд, об’єднайте їх у `React.Fragment`.
+
+{/* @example-description: Кілька кнопок у шапці, згрупованих через `React.Fragment`. */}
+<Playground>
+  ```jsx
+  <React.Fragment>
+    <PanelHeaderButton aria-label="Налаштування">
+      <Icon28SettingsOutline />
+    </PanelHeaderButton>
+    <PanelHeaderButton aria-label="Сповіщення">
+      <Icon28Notifications />
+    </PanelHeaderButton>
+  </React.Fragment>
+  ```
+</Playground>
+
+### Пресети
+
+#### PanelHeaderBack [#panel-header-back]
+
+Кнопка повернення на попередній екран усередині [`View`](/components/view). Компонент вибирає іконку за платформою. Текст із `label` видно на `web` та iOS. На Android він доступний скрінрідерам. Властивості `hideLabelOnWeb` і `hideLabelOnIOS` приховують текст візуально на відповідних платформах, зберігаючи його для скрінрідерів.
+
+{/* @example-description: Кнопка повернення `PanelHeaderBack` з платформною іконкою. */}
+<Playground>
+  ```jsx
+  <PanelHeaderBack />
+  ```
+</Playground>
+
+#### PanelHeaderClose [#panel-header-close]
+
+Кнопка «Скасувати». Передайте в `onClick` обробник, який закриє модальне вікно або перемкне активний [`View`](/components/view) у [`Root`](/components/root).
+
+На iOS кнопка показує текст із `label`. На Android і настільних пристроях вона показує `<Icon28CancelOutline />` або `<Icon24CancelOutline />`, а текст із `label` доступний скрінрідерам.
+
+{/* @example-description: Вигляд кнопки «Скасувати» (`PanelHeaderClose`). */}
+<Playground>
+  ```jsx
+  <PanelHeaderClose />
+  ```
+</Playground>
+
+#### PanelHeaderEdit [#panel-header-edit]
+
+Кнопка редагування. Властивість `isActive` показує, чи ввімкнено режим редагування. Щоб змінити підписи, передайте `editLabel` і `doneLabel`. На iOS підписи видно, а на Android і настільних пристроях вони доступні скрінрідерам.
+
+{/* @example-description: Кнопка редагування `PanelHeaderEdit` з перемикним станом. */}
+<Playground>
+  ```jsx
+  <PanelHeaderEdit />
+  ```
+</Playground>
+
+#### PanelHeaderSubmit [#panel-header-submit]
+
+Кнопка «Готово» для збереження результату й закриття поточного модального вікна або поточного [`View`](/components/view) усередині [`Root`](/components/root). На iOS кнопка показує текст із `label`. На Android і настільних пристроях вона показує `<Icon28DoneOutline />` або `<Icon24DoneOutline />`, а текст із `label` доступний скрінрідерам.
+
+{/* @example-description: Кнопка підтвердження `PanelHeaderSubmit` для завершення дії. */}
+<Playground>
+  ```jsx
+  <PanelHeaderSubmit />
+  ```
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"title":"Panel Header Button Content","filePath":"content/components/_partials/panel-header-button-content.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/_partials/panel-header-button-content","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Panel Header Button Content | Spaces UI"}],["$","meta","1",{"name":"description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/_partials/panel-header-button-content/"}],["$","meta","3",{"property":"og:title","content":"Panel Header Button Content"}],["$","meta","4",{"property":"og:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/_partials/panel-header-button-content/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Panel Header Button Content"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Panel Header Button Content"}],["$","meta","12",{"name":"twitter:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Panel Header Button Content"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+1e:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+2c:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+2d:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Panel Header Button Content\",\"description\":\"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків.\",\"url\":\"https://spaces-ui.github.io/ui/components/_partials/panel-header-button-content/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Кнопка для шапки ",["$","$L1d",null,{"href":"/components/panel-header","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"PanelHeader"}]}],". Передайте її в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}],"."]}],"\n","\n",["$","$L1e",null,{"code":"<PanelHeaderButton aria-label=\"Сповіщення\">\n  <Icon28Notifications />\n</PanelHeaderButton>","previewId":"bb23d59b173366afff06f08b"}],"\n",["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"vmist","children":["$","a",null,{"href":"#vmist","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Вміст»","children":["Вміст",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Передайте ",["$","$L1d",null,{"href":"https://spaces-ui.github.io/icons/","children":"іконку"}]," або текст у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}],". Текстові кнопки частіше використовують на iOS, іноді й на Android."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Для планшетів і настільних пристроїв рекомендований розмір іконки — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"24px"}],", для мобільних — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"28px"}],". Для вибору розміру можна використати ",["$","$L1d",null,{"href":"/components/adaptive-icon-renderer","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AdaptiveIconRenderer"}]}],"."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб розмістити кілька кнопок у ряд, об’єднайте їх у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"React.Fragment"}],"."]}],"\n","\n",["$","$L1e",null,{"code":"<React.Fragment>\n  <PanelHeaderButton aria-label=\"Налаштування\">\n    <Icon28SettingsOutline />\n  </PanelHeaderButton>\n  <PanelHeaderButton aria-label=\"Сповіщення\">\n    <Icon28Notifications />\n  </PanelHeaderButton>\n</React.Fragment>","previewId":"8b6dba9fab556a1616d40a27"}],"\n",["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"presety","children":["$","a",null,{"href":"#presety","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Пресети»","children":["Пресети",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"panel-header-back","children":"$L1f"}],"\n","$L20","\n","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","\n","$L25","\n","$L26","\n","$L27","\n","\n","$L28","\n","$L29","\n","$L2a","\n","\n","$L2b"]
+12:["$","$L2c",null,{"toc":[{"value":"Вміст","id":"vmist","depth":3},{"value":"Пресети","id":"presety","depth":3},{"value":"PanelHeaderBack","id":"panel-header-back","depth":4},{"value":"PanelHeaderClose","id":"panel-header-close","depth":4},{"value":"PanelHeaderEdit","id":"panel-header-edit","depth":4},{"value":"PanelHeaderSubmit","id":"panel-header-submit","depth":4}]}]
+13:["$","$L2d",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@2e"}]}]
+1c:true
+7:300
+1f:["$","a",null,{"href":"#panel-header-back","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «PanelHeaderBack»","children":["PanelHeaderBack",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]
+20:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Кнопка повернення на попередній екран усередині ",["$","$L1d",null,{"href":"/components/view","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"View"}]}],". Компонент вибирає іконку за платформою. Текст із ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"label"}]," видно на ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"web"}]," та iOS. На Android він доступний скрінрідерам. Властивості ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hideLabelOnWeb"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hideLabelOnIOS"}]," приховують текст візуально на відповідних платформах, зберігаючи його для скрінрідерів."]}]
+21:["$","$L1e",null,{"code":"<PanelHeaderBack />","previewId":"a21c57b22ba02f466bf7b116"}]
+22:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"panel-header-close","children":["$","a",null,{"href":"#panel-header-close","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «PanelHeaderClose»","children":["PanelHeaderClose",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+23:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Кнопка «Скасувати». Передайте в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onClick"}]," обробник, який закриє модальне вікно або перемкне активний ",["$","$L1d",null,{"href":"/components/view","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"View"}]}]," у ",["$","$L1d",null,{"href":"/components/root","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Root"}]}],"."]}]
+24:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["На iOS кнопка показує текст із ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"label"}],". На Android і настільних пристроях вона показує ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<Icon28CancelOutline />"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<Icon24CancelOutline />"}],", а текст із ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"label"}]," доступний скрінрідерам."]}]
+25:["$","$L1e",null,{"code":"<PanelHeaderClose />","previewId":"c2eb4da808bb3f7b70aba33d"}]
+26:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"panel-header-edit","children":["$","a",null,{"href":"#panel-header-edit","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «PanelHeaderEdit»","children":["PanelHeaderEdit",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+27:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Кнопка редагування. Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"isActive"}]," показує, чи ввімкнено режим редагування. Щоб змінити підписи, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"editLabel"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"doneLabel"}],". На iOS підписи видно, а на Android і настільних пристроях вони доступні скрінрідерам."]}]
+28:["$","$L1e",null,{"code":"<PanelHeaderEdit />","previewId":"f9dba3241693480eb010a78c"}]
+29:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"panel-header-submit","children":["$","a",null,{"href":"#panel-header-submit","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «PanelHeaderSubmit»","children":["PanelHeaderSubmit",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Кнопка «Готово» для збереження результату й закриття поточного модального вікна або поточного ",["$","$L1d",null,{"href":"/components/view","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"View"}]}]," усередині ",["$","$L1d",null,{"href":"/components/root","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Root"}]}],". На iOS кнопка показує текст із ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"label"}],". На Android і настільних пристроях вона показує ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<Icon28DoneOutline />"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<Icon24DoneOutline />"}],", а текст із ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"label"}]," доступний скрінрідерам."]}]
+2b:["$","$L1e",null,{"code":"<PanelHeaderSubmit />","previewId":"55c6af8864c606953ec2902a"}]
+2e:null
+7:C
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

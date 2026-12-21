@@ -1,0 +1,46 @@
+﻿---
+description: Група перемикачів Radio, розташованих у рядок або стовпець.
+tags: selection, forms
+title: RadioGroup
+canonical_url: https://spaces-ui.github.io/ui/components/radio-group/
+---
+
+# RadioGroup \[tag:component]
+
+Об’єднує перемикачі [`Radio`](/components/radio) у групу. Їх можна розташувати в рядок або стовпець.
+
+Пов’язані компоненти:
+
+* [`Radio`](/components/radio)
+
+```jsx
+<RadioGroup>
+  <Radio name="fit" value="classic">
+    Classic
+  </Radio>
+  <Radio name="fit" value="regular">
+    Regular
+  </Radio>
+  <Radio name="fit" value="slim" disabled description="Немає в наявності">
+    Slim
+  </Radio>
+</RadioGroup>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Група використовує `role="radiogroup"`, підтримує стандартні атрибути `aria-*` і дає змогу перемикатися між варіантами клавішами зі стрілками.
+
+Задайте ім’я групи через `aria-labelledby` або `aria-label`. Для додаткового опису використовуйте `aria-describedby`. Якщо вибір обов’язковий, передайте `aria-required={true}`.
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                          | Типово     | Опис              |
+| ------------ | ---------------------------- | ---------- | ----------------- |
+| `getRootRef` | `Ref<HTMLDivElement>`        | `-`        |                   |
+| `mode`       | `"horizontal" \| "vertical"` | `vertical` | Item layout mode. |
+| `ref`        | `Ref<HTMLDivElement>`        | `-`        |                   |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

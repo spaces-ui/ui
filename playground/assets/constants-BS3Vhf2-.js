@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t,n;function r(){return(r=e((()=>{t=`data-draggable-placeholder`,n={[t]:`true`}})))()}export{n,r,t};

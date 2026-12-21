@@ -1,0 +1,242 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T1d08,---
+description: Компонент закріплює вміст біля верхнього або нижнього краю видимої області.
+tags: navigation
+---
+
+<Overview group="layout">
+
+# ~FixedLayout~ [tag:component]
+
+> Компонент застарів і буде **видалений** в одній із наступних мажорних версій.
+>
+> Використовуйте замість нього [`Box`](/components/box) з `position="sticky"` і `insetBlockStart`/`insetBlockEnd`.
+>
+> ```tsx
+> // Приклад міграції з `<FixedLayout vertical="top" />`
+> <Box position="sticky" insetBlockStart="0">
+>   Я стікі
+> </Box>
+> // Приклад міграції з `<FixedLayout vertical="bottom" filled />`
+> <Box position="sticky" insetBlockEnd="0" style={{ backgroundColor: 'var(--spaces--color_background_content)' }}>
+>   Я стікі
+> </Box>
+> ```
+> Під час переходу з `<FixedLayout vertical="bottom" />` зважайте на порядок елементів. Елемент з `position="sticky"` лишається в основному потоці документа.
+
+Компонент закріплює вміст біля верхнього або нижнього краю видимої області з урахуванням висоти шапки й системних відступів.
+
+</Overview>
+
+> Компонент використовує `position: fixed` замість `position: sticky` (обмеження мінімально підтримуваних версій браузерів).
+> Тому `FixedLayout` перебуває поза основним потоком. Зважайте на це під час розробки інтерфейсів.
+
+import { FixedLayoutWrapper } from '@/components/wrappers';
+
+{/* @example-description: Застарілий `FixedLayout` із закріпленням пошуку у верхній частині області. */}
+<Playground Wrapper={FixedLayoutWrapper}>
+  ```jsx
+  <FixedLayout vertical="top">
+    <Search />
+    <Separator />
+  </FixedLayout>
+  <Group layoutMode="plain">
+    {/** Компенсуємо місце, зайняте пошуком **/}
+    <Spacing size={40} />
+    <Box paddingInline={16} paddingBlock={12} maxBlockSize={170} overflow="auto" tabIndex={0}>
+      <Paragraph>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed a sollicitudin lectus, a
+        commodo sapien. Vivamus a urna leo. Integer iaculis dignissim urna, sit amet vestibulum diam
+        bibendum a. Donec eu arcu ut augue porttitor faucibus. Vestibulum nec pretium tortor, sit
+        amet congue nunc. Aenean ullamcorper ex sem, sed interdum quam consequat et. Vestibulum a ex
+        non diam fringilla feugiat. Nunc eu tellus sed leo elementum cursus. Mauris blandit porta
+        egestas. Curabitur eget justo elementum, malesuada lacus ut, congue mauris. Integer orci
+        nisi, convallis vitae dapibus sit amet, molestie a risus. Aenean ultricies lacus eros, sit
+        amet condimentum urna malesuada et. Sed quis dolor tempus orci fringilla volutpat in sed
+        velit. Aenean aliquet bibendum pretium. Cras pulvinar lobortis purus. Donec placerat
+        suscipit leo vitae sodales. Phasellus convallis lorem vitae arcu finibus pellentesque. In
+        imperdiet vel leo a euismod. Nam sed odio a neque venenatis suscipit a placerat magna.
+        Mauris magna nisl, consequat nec augue vitae, ultricies scelerisque ante. Phasellus pharetra
+        risus eget imperdiet sodales. Integer dignissim auctor semper. Nulla odio odio, euismod ut
+        interdum in, bibendum sed massa. Proin rutrum molestie massa in ultrices. Donec eu euismod
+        turpis, eget lobortis lorem. Nulla facilisi. Nam lacinia posuere turpis, sed laoreet turpis
+        auctor nec. Curabitur eu fermentum mauris. Phasellus malesuada consectetur mollis.
+        Pellentesque pulvinar mauris turpis. Integer neque dolor, semper quis neque et, gravida
+        commodo eros. Duis efficitur ex a turpis blandit tincidunt. Mauris sem mi, imperdiet quis
+        ligula sit amet, fermentum vulputate felis. Phasellus eu ullamcorper dolor, porttitor
+        pulvinar diam. Aliquam euismod, mauris nec varius lacinia, ligula libero vulputate leo, ut
+        tristique massa nisi vitae tortor. Phasellus purus elit, gravida sit amet neque id, aliquam
+        rutrum dui. Maecenas luctus sem vitae molestie porttitor. Cras viverra mauris risus, at
+        sollicitudin ipsum interdum eu. Sed sit amet tempor enim.
+      </Paragraph>
+    </Box>
+  </Group>
+  ```
+</Playground>
+
+## Міграція на `Box`
+
+{/* @example-description: Приклад міграції з `FixedLayout` на `Box` з `position="sticky"`. */}
+<Playground Wrapper={FixedLayoutWrapper}>
+  ```jsx
+  <Group layoutMode="plain">
+    <Box position="sticky" insetBlockStart={0}>
+      <Search />
+      <Separator />
+    </Box>
+    <Box paddingInline={16} paddingBlock={12} maxBlockSize={170} overflow="auto" tabIndex={0}>
+      <Paragraph>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed a sollicitudin lectus, a
+        commodo sapien. Vivamus a urna leo. Integer iaculis dignissim urna, sit amet vestibulum diam
+        bibendum a. Donec eu arcu ut augue porttitor faucibus. Vestibulum nec pretium tortor, sit
+        amet congue nunc. Aenean ullamcorper ex sem, sed interdum quam consequat et. Vestibulum a ex
+        non diam fringilla feugiat. Nunc eu tellus sed leo elementum cursus. Mauris blandit porta
+        egestas. Curabitur eget justo elementum, malesuada lacus ut, congue mauris. Integer orci
+        nisi, convallis vitae dapibus sit amet, molestie a risus. Aenean ultricies lacus eros, sit
+        amet condimentum urna malesuada et. Sed quis dolor tempus orci fringilla volutpat in sed
+        velit. Aenean aliquet bibendum pretium. Cras pulvinar lobortis purus. Donec placerat
+        suscipit leo vitae sodales. Phasellus convallis lorem vitae arcu finibus pellentesque. In
+        imperdiet vel leo a euismod. Nam sed odio a neque venenatis suscipit a placerat magna.
+        Mauris magna nisl, consequat nec augue vitae, ultricies scelerisque ante. Phasellus pharetra
+        risus eget imperdiet sodales. Integer dignissim auctor semper. Nulla odio odio, euismod ut
+        interdum in, bibendum sed massa. Proin rutrum molestie massa in ultrices. Donec eu euismod
+        turpis, eget lobortis lorem. Nulla facilisi. Nam lacinia posuere turpis, sed laoreet turpis
+        auctor nec. Curabitur eu fermentum mauris. Phasellus malesuada consectetur mollis.
+        Pellentesque pulvinar mauris turpis. Integer neque dolor, semper quis neque et, gravida
+        commodo eros. Duis efficitur ex a turpis blandit tincidunt. Mauris sem mi, imperdiet quis
+        ligula sit amet, fermentum vulputate felis. Phasellus eu ullamcorper dolor, porttitor
+        pulvinar diam. Aliquam euismod, mauris nec varius lacinia, ligula libero vulputate leo, ut
+        tristique massa nisi vitae tortor. Phasellus purus elit, gravida sit amet neque id, aliquam
+        rutrum dui. Maecenas luctus sem vitae molestie porttitor. Cras viverra mauris risus, at
+        sollicitudin ipsum interdum eu. Sed sit amet tempor enim.
+      </Paragraph>
+    </Box>
+  </Group>
+  ```
+</Playground>
+
+
+## Властивості й методи [#api]
+
+<PropsTable name="FixedLayout" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Компонент закріплює вміст біля верхнього або нижнього краю видимої області.","tags":"navigation","title":"FixedLayout","filePath":"content/components/fixed-layout.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/fixed-layout","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"FixedLayout | Spaces UI"}],["$","meta","1",{"name":"description","content":"Компонент закріплює вміст біля верхнього або нижнього краю видимої області."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/fixed-layout/"}],["$","meta","3",{"property":"og:title","content":"FixedLayout"}],["$","meta","4",{"property":"og:description","content":"Компонент закріплює вміст біля верхнього або нижнього краю видимої області."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/fixed-layout/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"FixedLayout"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FixedLayout"}],["$","meta","12",{"name":"twitter:description","content":"Компонент закріплює вміст біля верхнього або нижнього краю видимої області."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"FixedLayout"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+20:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+2a:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+2b:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"FixedLayout\",\"description\":\"Компонент закріплює вміст біля верхнього або нижнього краю видимої області.\",\"url\":\"https://spaces-ui.github.io/ui/components/fixed-layout/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"layout"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":["$","del",null,{"children":"FixedLayout"}]}],["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Компонент застарів і буде ",["$","strong",null,{"className":"mdx_strong__UwNMs","children":"видалений"}]," в одній із наступних мажорних версій."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Використовуйте замість нього ",["$","$L1f",null,{"href":"/components/box","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Box"}]}]," з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"position=\"sticky\""}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"insetBlockStart"}],"/",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"insetBlockEnd"}],"."]}],"\n",["$","$L20",null,{"tabIndex":"0","data-language":"tsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-tsx","dir":"ltr","children":[["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Приклад міграції з `<FixedLayout vertical=\"top\" />`"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Box"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" position"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"sticky\""}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" insetBlockStart"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"0\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  Я стікі"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Box"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Приклад міграції з `<FixedLayout vertical=\"bottom\" filled />`"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Box"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" position"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"sticky\""}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" insetBlockEnd"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"0\""}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" style"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{{ backgroundColor: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'var(--spaces--color_background_content)'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" }}>"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  Я стікі"}]}],"\n","$L21"]}],"copy":true,"wrap":false}],"\n","$L22","\n"]}]}],"$L23"]]}],"\n","$L24","\n","\n","\n","$L25","\n","$L26","\n","\n","$L27","\n","$L28","\n","$L29"]
+12:["$","$L2a",null,{"toc":[{"value":["Міграція на ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Box"}]],"id":"міграція-на-box","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+13:["$","$L2b",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
+1c:true
+2d:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+2e:"FixedLayoutWrapper"
+2f:I[67071,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$2e"]
+32:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+21:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Box"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]
+22:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Під час переходу з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<FixedLayout vertical=\"bottom\" />"}]," зважайте на порядок елементів. Елемент з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"position=\"sticky\""}]," лишається в основному потоці документа."]}]
+23:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Компонент закріплює вміст біля верхнього або нижнього краю видимої області з урахуванням висоти шапки й системних відступів."}]
+24:["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Компонент використовує ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"position: fixed"}]," замість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"position: sticky"}]," (обмеження мінімально підтримуваних версій браузерів).\nТому ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FixedLayout"}]," перебуває поза основним потоком. Зважайте на це під час розробки інтерфейсів."]}],"\n"]}]}]
+30:T9cc,<FixedLayout vertical="top">
+  <Search />
+  <Separator />
+</FixedLayout>
+<Group layoutMode="plain">
+  {/** Компенсуємо місце, зайняте пошуком **/}
+  <Spacing size={40} />
+  <Box paddingInline={16} paddingBlock={12} maxBlockSize={170} overflow="auto" tabIndex={0}>
+    <Paragraph>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed a sollicitudin lectus, a
+      commodo sapien. Vivamus a urna leo. Integer iaculis dignissim urna, sit amet vestibulum diam
+      bibendum a. Donec eu arcu ut augue porttitor faucibus. Vestibulum nec pretium tortor, sit
+      amet congue nunc. Aenean ullamcorper ex sem, sed interdum quam consequat et. Vestibulum a ex
+      non diam fringilla feugiat. Nunc eu tellus sed leo elementum cursus. Mauris blandit porta
+      egestas. Curabitur eget justo elementum, malesuada lacus ut, congue mauris. Integer orci
+      nisi, convallis vitae dapibus sit amet, molestie a risus. Aenean ultricies lacus eros, sit
+      amet condimentum urna malesuada et. Sed quis dolor tempus orci fringilla volutpat in sed
+      velit. Aenean aliquet bibendum pretium. Cras pulvinar lobortis purus. Donec placerat
+      suscipit leo vitae sodales. Phasellus convallis lorem vitae arcu finibus pellentesque. In
+      imperdiet vel leo a euismod. Nam sed odio a neque venenatis suscipit a placerat magna.
+      Mauris magna nisl, consequat nec augue vitae, ultricies scelerisque ante. Phasellus pharetra
+      risus eget imperdiet sodales. Integer dignissim auctor semper. Nulla odio odio, euismod ut
+      interdum in, bibendum sed massa. Proin rutrum molestie massa in ultrices. Donec eu euismod
+      turpis, eget lobortis lorem. Nulla facilisi. Nam lacinia posuere turpis, sed laoreet turpis
+      auctor nec. Curabitur eu fermentum mauris. Phasellus malesuada consectetur mollis.
+      Pellentesque pulvinar mauris turpis. Integer neque dolor, semper quis neque et, gravida
+      commodo eros. Duis efficitur ex a turpis blandit tincidunt. Mauris sem mi, imperdiet quis
+      ligula sit amet, fermentum vulputate felis. Phasellus eu ullamcorper dolor, porttitor
+      pulvinar diam. Aliquam euismod, mauris nec varius lacinia, ligula libero vulputate leo, ut
+      tristique massa nisi vitae tortor. Phasellus purus elit, gravida sit amet neque id, aliquam
+      rutrum dui. Maecenas luctus sem vitae molestie porttitor. Cras viverra mauris risus, at
+      sollicitudin ipsum interdum eu. Sed sit amet tempor enim.
+    </Paragraph>
+  </Box>
+</Group>25:["$","$L2d",null,{"Wrapper":"$2f","code":"$30","previewId":"c5ac643ab8eca900749f1fd9"}]
+26:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"міграція-на-box","children":["$","a",null,{"href":"#міграція-на-box","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:0:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+31:T976,<Group layoutMode="plain">
+  <Box position="sticky" insetBlockStart={0}>
+    <Search />
+    <Separator />
+  </Box>
+  <Box paddingInline={16} paddingBlock={12} maxBlockSize={170} overflow="auto" tabIndex={0}>
+    <Paragraph>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed a sollicitudin lectus, a
+      commodo sapien. Vivamus a urna leo. Integer iaculis dignissim urna, sit amet vestibulum diam
+      bibendum a. Donec eu arcu ut augue porttitor faucibus. Vestibulum nec pretium tortor, sit
+      amet congue nunc. Aenean ullamcorper ex sem, sed interdum quam consequat et. Vestibulum a ex
+      non diam fringilla feugiat. Nunc eu tellus sed leo elementum cursus. Mauris blandit porta
+      egestas. Curabitur eget justo elementum, malesuada lacus ut, congue mauris. Integer orci
+      nisi, convallis vitae dapibus sit amet, molestie a risus. Aenean ultricies lacus eros, sit
+      amet condimentum urna malesuada et. Sed quis dolor tempus orci fringilla volutpat in sed
+      velit. Aenean aliquet bibendum pretium. Cras pulvinar lobortis purus. Donec placerat
+      suscipit leo vitae sodales. Phasellus convallis lorem vitae arcu finibus pellentesque. In
+      imperdiet vel leo a euismod. Nam sed odio a neque venenatis suscipit a placerat magna.
+      Mauris magna nisl, consequat nec augue vitae, ultricies scelerisque ante. Phasellus pharetra
+      risus eget imperdiet sodales. Integer dignissim auctor semper. Nulla odio odio, euismod ut
+      interdum in, bibendum sed massa. Proin rutrum molestie massa in ultrices. Donec eu euismod
+      turpis, eget lobortis lorem. Nulla facilisi. Nam lacinia posuere turpis, sed laoreet turpis
+      auctor nec. Curabitur eu fermentum mauris. Phasellus malesuada consectetur mollis.
+      Pellentesque pulvinar mauris turpis. Integer neque dolor, semper quis neque et, gravida
+      commodo eros. Duis efficitur ex a turpis blandit tincidunt. Mauris sem mi, imperdiet quis
+      ligula sit amet, fermentum vulputate felis. Phasellus eu ullamcorper dolor, porttitor
+      pulvinar diam. Aliquam euismod, mauris nec varius lacinia, ligula libero vulputate leo, ut
+      tristique massa nisi vitae tortor. Phasellus purus elit, gravida sit amet neque id, aliquam
+      rutrum dui. Maecenas luctus sem vitae molestie porttitor. Cras viverra mauris risus, at
+      sollicitudin ipsum interdum eu. Sed sit amet tempor enim.
+    </Paragraph>
+  </Box>
+</Group>27:["$","$L2d",null,{"Wrapper":"$2f","code":"$31","previewId":"1535d23c89669ea8e8a63870"}]
+28:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+29:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L32",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","FixedLayout"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@33","$@34","$@35","$@36","$@37","$@38"]}]]}]}]
+2c:null
+7:C
+33:["$","tr","Component",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+34:["$","tr","filled",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"filled"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Whether the component background is filled with the content background color.\nThis is often needed for fixed buttons at the bottom of the screen."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+35:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+36:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+37:["$","tr","useParentWidth",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useParentWidth"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Always match the parent width.\nThe width is recalculated on the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"window"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"resize"}]," event."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+38:["$","tr","vertical",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"vertical"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"top\" | \"bottom\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Vertical position: top or bottom."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

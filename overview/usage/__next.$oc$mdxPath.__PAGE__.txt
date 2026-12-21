@@ -1,0 +1,235 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T128a,---
+description: Перші кроки зі Spaces UI — кнопка, навігація між екранами й адаптивні колонки.
+---
+
+<Overview type="doc">
+# Використання
+
+Підключіть Spaces UI, потім додайте в застосунок кнопку, переходи між екранами й адаптивну верстку. Приклади використовують той самий шаблон React + TypeScript + Vite, що й інструкція зі встановлення. [Встановлення](/overview/install) · [Шаблон React + TypeScript + Vite](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts)
+
+</Overview>
+
+## Перша кнопка [#quick-start]
+
+Замініть вміст `src/App.tsx` прикладом із компонентом [`Button`](/components/button).
+
+```jsx filename="src/App.tsx"
+import { Button } from '@spaces-ui/ui';
+
+export default function App() {
+  return (
+    <Button mode="outline" size="l">
+      Привіт, світе!
+    </Button>
+  );
+}
+```
+
+На сторінці з’явиться кнопка «Привіт, світе!».
+
+import { BlockWrapper } from '@/components/wrappers';
+
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Button mode="outline" size="l">
+    Привіт, світе!
+  </Button>
+  ```
+</Playground>
+
+## Навігаційні шари [#navigation]
+
+Опишіть екрани «Стрічка» і «Профіль» за допомогою `Panel`. Компонент `View` показує екран, чий ідентифікатор передано в `activePanel`. Кнопки в прикладі змінюють цей ідентифікатор. [Навігація](/overview/navigation)
+
+<Playground Wrapper={FixedLayoutWrapper} style={{ maxWidth: 320, height: 415, overflow: 'hidden' }}>
+
+```jsx
+import { useState } from 'react';
+import {
+  SplitLayout,
+  SplitCol,
+  View,
+  Panel,
+  PanelHeader,
+  Group,
+  CellButton,
+  usePlatform,
+} from '@spaces-ui/ui';
+
+const [activePanel, setActivePanel] = useState('feed-panel');
+const platform = usePlatform();
+
+return (
+  <SplitLayout header={platform !== 'web' && <PanelHeader delimiter="none" />}>
+    <SplitCol width="100%" stretchedOnMobile autoSpaced>
+      <View activePanel={activePanel}>
+        <Panel id="feed-panel">
+          <PanelHeader>Стрічка</PanelHeader>
+          <Placeholder
+            action={
+              <Button onClick={() => setActivePanel('profile-panel')}>Перейти до Профілю</Button>
+            }
+            stretched
+          >
+            <Icon56NewsfeedOutline />
+          </Placeholder>
+        </Panel>
+        <Panel id="profile-panel">
+          <PanelHeader>Профіль</PanelHeader>
+          <Placeholder
+            action={<Button onClick={() => setActivePanel('feed-panel')}>Повернутися до Стрічки</Button>}
+            stretched
+          >
+            <Icon56UserCircleOutline />
+          </Placeholder>
+        </Panel>
+      </View>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+</Playground>
+
+## Багатоколонковий інтерфейс [#multiple-columns]
+
+Використовуйте `SplitLayout` для багатоколонкової верстки й `SplitCol` для кожної колонки. У прикладі праву колонку видно за будь-якої ширини, а ліва з’являється за ширини вікна від 1024 пікселів. [`SplitLayout`](/components/split-layout) · [`SplitCol`](/components/split-layout#split-col) · [Навігація](/overview/navigation)
+
+import { FixedLayoutWrapper } from '@/components/wrappers';
+
+<Playground Wrapper={FixedLayoutWrapper}>
+
+```jsx
+const { viewWidth } = useAdaptivityConditionalRender();
+
+return (
+  <SplitLayout>
+    {viewWidth.tabletPlus && (
+      <SplitCol fixed width={280} maxWidth={280} className={viewWidth.tabletPlus.className}>
+        <div
+          style={{
+            padding: 12,
+            color: 'white',
+            backgroundColor: 'tomato',
+          }}
+        >
+          Фіксована колонка ліворуч
+        </div>
+      </SplitCol>
+    )}
+    <SplitCol>
+      <div
+        style={{
+          padding: 12,
+          color: 'white',
+          backgroundColor: 'steelblue',
+        }}
+      >
+        Колонка праворуч
+        {viewWidth.tabletMinus && (
+          <p className={viewWidth.tabletMinus.className}>
+            ⚠️ колонку ліворуч приховано за умовою адаптивності
+          </p>
+        )}
+      </div>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Перші кроки зі Spaces UI — кнопка, навігація між екранами й адаптивні колонки.","title":"Використання","filePath":"content/overview/usage.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"overview/usage","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Використання | Spaces UI"}],["$","meta","1",{"name":"description","content":"Перші кроки зі Spaces UI — кнопка, навігація між екранами й адаптивні колонки."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/overview/usage/"}],["$","meta","3",{"property":"og:title","content":"Використання"}],["$","meta","4",{"property":"og:description","content":"Перші кроки зі Spaces UI — кнопка, навігація між екранами й адаптивні колонки."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/overview/usage/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Використання"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Використання"}],["$","meta","12",{"name":"twitter:description","content":"Перші кроки зі Spaces UI — кнопка, навігація між екранами й адаптивні колонки."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Використання"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+20:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+2d:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+2e:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Використання\",\"description\":\"Перші кроки зі Spaces UI — кнопка, навігація між екранами й адаптивні колонки.\",\"url\":\"https://spaces-ui.github.io/ui/overview/usage/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"type":"doc"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","children":"Використання"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Підключіть Spaces UI, потім додайте в застосунок кнопку, переходи між екранами й адаптивну верстку. Приклади використовують той самий шаблон React + TypeScript + Vite, що й інструкція зі встановлення. ",["$","$L1f",null,{"href":"/overview/install","children":"Встановлення"}]," · ",["$","$L1f",null,{"href":"https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts","children":"Шаблон React + TypeScript + Vite"}]]}]]]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"quick-start","children":["$","a",null,{"href":"#quick-start","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Перша кнопка»","children":["Перша кнопка",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Замініть вміст ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"src/App.tsx"}]," прикладом із компонентом ",["$","$L1f",null,{"href":"/components/button","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Button"}]}],"."]}],"\n",["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"import"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" { Button } "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"from"}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":" '@spaces-ui/ui'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":";"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"export"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" default"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" function"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" App"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"() {"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"  return"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ("}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Button"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" mode"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"outline\""}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" size"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"l\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n","$L21","\n","$L22","\n","$L23","\n","$L24"]}],"filename":"src/App.tsx","copy":true,"wrap":false}],"\n","$L25","\n","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","\n","$L2c"]
+12:["$","$L2d",null,{"toc":[{"value":"Перша кнопка","id":"quick-start","depth":2},{"value":"Навігаційні шари","id":"navigation","depth":2},{"value":"Багатоколонковий інтерфейс","id":"multiple-columns","depth":2}]}]
+13:["$","$L2e",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+1c:true
+30:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+31:I[66369,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"BlockWrapper"]
+32:"FixedLayoutWrapper"
+33:I[67071,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$32"]
+7:300
+21:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"      Привіт, світе!"}]}]
+22:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    </"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Button"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]
+23:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  );"}]}]
+24:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"}"}]}]
+25:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"На сторінці з’явиться кнопка «Привіт, світе!»."}]
+26:["$","$L30",null,{"Wrapper":"$31","code":"<Button mode=\"outline\" size=\"l\">\n  Привіт, світе!\n</Button>","previewId":"811735659c1c8e9f81cda6e0"}]
+27:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"navigation","children":["$","a",null,{"href":"#navigation","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Навігаційні шари»","children":["Навігаційні шари",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+28:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Опишіть екрани «Стрічка» і «Профіль» за допомогою ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Panel"}],". Компонент ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"View"}]," показує екран, чий ідентифікатор передано в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activePanel"}],". Кнопки в прикладі змінюють цей ідентифікатор. ",["$","$L1f",null,{"href":"/overview/navigation","children":"Навігація"}]]}]
+34:T4c0,import { useState } from 'react';
+import {
+  SplitLayout,
+  SplitCol,
+  View,
+  Panel,
+  PanelHeader,
+  Group,
+  CellButton,
+  usePlatform,
+} from '@spaces-ui/ui';
+
+const [activePanel, setActivePanel] = useState('feed-panel');
+const platform = usePlatform();
+
+return (
+  <SplitLayout header={platform !== 'web' && <PanelHeader delimiter="none" />}>
+    <SplitCol width="100%" stretchedOnMobile autoSpaced>
+      <View activePanel={activePanel}>
+        <Panel id="feed-panel">
+          <PanelHeader>Стрічка</PanelHeader>
+          <Placeholder
+            action={
+              <Button onClick={() => setActivePanel('profile-panel')}>Перейти до Профілю</Button>
+            }
+            stretched
+          >
+            <Icon56NewsfeedOutline />
+          </Placeholder>
+        </Panel>
+        <Panel id="profile-panel">
+          <PanelHeader>Профіль</PanelHeader>
+          <Placeholder
+            action={<Button onClick={() => setActivePanel('feed-panel')}>Повернутися до Стрічки</Button>}
+            stretched
+          >
+            <Icon56UserCircleOutline />
+          </Placeholder>
+        </Panel>
+      </View>
+    </SplitCol>
+  </SplitLayout>
+);29:["$","$L30",null,{"Wrapper":"$33","style":{"maxWidth":320,"height":415,"overflow":"hidden"},"code":"$34","previewId":"c7b6038bcaa7bc1a5e272d30"}]
+2a:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"multiple-columns","children":["$","a",null,{"href":"#multiple-columns","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Багатоколонковий інтерфейс»","children":["Багатоколонковий інтерфейс",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2b:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SplitLayout"}]," для багатоколонкової верстки й ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SplitCol"}]," для кожної колонки. У прикладі праву колонку видно за будь-якої ширини, а ліва з’являється за ширини вікна від 1024 пікселів. ",["$","$L1f",null,{"href":"/components/split-layout","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SplitLayout"}]}]," · ",["$","$L1f",null,{"href":"/components/split-layout#split-col","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SplitCol"}]}]," · ",["$","$L1f",null,{"href":"/overview/navigation","children":"Навігація"}]]}]
+2c:["$","$L30",null,{"Wrapper":"$33","code":"const { viewWidth } = useAdaptivityConditionalRender();\n\nreturn (\n  <SplitLayout>\n    {viewWidth.tabletPlus && (\n      <SplitCol fixed width={280} maxWidth={280} className={viewWidth.tabletPlus.className}>\n        <div\n          style={{\n            padding: 12,\n            color: 'white',\n            backgroundColor: 'tomato',\n          }}\n        >\n          Фіксована колонка ліворуч\n        </div>\n      </SplitCol>\n    )}\n    <SplitCol>\n      <div\n        style={{\n          padding: 12,\n          color: 'white',\n          backgroundColor: 'steelblue',\n        }}\n      >\n        Колонка праворуч\n        {viewWidth.tabletMinus && (\n          <p className={viewWidth.tabletMinus.className}>\n            ⚠️ колонку ліворуч приховано за умовою адаптивності\n          </p>\n        )}\n      </div>\n    </SplitCol>\n  </SplitLayout>\n);","previewId":"5cceaf427a8abb923a102011"}]
+2f:null
+7:C
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

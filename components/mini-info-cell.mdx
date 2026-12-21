@@ -1,0 +1,152 @@
+﻿---
+description: Компактний рядок для метаданих, статусів, коротких сповіщень і швидких дій.
+tags: list
+title: MiniInfoCell
+canonical_url: https://spaces-ui.github.io/ui/components/mini-info-cell/
+---
+
+# MiniInfoCell \[tag:component]
+
+Компактний рядок для метаданих, статусів, коротких сповіщень і швидких дій.
+
+```jsx
+<MiniInfoCell before={<Icon20ArticleOutline />} textWrap="full">
+  Spaces UI — це бібліотека React-компонентів для створення застосунків із
+  широкими можливостями й відкритим кодом.
+</MiniInfoCell>
+```
+
+## Основні властивості
+
+```jsx
+<MiniInfoCell
+  before={<Icon20ArticleOutline />}
+  after={<Avatar size={24} initials="СД" />}
+  mode="accent"
+  textWrap="short"
+>
+  Місце роботи: Команда Spaces UI
+</MiniInfoCell>
+```
+
+## Структура елемента
+
+### Візуальні елементи
+
+* `before` — іконка розміром 20 пікселів ліворуч.
+* `after` — вміст праворуч (`<UsersStack size="s" />` або `<Avatar size={24} />`).
+
+### Текстові режими
+
+Властивість `textWrap` керує перенесенням тексту:
+
+* `nowrap` — до одного рядка з трьома крапками в разі переповнення;
+* `short` — до трьох рядків із трьома крапками в разі переповнення;
+* `full` — весь текст із перенесеннями.
+
+## Режими відображення
+
+### `mode="base"` (типово)
+
+Стандартний стиль для інформації:
+
+```jsx
+<MiniInfoCell before={<Icon20GlobeOutline />}>example.com/team</MiniInfoCell>
+```
+
+### `mode="accent"`
+
+Акцентне виділення:
+
+```jsx
+<MiniInfoCell mode="accent" before={<Icon20WorkOutline />}>
+  Місце роботи: Команда Spaces UI
+</MiniInfoCell>
+```
+
+### `mode="add"`
+
+Заклик до дії:
+
+```jsx
+<MiniInfoCell mode="add" before={<Icon20EducationOutline />} onClick={() => {}} chevron>
+  Укажіть місце навчання
+</MiniInfoCell>
+```
+
+### `mode="more"`
+
+Індикатор додаткової інформації:
+
+```jsx
+<MiniInfoCell mode="more" before={<Icon20InfoCircleOutline />} onClick={() => {}} chevron>
+  Докладна інформація
+</MiniInfoCell>
+```
+
+## Особливості
+
+### Шеврон (chevron)
+
+Використовуйте для інтерактивних елементів:
+
+```jsx
+<MiniInfoCell chevron onClick={() => {}} before={<Icon20GearOutline />}>
+  Налаштування профілю
+</MiniInfoCell>
+```
+
+## Рекомендації
+
+* Використовуйте іконки розміром 20 пікселів;
+* У режимі `add` передайте обробник `onClick`;
+* У режимі `nowrap` використовуйте короткий текст;
+* Для пов’язаних рядків використовуйте спільний `Group` із відступами.
+
+## Стан завантаження
+
+Передайте заглушку іконки розміром `20px` у `before`, а заглушку тексту — у `children`.
+
+```jsx
+<Group layoutMode="card" separator="hide">
+  <MiniInfoCell before={<Skeleton width={20} height={20} borderRadius="50%" />} aria-busy>
+    <Skeleton width={220} />
+  </MiniInfoCell>
+</Group>
+```
+
+## Доступність (a11y) \[#a11y]
+
+* Для клікабельних елементів додавайте `aria-label`.
+
+* Поєднуйте із семантичними тегами:
+
+  ```jsx
+  <MiniInfoCell Component="a" href="/settings">
+    {/*...*/}
+  </MiniInfoCell>
+  ```
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                                                                                             | Типово   | Опис                                                                                                                                                                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`  | `boolean`                                                                                       | `-`      | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeMode` | `StateModeLiteral`                                                                              | `-`      | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `after`      | `ReactNode`                                                                                     | `-`      | Content on the right.<br /> `<UsersStack size="s" />` or `<Avatar size={24} />`.                                                                                                                                                                                                               |
+| `before`     | `ReactNode`                                                                                     | `-`      | Icon on the left.<br /> Size 20 icons are recommended.                                                                                                                                                                                                                                         |
+| `chevron`    | `boolean`                                                                                       | `false`  | Pass `true` if clicking the cell is supposed to navigate.                                                                                                                                                                                                                                      |
+| `Component`  | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`      |                                                                                                                                                                                                                                                                                                |
+| `getRootRef` | `Ref<HTMLElement>`                                                                              | `-`      |                                                                                                                                                                                                                                                                                                |
+| `hasActive`  | `boolean`                                                                                       | `-`      | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`   | `boolean`                                                                                       | `-`      | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hovered`    | `boolean`                                                                                       | `-`      | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`  | `StateModeLiteral`                                                                              | `-`      | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `mode`       | `"base" \| "accent" \| "add" \| "more"`                                                         | `base`   | Cell type:  - `base` – a basic cell with a gray icon and gray text.<br /> You can pass a `Link` to visually turn part of the text into a link. - `add` – a cell type showing that interacting with it adds something. - `more` – interacting with such a cell opens detailed information.      |
+| `ref`        | `Ref<HTMLElement>`                                                                              | `-`      |                                                                                                                                                                                                                                                                                                |
+| `render`     | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`      | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `textWrap`   | `"full" \| "nowrap" \| "short"`                                                                 | `nowrap` | Text display type:  - `nowrap` – on one line; the text does not wrap and is truncated. - `short` – at most 3 lines are shown, the rest is truncated. - `full` – the text is shown in full. In the design this prop is called `multiline`.                                                      |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

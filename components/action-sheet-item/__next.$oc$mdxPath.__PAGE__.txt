@@ -1,0 +1,24 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+a:I[31872,[],"OutletBoundary"]
+b:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[31872,[],"$e"]
+10:"MetadataBoundary"
+11:I[31872,[],"$10"]
+12:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":["$L9",null,["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/action-sheet-item","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Spaces UI – React UI Kit"}],["$","meta","1",{"name":"description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/action-sheet-item/"}],["$","meta","3",{"property":"og:title","content":"Spaces UI – React UI Kit"}],["$","meta","4",{"property":"og:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Документація Spaces UI"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Spaces UI – React UI Kit"}],["$","meta","12",{"name":"twitter:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Документація Spaces UI"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L12","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@13","v":null,"s":"$7"}},"u":"$@14","b":"BhXiLbwBTF67TF6KInchC"}
+9:E{"digest":"NEXT_HTTP_ERROR_FALLBACK;404"}
+c:E{"digest":"NEXT_HTTP_ERROR_FALLBACK;404"}
+14:true
+7:300
+7:C
+d:"$undefined"
+5:"$undefined"
+13:"$undefined"

@@ -1,0 +1,58 @@
+﻿---
+description: Індикатор сповіщення або іншої важливої інформації про пункт навігації.
+tags: status
+title: Badge
+canonical_url: https://spaces-ui.github.io/ui/components/badge/
+---
+
+# Badge \[tag:component]
+
+Індикатор сповіщення або іншої важливої інформації про пункт навігації.
+
+```jsx
+<Badge>Є нові сповіщення</Badge>
+```
+
+## Використання
+
+* Використовуйте короткий текст або число.
+* Розміщуйте бейдж поруч з елементом, якого він стосується.
+* Для важливих сповіщень дублюйте інформацію в повноцінній системі сповіщень.
+
+```jsx
+<Tabs selectedId="messages" layoutFillMode="shrinked">
+  <TabsItem id="dialogs" after={<Badge mode="prominent">Потрібне підтвердження</Badge>}>
+    Налаштування
+  </TabsItem>
+  <TabsItem id="messages" after={<Badge>Є нові</Badge>}>
+    Сповіщення
+  </TabsItem>
+</Tabs>
+```
+
+## Доступність (a11y) \[#a11y]
+
+* Завжди передавайте змістовний вміст у `children`.
+* Уникайте декоративного використання без тексту.
+
+```jsx
+// ❌ Погано: порожній значок
+<Badge mode="prominent" />
+
+// ✅ Добре: зрозумілий вміст
+<Badge mode="prominent">Нові повідомлення</Badge>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                                                                                                     | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Component`  | `ElementType<any, keyof IntrinsicElements>`                                                             | `-`    |                                                                                                                                                                                                                                                                                                |
+| `getRootRef` | `Ref<HTMLSpanElement>`                                                                                  | `-`    |                                                                                                                                                                                                                                                                                                |
+| `mode`       | `"new" \| "prominent"`                                                                                  | `new`  | Display mode of the component.                                                                                                                                                                                                                                                                 |
+| `ref`        | `Ref<HTMLSpanElement>`                                                                                  | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`     | `((props: AllHTMLAttributes<HTMLSpanElement> & Omit<HasRootRef<HTMLSpanElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

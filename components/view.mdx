@@ -1,0 +1,361 @@
+﻿---
+description: Перемикання між екранами Panel.
+title: View
+canonical_url: https://spaces-ui.github.io/ui/components/view/
+---
+
+# View \[tag:component]
+
+`View` перемикає екрани [`Panel`](/components/panel) й анімує переходи між ними.
+
+Пов’язані сторінки:
+
+* [Root](/components/root)
+* [Epic](/components/epic)
+* [Навігація](/overview/navigation)
+
+```jsx
+const [activePanel, setActivePanel] = useState('panel-1');
+return (
+  <View activePanel={activePanel}>
+    <Panel id="panel-1">
+      <PanelHeader>Екран 1</PanelHeader>
+      <Placeholder stretched>
+        <Button appearance="positive" onClick={() => setActivePanel('panel-2')}>
+          Перейти до Екрана 2
+        </Button>
+      </Placeholder>
+    </Panel>
+    <Panel id="panel-2">
+      <PanelHeader>Екран 2</PanelHeader>
+      <Placeholder stretched>
+        <ButtonGroup mode="vertical" align="center">
+          <Button appearance="positive" onClick={() => setActivePanel('panel-3')}>
+            Перейти до Екрана 3
+          </Button>
+          <Button appearance="negative" onClick={() => setActivePanel('panel-1')}>
+            Повернутися до Екрана 1
+          </Button>
+        </ButtonGroup>
+      </Placeholder>
+    </Panel>
+    <Panel id="panel-3">
+      <PanelHeader>Екран 3</PanelHeader>
+      <Placeholder stretched>
+        <ButtonGroup mode="vertical" align="center">
+          <Button appearance="negative" onClick={() => setActivePanel('panel-1')}>
+            Повернутися до Екрана 1
+          </Button>
+          <Button appearance="negative" onClick={() => setActivePanel('panel-2')}>
+            Повернутися до Екрана 2
+          </Button>
+        </ButtonGroup>
+      </Placeholder>
+    </Panel>
+  </View>
+);
+```
+
+## Застосування компонента
+
+Передайте у `View` екрани [`Panel`](/components/panel) з унікальними `id`. У властивості `activePanel` укажіть `id` поточного екрана.
+
+```text
+View
+  └─ Panel N
+    └─ PanelHeader
+    └─ <content>
+```
+
+> Якщо екран винесено в окремий компонент, задайте `id` компоненту-обгортці й передайте його далі в [`Panel`](/components/panel).
+>
+> ```jsx showLineNumbers filename="src/router.tsx" {2-3,9-10}
+> const MyPanel = ({ id }) => {
+>   // передаємо `id` у Panel */
+>   return <Panel id={id}>...</Panel>;
+> };
+>
+> export function Router() {
+>   return (
+>     <View activePanel="my-panel">
+>       {/* передаємо `id` у компонент-обгортку */}
+>       <MyPanel id="my-panel" />
+>     </View>
+>   );
+> }
+> ```
+>
+> `View` шукає екран із вказаним в `activePanel` ідентифікатором серед прямих нащадків у `children`.
+
+## Особливості анімації
+
+Для коректної анімації розташуйте [`Panel`](/components/panel) у розмітці в тому самому порядку, в якому користувач переходить між екранами.
+
+```jsx
+<View activePanel="1">
+  <Panel id="1" />
+  <Panel id="2" />
+  <Panel id="3" />
+</View>
+```
+
+У прикладі панелі відкриваються в порядку 1 → 2 → 3.
+
+## Обробники подій
+
+### Завершення анімації зміни
+
+Передайте в `onTransition` обробник, який спрацює після завершення анімації переходу між [`Panel`](/components/panel).
+
+```jsx
+function transitionHandler({
+  // Чи був перехід назад
+  isBack: boolean;
+  // Унікальний ідентифікатор `Panel`, звідки відбувся перехід
+  from: string;
+  // Унікальний ідентифікатор `Panel`, куди відбувся перехід
+  to: string;
+}) {
+    // обробник
+}
+
+<View onTransition={transitionHandler}>{/* panels */}</View>;
+```
+
+### iOS Swipe Back
+
+> Для коректної роботи `swipe back` переконайтеся, що у вас дозволено анімації через
+> властивість [animate](/components/split-layout#animation) компонента `SplitCol`
+> або [transitionMotionEnabled](/components/config-provider#animation) компонента `ConfigProvider`.
+
+* `onSwipeBack` — обробник свайпу назад.
+* `onSwipeBackCancel` — обробник завершення анімації скасованого свайпу.
+* `onSwipeBackStart` — обробник початку анімації свайпу назад. Щоб зупинити свайп, поверніть `"prevent"`.
+
+В iOS свайп від лівого краю повертає до попереднього екрана. Щоб додати такий жест у Spaces UI:
+
+* Передайте у `View` обробник `onSwipeBack`. Коли анімація завершиться, обробник має змінити `activePanel` й оновити `history`.
+* Передайте у `View` властивість `history` з ідентифікаторами панелей у порядку відкриття. Якщо користувач перейшов з `main` у `profile`, а потім в `education`, то `history={['main', 'profile', 'education']}`.
+* Огорніть застосунок у [`ConfigProvider`](/components/config-provider). Він визначить, де відкрито застосунок — у WebView нативного клієнта чи в браузері. У браузері жест Spaces UI може конфліктувати з вбудованим жестом. Щоб перевірити жест Spaces UI в браузері, передайте `isWebView` у `ConfigProvider`.
+
+#### Блокування свайпу (варіант #1)
+
+Якщо компонент сам обробляє жести, наприклад карта або карусель, вимкніть для нього свайп назад одним зі способів.
+
+* Передайте компоненту `data-spaces-swipe-back={false}`.
+* В обробнику `onStartX` компонента [`Touch`](/components/touch) викличте `event.stopPropagation()`.
+
+#### Блокування свайпу (варіант #2)
+
+Використовуйте `onSwipeBackStart`, якщо треба блокувати свайп за власною умовою.
+
+```tsx
+import { useCallback } from 'react';
+import { type ViewProps, View } from '@spaces-ui/ui';
+
+type ViewOnSwipeBackStartProp = Required<ViewProps>['onSwipeBackStart'];
+
+export const ViewWithRestriction = ({
+  children,
+  ...props
+}: Omit<ViewProps, 'onSwipeBackStart'>) => {
+  const handleSwipeBackStart = useCallback<ViewOnSwipeBackStartProp>((activePanel) => {}, []);
+  return (
+    <View {...props} onSwipeBackStart={handleSwipeBackStart}>
+      {children}
+    </View>
+  );
+};
+```
+
+```jsx
+import { useCallback, useState } from 'react';
+import {
+  AppRoot,
+  ConfigProvider,
+  SplitLayout,
+  SplitCol,
+  View,
+  Alert,
+  Panel,
+  PanelHeader,
+  HorizontalScroll,
+  Header,
+  Group,
+  Gallery,
+  CellButton,
+  Placeholder,
+  PanelHeaderBack,
+  HorizontalCell,
+  Avatar,
+  FormItem,
+  Input,
+  Div,
+} from '@spaces-ui/ui';
+
+const MainPanelContent = ({ id, onProfileClick }) => {
+  return (
+    <Panel id={id}>
+      <PanelHeader>Main</PanelHeader>
+      <Group>
+        <div style={{ height: 200 }} />
+        <CellButton onClick={onProfileClick}>Профіль</CellButton>
+        <div style={{ height: 600 }} />
+      </Group>
+    </Panel>
+  );
+};
+
+const ProfilePanelContent = ({ id, onSettingsClick, onBack }) => {
+  return (
+    <Panel id={id}>
+      <PanelHeader before={<PanelHeaderBack onClick={onBack} />}>Профіль</PanelHeader>
+      <Group>
+        <Placeholder>Тепер свайпніть від лівого краю праворуч, щоб повернутися</Placeholder>
+        <Box padding="system" style={{ height: 50, background: '#eee' }} data-spaces-swipe-back={false}>
+          Тут свайпбек вимкнено
+        </Box>
+      </Group>
+      <Group>
+        <CellButton onClick={onSettingsClick}>Налаштування</CellButton>
+      </Group>
+      <Group
+        header={<Header>Gallery</Header>}
+        description="Повністю блокує свайпбек (завдяки event.stopPropagation() на onStartX компонента Touch)"
+      >
+        <Gallery slideWidth="90%" bullets="dark">
+          <div style={{ backgroundColor: 'var(--spaces--color_background_negative)' }} />
+          <img src="https://placebear.com/1024/640" style={{ display: 'block' }} />
+          <div style={{ backgroundColor: 'var(--spaces--color_background_accent)' }} />
+        </Gallery>
+      </Group>
+      <Group
+        header={<Header>HorizontalScroll</Header>}
+        description="Свайпбек спрацьовує, якщо ми тягнемо за лівий край екрана або якщо позиція горизонтального прокручування дорівнює нулю"
+      >
+        <HorizontalScroll>
+          {Array.from({ length: 15 }).map((_, i) => (
+            <HorizontalCell key={i} size="s" title={i}>
+              <Avatar size={56} initials={`${i}`} />
+            </HorizontalCell>
+          ))}
+        </HorizontalScroll>
+      </Group>
+    </Panel>
+  );
+};
+
+const SettingsPanelContent = ({ id, name, onChangeName, onBack }) => {
+  const handleNameChange = (event) => {
+    onChangeName(event.target.value.trim());
+  };
+
+  return (
+    <Panel id={id}>
+      <PanelHeader before={<PanelHeaderBack onClick={onBack} />}>Налаштування</PanelHeader>
+      <Group>
+        <Placeholder>Приклад із блокуванням свайпбека, поки не буде виконано умову</Placeholder>
+        <FormItem htmlFor="name" top="Ім’я">
+          <Input id="name" value={name} onChange={handleNameChange} />
+        </FormItem>
+      </Group>
+    </Panel>
+  );
+};
+
+const App = () => {
+  const [history, setHistory] = useState(['main']);
+  const activePanel = history[history.length - 1];
+
+  const go = (panel) => setHistory((prevHistory) => [...prevHistory, panel]);
+  const goBack = () => setHistory((prevHistory) => prevHistory.slice(0, -1));
+
+  const handleProfileClick = () => go('profile');
+  const handleSettingsClick = () => go('settings');
+
+  const [userName, setUserName] = useState('');
+  const [popoutWithRestriction, setPopoutWithRestriction] = useState(null);
+
+  const validateUserName = useCallback(() => {
+    if (userName !== '') {
+      return true;
+    }
+
+    setPopoutWithRestriction(
+      <Alert
+        title="Поле «Ім’я» не заповнене"
+        description="Будь ласка, заповніть його."
+        onClose={() => setPopoutWithRestriction(null)}
+      />,
+    );
+
+    return false;
+  }, [userName]);
+
+  const handleSwipeBackStartForPreventIfNeeded = useCallback(
+    (activePanel) => {
+      if (activePanel === 'settings') {
+        const isValid = validateUserName();
+        return isValid ? undefined : 'prevent';
+      }
+      return;
+    },
+    [validateUserName],
+  );
+
+  const handleBackForPreventIfNeeded = () => {
+    if (validateUserName()) {
+      goBack();
+    }
+  };
+
+  return (
+    <SplitLayout>
+      <SplitCol>
+        <View
+          history={history}
+          activePanel={activePanel}
+          onSwipeBackStart={handleSwipeBackStartForPreventIfNeeded}
+          onSwipeBack={goBack}
+        >
+          <MainPanelContent id="main" onProfileClick={handleProfileClick} />
+          <ProfilePanelContent id="profile" onSettingsClick={handleSettingsClick} onBack={goBack} />
+          <SettingsPanelContent
+            id="settings"
+            name={userName}
+            onChangeName={setUserName}
+            onBack={handleBackForPreventIfNeeded}
+          />
+        </View>
+        {popoutWithRestriction}
+      </SplitCol>
+    </SplitLayout>
+  );
+};
+
+export default function Root() {
+  return (
+    <ConfigProvider platform="ios" isWebView>
+      <AppRoot>
+        <App />
+      </AppRoot>
+    </ConfigProvider>
+  );
+}
+```
+
+## Властивості й методи \[#api]
+
+| Властивість         | Тип                   | Типово  | Опис                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------- | --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `centered`          | `boolean`             | `false` | Centers the content.                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `disableBackground` | `boolean`             | `-`     | Disables the background.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `getRootRef`        | `Ref<HTMLDivElement>` | `-`     |                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `layoutMode`        | `"card" \| "plain"`   | `-`     | Panel style.  Lets you override the panel style set via adaptivity or the layoutMode prop of [AppRoot](https://spaces-ui.github.io/ui/components/app-root), which sets the layout style globally.  With `card`, the Panel background differs from the content background. Lets a [Group](https://spaces-ui.github.io/ui/components/group) with layoutMode='card' look like a card locally. The `plain` type matches the default background. |
+| `mode`              | `"card" \| "plain"`   | `-`     | **Deprecated**: Use `layoutMode`.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `nav`               | `string`              | `-`     | Unique id of a navigation element (instead of id)                                                                                                                                                                                                                                                                                                                                                                                           |
+| `ref`               | `Ref<HTMLDivElement>` | `-`     |                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

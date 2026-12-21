@@ -1,0 +1,192 @@
+﻿---
+description: Індикатор завантаження, який блокує інтерфейс до завершення операції.
+tags: loading
+title: ScreenSpinner
+canonical_url: https://spaces-ui.github.io/ui/components/screen-spinner/
+---
+
+# ScreenSpinner \[tag:component]
+
+Показує [`Spinner`](/components/spinner) поверх інтерфейсу й блокує взаємодію з ним до завершення асинхронної операції.
+
+```jsx
+<ScreenSpinner.Container>
+  <ScreenSpinner.Loader />
+  <ScreenSpinner.SwapIcon />
+</ScreenSpinner.Container>
+```
+
+```jsx
+const [spinner, setSpinner] = React.useState(null);
+
+const showSpinner = () => {
+  setSpinner(<ScreenSpinner state="cancelable" mode="overlay" onClick={() => setSpinner(null)} />);
+};
+
+return (
+  <>
+    <Button onClick={showSpinner}>Показати індикатор</Button>
+    {spinner}
+  </>
+);
+```
+
+## Підкомпоненти
+
+Зберіть індикатор із підкомпонентів, якщо хочете керувати його частинами окремо й самостійно налаштовувати розміщення або блокування прокручування.
+
+```jsx
+<ScreenSpinner.Container>
+  <ScreenSpinner.Loader />
+  <ScreenSpinner.SwapIcon />
+</ScreenSpinner.Container>
+```
+
+### ScreenSpinner.Container
+
+Контейнер для всіх частин індикатора.
+
+### ScreenSpinner.Loader
+
+Індикатор завантаження.
+
+### ScreenSpinner.SwapIcon
+
+Контейнер для іконок.
+
+## Вигляд
+
+Типово використовується `mode="shadow"`. Для індикатора поверх кольорових елементів або фотографій використовуйте `mode="overlay"`.
+
+```jsx
+<ScreenSpinner.Container mode="overlay">
+  <ScreenSpinner.Loader />
+  <ScreenSpinner.SwapIcon />
+</ScreenSpinner.Container>
+```
+
+## Стани
+
+Задається властивістю `state`.
+
+* `"loading"` — операція виконується (типово);
+* `"cancelable"` — операція виконується, і її можна скасувати;
+* `"done"` — успішне завершення процесу;
+* `"error"` — завершення процесу з помилкою;
+* `"custom"` — користувацький варіант стану процесу.
+
+Іконка залежить від стану. Для власної іконки задайте `state="custom"` і передайте іконку в [`customIcon`](#custom-icon).
+
+```jsx
+<ScreenSpinner.Container>
+  <ScreenSpinner.Loader />
+  <ScreenSpinner.SwapIcon />
+</ScreenSpinner.Container>
+<ScreenSpinner.Container state="cancelable">
+  <ScreenSpinner.Loader />
+  <ScreenSpinner.SwapIcon />
+</ScreenSpinner.Container>
+<ScreenSpinner.Container state="done">
+  <ScreenSpinner.Loader />
+  <ScreenSpinner.SwapIcon />
+</ScreenSpinner.Container>
+<ScreenSpinner.Container state="error">
+  <ScreenSpinner.Loader />
+  <ScreenSpinner.SwapIcon />
+</ScreenSpinner.Container>
+<ScreenSpinner.Container state="custom" customIcon={<Icon56CheckCircleOutline />}>
+  <ScreenSpinner.Loader />
+  <ScreenSpinner.SwapIcon />
+</ScreenSpinner.Container>
+```
+
+## Супровідний текст
+
+Передайте видимий текст під іконкою в `label`. Якщо під іконкою немає тексту, передайте її опис для асистивних технологій у `children`.
+
+## Користувацькі іконки \[#custom-icon]
+
+Передайте іконку в `customIcon` і задайте `state="custom"`.
+
+```jsx
+import { ScreenSpinner } from '@spaces-ui/ui';
+import { Icon56CheckCircleOutline } from '@spaces-ui/icons';
+
+<ScreenSpinner state="custom" customIcon={<Icon56CheckCircleOutline />} />;
+```
+
+## Керування порталами
+
+Spaces UI використовує [портали](https://react.dev/reference/react-dom/createPortal) для рендерингу `ScreenSpinner`.
+
+Властивість `usePortal` дає змогу налаштовувати портали:
+
+* `true` (типово) — поміщає індикатор у `portalRoot` з `AppRoot` або в `document.body`, якщо `portalRoot` не задано.
+* `false` або `null` — розміщує індикатор там, де ви додали його в дерево компонентів.
+
+Також можна вказати конкретний `DOM`-елемент (отриманий, наприклад, через `document.getElementById`)
+або посилання на `DOM`-елемент ([`ref`-об’єкт](https://react.dev/learn/manipulating-the-dom-with-refs)).
+
+## Доступність (a11y) \[#a11y]
+
+Щоб скрінрідер оголосив стан завантаження, задайте атрибути [`aria-busy`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) та [`aria-live`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live) на `SplitLayout` або іншому кореневому компоненті області, що оновлюється.
+
+Скрінрідер читає видимий текст із `label`. Якщо `label` не задано, передайте візуально прихований текст у `children`.
+
+З `state="cancelable"` задайте доступне ім’я кнопки скасування через `cancelLabel`.
+
+### disableAnimation
+
+Щоб вимкнути анімацію індикатора, передайте `disableAnimation`.
+
+## Властивості й методи \[#api]
+
+### ScreenSpinner \[#screen-spinner-api]
+
+| Властивість        | Тип                                                                | Типово                                                 | Опис                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cancelLabel`      | `string`                                                           | `-`                                                    | Used with `state='cancelable'`. Makes it accessible to assistive technologies.                                                                                                                                                                                                                                                                                          |
+| `customIcon`       | `ReactNode`                                                        | `-`                                                    | Custom icon, works together with `state="custom"`.                                                                                                                                                                                                                                                                                                                      |
+| `disableAnimation` | `boolean`                                                          | `-`                                                    | Disables the animation.                                                                                                                                                                                                                                                                                                                                                 |
+| `getRootRef`       | `Ref<HTMLSpanElement>`                                             | `-`                                                    |                                                                                                                                                                                                                                                                                                                                                                         |
+| `label`            | `ReactNode`                                                        | `-`                                                    | Text below the icon.                                                                                                                                                                                                                                                                                                                                                    |
+| `mode`             | `"shadow" \| "overlay"`                                            | `-`                                                    | Spinner appearance.                                                                                                                                                                                                                                                                                                                                                     |
+| `noColor`          | `boolean`                                                          | `-`                                                    | The color can be set with the parent's color property.                                                                                                                                                                                                                                                                                                                  |
+| `ref`              | `Ref<HTMLSpanElement>`                                             | `-`                                                    |                                                                                                                                                                                                                                                                                                                                                                         |
+| `state`            | `"done" \| "loading" \| "custom" \| "error" \| "cancelable"`       | `loading`                                              | Spinner display type.                                                                                                                                                                                                                                                                                                                                                   |
+| `usePortal`        | `boolean \| HTMLElement \| RefObject<HTMLElement \| null> \| null` | `true (uses `document.body` as the portal by default)` | Portal settings for rendering the component.  `true` - uses `portalRoot` from the `AppRoot` context (if available) or `document.body`; `false` - disables the portal; `HTMLElement` - a specific DOM element to use as the portal; `React.RefObject<HTMLElement \| null>` - a ref to a DOM element to use as the portal; `null` - same as `false`, disables the portal. |
+| `visibilityDelay`  | `number`                                                           | `-`                                                    | Delays rendering the element by the given number of milliseconds.                                                                                                                                                                                                                                                                                                       |
+
+### ScreenSpinner.Container \[#screen-spinner-container-api]
+
+| Властивість       | Тип                                                          | Типово    | Опис                                                              |
+| ----------------- | ------------------------------------------------------------ | --------- | ----------------------------------------------------------------- |
+| `customIcon`      | `ReactNode`                                                  | `-`       | Custom icon, works together with `state="custom"`.                |
+| `getRootRef`      | `Ref<HTMLSpanElement>`                                       | `-`       |                                                                   |
+| `label`           | `ReactNode`                                                  | `-`       | Text below the icon.                                              |
+| `mode`            | `"shadow" \| "overlay"`                                      | `shadow`  | Spinner appearance.                                               |
+| `ref`             | `Ref<HTMLSpanElement>`                                       | `-`       |                                                                   |
+| `state`           | `"done" \| "loading" \| "custom" \| "error" \| "cancelable"` | `loading` | Spinner display type.                                             |
+| `visibilityDelay` | `number`                                                     | `-`       | Delays rendering the element by the given number of milliseconds. |
+
+### ScreenSpinner.Loader \[#screen-spinner-loader-api]
+
+| Властивість        | Тип                    | Типово | Опис                                                              |
+| ------------------ | ---------------------- | ------ | ----------------------------------------------------------------- |
+| `disableAnimation` | `boolean`              | `-`    | Disables the animation.                                           |
+| `getRootRef`       | `Ref<HTMLSpanElement>` | `-`    |                                                                   |
+| `noColor`          | `boolean`              | `-`    | The color can be set with the parent's color property.            |
+| `ref`              | `Ref<HTMLSpanElement>` | `-`    |                                                                   |
+| `visibilityDelay`  | `number`               | `-`    | Delays rendering the element by the given number of milliseconds. |
+
+### ScreenSpinner.SwapIcon \[#screen-spinner-swap-icon-api]
+
+| Властивість   | Тип                | Типово | Опис |
+| ------------- | ------------------ | ------ | ---- |
+| `cancelLabel` | `string`           | `-`    |      |
+| `getRootRef`  | `Ref<HTMLElement>` | `-`    |      |
+| `ref`         | `Ref<HTMLElement>` | `-`    |      |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

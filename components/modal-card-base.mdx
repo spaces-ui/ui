@@ -1,0 +1,127 @@
+﻿---
+description: Основа модальної картки з вмістом, який можна налаштувати.
+title: ModalCardBase
+canonical_url: https://spaces-ui.github.io/ui/components/modal-card-base/
+---
+
+# ModalCardBase \[tag:component]
+
+Основа модальної картки з вмістом, який можна налаштувати.
+Використовується в `ModalCard`.
+
+Пов’язані компоненти:
+
+* [`ModalCard`](/components/modal-card)
+
+```jsx
+<ModalCardBase
+  icon={<Icon56MoneyTransferOutline />}
+  title="Підтвердження переказу"
+  description="Сума: 5 000 балів · Отримувач: Іван Петренко"
+  actions={
+    <ButtonGroup mode="horizontal" gap="s" stretched>
+      <Button size="l" mode="primary" stretched>
+        Підтвердити
+      </Button>
+      <Button size="l" mode="secondary" stretched>
+        Скасувати
+      </Button>
+    </ButtonGroup>
+  }
+  dismissLabel="Закрити"
+/>
+```
+
+## Ключові елементи
+
+### Візуальні компоненти
+
+#### Іконка
+
+В `icon` радимо передавати контурну іконку або аватар.
+
+* контурні іконки розміром `56px` (`<Icon56...Outline />`);
+* аватари розміром `72px` (`<Avatar size={72} src={...} />`).
+
+#### Текстові блоки
+
+* У `title` передайте заголовок.
+* У `description` передайте пояснювальний текст.
+
+### Інтерактивні елементи
+
+* В `actions` передайте групу кнопок (`Button`).
+* В `outsideButtons` передайте додаткові кнопки для режиму `compact`. Для них радимо [`ModalOutsideButton`](/components/modal-outside-button).
+
+## Блокування закриття
+
+У `ModalCard` властивість `preventClose` вимикає закриття натисканням на підкладку, змахуванням і клавішею `Esc`. `ModalCardBase` відповідає за верстку, тому в разі самостійного використання логіку закриття треба налаштувати окремо.
+
+## Розміри й адаптивність
+
+Компонент підлаштовується під ширину екрана. У `size` можна задати максимальну ширину на настільних пристроях. Типово вона дорівнює `450px`.
+
+## Кнопка для закриття
+
+Властивість `dismissButtonMode` визначає, чи буде кнопка закриття всередині (`inside`), зовні (`outside`) або прихована (`none`).
+Зовнішня кнопка доступна лише в режимі `compact` на комп’ютерах і планшетах. На iOS у мобільному режимі кнопка відображається всередині, якщо її ввімкнено.
+
+> Якщо ви приховуєте кнопку закриття через `dismissButtonMode="none"` або вимикаєте стандартні способи закриття через `preventClose`, передбачте спосіб закрити вікно.
+
+## Відступи між вмістом і кнопками дій (`actions`)
+
+Типово відступ над кнопками в `actions` дорівнює `16px`. Якщо для вмісту картки за дизайн-системою потрібен більший відступ, додайте [`Spacing`](/components/spacing) в `actions`.
+
+```jsx
+<ModalCardBase
+  dismissButtonMode="inside"
+  dismissLabel="Закрити"
+  title="Версії для комп’ютера й планшета з хрестиком усередині"
+  description="Зверху буде безпечний відступ до іконки"
+  actions={
+    <React.Fragment>
+      <Spacing size={16} />
+      <Button size="l" mode="primary" stretched>
+        Якась кнопка
+      </Button>
+    </React.Fragment>
+  }
+/>
+```
+
+## Доступність (a11y)
+
+Якщо `ModalCardBase` слугує модальним вікном, задайте `role="dialog"` і `aria-modal="true"` на самому компоненті або його батьківському елементі. Так асистивні технології розпізнають вікно як модальне.
+
+Задайте коротке доступне ім’я вікна, щоб скрінрідер оголошував його призначення.
+
+* Якщо заголовок передано в `title`, укажіть однакові значення в `titleId` і `aria-labelledby`. Задайте `aria-labelledby` на елементі з `role="dialog"`.
+* Якщо заголовок розташовано в іншому елементі, укажіть його `id` в `aria-labelledby`.
+* Якщо видимого заголовка немає, передайте ім’я в `aria-label`.
+
+Кнопка закриття містить візуально прихований текст для скрінрідерів. Щоб змінити його, передайте потрібний текст у `dismissLabel`.
+
+## Властивості й методи \[#api]
+
+| Властивість                | Тип                                         | Типово    | Опис                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------- | ------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`                  | `ReactNode`                                 | `-`       | Action buttons. Takes [`Button`](https://spaces-ui.github.io/ui/components/button) with:  - `size="l" mode="primary" stretched` - `size="l" mode="secondary" stretched`.  For a set of buttons, use [`ButtonGroup`](https://spaces-ui.github.io/ui/components/button-group) with:  - `gap="s" mode="horizontal" stretched` - `gap="m" mode="vertical" stretched`. |
+| `description`              | `ReactNode`                                 | `-`       | Description.                                                                                                                                                                                                                                                                                                                                                      |
+| `descriptionComponent`     | `ElementType<any, keyof IntrinsicElements>` | `span`    | Changes the tag used for the description.                                                                                                                                                                                                                                                                                                                         |
+| `dismissButtonMode`        | `"none" \| "inside" \| "outside"`           | `outside` | Close button placement (inside or outside the popout).  Available only in `compact` mode.  On `iOS` in `regular` mode `inside` is always on.  ⚠️ WARNING: `none` hides the close cross, which hurts the user experience.                                                                                                                                          |
+| `dismissLabel`             | `string`                                    | `Close`   | Close button text. Makes the button accessible to assistive technologies.                                                                                                                                                                                                                                                                                         |
+| `getRootRef`               | `Ref<HTMLDivElement>`                       | `-`       |                                                                                                                                                                                                                                                                                                                                                                   |
+| `icon`                     | `ReactNode`                                 | `-`       | Icon.  Can be an icon component, for example `<Icon56MoneyTransferOutline />`, or `<Avatar size={72} src="" />`.                                                                                                                                                                                                                                                  |
+| `modalDismissButtonTestId` | `string`                                    | `-`       | Sets the `data-testid` attribute of the close button.                                                                                                                                                                                                                                                                                                             |
+| `onClose`                  | `VoidFunction`                              | `-`       | Modal close handler.                                                                                                                                                                                                                                                                                                                                              |
+| `outsideButtons`           | `ReactNode`                                 | `-`       | Controls below the close button.  Available only in `compact` mode. Size 20 icons wrapped in ModalOutsideButton are recommended.                                                                                                                                                                                                                                  |
+| `preventClose`             | `boolean`                                   | `-`       | Disables closing the modal page (swipe, the `ESC` key, clicking the backdrop).  ⚠️ WARNING: this option hurts the user experience.                                                                                                                                                                                                                                |
+| `ref`                      | `Ref<HTMLDivElement>`                       | `-`       |                                                                                                                                                                                                                                                                                                                                                                   |
+| `size`                     | `number`                                    | `-`       | Sets the maximum content width for the desktop version.                                                                                                                                                                                                                                                                                                           |
+| `title`                    | `ReactNode`                                 | `-`       | Card title.                                                                                                                                                                                                                                                                                                                                                       |
+| `titleComponent`           | `ElementType<any, keyof IntrinsicElements>` | `span`    | Changes the tag used for the title.                                                                                                                                                                                                                                                                                                                               |
+| `titleId`                  | `string`                                    | `-`       | Sets an id for the title. Used to link the modal and the title via aria-labelledby, giving the modal its name from the title.                                                                                                                                                                                                                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

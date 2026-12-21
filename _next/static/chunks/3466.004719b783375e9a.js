@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[3466],{3466:(e,f,r)=>{r.r(f),r.d(f,{Preview_baf2014d1d36b8fff4c0cff2:()=>s});var c=r(73365),n=r(95826);function s(){return(0,c.jsx)(c.Fragment,{children:(0,c.jsx)(n.Text,{children:"Основний текст інтерфейсу"})})}}}]);

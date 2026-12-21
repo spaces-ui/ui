@@ -1,0 +1,71 @@
+﻿---
+other:
+  hidden: true
+  parent: Panel
+description: Індикатор завантаження всередині Panel з автоматичними відступами й
+  центруванням.
+title: PanelSpinner
+canonical_url: https://spaces-ui.github.io/ui/components/panel/
+---
+
+# PanelSpinner \[tag:component]
+
+Індикатор завантаження, який автоматично вирівнюється за центром [`Panel`](/components/panel) та отримує стандартні відступи.
+
+Індикатор завантаження всередині екрана. Компонент центрує індикатор і додає стандартні відступи.
+
+```jsx
+<Panel centered>
+  <PanelHeader>PanelSpinner</PanelHeader>
+  <PanelSpinner />
+</Panel>
+```
+
+### Властивості
+
+Успадковує всі властивості компонента [`Spinner`](/components/spinner).
+
+* `size` — розмір індикатора.
+* `disableAnimation` — вимкнення анімації.
+* `noColor` — успадкування кольору.
+
+#### Висота компонента
+
+Властивість `height` задає висоту області індикатора.
+
+```jsx
+<PanelSpinner height={300} />
+```
+
+### Коли використовувати
+
+* Під час завантаження вмісту всередині екрана.
+* Коли потрібен центрований спінер із відступами.
+* Для індикації завантаження всієї сторінки вкажіть потрібну висоту через `height`.
+
+### Альтернативи
+
+* [`Spinner`](/components/spinner) — для індикації завантаження всередині елемента.
+* [`ScreenSpinner`](/components/screen-spinner) — для індикації завантаження поверх інтерфейсу.
+
+### Доступність (a11y) \[#a11y]
+
+Дотримуйтеся рекомендацій із доступності для [`Spinner`](/components/spinner).
+
+## Властивості й методи \[#api]
+
+### PanelSpinner \[#panel-spinner-api]
+
+| Властивість        | Тип                         | Типово | Опис                                                              |
+| ------------------ | --------------------------- | ------ | ----------------------------------------------------------------- |
+| `disableAnimation` | `boolean`                   | `-`    | Disables the animation.                                           |
+| `getRootRef`       | `Ref<HTMLSpanElement>`      | `-`    |                                                                   |
+| `height`           | `number`                    | `-`    | Component height.                                                 |
+| `noColor`          | `boolean`                   | `-`    | The color can be set with the parent's color property.            |
+| `ref`              | `Ref<HTMLSpanElement>`      | `-`    |                                                                   |
+| `size`             | `"s" \| "m" \| "l" \| "xl"` | `-`    | Spinner size.                                                     |
+| `visibilityDelay`  | `number`                    | `-`    | Delays rendering the element by the given number of milliseconds. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

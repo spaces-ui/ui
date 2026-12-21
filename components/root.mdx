@@ -1,0 +1,130 @@
+﻿---
+description: Перемикання між сценаріями, поданими компонентами View.
+title: Root
+canonical_url: https://spaces-ui.github.io/ui/components/root/
+---
+
+# Root \[tag:component]
+
+Перемикає сценарії, подані компонентами [`View`](/components/view).
+
+Пов’язані сторінки:
+
+* [Навігація](/overview/navigation)
+
+```jsx
+return (
+  <Root activeView="view-1">
+    <View id="view-1" activePanel="view-1-panel">
+      <Panel id="view-1-panel">
+        <PanelHeader>Сценарій 1</PanelHeader>
+        <Placeholder stretched>
+          <Button appearance="positive" onClick={() => setActiveView('view-2')}>
+            Перейти до Сценарію 2
+          </Button>
+        </Placeholder>
+      </Panel>
+    </View>
+  </Root>
+);
+```
+
+```jsx
+const [activeView, setActiveView] = useState('view-1');
+return (
+  <Root activeView={activeView}>
+    <View id="view-1" activePanel="view-1-panel">
+      <Panel id="view-1-panel">
+        <PanelHeader>Сценарій 1</PanelHeader>
+        <Placeholder stretched>
+          <Button appearance="positive" onClick={() => setActiveView('view-2')}>
+            Перейти до Сценарію 2
+          </Button>
+        </Placeholder>
+      </Panel>
+    </View>
+    <View id="view-2" activePanel="view-2-panel">
+      <Panel id="view-2-panel">
+        <PanelHeader>Сценарій 2</PanelHeader>
+        <Placeholder stretched>
+          <Button appearance="negative" onClick={() => setActiveView('view-1')}>
+            Повернутися до Сценарію 1
+          </Button>
+        </Placeholder>
+      </Panel>
+    </View>
+  </Root>
+);
+```
+
+## Застосування компонента
+
+Передайте в `children` компоненти [`View`](/components/view) з унікальними `id`. Укажіть `id` активного сценарію в `activeView`.
+
+```text
+Root
+  └─ View N
+    └─ Panel N
+      └─ PanelHeader
+      └─ <content>
+```
+
+> Якщо сценарій має компонент-обгортку, передайте `id` обгортці, а з неї — у вкладений [`View`](/components/view).
+>
+> ```jsx showLineNumbers filename="src/router.tsx" {2-4,13-14}
+> const MyView = ({ id }) => {
+>   // передаємо `id` у View */
+>   return (
+>     <View id={id} activePanel="<panel-id>">
+>       ...
+>     </View>
+>   );
+> };
+>
+> export const Router = () => {
+>   return (
+>     <Root activeView="my-view">
+>       {/* передаємо `id` у компонент-обгортку */}
+>       <MyView id="my-view" />
+>     </Root>
+>   );
+> };
+> ```
+>
+> Інакше `Root` не зможе знайти `id` з `activeView` серед прямих нащадків у `children`.
+
+## Обробники подій
+
+### `onTransition`
+
+Компонент викликає `onTransition` після завершення анімації переходу до іншої `View`.
+
+```jsx
+function transitionHandler({
+  // Чи відбувся перехід назад
+  isBack: boolean;
+  // Унікальний ідентифікатор `View`, звідки відбувся перехід
+  from: string;
+  // Унікальний ідентифікатор `View`, куди відбувся перехід
+  to: string;
+}) {
+    // обробник
+}
+
+<Root onTransition={transitionHandler}>{/* views */}</Root>;
+```
+
+## Властивості й методи \[#api]
+
+| Властивість         | Тип                                                                                                                                    | Типово | Опис                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------ |
+| `**activeView** \*` | `string`                                                                                                                               | `-`    | `id` of the active `View`.                                   |
+| `**children** \*`   | `ReactElement<unknown, string \| JSXElementConstructor<any>> \| Iterable<ReactElement<unknown, string \| JSXElementConstructor<any>>>` | `-`    | Collection of `View`s. Each `View` must have an `id`.        |
+| `getRootRef`        | `Ref<HTMLDivElement>`                                                                                                                  | `-`    |                                                              |
+| `nav`               | `string`                                                                                                                               | `-`    | Unique id of a navigation element (instead of id)            |
+| `onTransition`      | `((params: { isBack: boolean; from: string; to: string; }) => void)`                                                                   | `-`    | Handler called when the active `View` change animation ends. |
+| `ref`               | `Ref<HTMLDivElement>`                                                                                                                  | `-`    |                                                              |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

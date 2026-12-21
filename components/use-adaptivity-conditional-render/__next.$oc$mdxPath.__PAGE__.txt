@@ -1,0 +1,125 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T125c,---
+description: Умови видимості інтерфейсу для різних параметрів адаптивності.
+---
+
+<Overview type="hook" forcedPath="hooks/useAdaptivityConditionalRender/useAdaptivityConditionalRender.tsx">
+# useAdaptivityConditionalRender
+
+Хук повертає умови для [параметрів адаптивності](/overview/adaptivity#adaptivity-props) і CSS-класи, які перемикають видимість елемента. Для цього він використовує [медіавирази CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/@media).
+
+Пов’язані сторінки:
+
+- [Адаптивність](/overview/adaptivity)
+- [Серверний рендер | Примітка щодо адаптивності](/overview/ssr#adaptivity-note)
+
+</Overview>
+
+## Коли використовувати? [#when-to-use]
+
+Використовуйте хук, щоб показати або приховати елемент інтерфейсу на потрібному брейкпоінті.
+
+## API
+
+### Значення, що повертається
+
+Об’єкт з адаптивними умовами:
+
+| Властивість  | Тип                                                | Опис                                                                     |
+| ------------ | -------------------------------------------------- | ------------------------------------------------------------------------ |
+| `density`    | `Record<'compact' \| 'regular', false \| { className: string }>` | Умови для щільності інтерфейсу.                                          |
+| `viewWidth`  | `Record<'smallTabletMinus' \| 'smallTabletPlus' \| 'tabletMinus' \| 'tabletPlus', false \| { className: string }>` | Умови для брейкпоінтів ширини екрана.                                    |
+| `deviceType` | `Record<'mobile' \| 'desktop', false \| { className: string }>` | Умови для типу пристрою.                                                 |
+| `sizeX`      | `Record<'compact' \| 'regular', false \| { className: string }>` | Застаріле поле. Використовуйте `density`.                                |
+| `sizeY`      | `Record<'compact' \| 'regular', false \| { className: string }>` | Застаріле поле. Використовуйте `density`.                                |
+
+## Особливості роботи [#behavior-specifics]
+
+Кожна умова може мати два значення.
+
+- `false` — елемент для цієї умови виводити не треба. Наприклад, з `<AdaptivityProvider viewWidth={ViewWidth.MOBILE}>` умова `viewWidth.tabletPlus` дорівнює `false`, бо провайдер завжди використовує мобільний режим.
+- `{ className: string }` — CSS-клас із медіавиразом. Коли умова не виконується, клас приховує елемент через `display: none`. Якщо [`AdaptivityProvider`](/components/adaptivity-provider) уже задав відповідне значення, `className` буде порожнім рядком.
+
+## Приклад використання [#example]
+
+Щоб показувати додаткову колонку лише за умови `tabletPlus`, застосуйте до неї `className` із хука.
+
+{/* @example-description: Колонка для tabletPlus. */}
+<Playground direction="column" align="stretch">
+  ```jsx
+  const { viewWidth, density } = useAdaptivityConditionalRender();
+
+  return (
+    <Flex direction="column" gap="m" inlineSize="100%">
+      <Caption level="1">
+        `tabletPlus`: {viewWidth.tabletPlus ? "активний" : "вимкнений (перевизначено через AdaptivityProvider)"}
+      </Caption>
+      <Caption level="1">
+        `density.compact`: {density.compact ? "активний" : "вимкнений (перевизначено через AdaptivityProvider)"}
+      </Caption>
+
+      <Group>
+        <Flex direction="column" gap="xl">
+          {viewWidth.tabletPlus && (
+            <Card className={viewWidth.tabletPlus.className}>
+              <Box padding="system">
+                Додаткова колонка (видно лише на tabletPlus)
+              </Box>
+            </Card>
+          )}
+
+          <Card>
+            <Box padding="system">
+              Основний вміст
+            </Box>
+          </Card>
+        </Flex>
+      </Group>
+    </Flex>
+  );
+  ```
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Умови видимості інтерфейсу для різних параметрів адаптивності.","title":"useAdaptivityConditionalRender","filePath":"content/components/use-adaptivity-conditional-render.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/use-adaptivity-conditional-render","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"useAdaptivityConditionalRender | Spaces UI"}],["$","meta","1",{"name":"description","content":"Умови видимості інтерфейсу для різних параметрів адаптивності."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/use-adaptivity-conditional-render/"}],["$","meta","3",{"property":"og:title","content":"useAdaptivityConditionalRender"}],["$","meta","4",{"property":"og:description","content":"Умови видимості інтерфейсу для різних параметрів адаптивності."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/use-adaptivity-conditional-render/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"useAdaptivityConditionalRender"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"useAdaptivityConditionalRender"}],["$","meta","12",{"name":"twitter:description","content":"Умови видимості інтерфейсу для різних параметрів адаптивності."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"useAdaptivityConditionalRender"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+28:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+29:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"useAdaptivityConditionalRender\",\"description\":\"Умови видимості інтерфейсу для різних параметрів адаптивності.\",\"url\":\"https://spaces-ui.github.io/ui/components/use-adaptivity-conditional-render/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"type":"hook","forcedPath":"hooks/useAdaptivityConditionalRender/useAdaptivityConditionalRender.tsx"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","children":"useAdaptivityConditionalRender"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Хук повертає умови для ",["$","$L1f",null,{"href":"/overview/adaptivity#adaptivity-props","children":"параметрів адаптивності"}]," і CSS-класи, які перемикають видимість елемента. Для цього він використовує ",["$","$L1f",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/CSS/@media","children":"медіавирази CSS"}],"."]}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Пов’язані сторінки:"}],["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/overview/adaptivity","children":"Адаптивність"}]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/overview/ssr#adaptivity-note","children":"Серверний рендер | Примітка щодо адаптивності"}]}],"\n"]}]]]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"when-to-use","children":["$","a",null,{"href":"#when-to-use","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Коли використовувати?»","children":["Коли використовувати?",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Використовуйте хук, щоб показати або приховати елемент інтерфейсу на потрібному брейкпоінті."}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «API»","children":["API",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"znachennya-shcho-povertayetsya","children":["$","a",null,{"href":"#znachennya-shcho-povertayetsya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Значення, що повертається»","children":["Значення, що повертається",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","\n","$L27"]
+12:["$","$L28",null,{"toc":[{"value":"Коли використовувати?","id":"when-to-use","depth":2},{"value":"API","id":"api","depth":2},{"value":"Значення, що повертається","id":"znachennya-shcho-povertayetsya","depth":3},{"value":"Особливості роботи","id":"behavior-specifics","depth":2},{"value":"Приклад використання","id":"example","depth":2}]}]
+13:["$","$L29",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+1c:true
+2b:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+7:300
+20:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Об’єкт з адаптивними умовами:"}]
+21:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Тип","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"density"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Record<'compact' | 'regular', false | { className: string }>"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Умови для щільності інтерфейсу.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"viewWidth"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Record<'smallTabletMinus' | 'smallTabletPlus' | 'tabletMinus' | 'tabletPlus', false | { className: string }>"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Умови для брейкпоінтів ширини екрана.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"deviceType"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Record<'mobile' | 'desktop', false | { className: string }>"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Умови для типу пристрою.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"sizeX"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Record<'compact' | 'regular', false | { className: string }>"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["Застаріле поле. Використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"density"}],"."],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"sizeY"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Record<'compact' | 'regular', false | { className: string }>"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["Застаріле поле. Використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"density"}],"."],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]]}]],"className":"Table_table__bFSl4"}]}]
+22:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"behavior-specifics","children":["$","a",null,{"href":"#behavior-specifics","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Особливості роботи»","children":["Особливості роботи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+23:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Кожна умова може мати два значення."}]
+24:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]," — елемент для цієї умови виводити не треба. Наприклад, з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<AdaptivityProvider viewWidth={ViewWidth.MOBILE}>"}]," умова ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"viewWidth.tabletPlus"}]," дорівнює ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}],", бо провайдер завжди використовує мобільний режим."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"{ className: string }"}]," — CSS-клас із медіавиразом. Коли умова не виконується, клас приховує елемент через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"display: none"}],". Якщо ",["$","$L1f",null,{"href":"/components/adaptivity-provider","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AdaptivityProvider"}]}]," уже задав відповідне значення, ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"className"}]," буде порожнім рядком."]}],"\n"]}]
+25:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"example","children":["$","a",null,{"href":"#example","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Приклад використання»","children":["Приклад використання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+26:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб показувати додаткову колонку лише за умови ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"tabletPlus"}],", застосуйте до неї ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"className"}]," із хука."]}]
+27:["$","$L2b",null,{"direction":"column","align":"stretch","code":"const { viewWidth, density } = useAdaptivityConditionalRender();\n\nreturn (\n  <Flex direction=\"column\" gap=\"m\" inlineSize=\"100%\">\n    <Caption level=\"1\">\n      `tabletPlus`: {viewWidth.tabletPlus ? \"активний\" : \"вимкнений (перевизначено через AdaptivityProvider)\"}\n    </Caption>\n    <Caption level=\"1\">\n      `density.compact`: {density.compact ? \"активний\" : \"вимкнений (перевизначено через AdaptivityProvider)\"}\n    </Caption>\n\n    <Group>\n      <Flex direction=\"column\" gap=\"xl\">\n        {viewWidth.tabletPlus && (\n          <Card className={viewWidth.tabletPlus.className}>\n            <Box padding=\"system\">\n              Додаткова колонка (видно лише на tabletPlus)\n            </Box>\n          </Card>\n        )}\n\n        <Card>\n          <Box padding=\"system\">\n            Основний вміст\n          </Box>\n        </Card>\n      </Flex>\n    </Group>\n  </Flex>\n);","previewId":"ea183147470814cd8e90b9d9"}]
+2a:null
+7:C
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

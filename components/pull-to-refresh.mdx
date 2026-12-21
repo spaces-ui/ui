@@ -1,0 +1,112 @@
+﻿---
+description: Оновлення вмісту жестом «потягнути вниз».
+tags: loading
+title: PullToRefresh
+canonical_url: https://spaces-ui.github.io/ui/components/pull-to-refresh/
+---
+
+# PullToRefresh \[tag:component]
+
+На сенсорному пристрої користувач тягне вміст униз, щоб оновити його.
+
+```jsx
+const [users, setUsers] = React.useState([]);
+const [fetching, setFetching] = React.useState(false);
+
+const onRefresh = React.useCallback(() => {
+  setFetching(true);
+
+  setTimeout(() => {
+    setFetching(false);
+    setUsers(Array.from({ length: 20 }));
+  }, 2000);
+}, []);
+
+return (
+  <PullToRefresh onRefresh={onRefresh} isFetching={fetching}>
+    <Box padding="system">
+      {!users.length && <Text>Потягніть униз</Text>}
+      {users.map((_, i) => {
+        return (
+          <Cell key={i} before={<Avatar />}>
+            {i}
+          </Cell>
+        );
+      })}
+    </Box>
+  </PullToRefresh>
+);
+```
+
+## Обов’язкові властивості
+
+### Обробник `onRefresh`
+
+Передайте в `onRefresh` мемоїзований обробник, який запускає оновлення даних.
+
+## Особливості роботи
+
+### Керування станом
+
+* Встановлюйте `isFetching={true}` на початку завантаження.
+* Встановлюйте `isFetching={false}` після завершення завантаження.
+
+## Доступність (a11y) \[#a11y]
+
+VoiceOver перехоплює жест оновлення. Наприклад, змахування вниз трьома пальцями не запускає `PullToRefresh`.
+
+Компонент додає кнопку оновлення. Вона з’являється під час переходу до неї за допомогою `Tab`, а скрінрідер оголошує її ім’я. Натискання `Enter` або пробілу викликає `onRefresh`. Поки дані завантажуються, кнопка недоступна, а стан області передається через `aria-busy` та `aria-live="polite"`.
+
+Щоб змінити ім’я області або кнопки, передайте `accessibilityLabel` або `refreshLabel`.
+
+```jsx
+<PullToRefresh
+  onRefresh={onRefresh}
+  isFetching={fetching}
+  accessibilityLabel="Стрічка користувачів"
+  refreshLabel="Оновити стрічку"
+>
+  {content}
+</PullToRefresh>
+```
+
+* `accessibilityLabel` — підпис області (типово `Refreshing content`).
+* `refreshLabel` — текст кнопки (типово `Refresh`).
+
+> Щоб кнопку було видно постійно, додайте окрему кнопку з тим самим `onRefresh`, наприклад у `PanelHeader`.
+
+## Властивості й методи \[#api]
+
+| Властивість          | Тип                                                          | Типово               | Опис                                                                                                                                                                                                                                                |
+| -------------------- | ------------------------------------------------------------ | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `accessibilityLabel` | `string`                                                     | `Refreshing content` | Text announced by the screen reader for the refresh area.  > ℹ️ The “pull down” gesture is unavailable to users of assistive technologies, so the component > provides a hidden “Refresh” button available from the keyboard and to screen readers. |
+| `Component`          | `ElementType<any, keyof IntrinsicElements>`                  | `-`                  |                                                                                                                                                                                                                                                     |
+| `document`           | `Document`                                                   | `-`                  |                                                                                                                                                                                                                                                     |
+| `getRootRef`         | `Ref<HTMLElement>`                                           | `-`                  |                                                                                                                                                                                                                                                     |
+| `isFetching`         | `boolean`                                                    | `-`                  | Whether a refresh is in progress. Pass `false` to hide the spinner after the content is loaded.                                                                                                                                                     |
+| `noSlideClick`       | `boolean`                                                    | `-`                  | Block click events after a swipe is recognized.                                                                                                                                                                                                     |
+| `onEnd`              | `CustomTouchEventHandler`                                    | `-`                  | Common interaction end handler.                                                                                                                                                                                                                     |
+| `onEndX`             | `CustomTouchEventHandler`                                    | `-`                  | Horizontal swipe end handler.                                                                                                                                                                                                                       |
+| `onEndY`             | `CustomTouchEventHandler`                                    | `-`                  | Vertical swipe end handler.                                                                                                                                                                                                                         |
+| `onEnter`            | `HoverHandler`                                               | `-`                  | Pointer enter handler.                                                                                                                                                                                                                              |
+| `onLeave`            | `HoverHandler`                                               | `-`                  | Pointer leave handler.                                                                                                                                                                                                                              |
+| `onMove`             | `CustomTouchEventHandler`                                    | `-`                  | Common move handler.                                                                                                                                                                                                                                |
+| `onMoveX`            | `CustomTouchEventHandler`                                    | `-`                  | Horizontal move handler.                                                                                                                                                                                                                            |
+| `onMoveY`            | `CustomTouchEventHandler`                                    | `-`                  | Vertical move handler.                                                                                                                                                                                                                              |
+| `**onRefresh** \*`   | `AnyFunction`                                                | `-`                  | Called to refresh the content (note: the function must be a memoized handler).                                                                                                                                                                      |
+| `onStart`            | `CustomTouchEventHandler`                                    | `-`                  | Common interaction start handler.                                                                                                                                                                                                                   |
+| `onStartX`           | `CustomTouchEventHandler`                                    | `-`                  | Horizontal move start handler.                                                                                                                                                                                                                      |
+| `onStartY`           | `CustomTouchEventHandler`                                    | `-`                  | Vertical move start handler.                                                                                                                                                                                                                        |
+| `ref`                | `Ref<HTMLElement>`                                           | `-`                  |                                                                                                                                                                                                                                                     |
+| `refreshLabel`       | `string`                                                     | `Refresh`            | Text of the hidden button that starts a refresh for users of assistive technologies.                                                                                                                                                                |
+| `scroll`             | `ScrollContextInterface`                                     | `-`                  |                                                                                                                                                                                                                                                     |
+| `slideThreshold`     | `number`                                                     | `5`                  | Distance threshold in pixels to activate a swipe.                                                                                                                                                                                                   |
+| `slotProps`          | `{ controls?: Pick<CSSProperties, "zIndex">; } \| undefined` | `-`                  | Props that can be passed into the component: - `controls`: props of the spinner container.                                                                                                                                                          |
+| `stopPropagation`    | `boolean`                                                    | `-`                  | Stop event propagation.                                                                                                                                                                                                                             |
+| `useCapture`         | `boolean`                                                    | `-`                  | Use the capture phase for events.                                                                                                                                                                                                                   |
+| `usePointerHover`    | `boolean`                                                    | `-`                  | Use pointer-events for hover states. Works on disabled elements (disabled inputs).                                                                                                                                                                  |
+| `window`             | `Window`                                                     | `-`                  |                                                                                                                                                                                                                                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

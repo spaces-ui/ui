@@ -1,0 +1,440 @@
+﻿---
+description: Спливне вікно поруч з елементом інтерфейсу.
+tags: overlay
+title: Popover
+canonical_url: https://spaces-ui.github.io/ui/components/popover/
+---
+
+# Popover \[tag:component]
+
+Спливне вікно поруч з елементом інтерфейсу.
+
+```jsx
+<Popover
+  placement="bottom"
+  hideWhenReferenceHidden
+  strategy="absolute"
+  disableFlipMiddleware
+  shown
+  autoFocus={false}
+  content={
+    <Box padding="system">
+      <Text>Привіт</Text>
+    </Box>
+  }
+>
+  <Button mode="outline">
+    Натисни на мене
+  </Button>
+</Popover>
+```
+
+```jsx
+<Popover
+  placement="bottom"
+  role="tooltip"
+  aria-describedby="tooltip-1"
+  content={
+    <Box padding="system">
+      <Text>Привіт</Text>
+    </Box>
+  }
+  restoreFocus="anchor-element"
+>
+  <Button id="tooltip-1" mode="outline">
+    Натисни на мене
+  </Button>
+</Popover>
+```
+
+## Функціональність
+
+Передайте якірний елемент у `children`. Спливне вікно відкриється поруч із ним.
+
+> Якщо якірний елемент — користувацький компонент, він має передавати властивість `getRootRef` або реалізовувати [forwardRef](https://react.dev/reference/react/forwardRef) на кореневий `DOM`-елемент.
+> Також передавайте на кореневий елемент усі `DOM`-атрибути й обробники подій (зокрема, `onMouseOver`, `onMouseLeave`, `onClick`, `onFocus`, `onBlur`).
+
+## Механізм виклику спливного вікна
+
+Властивість `trigger` визначає, як відкривається й закривається вікно.
+
+### `"click"`
+
+Натискання на якірний елемент відкриває або закриває вікно.
+
+```jsx
+<Popover
+  placement="bottom"
+  role="tooltip"
+  aria-describedby="tooltip-1"
+  content={
+    <Box padding="system">
+      <Text>Привіт</Text>
+    </Box>
+  }
+  restoreFocus="anchor-element"
+>
+  <Button id="tooltip-1" mode="outline">
+    Натисни на мене
+  </Button>
+</Popover>
+```
+
+### `"hover"`
+
+Вікно відкривається під час наведення вказівника на якірний елемент і закривається, коли вказівник залишає його.
+
+Використовуйте лише `hover` для декоративних елементів у поєднанні з `aria-hidden` і `disableFocusTrap`. Докладніше в розділі [«Доступність»](#a11y).
+
+> ⚠️ Попередження щодо `"hover"`:
+>
+> * Уникайте використання лише `trigger="hover"`, адже користувачі клавіатури або скрінрідерів не зможуть скористатися компонентом.
+> * На сенсорному екрані натисніть на якірний елемент, щоб відкрити вікно. Щоб закрити його, натисніть за межами вікна і якірного елемента.
+
+```jsx
+<Popover
+  trigger="hover"
+  placement="bottom"
+  content={
+    <Box padding="system">
+      <Text>Привіт</Text>
+    </Box>
+  }
+  aria-hidden="true"
+  disableFocusTrap
+>
+  <Button mode="outline">Наведи на мене</Button>
+</Popover>
+```
+
+### `"focus"`
+
+Вікно відкривається, коли якірний елемент отримує фокус, і закривається, коли елемент його втрачає.
+
+```jsx
+<Popover
+  trigger="focus"
+  placement="bottom"
+  role="tooltip"
+  aria-describedby="tooltip-1"
+  content={
+    <Box padding="system">
+      <Text>Привіт</Text>
+    </Box>
+  }
+  restoreFocus="anchor-element"
+>
+  <Button id="tooltip-1" mode="outline">
+    Сфокусуйся на мені (Tab або клік)
+  </Button>
+</Popover>
+```
+
+### `"manual"`
+
+У цьому режимі видимість вікна задає лише `shown`. Після натискання `Esc` або на область за межами вікна і якірного елемента викликається `onShownChange`.
+
+```jsx
+const [shown, setShown] = React.useState(false);
+
+const handleShownChange = React.useCallback((value, reason) => {
+  if (!value) {
+    switch (reason) {
+      case 'callback':
+      case 'escape-key':
+      case 'click-outside':
+        setShown(false);
+        break;
+      default:
+        break;
+    }
+  }
+}, []);
+
+return (
+  <Popover
+    trigger="manual"
+    shown={shown}
+    placement="bottom"
+    role="tooltip"
+    aria-describedby="tooltip-1"
+    onShownChange={handleShownChange}
+    content={
+      <Box padding="system">
+        <Text>Привіт</Text>
+      </Box>
+    }
+    restoreFocus="anchor-element"
+  >
+    <Button id="tooltip-1" onClick={() => setShown((prev) => !prev)} mode="outline">
+      Натисни на мене
+    </Button>
+  </Popover>
+);
+```
+
+## Модальний режим
+
+Типово `Popover` працює в немодальному режимі: користувач може взаємодіяти з рештою сторінки. Щоб показати підкладку й заблокувати взаємодію із вмістом сторінки та її прокручування, передайте властивість `modal`.
+
+Для модального режиму використовуйте `trigger="click"` або `trigger="manual"`. Блокування прокручування працює за наявності `AppRoot`.
+
+Для налаштування підкладки використовуйте `slotProps.backdrop`. Натискання на підкладку закриває `Popover`, якщо закриття натисканням зовні не вимкнено властивістю `disableCloseOnClickOutside`.
+
+```jsx
+<Popover
+  modal
+  trigger="click"
+  placement="bottom"
+  role="dialog"
+  aria-labelledby="popover-with-backdrop-trigger"
+  content={<Box padding="m">Вміст Popover</Box>}
+>
+  <Button id="popover-with-backdrop-trigger">Відкрити Popover із підкладкою</Button>
+</Popover>
+```
+
+### Вкладені Popover
+
+Усередині `Popover` можна відкрити інший `Popover`. Натискання на підкладку вкладеного вікна закриє лише його; батьківське вікно лишиться відкритим.
+
+```jsx
+<Popover
+  modal
+  placement="bottom"
+  role="dialog"
+  aria-labelledby="parent-popover-trigger"
+  content={
+    <Box padding="m">
+      <Popover
+        modal
+        placement="bottom"
+        role="dialog"
+        aria-labelledby="nested-popover-trigger"
+        content={<Box padding="m">Вміст вкладеного Popover</Box>}
+      >
+        <Button id="nested-popover-trigger">Відкрити вкладений Popover</Button>
+      </Popover>
+    </Box>
+  }
+>
+  <Button id="parent-popover-trigger">Відкрити Popover</Button>
+</Popover>
+```
+
+## Хук usePopover \[#use-popover]
+
+Хук `usePopover` дає змогу задати якірний елемент окремо від `children`.
+
+```jsx
+const { anchorRef, anchorProps, popover } = usePopover({
+  'trigger': 'click',
+  'role': 'dialog',
+  'id': 'menupopup',
+  'aria-labelledby': 'menubutton',
+  'content': ({ onClose }) => (
+    <Box padding="system">
+      <Text>Привіт</Text>
+    </Box>
+  ),
+});
+
+return (
+  <>
+    {popover}
+    <Button getRootRef={anchorRef} id="menubutton" aria-controls="menupopup" {...anchorProps}>
+      Натисни на мене
+    </Button>
+  </>
+);
+```
+
+### Модальний режим з usePopover
+
+Передайте `modal` в `usePopover`, щоб показати підкладку й заблокувати прокручування.
+
+```jsx
+const { anchorRef, anchorProps, popover } = usePopover({
+  'modal': true,
+  'placement': 'bottom',
+  'role': 'dialog',
+  'aria-labelledby': 'hook-modal-trigger',
+  'content': <Box padding="m">Вміст Popover</Box>,
+});
+
+return (
+  <>
+    <Button id="hook-modal-trigger" getRootRef={anchorRef} {...anchorProps}>
+      Відкрити Popover із підкладкою
+    </Button>
+    {popover}
+  </>
+);
+```
+
+### Вкладені usePopover
+
+Розмістіть якірний елемент і `popover` вкладеного вікна у вмісті батьківського.
+
+```jsx
+const nested = usePopover({
+  'modal': true,
+  'placement': 'bottom',
+  'role': 'dialog',
+  'aria-labelledby': 'hook-nested-trigger',
+  'content': <Box padding="m">Вміст вкладеного Popover</Box>,
+});
+
+const parent = usePopover({
+  'modal': true,
+  'placement': 'bottom',
+  'role': 'dialog',
+  'aria-labelledby': 'hook-parent-trigger',
+  'content': (
+    <Box padding="m">
+      <Button id="hook-nested-trigger" getRootRef={nested.anchorRef} {...nested.anchorProps}>
+        Відкрити вкладений Popover
+      </Button>
+      {nested.popover}
+    </Box>
+  ),
+});
+
+return (
+  <>
+    <Button id="hook-parent-trigger" getRootRef={parent.anchorRef} {...parent.anchorProps}>
+      Відкрити Popover
+    </Button>
+    {parent.popover}
+  </>
+);
+```
+
+## Доступність (a11y) \[#a11y]
+
+### Текстові мітки
+
+Задайте спливному вікну [`role`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles). Наприклад, для текстової підказки підходить [`tooltip`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tooltip_role), для діалогового вікна — [`dialog`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role).
+
+Атрибути `aria-*` якірного елемента залежать від ролі вікна. Звіртеся з документацією вибраної ролі. Компонент задає `aria-expanded` автоматично з урахуванням ролі.
+
+### `trigger="hover"` \[#a11y-hover]
+
+Події наведення не виникають під час навігації з клавіатури або скрінрідера. Поєднуйте `hover` з `focus`, щоб вміст вікна був доступним під час такої навігації.
+
+```jsx
+// ❌ WCAG
+<Popover trigger="hover">{children}</Popover>
+
+// ✅ WCAG
+<Popover trigger={['hover', 'focus']}>{children}</Popover>
+```
+
+## Властивості й методи \[#api]
+
+### Popover \[#popover-api]
+
+| Властивість                  | Тип                                                                                                                                                                                                                                                                                                           | Типово | Опис                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `arrow`                      | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Whether to show an arrow pointing to the anchor element.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `arrowHeight`                | `number`                                                                                                                                                                                                                                                                                                      | `-`    | Arrow height. Added to `mainAxis` so the arrow does not overlap the anchor element.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `ArrowIcon`                  | `ComponentType<SVGAttributes<SVGSVGElement>>`                                                                                                                                                                                                                                                                 | `-`    | Custom SVG icon.  Requirements:  1. The icon must point up by default (a.k.a `IconUp`). 2. To avoid a gap between the arrow and the content on some screens,    stretch the curve by `1px` in height and increase the SVG `height` and `viewBox` by that amount.    (this avoids a rendering gap at some zoom levels). 3. Pass the icon height in `arrowHeight`. The height value may exclude the `1px` hack from item 2. 4. Make sure the component accepts all valid SVG attributes. 5. Make sure the SVG and its elements inherit the color via `fill="currentColor"`.                                                                                                             |
+| `arrowPadding`               | `number`                                                                                                                                                                                                                                                                                                      | `-`    | Safe area around the arrow so it does not go past the content edges.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `arrowProps`                 | `PopoverArrowProps`                                                                                                                                                                                                                                                                                           | `-`    | Lets you put custom attributes on the arrow.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `autoFocus`                  | `boolean \| "root"`                                                                                                                                                                                                                                                                                           | `-`    | Controls autofocus when the popup element opens.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `children`                   | `ReactElement<unknown, string \| JSXElementConstructor<any>>`                                                                                                                                                                                                                                                 | `-`    | Target element. The popup appears next to it.  > ⚠️ If this is a custom component, it must: > 1. provide either `getRootRef` or `ref` (see `React.forwardRef()`) to get a reference to the DOM node; > 2. accept DOM attributes and events.                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `closeAfterClick`            | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | With `trigger="hover"`, closes the popup element when the target element is clicked.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `content`                    | `ReactNode \| FloatingContentRenderProp`                                                                                                                                                                                                                                                                      | `-`    | Popup content.  When the content is passed as a [render prop](https://react.dev/reference/react/cloneElement#passing-data-with-a-render-prop), the function argument provides an `onClose` method that closes the popup programmatically.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `customMiddlewares`          | `{ name: string; options?: any; fn: (state: { x: number; y: number; placement: Placement; platform: { detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions \| Derivable<...>) => Promise<...>; } & Platform; ... 4 more ...; elements: Elements; }) => Promisable<...>; }[] \| undefined` | `-`    | Sets or overrides **Floating UI** library modifiers (see the [middleware](https://floating-ui.com/docs/middleware) docs).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `defaultShown`               | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Initial state of the popup element.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `disableCloseOnClickOutside` | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Disables closing on a click outside the target and popup elements.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `disableCloseOnEscKey`       | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Disables closing with the ESC key.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `disabled`                   | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Blocks state changes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `disableFlipMiddleware`      | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | The given `placement` is forced even if there is not enough room for the dropdown element. Has no effect with the `placement` values `'auto' \| 'auto-start' \| 'auto-end'`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `disableFocusTrap`           | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Disables focus trapping.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `disableInteractive`         | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Disables interaction with the popup element.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `disableShiftMiddleware`     | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Disables the main axis shift that keeps the popup element within the viewport.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `getRootRef`                 | `Ref<HTMLDivElement>`                                                                                                                                                                                                                                                                                         | `-`    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `hideWhenReferenceHidden`    | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Forcibly hides the component when the target element leaves the viewport.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `hoverDelay`                 | `number \| [number, number]`                                                                                                                                                                                                                                                                                  | `-`    | Number of milliseconds after which the popup element is shown/hidden on hover.  > To set different show and hide times, pass an array `[<show>, <hide>]`.  > Used only with `trigger="hover"`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `keepMounted`                | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Keeps the popup element in the DOM tree when hidden.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `modal`                      | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Enables modal mode: shows a backdrop, blocks interaction with the page content and its scrolling.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `noStyling`                  | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Disables the default styling of the popup element.  For `content`: - *background* - *border-radius* - *box-shadow*.  For `arrow`: - *color*.  Use it when you need your own styling. For `arrow`, *color* can be set with `arrowProps.iconClassName` or `arrowProps.iconStyle`.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `offsetByCrossAxis`          | `number`                                                                                                                                                                                                                                                                                                      | `-`    | Cross axis offset.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `offsetByMainAxis`           | `number`                                                                                                                                                                                                                                                                                                      | `-`    | Main axis offset.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `onPlacementChange`          | `OnPlacementChange`                                                                                                                                                                                                                                                                                           | `-`    | Depending on the viewport, the position may change to a more suitable one so the popup fits in the viewport.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `onReferenceHiddenChange`    | `((hidden: boolean) => void)`                                                                                                                                                                                                                                                                                 | `-`    | Event fired when the component hides/shows with the `hideWhenReferenceHidden` prop.  > Note that the event is also fired on a new render of the component                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `onShownChange`              | `OnShownChange`                                                                                                                                                                                                                                                                                               | `-`    | Called on every visibility change of the popup element.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `onShownChanged`             | `OnShownChange`                                                                                                                                                                                                                                                                                               | `-`    | Called on every visibility change of the popup element, after the animation ends.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `placement`                  | `PlacementWithAuto`                                                                                                                                                                                                                                                                                           | `-`    | By default the component picks the best placement itself, but this prop sets the preferred one.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `ref`                        | `Ref<HTMLDivElement>`                                                                                                                                                                                                                                                                                         | `-`    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `restoreFocus`               | `RestoreFocusType`                                                                                                                                                                                                                                                                                            | `-`    | Whether to return focus to the previously active element after the popup closes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `sameWidth`                  | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | Make the width equal to the target element.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `shown`                      | `boolean`                                                                                                                                                                                                                                                                                                     | `-`    | If passed, the popup element is shown/hidden depending on its value.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `slotProps`                  | `{ backdrop?: (Omit<HTMLAttributesWithRootRef<HTMLDivElement>, "children"> & HasDataAttribute); } \| undefined`                                                                                                                                                                                               | `-`    | Props passed to the inner elements of the component: - `backdrop` — the popup element backdrop.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `strategy`                   | `Strategy`                                                                                                                                                                                                                                                                                                    | `-`    | Positioning strategy of the popup element.  - `"fixed"` - positioned with `position: fixed`. The default - `"absolute"` - positioned with `position: absolute`, relative to the nearest element with `position: relative`  > `strategy="absolute"` is recommended with `usePortal={false}`. Do not forget to wrap it in an element with `position: relative`                                                                                                                                                                                                                                                                                                                          |
+| `trigger`                    | `TriggerType`                                                                                                                                                                                                                                                                                                 | `-`    | How the popup element is triggered.  - `"click"` – shown/hidden only on click. - `"hover"` – shown/hidden on mouse enter/leave. - `"focus"` – shown/hidden on focus/blur. - `"manual"` – shown/hidden only via the `shown` prop. `onShownChange`    is called on a click outside the target and popup elements, and on the    ESC.  > ⚠️ On touch devices `"hover"` works like `"click"`, except that > it does not close on a second click on the target element. To close it, click > outside the target element and the dropdown.  **Avoid using `trigger="hover"` as the only activation mechanism, since keyboard or screen reader users will not be able to use the component** |
+| `usePortal`                  | `boolean \| HTMLElement \| RefObject<HTMLElement \| null>`                                                                                                                                                                                                                                                    | `-`    | document.body is used by default.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `zIndex`                     | `string \| number`                                                                                                                                                                                                                                                                                            | `-`    | Overrides the default zIndex.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+
+### usePopover \[#use-popover-api]
+
+| Властивість   | Тип                                           | Типово                                                               | Опис                                                                                |
+| ------------- | --------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `arrow`       | `boolean`                                     | `-`                                                                  | Whether to show an arrow pointing to the anchor element.                            |
+| `arrowHeight` | `number`                                      | `8`                                                                  | Arrow height. Added to `mainAxis` so the arrow does not overlap the anchor element. |
+| `ArrowIcon`   | `ComponentType<SVGAttributes<SVGSVGElement>>` | \`(props: React.SVGAttributes<SVGSVGElement>): React.ReactNode => \{ |                                                                                     |
+| return (      |                                               |                                                                      |                                                                                     |
+
+```
+<svg
+  width={DEFAULT_ARROW_WIDTH}
+  height={ARROW_HEIGHT_WITH_WHITE_SPACE}
+  viewBox={`0 0 ${DEFAULT_ARROW_WIDTH} ${ARROW_HEIGHT_WITH_WHITE_SPACE}`}
+  xmlns="http://www.w3.org/2000/svg"
+  {...props}
+>
+  <path d="M10 0c3 0 6 8 10 8v1H0V8c3.975 0 7-8 10-8Z" fill="currentColor" />
+</svg>
+```
+
+);
+}`| Custom SVG icon.  Requirements:  1. The icon must point up by default (a.k.a`IconUp`). 2. To avoid a gap between the arrow and the content on some screens,    stretch the curve by `1px`in height and increase the SVG`height`and`viewBox`by that amount.    (this avoids a rendering gap at some zoom levels). 3. Pass the icon height in`arrowHeight`. The height value may exclude the `1px`hack from item 2. 4. Make sure the component accepts all valid SVG attributes. 5. Make sure the SVG and its elements inherit the color via`fill="currentColor"`. | | `arrowPadding`|`number`|`10`| Safe area around the arrow so it does not go past the content edges. |
+|`arrowProps`|`PopoverArrowProps`|`-`| Lets you put custom attributes on the arrow. |
+|`autoFocus`|`boolean | "root"`|`true`| Controls autofocus when the popup element opens. |
+|`closeAfterClick`|`boolean`|`-`| With`trigger="hover"`, closes the popup element when the target element is clicked. | | `content`|`ReactNode | FloatingContentRenderProp`|`-`| Popup content.  When the content is passed as a [render prop](https://react.dev/reference/react/cloneElement#passing-data-with-a-render-prop), the function argument provides an`onClose`method that closes the popup programmatically. |
+|`customMiddlewares`|`\{ name: string; options?: any; fn: (state: \{ x: number; y: number; placement: Placement; platform: \{ detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable\<...>) => Promise\<...>; } & Platform; ... 4 more ...; elements: Elements; }) => Promisable\<...>; }\[] | undefined`|`-`| Sets or overrides **Floating UI** library modifiers (see the [middleware](https://floating-ui.com/docs/middleware) docs). |
+|`defaultShown`|`boolean`|`false`| Initial state of the popup element. |
+|`disableCloseOnClickOutside`|`boolean`|`-`| Disables closing on a click outside the target and popup elements. |
+|`disableCloseOnEscKey`|`boolean`|`-`| Disables closing with the ESC key. |
+|`disabled`|`boolean`|`-`| Blocks state changes. |
+|`disableFlipMiddleware`|`boolean`|`false`| The given`placement`is forced even if there is not enough room for the dropdown element. Has no effect with the`placement`values`'auto' | 'auto-start' | 'auto-end'`|
+|`disableFocusTrap`|`boolean`|`-`| Disables focus trapping. |
+|`disableInteractive`|`boolean`|`-`| Disables interaction with the popup element. |
+|`disableSafeZone`|`boolean`|`false`| Disables the extra hover area around the popup element. |
+|`disableShiftMiddleware`|`boolean`|`false`| Disables the main axis shift that keeps the popup element within the viewport. |
+|`getRootRef`|`Ref<HTMLDivElement>`|`-`|  |
+|`hideUntilPositioned`|`boolean`|`-`| Hides the popup element until its position is first calculated on open. |
+|`hideWhenReferenceHidden`|`boolean`|`-`| Forcibly hides the component when the target element leaves the viewport. |
+|`hoverDelay`|`number | \[number, number]`|`150`| Number of milliseconds after which the popup element is shown/hidden on hover.  > To set different show and hide times, pass an array`\[<show>, <hide>]`.  > Used only with `trigger="hover"`. | | `keepMounted`|`boolean`|`false`| Keeps the popup element in the DOM tree when hidden. |
+|`modal`|`boolean`|`false`| Enables modal mode: shows a backdrop, blocks interaction with the page content and its scrolling. |
+|`noStyling`|`boolean`|`false`| Disables the default styling of the popup element.  For`content`: - _background_ - _border-radius_ - _box-shadow_.  For `arrow`: - _color_.  Use it when you need your own styling. For `arrow`, _color_ can be set with `arrowProps.iconClassName`or`arrowProps.iconStyle`. | | `offsetByCrossAxis`|`number`|`0`| Cross axis offset. |
+|`offsetByMainAxis`|`number`|`8`| Main axis offset. |
+|`onPlacementChange`|`OnPlacementChange`|`-`| Depending on the viewport, the position may change to a more suitable one so the popup fits in the viewport. |
+|`onReferenceHiddenChange`|`((hidden: boolean) => void)`|`-`| Event fired when the component hides/shows with the`hideWhenReferenceHidden`prop.  > Note that the event is also fired on a new render of the component |
+|`onShownChange`|`OnShownChange`|`-`| Called on every visibility change of the popup element. |
+|`onShownChanged`|`OnShownChange`|`-`| Called on every visibility change of the popup element, after the animation ends. |
+|`placement`|`PlacementWithAuto`|`bottom-start`| By default the component picks the best placement itself, but this prop sets the preferred one. |
+|`ref`|`Ref<HTMLDivElement>`|`-`|  |
+|`restoreFocus`|`RestoreFocusType`|`true`| Whether to return focus to the previously active element after the popup closes. |
+|`sameWidth`|`boolean`|`-`| Make the width equal to the target element. |
+|`shown`|`boolean`|`-`| If passed, the popup element is shown/hidden depending on its value. |
+|`slotProps`|`\{ backdrop?: (Omit\<HTMLAttributesWithRootRef<HTMLDivElement>, "children"> & HasDataAttribute); } | undefined`|`-`| Props passed to the inner elements of the component: -`backdrop`— the popup element backdrop. |
+|`strategy`|`Strategy`|`-`| Positioning strategy of the popup element.  -`"fixed"`- positioned with`position: fixed`. The default - `"absolute"`- positioned with`position: absolute`, relative to the nearest element with `position: relative` >`strategy="absolute"`is recommended with`usePortal=\{false}`. Do not forget to wrap it in an element with `position: relative`|
+|`trigger`|`TriggerType`|`click`| How the popup element is triggered.  -`"click"`– shown/hidden only on click. -`"hover"`– shown/hidden on mouse enter/leave. -`"focus"`– shown/hidden on focus/blur. -`"manual"`– shown/hidden only via the`shown`prop.`onShownChange`   is called on a click outside the target and popup elements, and on the    ESC.  > ⚠️ On touch devices`"hover"`works like`"click"`, except that > it does not close on a second click on the target element. To close it, click > outside the target element and the dropdown.  **Avoid using `trigger="hover"`as the only activation mechanism, since keyboard or screen reader users will not be able to use the component** |
+|`usePortal`|`boolean | HTMLElement | RefObject\<HTMLElement | null>`|`true`| document.body is used by default. |
+|`zIndex`|`string | number`|`-\` | Overrides the default zIndex. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,41 @@
+﻿---
+description: Компонент виділяє слова й фрази фоном.
+title: Mark
+canonical_url: https://spaces-ui.github.io/ui/components/mark/
+---
+
+# Mark \[tag:component]
+
+Компонент виділяє слова й фрази фоном, наприклад у результатах пошуку або цитатах.
+
+```jsx
+<Text>
+  Що? <Mark>Де</Mark>? Коли?
+</Text>
+```
+
+## Особливості
+
+* Приймає стандартні HTML-атрибути.
+* Успадковує колір тексту.
+* Підтримує виділення на кількох рядках.
+
+## Рекомендації
+
+* Не використовуйте для інтерактивних елементів.
+* Поєднуйте з текстовими компонентами ([`Text`](/components/text), [`Headline`](/components/headline), [`Paragraph`](/components/paragraph)).
+
+## Доступність (a11y) \[#a11y]
+
+Компонент позначає виділений фрагмент тегом `<mark>`.
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                   | Типово | Опис |
+| ------------ | --------------------- | ------ | ---- |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`    |      |
+| `ref`        | `Ref<HTMLDivElement>` | `-`    |      |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

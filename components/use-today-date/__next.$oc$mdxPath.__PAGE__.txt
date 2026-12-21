@@ -1,0 +1,113 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+10:"OverviewHeaderLinks"
+11:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$10",1]
+1e:"ViewportBoundary"
+1f:I[31872,[],"$1e"]
+20:"MetadataBoundary"
+21:I[31872,[],"$20"]
+22:"$Sreact.suspense"
+23:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Ta7c,---
+description: Поточна дата з оновленням під час зміни дня.
+---
+
+<Overview type="hook">
+
+# useTodayDate
+
+`useTodayDate` повертає поточну дату й може оновлювати її під час зміни календарного дня.
+
+</Overview>
+
+## API
+
+### Параметри
+
+| Параметр                    | Тип       | Типово       | Опис |
+| --------------------------- | --------- | ------------ | -------- |
+| `listenDayChangesForUpdate` | `boolean` | `false`      | Вмикає підписку на зміну календарного дня й перерахунок дати. |
+
+### Значення, що повертається
+
+Об’єкт `Date` з датою на момент першого виклику в системному часовому поясі. Щоб оновлювати дату, увімкніть `listenDayChangesForUpdate`.
+
+## Особливості роботи
+
+- З `listenDayChangesForUpdate=true` дата оновлюється в момент зміни календарного дня.
+- Хук використовує [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API), щоб оновити дату, якщо день змінився на неактивній вкладці.
+- Коли користувач повертається на вкладку, хук звіряє дату із системним часом.
+
+## Практичний приклад
+
+{/* @example-description: Лічильник зі скиданням під час зміни дня. */}
+
+<Playground direction="column" align="stretch">
+  ```jsx
+  const [listenDayChanges, setListenDayChanges] = React.useState(true);
+  const [counter, setCounter] = React.useState(0);
+  const today = useTodayDate(listenDayChanges);
+
+  React.useEffect(() => {
+    setCounter(0);
+  }, [today]);
+
+  const formattedToday = new Intl.DateTimeFormat("uk-UA", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).format(today);
+
+  return (
+    <Flex direction="column" align="start" gap="m">
+      <Checkbox
+        checked={listenDayChanges}
+        onChange={(event) => setListenDayChanges(event.target.checked)}
+      >
+        Оновлювати дату під час зміни календарного дня
+      </Checkbox>
+
+      <Caption level="1">Сьогодні: {formattedToday}</Caption>
+      <Caption level="1">Дій за день: {counter}</Caption>
+
+      <Button size="m" onClick={() => setCounter((value) => value + 1)}>
+        Виконати дію
+      </Button>
+    </Flex>
+  );
+  ```
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Поточна дата з оновленням під час зміни дня.","title":"useTodayDate","filePath":"content/components/use-today-date.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"useTodayDate\",\"description\":\"Поточна дата з оновленням під час зміни дня.\",\"url\":\"https://spaces-ui.github.io/ui/components/use-today-date/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L11",null,{"type":"hook"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","children":"useTodayDate"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useTodayDate"}]," повертає поточну дату й може оновлювати її під час зміни календарного дня."]}]]]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":"$L12"}],"\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","\n","$L1a"]]}],"$L1b"],null,"$L1c"]}],"p":"$@1d","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/use-today-date","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$22",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"useTodayDate | Spaces UI"}],["$","meta","1",{"name":"description","content":"Поточна дата з оновленням під час зміни дня."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/use-today-date/"}],["$","meta","3",{"property":"og:title","content":"useTodayDate"}],["$","meta","4",{"property":"og:description","content":"Поточна дата з оновленням під час зміни дня."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/use-today-date/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"useTodayDate"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"useTodayDate"}],["$","meta","12",{"name":"twitter:description","content":"Поточна дата з оновленням під час зміни дня."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"useTodayDate"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L23","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@24","v":null,"s":"$7"}},"u":"$@25","b":"BhXiLbwBTF67TF6KInchC"}
+26:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+27:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+28:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+29:I[31872,[],"OutletBoundary"]
+12:["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «API»","children":["API",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]
+13:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"parametry","children":["$","a",null,{"href":"#parametry","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Параметри»","children":["Параметри",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+14:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Параметр","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Тип","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Типово","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"listenDayChangesForUpdate"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Вмикає підписку на зміну календарного дня й перерахунок дати.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]}]],"className":"Table_table__bFSl4"}]}]
+15:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"znachennya-shcho-povertayetsya","children":["$","a",null,{"href":"#znachennya-shcho-povertayetsya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Значення, що повертається»","children":["Значення, що повертається",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+16:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Об’єкт ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Date"}]," з датою на момент першого виклику в системному часовому поясі. Щоб оновлювати дату, увімкніть ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"listenDayChangesForUpdate"}],"."]}]
+17:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"osoblyvosti-roboty","children":["$","a",null,{"href":"#osoblyvosti-roboty","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Особливості роботи»","children":["Особливості роботи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+18:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["З ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"listenDayChangesForUpdate=true"}]," дата оновлюється в момент зміни календарного дня."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Хук використовує ",["$","$L26",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API","children":"Page Visibility API"}],", щоб оновити дату, якщо день змінився на неактивній вкладці."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"Коли користувач повертається на вкладку, хук звіряє дату із системним часом."}],"\n"]}]
+19:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"praktychnyy-pryklad","children":["$","a",null,{"href":"#praktychnyy-pryklad","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Практичний приклад»","children":["Практичний приклад",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1a:["$","$L27",null,{"direction":"column","align":"stretch","code":"const [listenDayChanges, setListenDayChanges] = React.useState(true);\nconst [counter, setCounter] = React.useState(0);\nconst today = useTodayDate(listenDayChanges);\n\nReact.useEffect(() => {\n  setCounter(0);\n}, [today]);\n\nconst formattedToday = new Intl.DateTimeFormat(\"uk-UA\", {\n  day: \"2-digit\",\n  month: \"2-digit\",\n  year: \"numeric\",\n}).format(today);\n\nreturn (\n  <Flex direction=\"column\" align=\"start\" gap=\"m\">\n    <Checkbox\n      checked={listenDayChanges}\n      onChange={(event) => setListenDayChanges(event.target.checked)}\n    >\n      Оновлювати дату під час зміни календарного дня\n    </Checkbox>\n\n    <Caption level=\"1\">Сьогодні: {formattedToday}</Caption>\n    <Caption level=\"1\">Дій за день: {counter}</Caption>\n\n    <Button size=\"m\" onClick={() => setCounter((value) => value + 1)}>\n      Виконати дію\n    </Button>\n  </Flex>\n);","previewId":"8fffeae224c6a3e4da4cebac"}]
+1b:["$","$L28",null,{"toc":[{"value":"API","id":"api","depth":2},{"value":"Параметри","id":"parametry","depth":3},{"value":"Значення, що повертається","id":"znachennya-shcho-povertayetsya","depth":3},{"value":"Особливості роботи","id":"osoblyvosti-roboty","depth":2},{"value":"Практичний приклад","id":"praktychnyy-pryklad","depth":2}]}]
+1c:["$","$L29",null,{"children":["$","$22",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+25:true
+7:300
+2a:null
+7:C
+5:"$undefined"
+24:"$undefined"
+1d:"$undefined"

@@ -1,0 +1,324 @@
+﻿---
+description: Адаптивність Spaces UI під час серверного рендерингу й приклади
+  налаштування SSR для Next.js та Express.
+title: Серверний рендеринг
+canonical_url: https://spaces-ui.github.io/ui/overview/ssr/
+---
+
+# Серверний рендеринг
+
+Типово компоненти Spaces UI створюють однакову розмітку на сервері й під час першого рендеру в браузері. Це важливо для гідратації, коли React підключає обробники подій до серверної розмітки.
+
+## Адаптивність під час серверного рендерингу \[#adaptivity-note]
+
+Щоб розмітка на сервері й у браузері збігалася, адаптивний компонент може відрендерити обидві версії, мобільну й настільну. CSS показує відповідну версію. При цьому обидві версії займають місце в DOM. Виняток — спливні вікна. [Параметри адаптивності](/overview/adaptivity#adaptivity-props) · [Адаптивність](/overview/adaptivity) · [Спливні вікна](#floating-elements)
+
+### Спливні вікна \[#floating-elements]
+
+Типово Spaces UI не рендерить на сервері вміст спливних вікон. Тому в браузері можна вибрати мобільну або настільну верстку вікна за допомогою медіавиразів. [`ModalPage`](/components/modal-page) · [`ModalCard`](/components/modal-card) · [`Alert`](/components/alert) · [`Popover`](/components/popover) · [`Tooltip`](/components/tooltip)
+
+Деякі спливні вікна мають властивість `keepMounted`. Якщо увімкнути її, розмітка може відрізнятися на сервері й у браузері, що призведе до помилок гідратації. Використовуйте цю властивість, якщо вікно завжди рендериться в одній версії. У прикладі `AdaptivityProvider` фіксує мобільну версію вікна. [`AdaptivityProvider`](/components/adaptivity-provider)
+
+```tsx
+import { AdaptivityProvider, ViewWidth, ModalPage } from '@spaces-ui/ui';
+
+const App = () => {
+  return (
+    <AdaptivityProvider viewWidth={ViewWidth.MOBILE}>
+      <ModalPage open keepMounted>
+        Я мобільне модальне вікно. І буду таким завжди!
+      </ModalPage>
+    </AdaptivityProvider>
+  );
+};
+```
+
+## Налаштування SSR \[#ssr-setup]
+
+### Підготуйте HTML-шаблон \[#step1]
+
+Щоб скоротити перерахунок розкладки після гідратації, можна додати класи Spaces UI просто в HTML-шаблон. [Reflow](https://developer.mozilla.org/en-US/docs/Glossary/Reflow)
+
+* Додайте `class="spaces"` до `<html>`.
+* Додайте `class="spaces__root"` до точки монтування, наприклад `<div id="root">` або `<body>` у Next.js.
+
+Потім передайте `disableSettingSpacesUIClassesInRuntime` в `AppRoot`, щоб компонент не встановлював ці класи під час запуску. [`AppRoot`](/components/app-root)
+
+### Визначте платформу й напрямок тексту на сервері \[#step2]
+
+Якщо властивості `platform` і `direction` не задано в `ConfigProvider`, Spaces UI визначає платформу в браузері за `navigator.userAgent`, а напрямок тексту (`ltr` або `rtl`) — за обчисленим значенням CSS-властивості `direction` у `body`. На сервері визначте платформу за заголовком `User-Agent`, а напрямок тексту — за мовою сторінки. Якщо застосунок вибирає мову за заголовком `Accept-Language`, використовуйте цю мову й для визначення напрямку. Передайте однакові значення в `ConfigProvider` на сервері й під час першого рендеру в браузері.
+
+## Приклади
+
+У прикладах для Next.js та Express використовується базова збірка Spaces UI. [Встановлення](/overview/install)
+
+У прикладах платформа й напрямок тексту визначаються за заголовками запиту. Адаптуйте цю логіку під свій застосунок.
+
+### Next.js
+
+Приклад підготовлено для Next.js `15.3.2`, він використовує таку структуру файлів.
+
+```text
+/app
+  └─ layout.tsx
+  └─ page.tsx
+/client
+  └─ Layout.tsx
+  └─ Page.tsx
+```
+
+```tsx showLineNumbers filename="app/layout.tsx" {19-21,23-26,29-31}
+import { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
+import { detectIOS } from '@spaces-ui/utils';
+import '@spaces-ui/ui/dist/spaces-ui.css';
+import { Layout } from '../client/Layout';
+
+export const metadata: Metadata = { title: 'SSR-ready!' };
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  userScalable: false,
+  viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
+};
+
+export default async function Root({ children }: React.PropsWithChildren) {
+  const headersList = await headers();
+
+  // Визначаємо платформу
+  const userAgent = headersList.get('user-agent') || '';
+  const platform = detectIOS(userAgent).isIOS ? 'ios' : 'android';
+
+  // Визначаємо напрямок тексту
+  const acceptLanguage = headersList.get('accept-language') || 'en-US';
+  const lang = acceptLanguage.split('-')[0];
+  const direction = ['ar', 'he', 'fa', 'ur'].includes(lang) ? 'rtl' : 'ltr';
+
+  return (
+    <html lang={lang} dir={direction} className="spaces">
+      <body className="spaces__root">
+        <Layout platform={platform} direction={direction}>
+          {children}
+        </Layout>
+      </body>
+    </html>
+  );
+}
+```
+
+```jsx filename="app/page.tsx"
+import { Page } from '../client/Page';
+
+export default Page;
+```
+
+Передайте `platform` і `direction` з `app/layout.tsx` у `ConfigProvider`. Типи цих властивостей візьміть із `ConfigProviderProps`. Оскільки класи Spaces UI вже є в HTML, передайте `disableSettingSpacesUIClassesInRuntime` в `AppRoot`. [`AppRoot`](/components/app-root)
+
+```tsx showLineNumbers filename="client/Layout.tsx" {4,10,14,16}
+'use client';
+
+import {
+  type ConfigProviderProps,
+  ConfigProvider,
+  AdaptivityProvider,
+  AppRoot,
+} from '@spaces-ui/ui';
+
+type LayoutProps = Pick<ConfigProviderProps, 'platform' | 'direction'> & React.PropsWithChildren;
+
+export function Layout({ platform, direction, children }: LayoutProps) {
+  return (
+    <ConfigProvider platform={platform} direction={direction}>
+      <AdaptivityProvider>
+        <AppRoot disableSettingSpacesUIClassesInRuntime>{children}</AppRoot>
+      </AdaptivityProvider>
+    </ConfigProvider>
+  );
+}
+```
+
+```tsx showLineNumbers filename="client/Pages.tsx"
+'use client';
+
+import { SelectionControl, Switch, Flex } from '@spaces-ui/ui';
+
+export function Page() {
+  return (
+    <div style={{ width: 320, padding: 24, margin: 'auto' }}>
+      <SelectionControl>
+        <SelectionControl.Label>Ознайомлено</SelectionControl.Label>
+        <Switch />
+      </SelectionControl>
+    </div>
+  );
+}
+```
+
+### Express
+
+Візьміть шаблон Vite із серверним рендерингом React і замініть файли за прикладом нижче. [Шаблон `template-ssr-react`](https://github.com/bluwy/create-vite-extra/tree/master/template-ssr-react)
+
+```text
+/
+  └─ index.html
+  └─ server.tsx
+/src
+  └─ App.jsx
+  └─ entry-client.jsx
+  └─ entry-server.jsx
+```
+
+```html showLineNumbers filename="index.html" {2,10,14}"
+<!doctype html>
+<html {{ lang }} {{ dir }} class="spaces">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>SSR-ready!</title>
+    <link rel="stylesheet" href="./node_modules/@spaces-ui/ui/dist/spaces-ui.css" />
+    <!--app-head-->
+  </head>
+  <body>
+    <div id="root" class="spaces__root"><!--app-html--></div>
+    <script type="module" src="/src/entry-client.jsx"></script>
+  </body>
+</html>
+```
+
+```jsx showLineNumbers filename="server.js" {31-33,35-38,56-57}
+import fs from 'node:fs/promises';
+import express from 'express';
+import { detectIOS } from '@spaces-ui/utils';
+
+const isProduction = process.env.NODE_ENV === 'production';
+const port = process.env.PORT || 5173;
+const base = process.env.BASE || '/';
+
+const templateHtml = isProduction ? await fs.readFile('./dist/client/index.html', 'utf-8') : '';
+
+const app = express();
+
+let vite;
+if (!isProduction) {
+  const { createServer } = await import('vite');
+  vite = await createServer({
+    server: { middlewareMode: true },
+    appType: 'custom',
+    base,
+  });
+  app.use(vite.middlewares);
+} else {
+  const compression = (await import('compression')).default;
+  const sirv = (await import('sirv')).default;
+  app.use(compression());
+  app.use(base, sirv('./dist/client', { extensions: [] }));
+}
+
+app.use('*all', async (req, res) => {
+  try {
+    // Визначаємо платформу
+    const userAgent = req.headers['user-agent'] || '';
+    const platform = detectIOS(userAgent).isIOS ? 'ios' : 'android';
+
+    // Визначаємо напрямок тексту
+    const acceptLanguage = req.headers['accept-language'] || 'en-US';
+    const lang = acceptLanguage.split('-')[0];
+    const direction = ['ar', 'he', 'fa', 'ur'].includes(lang) ? 'rtl' : 'ltr';
+
+    const url = req.originalUrl.replace(base, '');
+
+    let template;
+    let render;
+    if (!isProduction) {
+      template = await fs.readFile('./index.html', 'utf-8');
+      template = await vite.transformIndexHtml(url, template);
+      render = (await vite.ssrLoadModule('/src/entry-server.jsx')).render;
+    } else {
+      template = templateHtml;
+      render = (await import('./dist/server/entry-server.js')).render;
+    }
+
+    const rendered = await render(url, platform, direction);
+
+    const html = template
+      .replace(`{{ lang }}`, `lang=${lang}`)
+      .replace(`{{ dir }}`, `dir=${direction}`)
+      .replace(`<!--app-head-->`, rendered.head ?? '')
+      .replace(`<!--app-html-->`, rendered.html ?? '');
+
+    res.status(200).set({ 'Content-Type': 'text/html' }).send(html);
+  } catch (e) {
+    vite?.ssrFixStacktrace(e);
+    console.log(e.stack);
+    res.status(500).end(e.stack);
+  }
+});
+
+app.listen(port, () => {
+  console.log(`Server started at http://localhost:${port}`);
+});
+```
+
+```jsx showLineNumbers filename="src/entry-client.jsx"
+import { StrictMode } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { ConfigProvider } from '@spaces-ui/ui';
+import App from './App';
+
+hydrateRoot(
+  document.getElementById('root'),
+  <StrictMode>
+    <ConfigProvider>
+      <App />
+    </ConfigProvider>
+  </StrictMode>,
+);
+```
+
+На сервері передайте значення `platform` і `direction` із `server.js` у `ConfigProvider`.
+
+```jsx showLineNumbers filename="src/entry-server.jsx"
+import { StrictMode } from 'react';
+import { renderToString } from 'react-dom/server';
+import { ConfigProvider } from '@spaces-ui/ui';
+import App from './App';
+
+export function render(_url, platform, direction) {
+  const html = renderToString(
+    <StrictMode>
+      <ConfigProvider platform={platform} direction={direction}>
+        <App />
+      </ConfigProvider>
+    </StrictMode>,
+  );
+  return { html };
+}
+```
+
+Передайте `disableSettingSpacesUIClassesInRuntime` в `AppRoot`, якщо додали класи Spaces UI в `index.html`. [`AppRoot`](/components/app-root)
+
+```jsx showLineNumbers filename="src/App.tsx" {5}
+import { AppRoot, SelectionControl, Switch } from '@spaces-ui/ui';
+
+export default function App() {
+  return (
+    <AppRoot disableSettingSpacesUIClassesInRuntime>
+      <div style={{ width: 320, padding: 24, margin: 'auto' }}>
+        <SelectionControl>
+          <SelectionControl.Label>Ознайомлено</SelectionControl.Label>
+          <Switch />
+        </SelectionControl>
+      </div>
+    </AppRoot>
+  );
+}
+```
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

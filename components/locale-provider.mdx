@@ -1,0 +1,49 @@
+﻿---
+description: Компонент перевизначає локаль для вкладених елементів.
+tags: provider
+title: LocaleProvider
+canonical_url: https://spaces-ui.github.io/ui/components/locale-provider/
+---
+
+# LocaleProvider \[tag:component]
+
+Компонент перевизначає локаль для вкладених елементів.
+
+## Локаль
+
+Передайте в `value` рядок із [мовною міткою BCP 47](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry).
+
+```jsx
+<LocaleProvider value="en">
+  {/* частина вашого застосунку, що потребує перевизначення локалі */}
+</LocaleProvider>
+```
+
+## Хук useLocale \[#use-locale]
+
+Хук `useLocale` повертає поточну локаль.
+
+```jsx
+import { useLocale } from '@spaces-ui/ui';
+```
+
+```jsx
+const locale = useLocale();
+```
+
+## Властивості й методи \[#api]
+
+### LocaleProvider \[#locale-provider-api]
+
+| Властивість       | Тип         | Типово | Опис                          |
+| ----------------- | ----------- | ------ | ----------------------------- |
+| `**children** \*` | `ReactNode` | `-`    | Content.                      |
+| `**value** \*`    | `string`    | `-`    | A BCP 47 language tag string. |
+
+### useLocale \[#use-locale-api]
+
+*Не приймає властивостей*
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

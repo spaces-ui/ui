@@ -1,0 +1,156 @@
+# Мапа документації Spaces UI
+
+## Початок роботи
+
+- [Огляд](https://spaces-ui.github.io/ui/overview/about/): Spaces UI — бібліотека адаптивних React-компонентів для вебзастосунків.
+- [Адаптивність](https://spaces-ui.github.io/ui/overview/adaptivity/): Spaces UI змінює розміри, верстку й поведінку компонентів з урахуванням розмірів вікна та наявності точного вказівника.
+- [Вітрина компонентів](https://spaces-ui.github.io/ui/overview/components-showcase/): Каталог компонентів Spaces UI з посиланнями на документацію.
+- [Дизайн-токени](https://spaces-ui.github.io/ui/overview/design-tokens/): Дизайн-токени Spaces UI задають відступи, кольори, типографіку й анімації для різних платформ і колірних схем.
+- [Перші кроки](https://spaces-ui.github.io/ui/overview/get-started/): Як підключити Spaces UI за допомогою агента й зробити простий лічильник.
+- [Встановлення](https://spaces-ui.github.io/ui/overview/install/): Встановлення Spaces UI, налаштування React-застосунку й підключення стилів.
+- [Навігація](https://spaces-ui.github.io/ui/overview/navigation/): Екрани, сценарії та розділи застосунку на Spaces UI.
+- [Серверний рендеринг](https://spaces-ui.github.io/ui/overview/ssr/): Адаптивність Spaces UI під час серверного рендерингу й приклади налаштування SSR для Next.js та Express.
+- [Теми](https://spaces-ui.github.io/ui/overview/themes/): Теми Spaces UI для Android, iOS та вебу. Кожна тема має світлу й темну схеми.
+- [Використання](https://spaces-ui.github.io/ui/overview/usage/): Перші кроки зі Spaces UI — кнопка, навігація між екранами й адаптивні колонки.
+
+## Компоненти
+
+- [Accordion](https://spaces-ui.github.io/ui/components/accordion/): Компонент для розміщення вмісту в розгортних блоках.
+- [ActionSheet](https://spaces-ui.github.io/ui/components/action-sheet/): Спливне меню зі списком дій.
+- [AdaptiveIconRenderer](https://spaces-ui.github.io/ui/components/adaptive-icon-renderer/): Компонент, який вибирає іконку за щільністю інтерфейсу.
+- [AdaptivityProvider](https://spaces-ui.github.io/ui/components/adaptivity-provider/): Перевизначає параметри адаптивності для всього застосунку або його частини.
+- [Alert](https://spaces-ui.github.io/ui/components/alert/): Модальне вікно для важливих повідомлень і підтвердження дій.
+- [AppRoot](https://spaces-ui.github.io/ui/components/app-root/): Обов’язковий компонент для налаштування вбудовування застосунку, прокручування, безпечних відступів і порталів.
+- [AspectRatio](https://spaces-ui.github.io/ui/components/aspect-ratio/): Контейнер із заданим співвідношенням сторін.
+- [Avatar](https://spaces-ui.github.io/ui/components/avatar/): Аватар користувача з фотографією, ініціалами або графікою. Успадковує всі властивості HTML-елемента `<img>`.
+- [Badge](https://spaces-ui.github.io/ui/components/badge/): Індикатор сповіщення або іншої важливої інформації про пункт навігації.
+- [Banner](https://spaces-ui.github.io/ui/components/banner/): Банер для важливих сповіщень і промоматеріалів.
+- [Box](https://spaces-ui.github.io/ui/components/box/): Контейнер для налаштування відступів, розмірів, позиціонування й поведінки у flex-розкладці.
+- [ButtonGroup](https://spaces-ui.github.io/ui/components/button-group/): Групує кнопки й керує їхнім розташуванням.
+- [Button](https://spaces-ui.github.io/ui/components/button/): Кнопка для виконання дії або переходу на іншу сторінку.
+- [CalendarRange](https://spaces-ui.github.io/ui/components/calendar-range/): Календар для вибору початкової й кінцевої дат.
+- [Calendar](https://spaces-ui.github.io/ui/components/calendar/): Календар для вибору дати й часу. Підтримує обмеження доступних дат і локалізацію.
+- [Caption](https://spaces-ui.github.io/ui/components/caption/): Компонент для дрібних підписів до зображень, часових міток та іншого другорядного тексту.
+- [CardGrid](https://spaces-ui.github.io/ui/components/card-grid/): Адаптивна сітка карток Card.
+- [CardScroll](https://spaces-ui.github.io/ui/components/card-scroll/): Список карток Card з горизонтальним прокручуванням.
+- [Card](https://spaces-ui.github.io/ui/components/card/): Картка для візуального виділення вмісту.
+- [CellButtonGroup](https://spaces-ui.github.io/ui/components/cell-button-group/): Група кнопок CellButton із роздільниками.
+- [CellButton](https://spaces-ui.github.io/ui/components/cell-button/): Кнопка у вигляді рядка для списку дій або меню налаштувань.
+- [Cell](https://spaces-ui.github.io/ui/components/cell/): Розширена версія SimpleCell з підтримкою видалення, перетягування й вибору елементів.
+- [Checkbox](https://spaces-ui.github.io/ui/components/checkbox/): Чекбокс для вибору одного або кількох варіантів зі списку.
+- [Chip](https://spaces-ui.github.io/ui/components/chip/): Елемент із текстом і необов’язковою кнопкою видалення.
+- [ChipsInput](https://spaces-ui.github.io/ui/components/chips-input/): Поле для введення й показу кількох значень.
+- [ChipsSelect](https://spaces-ui.github.io/ui/components/chips-select/): Поле для вибору кількох значень із випадного списку.
+- [ColorSchemeProvider](https://spaces-ui.github.io/ui/components/color-scheme-provider/): Перевизначає колірну схему для частини застосунку.
+- [ConfigProvider](https://spaces-ui.github.io/ui/components/config-provider/): Обов’язковий компонент для налаштування платформи, теми, локалізації та інших параметрів застосунку.
+- [ContentBadge](https://spaces-ui.github.io/ui/components/content-badge/): Компонент для виділення статусів, категорій і лічильників поруч з елементами інтерфейсу.
+- [ContentCard](https://spaces-ui.github.io/ui/components/content-card/): Інтерактивна картка із зображенням і текстом.
+- [Counter](https://spaces-ui.github.io/ui/components/counter/): Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу.
+- [CustomScrollView](https://spaces-ui.github.io/ui/components/custom-scroll-view/): Компонент надає смузі прокручування єдиного вигляду на різних платформах.
+- [CustomSelect](https://spaces-ui.github.io/ui/components/custom-select/): Компонент для вибору значення з випадного списку.
+- [DateInput](https://spaces-ui.github.io/ui/components/date-input/): Поле для введення дати й часу зі спливним календарем.
+- [DateRangeInput](https://spaces-ui.github.io/ui/components/date-range-input/): Поле для введення діапазону дат вручну або через календар.
+- [DirectionProvider](https://spaces-ui.github.io/ui/components/direction-provider/): Компонент задає напрямок вмісту.
+- [DisplayTitle](https://spaces-ui.github.io/ui/components/display-title/): Великий заголовок для обкладинок, вступних екранів та інших помітних написів.
+- [Div](https://spaces-ui.github.io/ui/components/div/): Обгортка зі стандартними відступами для поточної платформи.
+- [DropZone](https://spaces-ui.github.io/ui/components/drop-zone/): Область для завантаження файлів перетягуванням.
+- [EllipsisText](https://spaces-ui.github.io/ui/components/ellipsis-text/): Компонент обмежує кількість рядків тексту й позначає обрізаний кінець трьома крапками.
+- [Epic](https://spaces-ui.github.io/ui/components/epic/): Компонент для навігації між основними розділами через закріплену нижню панель.
+- [File](https://spaces-ui.github.io/ui/components/file/): Кнопка, яка відкриває системний діалог вибору файлу.
+- [FixedLayout](https://spaces-ui.github.io/ui/components/fixed-layout/): Компонент закріплює вміст біля верхнього або нижнього краю видимої області.
+- [Flex](https://spaces-ui.github.io/ui/components/flex/): Контейнер для розміщення елементів за допомогою CSS Flexbox.
+- [FloatingArrow](https://spaces-ui.github.io/ui/components/floating-arrow/): Іконка-стрілка для спливних вікон.
+- [FocusTrap](https://spaces-ui.github.io/ui/components/focus-trap/): Компонент утримує фокус усередині області під час навігації з клавіатури.
+- [Footer](https://spaces-ui.github.io/ui/components/footer/): Підвал усієї сторінки або поточного екрана.
+- [Footnote](https://spaces-ui.github.io/ui/components/footnote/): Компонент для підписів, підказок до полів форми й приміток під основним вмістом.
+- [FormField](https://spaces-ui.github.io/ui/components/form-field/): Обгортка для полів введення з іконками й статусом перевірки.
+- [FormItem](https://spaces-ui.github.io/ui/components/form-item/): Обгортка для поля форми із заголовком, підказкою та статусом перевірки.
+- [FormLayoutGroup](https://spaces-ui.github.io/ui/components/form-layout-group/): Контейнер, який розміщує поля форми в рядок або стовпець.
+- [FormStatus](https://spaces-ui.github.io/ui/components/form-status/): Повідомлення про стан форми або результат дії.
+- [Gallery](https://spaces-ui.github.io/ui/components/gallery/): Адаптивна галерея слайдів із керуванням жестами й автоматичним прокручуванням.
+- [Gradient](https://spaces-ui.github.io/ui/components/gradient/): Градієнтна підкладка для розділення елементів або виділення області інтерфейсу.
+- [GridAvatar](https://spaces-ui.github.io/ui/components/grid-avatar/): Сітка для одного, двох, трьох або чотирьох аватарів.
+- [Group](https://spaces-ui.github.io/ui/components/group/): Контейнер для пов’язаних елементів інтерфейсу.
+- [Headline](https://spaces-ui.github.io/ui/components/headline/): Підзаголовок або виділений текст усередині розділу інтерфейсу.
+- [HorizontalCell](https://spaces-ui.github.io/ui/components/horizontal-cell/): Картка для списку з горизонтальним прокручуванням.
+- [HorizontalScroll](https://spaces-ui.github.io/ui/components/horizontal-scroll/): Контейнер із горизонтальним прокручуванням.
+- [IconButton](https://spaces-ui.github.io/ui/components/icon-button/): Кнопка з іконкою без видимого тексту.
+- [ImageBase](https://spaces-ui.github.io/ui/components/image-base/): Базовий компонент для зображень з індикаторами та іншими елементами поверх них.
+- [Image](https://spaces-ui.github.io/ui/components/image/): Зображення з адаптивними розмірами, заокругленням кутів та елементами поверх нього.
+- [InfoRow](https://spaces-ui.github.io/ui/components/info-row/): Рядок для статичної інформації у форматі «заголовок — значення».
+- [Input](https://spaces-ui.github.io/ui/components/input/): Однорядкове поле для введення й редагування тексту.
+- [Link](https://spaces-ui.github.io/ui/components/link/): Текстове посилання або кнопка в стилі посилання.
+- [LocaleProvider](https://spaces-ui.github.io/ui/components/locale-provider/): Компонент перевизначає локаль для вкладених елементів.
+- [Mark](https://spaces-ui.github.io/ui/components/mark/): Компонент виділяє слова й фрази фоном.
+- [MiniInfoCell](https://spaces-ui.github.io/ui/components/mini-info-cell/): Компактний рядок для метаданих, статусів, коротких сповіщень і швидких дій.
+- [ModalCardBase](https://spaces-ui.github.io/ui/components/modal-card-base/): Основа модальної картки з вмістом, який можна налаштувати.
+- [ModalCard](https://spaces-ui.github.io/ui/components/modal-card/): Модальна картка для коротких сповіщень і форм.
+- [ModalDismissButton](https://spaces-ui.github.io/ui/components/modal-dismiss-button/): Кнопка для закриття модальних вікон на широкому екрані.
+- [ModalOutsideButton](https://spaces-ui.github.io/ui/components/modal-outside-button/): Кнопка у правому верхньому куті ModalPage і ModalCard у режимі compact.
+- [ModalPageHeader](https://spaces-ui.github.io/ui/components/modal-page-header/): Шапка для модальних сторінок.
+- [ModalPage](https://spaces-ui.github.io/ui/components/modal-page/): Модальне вікно для форм, профілів і налаштувань.
+- [ModalRoot](https://spaces-ui.github.io/ui/components/modal-root/): Менеджер модальних вікон.
+- [NativeSelect](https://spaces-ui.github.io/ui/components/native-select/): Випадний список на основі HTML-елемента select.
+- [OnboardingTooltip](https://spaces-ui.github.io/ui/components/onboarding-tooltip/): Підказка для знайомства з новими функціями інтерфейсу.
+- [Pagination](https://spaces-ui.github.io/ui/components/pagination/): Навігація між пронумерованими сторінками.
+- [PanelHeaderContext](https://spaces-ui.github.io/ui/components/panel-header-context/): Спливне меню для навігації із шапки панелі.
+- [PanelHeader](https://spaces-ui.github.io/ui/components/panel-header/): Шапка панелі із заголовком і додатковими елементами.
+- [Panel](https://spaces-ui.github.io/ui/components/panel/): Окремий екран застосунку.
+- [Paragraph](https://spaces-ui.github.io/ui/components/paragraph/): Основний текст для абзаців і довгих описів.
+- [Placeholder](https://spaces-ui.github.io/ui/components/placeholder/): Заглушка для порожнього стану або помилки.
+- [PlatformProvider](https://spaces-ui.github.io/ui/components/platform-provider/): Перевизначає платформу для частини застосунку.
+- [PopoutWrapper](https://spaces-ui.github.io/ui/components/popout-wrapper/): Контейнер для спливного елемента з підкладкою.
+- [Popover](https://spaces-ui.github.io/ui/components/popover/): Спливне вікно поруч з елементом інтерфейсу.
+- [Popper](https://spaces-ui.github.io/ui/components/popper/): Низькорівневий компонент для розміщення випадного блока поруч із якорем.
+- [Progress](https://spaces-ui.github.io/ui/components/progress/): Індикатор виконання завдання.
+- [PullToRefresh](https://spaces-ui.github.io/ui/components/pull-to-refresh/): Оновлення вмісту жестом «потягнути вниз».
+- [RadioGroup](https://spaces-ui.github.io/ui/components/radio-group/): Група перемикачів Radio, розташованих у рядок або стовпець.
+- [Radio](https://spaces-ui.github.io/ui/components/radio/): Перемикач для вибору одного варіанта з групи.
+- [RichCell](https://spaces-ui.github.io/ui/components/rich-cell/): Комірка з кількома текстовими блоками й діями.
+- [Root](https://spaces-ui.github.io/ui/components/root/): Перемикання між сценаріями, поданими компонентами View.
+- [ScreenSpinner](https://spaces-ui.github.io/ui/components/screen-spinner/): Індикатор завантаження, який блокує інтерфейс до завершення операції.
+- [ScrollArrow](https://spaces-ui.github.io/ui/components/scroll-arrow/): Стрілка для прокручування вмісту.
+- [Search](https://spaces-ui.github.io/ui/components/search/): Поле пошуку з власною іконкою та кнопкою «Знайти».
+- [SegmentedControl](https://spaces-ui.github.io/ui/components/segmented-control/): Група кнопок для вибору одного варіанта.
+- [SelectMimicry](https://spaces-ui.github.io/ui/components/select-mimicry/): Кнопка, оформлена як випадний список.
+- [Select](https://spaces-ui.github.io/ui/components/select/): Адаптивний випадний список для вибору одного значення.
+- [SelectionControl](https://spaces-ui.github.io/ui/components/selection-control/): Базова обгортка для перемикачів Checkbox, Radio і Switch.
+- [Separator](https://spaces-ui.github.io/ui/components/separator/): Горизонтальний або вертикальний роздільник.
+- [SimpleCell](https://spaces-ui.github.io/ui/components/simple-cell/): Компактна комірка з основним текстом і додатковими елементами.
+- [SimpleGrid](https://spaces-ui.github.io/ui/components/simple-grid/): Сітка для розкладки елементів за рядками й стовпцями.
+- [Skeleton](https://spaces-ui.github.io/ui/components/skeleton/): Анімована заглушка на час завантаження.
+- [Slider](https://spaces-ui.github.io/ui/components/slider/): Повзунок для вибору значення або діапазону на горизонтальній шкалі.
+- [Snackbar](https://spaces-ui.github.io/ui/components/snackbar/): Компонент для показу коротких повідомлень і сповіщень.
+- [Spacing](https://spaces-ui.github.io/ui/components/spacing/): Вертикальний відступ між елементами інтерфейсу.
+- [Spinner](https://spaces-ui.github.io/ui/components/spinner/): Індикатор завантаження для асинхронних операцій.
+- [SplitLayout](https://spaces-ui.github.io/ui/components/split-layout/): Контейнер для багатоколонкового інтерфейсу.
+- [Subhead](https://spaces-ui.github.io/ui/components/subhead/): Підзаголовки другого рівня й акцентні підписи всередині розділів.
+- [SubnavigationBar](https://spaces-ui.github.io/ui/components/subnavigation-bar/): Горизонтальна панель для навігації підрозділами й керування вмістом.
+- [Switch](https://spaces-ui.github.io/ui/components/switch/): Перемикач між двома станами, наприклад увімкнено й вимкнено.
+- [Tabs](https://spaces-ui.github.io/ui/components/tabs/): Вкладки для перемикання між розділами.
+- [Tappable](https://spaces-ui.github.io/ui/components/tappable/): Основа інтерактивних компонентів з обробкою наведення, натискання й фокусу.
+- [Text](https://spaces-ui.github.io/ui/components/text/): Основний текст інтерфейсу для описів, підписів комірок і вмісту карток.
+- [Textarea](https://spaces-ui.github.io/ui/components/textarea/): Багаторядкове поле введення.
+- [Title](https://spaces-ui.github.io/ui/components/title/): Заголовки сторінок і великих розділів інтерфейсу.
+- [ToolButton](https://spaces-ui.github.io/ui/components/tool-button/): Кнопка для виклику інструмента, додавання вкладень або форматування.
+- [Tooltip](https://spaces-ui.github.io/ui/components/tooltip/): Спливна підказка.
+- [Touch](https://spaces-ui.github.io/ui/components/touch/): Обробка натискань, свайпів і рухів вказівника.
+- [UnstyledTextField](https://spaces-ui.github.io/ui/components/unstyled-text-field/): Поле введення зі скинутими стилями браузера.
+- [useAdaptivityConditionalRender](https://spaces-ui.github.io/ui/components/use-adaptivity-conditional-render/): Умови видимості інтерфейсу для різних параметрів адаптивності.
+- [useAdaptivityWithJSMediaQueries](https://spaces-ui.github.io/ui/components/use-adaptivity-with-js-media-queries/): Параметри адаптивності на основі медіавиразів у JavaScript.
+- [useFocusVisible](https://spaces-ui.github.io/ui/components/use-focus-visible/): Видимість фокусу під час навігації з клавіатури.
+- [useModalManager](https://spaces-ui.github.io/ui/components/use-modal-manager/): Керування модальними вікнами ModalPage і ModalCard.
+- [usePatchChildren](https://spaces-ui.github.io/ui/components/use-patch-children/): Додавання властивостей дочірньому елементу й отримання посилання на його DOM-вузол.
+- [useReducedMotion](https://spaces-ui.github.io/ui/components/use-reduced-motion/): Системне налаштування зменшення анімації.
+- [useScrollLock](https://spaces-ui.github.io/ui/components/use-scroll-lock/): Хук для блокування прокручування сторінки.
+- [useScroll](https://spaces-ui.github.io/ui/components/use-scroll/): Читання координат прокручування і прокручування в режимах contain і global.
+- [useSnackbarManager](https://spaces-ui.github.io/ui/components/use-snackbar-manager/): Керування сповіщеннями Snackbar.
+- [useTodayDate](https://spaces-ui.github.io/ui/components/use-today-date/): Поточна дата з оновленням під час зміни дня.
+- [UsersStack](https://spaces-ui.github.io/ui/components/users-stack/): Група аватарів користувачів із підписом.
+- [View](https://spaces-ui.github.io/ui/components/view/): Перемикання між екранами Panel.
+- [VisuallyHidden](https://spaces-ui.github.io/ui/components/visually-hidden/): Візуально прихований вміст, доступний асистивним технологіям.
+- [WriteBar](https://spaces-ui.github.io/ui/components/write-bar/): Поле введення повідомлення з кнопками дій.
+
+## Іконки
+
+- [Іконки](https://spaces-ui.github.io/ui/icons/)

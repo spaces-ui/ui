@@ -1,0 +1,61 @@
+﻿---
+description: Кнопка у правому верхньому куті ModalPage і ModalCard у режимі compact.
+tags: buttons
+title: ModalOutsideButton
+canonical_url: https://spaces-ui.github.io/ui/components/modal-outside-button/
+---
+
+# ModalOutsideButton \[tag:component]
+
+Кнопка для правого верхнього кута `ModalPage` і `ModalCard` у режимі `compact`. У кнопку радимо передавати іконку розміром `20px`.
+
+Передайте кнопку в `outsideButtons`. Якщо кнопок кілька, об’єднайте їх у `React.Fragment`.
+
+```jsx
+<Flex direction="column" gap="m">
+  <ModalOutsideButton aria-label="Більше" onClick={() => {}}>
+    <Icon20More />
+  </ModalOutsideButton>
+  <ModalOutsideButton aria-label="Подобається" onClick={() => {}}>
+    <Icon20Like />
+  </ModalOutsideButton>
+</Flex>
+```
+
+## Доступність (a11y)
+
+Передайте ім’я кнопки через `aria-label`, щоб скрінрідер оголошував її призначення.
+
+```jsx
+<ModalOutsideButton aria-label="Більше" onClick={() => {}}>
+  <Icon20More />
+</ModalOutsideButton>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість            | Тип                                                                                             | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`    | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`    | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`    | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`    | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `aria-label`           | `string`                                                                                        | `-`    | Text for screen readers.                                                                                                                                                                                                                                                                       |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`    | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `**children** \*`      | `ReactNode`                                                                                     | `-`    | `20px` icons are recommended.                                                                                                                                                                                                                                                                  |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`    |                                                                                                                                                                                                                                                                                                |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`    | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`    | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`    | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`    | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`    | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`    | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`    | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`    | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

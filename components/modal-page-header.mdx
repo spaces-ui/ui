@@ -1,0 +1,51 @@
+﻿---
+description: Шапка для модальних сторінок.
+tags: navigation
+title: ModalPageHeader
+canonical_url: https://spaces-ui.github.io/ui/components/modal-page-header/
+---
+
+# ModalPageHeader \[tag:component]
+
+Шапка модальної сторінки. Як і в [`PanelHeader`](/components/panel-header), іконки передаються в `before` і `after`, а заголовок сторінки — у `children`.
+
+```jsx
+const platform = usePlatform();
+
+return (
+  <ModalPageHeader
+    before={platform !== 'ios' && <PanelHeaderClose />}
+    after={<PanelHeaderSubmit />}
+  >
+    Заголовок модальної сторінки
+  </ModalPageHeader>
+);
+```
+
+## Вимоги до розташування кнопок
+
+* На Android **ліворуч** може бути [`PanelHeaderClose`](/components/panel-header#panel-header-close).
+* На iOS **праворуч** має бути кнопка закриття. Це може бути або [`PanelHeaderButton`](/components/panel-header#panel-header-button)
+  з іконкою `<Icon24Dismiss />`, або [`PanelHeaderClose`](/components/panel-header#panel-header-close)
+  чи [`PanelHeaderSubmit`](/components/panel-header#panel-header-submit).
+* Під час переходу вперед усередині модального вікна лишіть ліворуч лише кнопку «Назад».
+
+Додаткові кнопки з іконками можна розмістити праворуч на Android і ліворуч на iOS.
+
+## Властивості й методи \[#api]
+
+| Властивість       | Тип                                                               | Типово  | Опис                                                                          |
+| ----------------- | ----------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
+| `after`           | `ReactNode`                                                       | `-`     | Adds an element on the right.  With several elements, adds gaps between them. |
+| `before`          | `ReactNode`                                                       | `-`     | Adds an element on the left.                                                  |
+| `float`           | `boolean`                                                         | `-`     | The panel content ignores the header height.                                  |
+| `getRef`          | `Ref<HTMLDivElement>`                                             | `-`     |                                                                               |
+| `getRootRef`      | `Ref<HTMLDivElement>`                                             | `-`     |                                                                               |
+| `noSeparator`     | `boolean`                                                         | `false` | Disables the separator.                                                       |
+| `ref`             | `Ref<HTMLDivElement>`                                             | `-`     |                                                                               |
+| `transparent`     | `boolean`                                                         | `-`     | Transparent component background.                                             |
+| `typographyProps` | `(HasComponent & HTMLAttributes<HTMLElement> & HasDataAttribute)` | `-`     | `span` is used as `Component` by default.                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

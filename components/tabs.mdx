@@ -1,0 +1,250 @@
+﻿---
+description: Вкладки для перемикання між розділами.
+keywords:
+  - TabsItem
+title: Tabs
+canonical_url: https://spaces-ui.github.io/ui/components/tabs/
+---
+
+# Tabs \[tag:component]
+
+`Tabs` перемикає розділи в одній області інтерфейсу.
+
+```jsx
+<Tabs defaultSelectedId="news" layoutFillMode="shrinked">
+  <TabsItem before={<Icon24ThumbsUpOutline />} id="recommendations">
+    Рекомендації
+  </TabsItem>
+  <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
+    Стрічка
+  </TabsItem>
+</Tabs>
+```
+
+## Режими відображення
+
+Режим відображення задає властивість `mode`.
+
+* `default` — стандартне відображення вкладок;
+* `accent` — акцентний варіант, виділяє активну вкладку;
+* `secondary` — стриманіший стиль для другорядних розділів.
+
+```jsx
+<Tabs defaultSelectedId="news" layoutFillMode="shrinked">
+  <TabsItem before={<Icon24UsersOutline />} id="friends">
+    Друзі
+  </TabsItem>
+  <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
+    Стрічка
+  </TabsItem>
+</Tabs>
+<Tabs mode="accent" defaultSelectedId="news" layoutFillMode="shrinked">
+  <TabsItem before={<Icon24UsersOutline />} id="friends">
+    Друзі
+  </TabsItem>
+  <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
+    Стрічка
+  </TabsItem>
+</Tabs>
+<Tabs mode="secondary" defaultSelectedId="news" layoutFillMode="shrinked">
+  <TabsItem before={<Icon24UsersOutline />} id="friends">
+    Друзі
+  </TabsItem>
+  <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
+    Стрічка
+  </TabsItem>
+</Tabs>
+```
+
+## Розподіл вкладок
+
+Розподіл вкладок за шириною задає властивість `layoutFillMode`.
+
+* `auto` — автоматичний розподіл (типово):
+  * рівномірно займають усю ширину всередині `HorizontalScroll`;
+  * у режимі `default` рівномірно займають усю ширину на всіх платформах, крім WEB.
+* `stretched` — вкладки розтягуються на всю доступну ширину;
+* `shrinked` — ширина вкладок залежить від їхнього вмісту.
+
+## Прокручування до активної вкладки
+
+Типово автоматичне прокручування до вибраної вкладки вимкнено.
+
+* `withScrollToSelectedTab` — вмикає прокручування до активної вкладки;
+* `scrollBehaviorToSelectedTab` — задає горизонтальне вирівнювання під час прокручування. [Параметри scrollIntoView](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView).
+
+### Особливості прокручування
+
+* Вертикальне прокручування автоматично вимикається, якщо вкладка розташована поза видимою областю по вертикалі.
+* У браузерах без підтримки параметрів `scrollIntoView` прокручування вимкнено.
+
+## Способи керування активною вкладкою
+
+### Використання `selected` у `TabsItem`
+
+Щоб вибрати активну вкладку вручну, задайте їй властивість `selected`.
+
+```jsx
+<Tabs>
+  <TabsItem>Рекомендації</TabsItem>
+  <TabsItem selected>Стрічка</TabsItem>
+</Tabs>
+```
+
+### Використання `selectedId`/`defaultSelectedId` у `Tabs`
+
+Передайте `selectedId` для поточної вкладки або `defaultSelectedId` для початкової. В обох випадках задайте кожній вкладці `TabsItem` властивість `id`.
+
+```jsx
+<Tabs defaultSelectedId="news">
+  <TabsItem id="recommendations">Рекомендації</TabsItem>
+  <TabsItem id="news">Стрічка</TabsItem>
+</Tabs>
+```
+
+```jsx
+const [selected, setSelected] = React.useState('news');
+
+<Tabs selectedId={selected} onSelectedIdChange={setSelected}>
+  <TabsItem id="recommendations">Рекомендації</TabsItem>
+  <TabsItem id="news">Стрічка</TabsItem>
+</Tabs>;
+```
+
+## TabsItem \[#tabs-item] \[tag:component]
+
+Елемент вкладки. Автоматично успадковує режим відображення (`mode`) від батьківського компонента [`Tabs`](/components/tabs).
+
+```jsx
+<TabsItem>Фото</TabsItem>
+```
+
+### Стани
+
+#### `selected`
+
+Властивість `selected` позначає вкладку вибраною.
+
+```jsx
+<TabsItem selected>Фото</TabsItem>
+```
+
+#### `disabled`
+
+Властивість `disabled` робить вкладку недоступною й змінює її вигляд.
+
+```jsx
+<TabsItem disabled>Фото</TabsItem>
+```
+
+### Додатковий вміст
+
+#### Іконки
+
+* `before` — іконка перед текстом:
+  * Для `mode="default"` використовуйте іконки `24px`;
+  * Для інших режимів (`accent`, `secondary`) — іконки `20px`.
+* `after` — іконка після тексту (наприклад, `<Icon16Dropdown />`).
+
+```jsx
+<TabsItem before={<Icon24BugOutline />} after={<Icon16Dropdown />}>
+  Фото
+</TabsItem>
+```
+
+#### Статус
+
+Передайте в `status` число або компонент, щоб показати стан вкладки.
+
+* `React.ReactElement` — компонент `Badge` або `Counter` (з `size="s"`).
+* `number` — показує текстовий блок із числом.
+
+```jsx
+<TabsItem
+  status={
+    <Counter mode="primary" appearance="accent-red" size="s">
+      12
+    </Counter>
+  }
+>
+  Фото
+</TabsItem>
+```
+
+### Стани взаємодії
+
+Компонент підтримує всі стандартні стани з [`Tappable`](/components/tappable):
+
+* `hoverMode` — стиль під час наведення;
+* `activeMode` — стиль під час активації;
+* `focusVisibleMode` — стиль під час фокусу.
+
+### Особливості використання
+
+Використовуйте `TabsItem` усередині [`Tabs`](/components/tabs). Укажіть `id` вкладки й зв’яжіть її з вмістом через `aria-controls`. Див. документацію [`Tabs`](/components/tabs).
+
+## Доступність (a11y) \[#a11y]
+
+Зв’яжіть вкладку з її областю вмісту, щоб скрінрідер міг визначити цей зв’язок.
+
+1. У [`TabsItem`](#tabs-item) задайте:
+   * `id` — унікальний ідентифікатор вкладки.
+   * `aria-controls` — ідентифікатор пов’язаної області вмісту.
+
+2. В області вмісту задайте:
+   * `id` — те саме значення, що в `aria-controls` вкладки.
+   * `tabIndex="0"` — дає змогу перевести фокус в область.
+   * `aria-labelledby` — ідентифікатор відповідної вкладки.
+
+Приклад коректної розмітки:
+
+```jsx
+<Tabs>
+  <TabsItem id="tab1" aria-controls="content1">
+    Вкладка 1
+  </TabsItem>
+  <div id="content1" tabIndex={0} aria-labelledby="tab1">
+    Вміст 1
+  </div>
+</Tabs>
+```
+
+## Властивості й методи \[#api]
+
+### Tabs \[#tabs-api]
+
+| Властивість                   | Тип                                    | Типово    | Опис                                                                                                                                                                                                                                                                                                                            |
+| ----------------------------- | -------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultSelectedId`           | `string`                               | `-`       | Id of the default selected tab. For this prop to work, every `TabsItem` must receive an `id` prop.                                                                                                                                                                                                                              |
+| `getRootRef`                  | `Ref<HTMLDivElement>`                  | `-`       |                                                                                                                                                                                                                                                                                                                                 |
+| `layoutFillMode`              | `"auto" \| "stretched" \| "shrinked"`  | `auto`    | With `auto`, the tab width depends on the context:  - they fill the available width evenly when nested in `HorizontalScroll`  - they fill the available width evenly with `mode=default` and platform !== 'WEB' With `stretched` and `shrinked` the tabs either fill the whole width evenly or fit their content, respectively. |
+| `mode`                        | `"default" \| "secondary" \| "accent"` | `default` | Display mode of the component.                                                                                                                                                                                                                                                                                                  |
+| `onSelectedIdChange`          | `((id: string) => void)`               | `-`       | Selected tab change handler. For this prop to work, every `TabsItem` must receive an `id` prop.                                                                                                                                                                                                                                 |
+| `ref`                         | `Ref<HTMLDivElement>`                  | `-`       |                                                                                                                                                                                                                                                                                                                                 |
+| `scrollBehaviorToSelectedTab` | `ScrollLogicalPosition`                | `nearest` | Controls horizontal alignment when scrolling to the active tab.                                                                                                                                                                                                                                                                 |
+| `selectedId`                  | `string`                               | `-`       | Id of the selected tab. For this prop to work, every `TabsItem` must receive an `id` prop.                                                                                                                                                                                                                                      |
+| `withScrollToSelectedTab`     | `boolean`                              | `-`       | Scrolls the container to the active (`selected`) tab.                                                                                                                                                                                                                                                                           |
+
+### TabsItem \[#tabs-item-api]
+
+| Властивість        | Тип                                                                               | Типово         | Опис                                                                                                                                                                                                                                                                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`        | `boolean`                                                                         | `-`            | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                                                                              |
+| `activeMode`       | `StateModeLiteral`                                                                | `-`            | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                                                                    |
+| `after`            | `ReactNode`                                                                       | `-`            | Adds an icon on the right.  For example, `<Icon16Dropdown />`.                                                                                                                                                                                                                                                                                    |
+| `before`           | `ReactNode`                                                                       | `-`            | Adds an icon on the left.  - For `mode="default"` use size 24 icons. - For all other `mode`s use size 20 icons.                                                                                                                                                                                                                                   |
+| `Component`        | `ElementType<any, keyof IntrinsicElements>`                                       | `-`            |                                                                                                                                                                                                                                                                                                                                                   |
+| `disabled`         | `boolean`                                                                         | `-`            | Disables interaction with the component.                                                                                                                                                                                                                                                                                                          |
+| `focusVisibleMode` | `FocusVisibleMode`                                                                | `inside`       | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                                                                        |
+| `getRootRef`       | `Ref<HTMLElement>`                                                                | `-`            |                                                                                                                                                                                                                                                                                                                                                   |
+| `hasActive`        | `boolean`                                                                         | `false`        | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                                                                               |
+| `hasHover`         | `boolean`                                                                         | `-`            | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                                                                                |
+| `hovered`          | `boolean`                                                                         | `-`            | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                                                                                |
+| `hoverMode`        | `StateModeLiteral`                                                                | `styles.hover` | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                                                                    |
+| `ref`              | `Ref<HTMLElement>`                                                                | `-`            |                                                                                                                                                                                                                                                                                                                                                   |
+| `selected`         | `boolean`                                                                         | `false`        | Shows the selected state.                                                                                                                                                                                                                                                                                                                         |
+| `status`           | `string \| number \| ReactElement<unknown, string \| JSXElementConstructor<any>>` | `-`            | Adds an element to the left of `after`.  - `React.ReactElement` – either a [`Badge`](https://spaces-ui.github.io/ui/components/badge) with `mode="prominent"`,   or a [`Counter`](https://spaces-ui.github.io/ui/components/counter) with `mode="prominent" size="s"`. - `string \| number` – shows a text block with the given string or number. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,51 @@
+{
+  "v": 0,
+  "docs": {
+    "introduction--docs": {
+      "id": "introduction--docs",
+      "name": "Docs",
+      "path": "./website/introduction.overview.mdx",
+      "title": "Introduction",
+      "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Introduction\" />\n\n## Spaces UI playground\n\nThis page is primarily meant for development. Here you can test components in more detail by switching\nlocal and/or global props.\n\nInformation about installing and using the library, component descriptions and specifics is in the main documentation\n[spaces-ui.github.io/ui](https://spaces-ui.github.io/ui).\n\n### Navigation\n\nThe menu (on the left on desktop, at the bottom on mobile) holds the main component navigation. For a more visual overview,\nall components are collected in the [showcase](?path=/docs/components-overview--docs).\n\n### Settings\n\nEach component page has two sets of tools:\n\n- **Toolbar** (at the top) – provides global settings, the main ones are:\n  - switching the viewport size;\n  - switching the theme both locally and globally;\n  - a link to the source on **GitHub**;\n  - a link to the main documentation at [spaces-ui.github.io/ui](https://spaces-ui.github.io/ui);\n  - switching the platform;\n  - switching the text direction;\n  - opening the component page in a new window;\n  - copying the page link.\n- **Addon Panel** (at the bottom) – provides several tabs related directly to the component. The main ones:\n  - the **Controls** tab for switching component props;\n  - the **Source** tab showing the example on the page as JSX;\n  - the **Accessibility** tab with accessibility recommendations;\n  - the **Design** tab with a preview of the component design in **Figma**.\n\n### FAQ\n\n#### I do not see the **Toolbar** / **Addon Panel**\n\nThis means they are currently disabled in the playground settings. Click ⚙️ in the menu and make sure\n**Show toolbar** and **Show addons panel** are enabled.\n",
+      "summary": "## Spaces UI playground This page is primarily meant for development. Here you can test co..."
+    },
+    "forms-formitem-top-component--docs": {
+      "id": "forms-formitem-top-component--docs",
+      "name": "Docs",
+      "path": "./src/components/FormItem/FormItemTop/FormItemTop.mdx",
+      "title": "Forms/FormItem/Top Component",
+      "content": "import { Meta, Title, ArgTypes, Story, Stories, Description } from '@storybook/addon-docs/blocks';\nimport { FormItemTop } from './FormItemTop';\nimport { FormItemTopAside } from './FormItemTopAside';\nimport { FormItemTopLabel } from './FormItemTopLabel';\n\n<Meta title=\"Forms/FormItem/Top Component\" />\n\nSometimes a field header is composite, i.e. contains several separate components\nto segment the information. In that case use the subcomponents,\nwhich let you build the header yourself and control the props passed\nto the components more flexibly (for example, for `a11y`):\n\n```jsx\n<FormItem\n  top={\n    <FormItem.Top>\n      <FormItem.TopLabel htmlFor=\"about\">Additional information</FormItem.TopLabel>\n      <FormItem.TopAside id=\"counter\">0/100</FormItem.TopAside>\n    </FormItem.Top>\n  }\n>\n  <Textarea id=\"about\" name=\"about\" />\n</FormItem>\n```\n\n<Title>FormItem.Top</Title>\n<Description of={FormItemTop} />\n<ArgTypes of={FormItemTop} />\n\n<Title>FormItem.TopLabel</Title>\n<Description of={FormItemTopLabel} />\n<ArgTypes of={FormItemTopLabel} />\n\n<Title>FormItem.TopAside</Title>\n<Description of={FormItemTopAside} />\n<ArgTypes of={FormItemTopAside} />\n",
+      "summary": "Sometimes a field header is composite, i.e. contains several separate components to segmen..."
+    },
+    "configuration-approot--docs": {
+      "id": "configuration-approot--docs",
+      "name": "Docs",
+      "path": "./src/components/AppRoot/AppRoot.mdx",
+      "title": "Configuration/AppRoot",
+      "content": "import { Meta, Title, ArgTypes, Description } from '@storybook/addon-docs/blocks';\nimport { AppRoot } from './AppRoot';\n\n<Meta title=\"Configuration/AppRoot\" tags={['Configuration']} />\n\n<Title>AppRoot</Title>\n\n<ArgTypes of={AppRoot} />\n",
+      "summary": "AppRoot"
+    },
+    "utils-unstyledtextfield--docs": {
+      "id": "utils-unstyledtextfield--docs",
+      "name": "Docs",
+      "path": "./src/components/UnstyledTextField/UnstyledTextField.mdx",
+      "title": "Utils/UnstyledTextField",
+      "content": "import { Meta, Title, ArgTypes, Description } from '@storybook/addon-docs/blocks';\nimport { UnstyledTextField } from './UnstyledTextField';\n\n<Meta title=\"Utils/UnstyledTextField\" tags={['Utilities']} />\n\n<Title>UnstyledTextField</Title>\n\n<Description of={UnstyledTextField} />\n\n<ArgTypes of={UnstyledTextField} />\n",
+      "summary": "UnstyledTextField"
+    },
+    "components-overview--docs": {
+      "id": "components-overview--docs",
+      "name": "Docs",
+      "path": "./website/components.overview.mdx",
+      "title": "Components overview",
+      "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport { ComponentsOverviewPage } from './components-overview/ComponentsOverview';\n\n<Meta title=\"Components overview\" />\n\n<ComponentsOverviewPage />\n"
+    },
+    "icons-overview--docs": {
+      "id": "icons-overview--docs",
+      "name": "Docs",
+      "path": "./website/icons.overview.mdx",
+      "title": "Icons overview",
+      "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport { IconsOverviewPage } from './icons-overview/IconsOverview';\n\n<Meta title=\"Icons overview\" />\n\n<IconsOverviewPage />\n"
+    }
+  }
+}

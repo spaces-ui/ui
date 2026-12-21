@@ -1,0 +1,567 @@
+﻿---
+description: Екрани, сценарії та розділи застосунку на Spaces UI.
+title: Навігація
+canonical_url: https://spaces-ui.github.io/ui/overview/navigation/
+---
+
+# Навігація
+
+Компоненти Spaces UI допомагають зібрати навігацію між екранами й враховують відмінності платформ у стилях та анімації переходів.
+
+Спочатку зберемо екрани в сценарії, потім об’єднаємо сценарії в розділи. Наприкінці покажемо, як в одному застосунку використовувати нижню панель на смартфоні й бічне меню на широкому екрані.
+
+## Підготовка \[#preparation]
+
+### Терміни
+
+**Екран** — окремий стан інтерфейсу, наприклад список повідомлень або відкритий діалог.
+
+**Сценарій** — група екранів для одного завдання. Наприклад, із налаштувань можна відкрити екрани «Сповіщення» та «Конфіденційність і безпека».
+
+**Розділ** — частина застосунку зі своїми сценаріями, наприклад «Профіль» або «Повідомлення».
+
+### Попереднє налаштування \[#initial-setup]
+
+Розмістіть `SplitLayout` і вкладений `SplitCol` у кореневому компоненті застосунку. Ця обгортка задає відступи для екранів і потрібна для анімації переходів. [`SplitLayout`](/components/split-layout) · [`SplitCol`](/components/split-layout#split-col)
+
+* У властивість `header` компонента `SplitLayout` передайте порожній `PanelHeader` з `delimiter="none"`. З ним `SplitLayout` компенсує верхній відступ на висоту заголовка й верхньої безпечної зони. На платформі `web` цей крок можна пропустити. [`PanelHeader`](/components/panel-header)
+* У `SplitCol` увімкніть `stretchedOnMobile`, щоб на смартфонах колонка займала всю ширину, і `autoSpaced`, щоб на широких екранах з’являлися бічні відступи, зокрема для `Group`. [`Group`](/components/group)
+
+```jsx showLineNumbers filename="src/App.tsx" {5,6}
+import { SplitLayout, SplitCol } from '@spaces-ui/ui';
+
+export default function App() {
+  return (
+    <SplitLayout header={<PanelHeader delimiter="none" />}>
+      <SplitCol stretchedOnMobile autoSpaced>
+        {/* ... */}
+      </SplitCol>
+    </Panel>
+  );
+};
+```
+
+## Екран
+
+Для кожного екрана використовуйте `Panel`. Додайте `PanelHeader` з назвою екрана, щоб користувач бачив, де він. [`Panel`](/components/panel) · [`PanelHeader`](/components/panel-header)
+
+```text
+Panel
+  └─ PanelHeader
+  └─ <content>
+```
+
+У прикладі початковий екран «Головна» описано у файлі `src/panels/home.tsx`.
+
+```jsx showLineNumbers filename="src/panels/home.tsx" {4-6}
+import { type PanelProps, Panel, PanelHeader } from '@spaces-ui/ui';
+
+/**
+ * Як приклад, успадковуємо весь `PanelProps`, але достатньо буде
+ * передавати лише ідентифікатор (`Pick<PanelProps, 'id'>`),
+ * а решту властивостей визначати тут за потреби.
+ */
+export const Home = (props: PanelProps) => {
+  return (
+    <Panel {...props}>
+      <PanelHeader>Головна</PanelHeader>
+      Привіт, Світе!
+    </Panel>
+  );
+};
+```
+
+## Сценарій
+
+Об’єднайте екрани одного сценарію у `View`. Задайте кожному `Panel` унікальний `id` і передайте ідентифікатор відкритого екрана в `activePanel`. [`View`](/components/view) · [`Panel`](/components/panel)
+
+```text
+View
+  └─ Panel N
+    └─ PanelHeader
+    └─ <content>
+```
+
+Кнопки в прикладі перемикають два екрани, змінюючи значення `activePanel`.
+
+```jsx filename="src/router.tsx"
+import { useState } from 'react';
+import { View, Panel, PanelHeader, Button } from '@spaces-ui/ui';
+
+export const Router = () => {
+  const [activePanel, setActivePanel] = useState('panel-1');
+  return (
+    <View activePanel={activePanel}>
+      <Panel id="panel-1">
+        <PanelHeader>Панель 1</PanelHeader>
+        <Button onClick={() => setActivePanel('panel-2')}>Перейти до панелі 2</Button>
+      </Panel>
+      <Panel id="panel-2">
+        <PanelHeader>Панель 2</PanelHeader>
+        <Button onClick={() => setActivePanel('panel-1')}>Перейти до панелі 1</Button>
+      </Panel>
+    </View>
+  );
+};
+```
+
+## Розділ
+
+Використовуйте `Root` для перемикання між сценаріями. Для мобільної навігації з нижньою панеллю використовуйте `Epic`. [`Root`](/components/root) · [`Epic`](/components/epic)
+
+### `Root`
+
+Вкладіть у `Root` компоненти `View` з унікальними `id`. Передайте ідентифікатор відкритого сценарію в `activeView`. [`Root`](/components/root) · [`View`](/components/view)
+
+```text
+Root
+  └─ View N
+    └─ Panel N
+      └─ PanelHeader
+      └─ <content>
+```
+
+```jsx filename="src/scenarios.tsx"
+import { useState } from 'react';
+import { View, Panel, PanelHeader, PanelHeaderBack, Button } from '@spaces-ui/ui';
+
+export const FirstScenario = ({ onBack }) => {
+  const [activePanel, setActivePanel] = useState('first-panel-1');
+  return (
+    <View activePanel={activePanel}>
+      <Panel id="first-panel-1">
+        <PanelHeader before={<PanelHeaderBack onClick={onBack} />}>Панель 1</PanelHeader>
+        <Button onClick={() => setActivePanel('first-panel-2')}>Перейти до панелі 2</Button>
+      </Panel>
+      <Panel id="first-panel-2">
+        <PanelHeader before={<PanelHeaderBack onClick={onBack} />}>Панель 2</PanelHeader>
+        <Button onClick={() => setActivePanel('first-panel-1')}>Перейти до панелі 1</Button>
+      </Panel>
+    </View>
+  );
+};
+
+export const SecondScenario = ({ onBack }) => {
+  const [activePanel, setActivePanel] = useState('second-panel-1');
+  return (
+    <View activePanel={activePanel}>
+      <Panel id="second-panel-1">
+        <PanelHeader before={<PanelHeaderBack onClick={onBack} />}>Панель 1</PanelHeader>
+        <Button onClick={() => setActivePanel('second-panel-2')}>Перейти до панелі 2</Button>
+      </Panel>
+      <Panel id="second-panel-2">
+        <PanelHeader before={<PanelHeaderBack onClick={onBack} />}>Панель 2</PanelHeader>
+        <Button onClick={() => setActivePanel('second-panel-1')}>Перейти до панелі 1</Button>
+      </Panel>
+    </View>
+  );
+};
+```
+
+```jsx filename="src/router.tsx"
+import { useState } from 'react';
+import { Root } from '@spaces-ui/ui';
+import { FirstScenario, SecondScenario } from './scenarios';
+
+export const Router = () => {
+  const [activeView, setActiveView] = useState('main');
+  const onBack = () => setActiveView('main');
+  return (
+    <Root activeView={activeView}>
+      <View id="main" activePanel="main-panel">
+        <Panel id="main-panel">
+          <PanelHeader>Головний екран</PanelHeader>
+          <Button onClick={() => setActiveView('first')}>Перейти до сценарію 1</Button>
+          <Button onClick={() => setActiveView('second')}>Перейти до сценарію 2</Button>
+        </Panel>
+      </View>
+      <FirstScenario id="first" onBack={onBack} />
+      <SecondScenario id="second" onBack={onBack} />
+    </Root>
+  );
+};
+```
+
+### `Epic`
+
+Використовуйте `Epic`, якщо основні розділи застосунку доступні через нижню панель, як у багатьох мобільних застосунках. [`Epic`](/components/epic)
+
+* Нижню панель `Tabbar` передайте у властивість `tabbar`. [`Tabbar`](/components/epic#tabbar)
+* Для кожного розділу вкладіть в `Epic` компонент `View` або `Root` з унікальним `id`. `Root` дає змогу об’єднати кілька сценаріїв в одному розділі. [`View`](/components/view) · [`Root`](/components/root)
+* Ідентифікатор відкритого розділу передайте в `activeStory`. `Epic` перемикає розділи без анімації.
+
+```text
+Epic
+  └─ View N
+    └─ Panel N
+      └─ PanelHeader
+      └─ <content>
+  └─ Root N
+    └─ View N
+      └─ Panel N
+        └─ PanelHeader
+        └─ <content>
+```
+
+```jsx filename="src/scenarios.tsx"
+import { useState } from 'react';
+import { View, Panel, PanelHeader, Button } from '@spaces-ui/ui';
+
+export const FirstScenario = () => {
+  const [activePanel, setActivePanel] = useState('first-panel-1');
+  return (
+    <View activePanel={activePanel}>
+      <Panel id="first-panel-1">
+        <PanelHeader>Панель 1</PanelHeader>
+        <Button onClick={() => setActivePanel('first-panel-2')}>Перейти до панелі 2</Button>
+      </Panel>
+      <Panel id="first-panel-2">
+        <PanelHeader>Панель 2</PanelHeader>
+        <Button onClick={() => setActivePanel('first-panel-1')}>Перейти до панелі 1</Button>
+      </Panel>
+    </View>
+  );
+};
+
+export const SecondScenario = () => {
+  const [activePanel, setActivePanel] = useState('second-panel-1');
+  return (
+    <View activePanel={activePanel}>
+      <Panel id="second-panel-1">
+        <PanelHeader>Панель 1</PanelHeader>
+        <Button onClick={() => setActivePanel('second-panel-2')}>Перейти до панелі 2</Button>
+      </Panel>
+      <Panel id="second-panel-2">
+        <PanelHeader>Панель 2</PanelHeader>
+        <Button onClick={() => setActivePanel('second-panel-1')}>Перейти до панелі 1</Button>
+      </Panel>
+    </View>
+  );
+};
+```
+
+```jsx filename="src/router.tsx"
+import { useState } from 'react';
+import { Epic } from '@spaces-ui/ui';
+import { FirstScenario, SecondScenario } from './scenarios';
+
+export const Router = () => {
+  const [activeStory, setActiveStory] = useState('main');
+  return (
+    <Epic
+      activeStory={activeStory}
+      tabbar={
+        <Tabbar>
+          <TabbarItem
+            label="Головний екран"
+            selected={activeStory === id}
+            onClick={() => setActiveStory('main')}
+          >
+            🏠
+          </TabbarItem>
+          <TabbarItem
+            label="Перейти до сценарію 1"
+            selected={activeStory === id}
+            onClick={() => setActiveStory('first')}
+          >
+            1️⃣
+          </TabbarItem>
+          <TabbarItem
+            label="Перейти до сценарію 2"
+            selected={activeStory === id}
+            onClick={() => setActiveStory('second')}
+          >
+            2️⃣
+          </TabbarItem>
+        </Tabbar>
+      }
+    >
+      <View id="main" activePanel="main-panel">
+        <Panel id="main-panel">
+          <PanelHeader>Головний екран</PanelHeader>
+        </Panel>
+      </View>
+      <FirstScenario id="first" />
+      <SecondScenario id="second" />
+    </Epic>
+  );
+};
+```
+
+## Інтерактивний приклад \[#example-app]
+
+У прикладі чотири розділи. У «Профілі», «Стрічці» та «Повідомленнях» по одному екрану, а в розділі «Ще» — кілька сценаріїв.
+
+```text
+app (Epic)
+  └─ profile (View)
+    └─ profile-panel (Panel)
+  └─ feed (View)
+    └─ feed-panel (Panel)
+  └─ messenger (View)
+    └─ messenger-panel (Panel)
+  └─ more (Root)
+    └─ main-scenario (View)
+      └─ main-menu-panel (Panel)
+    └─ notification-scenario (View)
+      └─ notification-main-panel (Panel)
+      └─ notification-messenger-panel (Panel)
+    └─ about-scenario (View)
+      └─ about-version-panel (Panel)
+```
+
+На вузьких екранах між розділами можна перемикатися через нижню панель `Tabbar`. На широких екранах її замінює бічне меню з елементів `Cell` у колонці `SplitCol`. [`Tabbar`](/components/epic#tabbar) · [`SplitCol`](/components/split-layout#split-col) · [`Cell`](/components/cell)
+
+```jsx showLineNumbers filename="src/App.tsx"
+import { useState } from 'react';
+import {
+  Icon28MessageOutline,
+  Icon28NewsfeedOutline,
+  Icon28MoreHorizontal,
+  Icon28UserCircleOutline,
+  Icon56MessagesOutline,
+  Icon56NewsfeedOutline,
+  Icon56UserCircleOutline,
+  Icon24NotificationOutline,
+  Icon24InfoCircleOutline,
+  Icon24MessageOutline,
+} from '@spaces-ui/icons';
+import {
+  Badge,
+  Cell,
+  Counter,
+  Epic,
+  Group,
+  Header,
+  Panel,
+  PanelHeader,
+  PanelHeaderBack,
+  Placeholder,
+  Root,
+  Separator,
+  SimpleCell,
+  SplitCol,
+  SplitLayout,
+  Switch,
+  Tabbar,
+  TabbarItem,
+  useAdaptivityConditionalRender,
+  View,
+  usePlatform,
+} from '@spaces-ui/ui';
+
+const tabConfig = [
+  {
+    id: 'profile',
+    label: 'Профіль',
+    Icon: Icon28UserCircleOutline,
+    PlaceholderIcon: Icon56UserCircleOutline,
+    Indicator: () => <Badge mode="prominent">Є оновлення</Badge>,
+  },
+  {
+    id: 'feed',
+    label: 'Стрічка',
+    Icon: Icon28NewsfeedOutline,
+    PlaceholderIcon: Icon56NewsfeedOutline,
+  },
+  {
+    id: 'messenger',
+    label: 'Повідомлення',
+    Icon: Icon28MessageOutline,
+    PlaceholderIcon: Icon56MessagesOutline,
+    Indicator: () => (
+      <Counter size="s" mode="primary" appearance="accent-red">
+        12
+      </Counter>
+    ),
+  },
+  {
+    id: 'more',
+    label: 'Ще',
+    Icon: Icon28MoreHorizontal,
+  },
+];
+
+const SettingsScenario = ({ id, goBack }) => {
+  const [activePanel, setActivePanel] = useState('notification-main-panel');
+  const platform = usePlatform();
+
+  return (
+    <View id={id} activePanel={activePanel}>
+      <Panel id="notification-main-panel">
+        <PanelHeader before={<PanelHeaderBack onClick={goBack} />}>Сповіщення</PanelHeader>
+        <Group>
+          <SimpleCell Component="label" after={<Switch />}>
+            Вимкнути всі сповіщення
+          </SimpleCell>
+          <Separator size="2xl" />
+          <Cell
+            before={<Icon24MessageOutline />}
+            chevron="always"
+            onClick={() => setActivePanel('notification-messenger-panel')}
+          >
+            Месенджер
+          </Cell>
+        </Group>
+        <Group header={<Header size="s">Системні налаштування</Header>}>
+          <SimpleCell
+            Component="label"
+            subtitle="Push-сповіщення не надходять, поки застосунок відкрито"
+            after={<Switch defaultChecked />}
+          >
+            Банер
+          </SimpleCell>
+          <SimpleCell
+            Component="label"
+            subtitle="Для push-сповіщень і банерів"
+            after={<Switch />}
+          >
+            Звук і вібрація
+          </SimpleCell>
+        </Group>
+      </Panel>
+      <Panel id="notification-messenger-panel">
+        <PanelHeader
+          before={<PanelHeaderBack onClick={() => setActivePanel('notification-main-panel')} />}
+        >
+          Месенджер
+        </PanelHeader>
+        <Group>
+          <SimpleCell
+            before={<Icon24NotificationOutline />}
+            Component="label"
+            after={<Switch defaultChecked />}
+          >
+            Сповіщення про повідомлення
+          </SimpleCell>
+        </Group>
+      </Panel>
+    </View>
+  );
+};
+
+const AboutScenario = ({ id, goBack }) => {
+  const platform = usePlatform();
+
+  return (
+    <View id={id} activePanel="about-version-panel">
+      <Panel id="about-version-panel">
+        <PanelHeader before={<PanelHeaderBack onClick={goBack} />}>Про застосунок</PanelHeader>
+        <Group>
+          <Group layoutMode="plain">
+            <SimpleCell indicator="0.0.0">Версія</SimpleCell>
+            <SimpleCell indicator="Українська">Мова застосунку</SimpleCell>
+            <Footer Component="div">Усі права захищено.</Footer>
+          </Group>
+        </Group>
+      </Panel>
+    </View>
+  );
+};
+
+const MoreTab = ({ id, label }) => {
+  const [activeScenario, setActiveScenario] = useState('main-scenario');
+  const goBack = () => setActiveScenario('main-scenario');
+  const platform = usePlatform();
+
+  return (
+    <Root id={id} activeView={activeScenario}>
+      <View id="main-scenario" activePanel="main-menu-panel">
+        <Panel id="main-menu-panel">
+          <PanelHeader>{label}</PanelHeader>
+          <Group>
+            <Cell
+              before={<Icon24NotificationOutline />}
+              onClick={() => setActiveScenario('notification-scenario')}
+            >
+              Сповіщення
+            </Cell>
+            <Cell
+              before={<Icon24InfoCircleOutline />}
+              onClick={() => setActiveScenario('about-scenario')}
+            >
+              Про застосунок
+            </Cell>
+            <Footer Component="div">2 розділи</Footer>
+          </Group>
+        </Panel>
+      </View>
+      <SettingsScenario id="notification-scenario" goBack={goBack} />
+      <AboutScenario id="about-scenario" goBack={goBack} />
+    </Root>
+  );
+};
+
+const { viewWidth } = useAdaptivityConditionalRender();
+const [activeTab, setActiveTab] = useState('profile');
+const platform = usePlatform();
+
+return (
+  <SplitLayout header={platform !== 'web' && <PanelHeader delimiter="none" />} center>
+    {viewWidth.tabletPlus && (
+      <SplitCol className={viewWidth.tabletPlus.className} width={280} maxWidth={280} fixed>
+        <Panel>
+          {platform !== 'web' && <PanelHeader />}
+          <Group>
+            {tabConfig.map(({ id, label, Icon, Indicator }) => (
+              <Cell
+                key={id}
+                before={<Icon />}
+                indicator={Indicator ? <Indicator /> : null}
+                activated={activeTab === id}
+                onClick={() => setActiveTab(id)}
+              >
+                {label}
+              </Cell>
+            ))}
+          </Group>
+        </Panel>
+      </SplitCol>
+    )}
+    <SplitCol maxWidth="560px" stretchedOnMobile autoSpaced>
+      <Epic
+        activeStory={activeTab}
+        tabbar={
+          viewWidth.tabletMinus && (
+            <Tabbar className={viewWidth.tabletMinus.className}>
+              {tabConfig.map(({ id, label, Icon, Indicator }) => (
+                <TabbarItem
+                  key={id}
+                  label={label}
+                  selected={activeTab === id}
+                  indicator={Indicator ? <Indicator /> : null}
+                  onClick={() => setActiveTab(id)}
+                >
+                  <Icon />
+                </TabbarItem>
+              ))}
+            </Tabbar>
+          )
+        }
+      >
+        {tabConfig.map(({ id, label, PlaceholderIcon }) => {
+          switch (id) {
+            case 'more':
+              return <MoreTab key={id} id={id} label={label} />;
+            default:
+              return (
+                <View key={id} id={id} activePanel={`${id}-panel`}>
+                  <Panel id={`${id}-panel`}>
+                    <PanelHeader>{label}</PanelHeader>
+                    <Group>
+                      <Placeholder icon={PlaceholderIcon ? <PlaceholderIcon /> : null} />
+                    </Group>
+                  </Panel>
+                </View>
+              );
+          }
+        })}
+      </Epic>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

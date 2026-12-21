@@ -1,0 +1,5 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{At as n,Mt as r,jt as i}from"./iframe-Bn2u2nDY.js";import{t as a}from"./jsx-runtime-DclU3Yl9.js";import{i as o,n as s,t as c}from"./constants-2RT9JEP0.js";import{n as l,t as u}from"./createStoryParameters-CR1WVSgf.js";import{n as d,t as f}from"./Group-C3hTST43.js";import{n as p,t as m}from"./Search-BauAmMO9.js";var h=t({Playground:()=>v,__namedExportsOrder:()=>y,default:()=>_}),g,_,v,y;function b(){return(b=e((()=>{n(),o(),l(),d(),p(),g=a(),_={title:`Utils/Search`,component:m,parameters:u(`Search`,c,s),tags:[`Utilities`]},v=e=>(0,g.jsx)(f,{children:(0,g.jsx)(m,{...e})}),v.decorators=[i,r],y=[`Playground`],v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`(args: SearchProps) => (
+  <Group>
+    <Search {...args} />
+  </Group>
+)`,...v.parameters?.docs?.source}}}})))()}export{h as n,b as r,v as t};

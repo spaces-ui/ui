@@ -1,0 +1,7 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./jsx-runtime-DclU3Yl9.js";import{i as r,n as i,t as a}from"./constants-2RT9JEP0.js";import{n as o,t as s}from"./createStoryParameters-CR1WVSgf.js";import{n as c,t as l}from"./SimpleCell-DJHbYwFZ.js";import{n as u,t as d}from"./Switch-_IWd6yfi.js";var f=t({Playground:()=>h,WithSimpleCellLabel:()=>g,__namedExportsOrder:()=>_,default:()=>m}),p,m,h,g,_;function v(){return(v=e((()=>{c(),r(),o(),u(),p=n(),m={title:`Forms/Switch`,component:d,parameters:s(`Switch`,a,i),args:{name:`switch`},argTypes:{disabled:{control:`boolean`}},tags:[`Forms and inputs`]},h=e=>(0,p.jsx)(d,{...e}),h.args={"aria-label":`Post comments`},g=e=>(0,p.jsx)(l,{Component:`label`,after:(0,p.jsx)(d,{...e}),children:`Comments on posts`}),g.args=h.args,_=[`Playground`,`WithSimpleCellLabel`],h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`(props: SwitchProps) => <Switch {...props} />`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`(args: SwitchProps) => {
+  return (
+    <SimpleCell Component="label" after={<Switch {...args} />}>
+      Comments on posts
+    </SimpleCell>
+  );
+}`,...g.parameters?.docs?.source}}}})))()}export{f as n,v as r,h as t};

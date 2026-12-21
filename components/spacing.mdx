@@ -1,0 +1,43 @@
+﻿---
+description: Вертикальний відступ між елементами інтерфейсу.
+title: Spacing
+canonical_url: https://spaces-ui.github.io/ui/components/spacing/
+---
+
+# Spacing \[tag:component]
+
+Вертикальний відступ між елементами інтерфейсу.
+
+## Основне використання
+
+```jsx
+<Text>Текст над відступом</Text>
+<Spacing size="4xl" />
+<Text>Текст під відступом</Text>
+```
+
+## Розміри відступу
+
+Передайте висоту відступу в `size`. Властивість приймає число, CSS-змінну або значення з дизайн-системи, наприклад `"s"`, `"m"` або `"l"`.
+
+```jsx
+<Spacing size="xs" /> // 4px
+<Spacing size={32} /> // 32px
+<Spacing size="var(--custom-spacing)" /> // Власна CSS-змінна
+```
+
+## Особливості
+
+`Spacing` додає порожній прозорий блок заданої висоти. Властивість `children` застаріла. Щоб додати розділову лінію, використовуйте [`Separator`](/components/separator).
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                   | Типово | Опис                                                                      |
+| ------------ | --------------------- | ------ | ------------------------------------------------------------------------- |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`    |                                                                           |
+| `ref`        | `Ref<HTMLDivElement>` | `-`    |                                                                           |
+| `size`       | `SpacingSizeProp`     | `m`    | Spacing height.  Accepts design system values, numbers and css variables. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,18 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{At as n,Mt as r,jt as i}from"./iframe-Bn2u2nDY.js";import{t as a}from"./jsx-runtime-DclU3Yl9.js";import{i as o,t as s}from"./constants-2RT9JEP0.js";import{n as c,t as l}from"./createStoryParameters-CR1WVSgf.js";import{n as u,t as d}from"./Box-SoCocohp.js";import{n as f,t as p}from"./Group-C3hTST43.js";import{n as m,t as h}from"./Skeleton-CgHPwgjG.js";import{n as g,t as _}from"./Button-QImY586n.js";import{n as v,t as y}from"./createFieldWithPresets-Xx792uWt.js";import{n as b,t as x}from"./src-CzXxgt7p.js";import{n as S,o as C}from"./mock-DgMrteHQ.js";import{n as w,t as T}from"./Avatar-BgR5be_P.js";import{n as E,t as D}from"./ButtonGroup-D52bcOTl.js";import{n as O,t as k}from"./Image-DPSQc2Ku.js";import{n as A,t as j}from"./Banner-Cfn-d6Zs.js";var M=t({Playground:()=>I,SkeletonExample:()=>L,__namedExportsOrder:()=>R,default:()=>P}),N,P,F,I,L,R;function z(){return(z=e((()=>{x(),n(),o(),C(),v(),c(),w(),u(),g(),E(),f(),O(),m(),A(),N=a(),P={title:`Data Display/Banner`,component:j,parameters:l(`Banner`,s),argTypes:{before:y({iconSizes:[`96`],additionalPresets:{Image:(0,N.jsx)(k,{size:96,src:`https://placehold.co/400x400/png`}),Avatar96:(0,N.jsx)(T,{size:96,src:S(`user_xyz`)}),Avatar88:(0,N.jsx)(T,{size:88,src:S(`user_xyz`)}),Avatar72:(0,N.jsx)(T,{size:72,src:S(`user_xyz`)})}}),after:y({iconSizes:[`24`],sizeIconsCount:10,additionalPresets:{dismiss:`dismiss`,chevron:`chevron`,TextAfter:`After`}}),actions:y({additionalPresets:{ButtonPrimary:(0,N.jsx)(_,{children:`Learn more`}),ButtonSecondary:(0,N.jsx)(_,{mode:`secondary`,children:`Cancel`}),ButtonsGroup:(0,N.jsxs)(D,{gap:`m`,stretched:!0,children:[(0,N.jsx)(_,{children:`Learn more`}),(0,N.jsx)(_,{mode:`secondary`,children:`Cancel`})]})}}),background:y({additionalPresets:{image1:(0,N.jsx)(`div`,{style:{backgroundColor:`#65c063`,backgroundImage:`url(https://placehold.co/400x400/png)`,backgroundPosition:`right bottom`,backgroundSize:320,backgroundRepeat:`no-repeat`}}),image2:(0,N.jsx)(`div`,{style:{backgroundColor:`#5b9be6`,backgroundImage:`url(https://placehold.co/400x400/png)`,backgroundPosition:`right bottom`,backgroundSize:`102%`,backgroundRepeat:`no-repeat`}}),image3:(0,N.jsx)(`div`,{style:{backgroundColor:`#000`,backgroundImage:`url(https://placehold.co/400x400/png)`,backgroundPosition:`right bottom`,backgroundSize:340,backgroundRepeat:`no-repeat`}})}})},tags:[`Data display`]},F=b(()=>P.argTypes),I=e=>(0,N.jsx)(p,{children:(0,N.jsx)(d,{padding:`system`,children:(0,N.jsx)(j,{...e})})}),I.args={before:`Image`,title:`Live at the arena`,subtitle:`Big concert`,after:`dismiss`,actions:`ButtonPrimary`},I.decorators=[F,i,r],L=()=>(0,N.jsx)(p,{"aria-busy":!0,children:(0,N.jsx)(d,{padding:`system`,children:(0,N.jsx)(j,{before:(0,N.jsx)(h,{width:48,height:48,borderRadius:`50%`}),title:(0,N.jsx)(h,{width:140}),subtitle:(0,N.jsx)(h,{width:200}),actions:(0,N.jsx)(h,{width:96,height:28})})})}),L.decorators=[F,i,r],R=[`Playground`,`SkeletonExample`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`(props: BannerProps) => (
+  <Group>
+    <Box padding="system">
+      <Banner {...props} />
+    </Box>
+  </Group>
+)`,...I.parameters?.docs?.source}}},L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`() => (
+  <Group aria-busy>
+    <Box padding="system">
+      <Banner
+        before={<Skeleton width={48} height={48} borderRadius="50%" />}
+        title={<Skeleton width={140} />}
+        subtitle={<Skeleton width={200} />}
+        actions={<Skeleton width={96} height={28} />}
+      />
+    </Box>
+  </Group>
+)`,...L.parameters?.docs?.source}}}})))()}export{I as n,z as r,M as t};

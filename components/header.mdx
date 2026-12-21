@@ -1,0 +1,100 @@
+﻿---
+other:
+  hidden: true
+  parent: Group
+description: Заголовок для компонента Group.
+title: Header
+canonical_url: https://spaces-ui.github.io/ui/components/group/
+---
+
+# Header \[tag:component]
+
+Заголовок для [`Group`](/components/group). Передайте `Header` у `header`, розмістіть першим у `children` або вкладіть у `Group.Header`.
+
+Щоб додати заголовок групи, передайте `Header` у властивість `header` або першим елементом у `children`. Можна також використати `Group.Header`.
+
+```jsx
+<Header indicator={<Badge mode="prominent">12</Badge>} after={<Switch label="Сповіщення" />}>Сповіщення</Header>
+```
+
+### Рекомендовані розміри іконок
+
+| Властивість      | Розташування              | Рекомендований розмір |
+| ---------------- | ------------------------- | --------------------- |
+| `before`         | Ліворуч від усього вмісту | `28px`                |
+| `beforeTitle`    | Ліворуч від заголовка     | `16px`                |
+| `afterTitle`     | Праворуч від заголовка    | `16px`                |
+| `beforeSubtitle` | Ліворуч від підзаголовка  | `12px`                |
+| `afterSubtitle`  | Праворуч від підзаголовка | `12px`                |
+
+### Додаткові елементи
+
+* `indicator` — лічильник або статус.
+
+  ```jsx
+  <Header indicator={<Badge mode="prominent">12</Badge>}>Сповіщення</Header>
+  ```
+
+* `after` — вміст праворуч від усього заголовка.
+
+  ```jsx
+  <Header after={<Switch label="Налаштування" />}>Налаштування</Header>
+  ```
+
+### Приклад використання
+
+```jsx
+<Group
+  mode="card"
+  separator="hide"
+  header={
+    <Header
+      before={<Icon28UserCircleFillBlue />}
+      beforeTitle={<Icon16LockOutline />}
+      afterTitle={<Icon16UnlockOutline />}
+      beforeSubtitle={<Icon12Tag />}
+      afterSubtitle={<Icon12Fire />}
+      subtitle="SOHN — Conrad"
+      subtitleComponent="h3"
+      indicator={
+        <Counter size="s" mode="primary" appearance="accent-red">
+          3
+        </Counter>
+      }
+      after={<Link href="#">Показати всі</Link>}
+    >
+      Плейлисти
+    </Header>
+  }
+>
+  <Box padding="system">
+    <Text>Вміст</Text>
+  </Box>
+</Group>
+```
+
+## Властивості й методи \[#api]
+
+### Header \[#header-api]
+
+| Властивість         | Тип                                                                                             | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ------------------- | ----------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `after`             | `ReactNode`                                                                                     | `-`    | Icons, text and Link are allowed.                                                                                                                                                                                                                                                              |
+| `afterSubtitle`     | `ReactNode`                                                                                     | `-`    | Icon to the right of subtitle (12px recommended).                                                                                                                                                                                                                                              |
+| `afterTitle`        | `ReactNode`                                                                                     | `-`    | Icon to the right of title (16px recommended).                                                                                                                                                                                                                                                 |
+| `before`            | `ReactNode`                                                                                     | `-`    | Icon on the left (28px recommended).                                                                                                                                                                                                                                                           |
+| `beforeSubtitle`    | `ReactNode`                                                                                     | `-`    | Icon to the left of subtitle (12px recommended).                                                                                                                                                                                                                                               |
+| `beforeTitle`       | `ReactNode`                                                                                     | `-`    | Icon to the left of title (16px recommended).                                                                                                                                                                                                                                                  |
+| `Component`         | `ElementType<any, keyof IntrinsicElements>`                                                     | `h2`   |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`        | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `indicator`         | `ReactNode`                                                                                     | `-`    | Text and Indicator are allowed.                                                                                                                                                                                                                                                                |
+| `multiline`         | `boolean`                                                                                       | `-`    | Allows the text to span several lines.                                                                                                                                                                                                                                                         |
+| `ref`               | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`            | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `size`              | `"s" \| "m" \| "l" \| "xl"`                                                                     | `m`    | Component size.                                                                                                                                                                                                                                                                                |
+| `subtitle`          | `ReactNode`                                                                                     | `-`    | Caption below the main text.                                                                                                                                                                                                                                                                   |
+| `subtitleComponent` | `ElementType<any, keyof IntrinsicElements>`                                                     | `span` | Sets the element type that wraps subtitle.                                                                                                                                                                                                                                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,463 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T248b,---
+description: Компонент для розміщення вмісту в розгортних блоках.
+tags: list
+---
+
+<Overview group="data-display">
+
+# Accordion [tag:component]
+
+Компонент для розміщення вмісту в розгортних блоках.
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Accordion із заголовком і текстом. */}
+<Playground Wrapper={BlockWrapper} style={{ height: 180 }}>
+  ```jsx
+  <Accordion defaultExpanded>
+    <Accordion.Summary>Новий дизайн профілю</Accordion.Summary>
+    <Accordion.Content>
+      <Box padding="system">
+        Вигляд профілю справді оновився. Повернутися до попереднього варіанта вже не
+        вийде. У центрі уваги нового дизайну — особистість людини та її захоплення. Новий
+        формат профілю особливо зручний для авторів контенту й стане для них цифровою візитівкою.
+      </Box>
+    </Accordion.Content>
+  </Accordion>
+  ```
+</Playground>
+
+## Структура
+
+Об’єднайте заголовок і вміст блока в `Accordion`. Передайте заголовок в `Accordion.Summary`, який успадковує всі властивості [`SimpleCell`](/components/simple-cell), а вміст — в `Accordion.Content`.
+
+## Режим роботи
+
+Докладніше про режими роботи читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не передавайте `expanded`. Щоб розгорнути блок типово, передайте `defaultExpanded`.
+У контрольованому режимі задавайте стан через `expanded` і обробляйте його зміни в `onChange`.
+
+```jsx
+// Неконтрольований стан, типово розгорнутий
+<Accordion defaultExpanded>
+  <Accordion.Summary>Заголовок</Accordion.Summary>
+  <Accordion.Content>
+    <Box padding="system">Вміст</Box>
+  </Accordion.Content>
+</Accordion>;
+
+// Контрольований стан, типово розгорнутий
+const [expanded, setExpanded] = React.useState(true);
+return (
+  <Accordion expanded={expanded} onChange={setExpanded}>
+    <Accordion.Summary>Заголовок</Accordion.Summary>
+    <Accordion.Content>
+      <Box padding="system">Вміст</Box>
+    </Accordion.Content>
+  </Accordion>
+);
+```
+
+## Група акордеонів
+
+Компонент `Group` дає змогу показати кілька `Accordion`.
+
+{/* @example-description: Група акордеонів: розгорнутий лише один. */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const data = [
+  {
+    id: 1,
+    title: 'Як змінити номер телефону?',
+    detail: 'Перейдіть у розділ «Безпека та вхід». Укажіть новий номер телефону й підтвердьте його.',
+  },
+  {
+    id: 2,
+    title: 'Як змінити пароль?',
+    detail:
+      'Для входу в усі сервіси використовується один пароль. Якщо вас турбує безпека, цей пароль можна змінити.',
+  },
+  {
+    id: 3,
+    title: 'Як посилити захист акаунта?',
+    detail:
+      'Використовуйте складний пароль і регулярно змінюйте його. Оновити пароль можна в розділі «Пароль».',
+  },
+];
+
+const [openId, setOpenId] = React.useState(2);
+
+return (
+  <Group layoutMode="card" separator="hide">
+    {data.map(({ id, title, detail }) => (
+      <Accordion
+        key={id}
+        expanded={openId === id}
+        onChange={(e) => (e ? setOpenId(id) : setOpenId(null))}
+      >
+        <Accordion.Summary>{title}</Accordion.Summary>
+        <Accordion.Content>
+          <Box padding="system">
+            <Text>{detail}</Text>
+          </Box>
+        </Accordion.Content>
+      </Accordion>
+    ))}
+  </Group>
+);
+```
+
+</Playground>
+
+## Візуальне оформлення
+
+### Іконки
+
+Щоб замінити іконки розгортання й згортання, передайте `ExpandIcon` і `CollapseIcon`.
+
+{/* @example-description: Іконки розгортання/згортання перед текстом. */}
+<Playground Wrapper={BlockWrapper} style={{ height: 180 }}>
+  ```jsx
+  <Accordion>
+    <Accordion.Summary
+      iconPosition="before"
+      ExpandIcon={Icon28AddCircleOutline}
+      CollapseIcon={Icon28RemoveCircleOutline}
+    >
+      Новий дизайн профілю
+    </Accordion.Summary>
+    <Accordion.Content>
+      <Box padding="system">
+        Вигляд профілю справді оновився. Повернутися до попереднього варіанта вже не
+        вийде. У центрі уваги нового дизайну — особистість людини та її захоплення. Новий
+        формат профілю особливо зручний для авторів контенту й стане для них цифровою візитівкою.
+      </Box>
+    </Accordion.Content>
+  </Accordion>
+  ```
+</Playground>
+
+Щоб розмістити іконку в потрібному місці, використовуйте `<Accordion.Icon />`.
+
+<Playground Wrapper={BlockWrapper} style={{ height: 200 }}>
+  ```jsx
+const users = [
+  {
+    id: 1771114,
+    first_name: 'Олена',
+    last_name: 'Коваленко',
+    screen_name: 'inomdzhon',
+    photo_50: 'https://avatars.githubusercontent.com/u/5850354?s=50',
+  },
+  {
+    id: 58690866,
+    first_name: 'Андрій',
+    last_name: 'Мельник',
+    screen_name: 'e.muhamethanov',
+    photo_50: 'https://avatars.githubusercontent.com/u/61377022?s=50',
+  },
+  {
+    id: 117253521,
+    first_name: 'Данило',
+    last_name: 'Бондаренко',
+    screen_name: 'SevereCloud',
+    photo_50: 'https://avatars.githubusercontent.com/u/14944123?s=50',
+  },
+];
+
+return(
+  <Accordion>
+    <Accordion.Summary
+      iconPosition="none"
+      after={
+        <UsersStack
+          photos={users.map(user=>user.photo_50)}
+        />
+      }
+      badgeAfterTitle={<Accordion.Icon />}
+    >
+      Розробники
+    </Accordion.Summary>
+    <Accordion.Content>
+      {users.map(user => (
+        <SimpleCell
+          key={user.id}
+          href={`https://example.com/id${user.id}`}
+          target="_blank"
+          before={<Avatar size={28} src={user.photo_50} alt="Фотографія" />}
+        >
+          {user.first_name} {user.last_name}
+        </SimpleCell>
+      ))}
+    </Accordion.Content>
+  </Accordion>
+);
+  ```
+</Playground>
+
+## Анімація
+
+Компонент обчислює висоту вмісту, щоб плавно розгортати й згортати його. Повторне натискання на заголовок може перервати поточну анімацію.
+
+## Продуктивність
+
+Типово компонент монтує вміст навіть у згорнутому стані. Це важливо для серверного рендерингу та SEO.
+
+Щоб зменшити навантаження за великої кількості акордеонів або глибокої вкладеності компонентів, передайте `unmountOnCollapsed`. Тоді компонент монтує вміст під час розгортання й розмонтовує під час згортання.
+
+```jsx
+<Accordion unmountOnCollapsed />
+```
+
+## Стан завантаження
+
+У розгорнутому `Accordion` помістіть заглушку заголовка в `Accordion.Summary`, а заглушки рядків — в `Accordion.Content`.
+
+{/* @example-description: Розгорнутий `Accordion` із заглушками заголовка й вмісту. */}
+<Playground Wrapper={BlockWrapper} style={{ height: 180 }}>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Accordion expanded>
+      <Accordion.Summary>
+        <Skeleton width={180} />
+      </Accordion.Summary>
+      <Accordion.Content>
+        <Box padding="system">
+          <Skeleton width="100%" />
+          <Skeleton width="100%" />
+          <Skeleton width="75%" />
+        </Box>
+      </Accordion.Content>
+    </Accordion>
+  </Group>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Компонент дотримується рекомендацій [WAI-ARIA для акордеона](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).
+
+## Властивості й методи [#api]
+
+<PropsTable name="Accordion">
+### Accordion [#accordion-api]
+
+### Accordion.Summary [#accordion-summary-api]
+
+### Accordion.Icon [#accordion-icon-api]
+
+### Accordion.Content [#accordion-content-api]
+
+</PropsTable>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Компонент для розміщення вмісту в розгортних блоках.","tags":"list","title":"Accordion","filePath":"content/components/accordion.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/accordion","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Accordion | Spaces UI"}],["$","meta","1",{"name":"description","content":"Компонент для розміщення вмісту в розгортних блоках."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/accordion/"}],["$","meta","3",{"property":"og:title","content":"Accordion"}],["$","meta","4",{"property":"og:description","content":"Компонент для розміщення вмісту в розгортних блоках."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/accordion/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Accordion"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Accordion"}],["$","meta","12",{"name":"twitter:description","content":"Компонент для розміщення вмісту в розгортних блоках."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Accordion"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+20:I[66369,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"BlockWrapper"]
+21:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+3c:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+3d:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Accordion\",\"description\":\"Компонент для розміщення вмісту в розгортних блоках.\",\"url\":\"https://spaces-ui.github.io/ui/components/accordion/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"data-display"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"Accordion"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Компонент для розміщення вмісту в розгортних блоках."}]]]}],"\n","\n","\n",["$","$L1f",null,{"Wrapper":"$20","style":{"height":180},"code":"<Accordion defaultExpanded>\n  <Accordion.Summary>Новий дизайн профілю</Accordion.Summary>\n  <Accordion.Content>\n    <Box padding=\"system\">\n      Вигляд профілю справді оновився. Повернутися до попереднього варіанта вже не\n      вийде. У центрі уваги нового дизайну — особистість людини та її захоплення. Новий\n      формат профілю особливо зручний для авторів контенту й стане для них цифровою візитівкою.\n    </Box>\n  </Accordion.Content>\n</Accordion>","previewId":"1f06f206f4e05272f9cc28b5"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"struktura","children":["$","a",null,{"href":"#struktura","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Структура»","children":["Структура",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Об’єднайте заголовок і вміст блока в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Accordion"}],". Передайте заголовок в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Accordion.Summary"}],", який успадковує всі властивості ",["$","$L21",null,{"href":"/components/simple-cell","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SimpleCell"}]}],", а вміст — в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Accordion.Content"}],"."]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rezhym-roboty","children":["$","a",null,{"href":"#rezhym-roboty","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Режим роботи»","children":["Режим роботи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Докладніше про режими роботи читайте в ",["$","$L21",null,{"href":"https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable","children":"документації React"}],"."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["У неконтрольованому режимі не передавайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"expanded"}],". Щоб розгорнути блок типово, передайте ","$L22",".\nУ контрольованому режимі задавайте стан через ","$L23"," і обробляйте його зміни в ","$L24","."]}],"\n","$L25","\n","$L26","\n","$L27","\n","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b"]
+12:["$","$L3c",null,{"toc":[{"value":"Структура","id":"struktura","depth":2},{"value":"Режим роботи","id":"rezhym-roboty","depth":2},{"value":"Група акордеонів","id":"hrupa-akordeoniv","depth":2},{"value":"Візуальне оформлення","id":"vizualne-oformlennya","depth":2},{"value":"Іконки","id":"ikonky","depth":3},{"value":"Анімація","id":"animatsiya","depth":2},{"value":"Продуктивність","id":"produktyvnist","depth":2},{"value":"Стан завантаження","id":"stan-zavantazhennya","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Властивості й методи","id":"api","depth":2},{"value":"Accordion","id":"accordion-api","depth":3},{"value":"Accordion.Summary","id":"accordion-summary-api","depth":3},{"value":"Accordion.Icon","id":"accordion-icon-api","depth":3},{"value":"Accordion.Content","id":"accordion-content-api","depth":3}]}]
+13:["$","$L3d",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@3e"}]}]
+1c:true
+3f:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+49:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+22:["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"defaultExpanded"}]
+23:["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"expanded"}]
+24:["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onChange"}]
+25:["$","$L3f",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Неконтрольований стан, типово розгорнутий"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" defaultExpanded"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion.Summary"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Заголовок</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion.Summary"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion.Content"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Box"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" padding"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"system\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Вміст</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Box"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  </"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion.Content"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">;"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Контрольований стан, типово розгорнутий"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ["}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"expanded"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"setExpanded"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"] "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" React."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"useState"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"("}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"true"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"return"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ("}]]}],"\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","$L46"]}],"copy":true,"wrap":false}]
+26:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"hrupa-akordeoniv","children":["$","a",null,{"href":"#hrupa-akordeoniv","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Група акордеонів»","children":["Група акордеонів",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+27:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Компонент ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Group"}]," дає змогу показати кілька ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Accordion"}],"."]}]
+47:T555,const data = [
+  {
+    id: 1,
+    title: 'Як змінити номер телефону?',
+    detail: 'Перейдіть у розділ «Безпека та вхід». Укажіть новий номер телефону й підтвердьте його.',
+  },
+  {
+    id: 2,
+    title: 'Як змінити пароль?',
+    detail:
+      'Для входу в усі сервіси використовується один пароль. Якщо вас турбує безпека, цей пароль можна змінити.',
+  },
+  {
+    id: 3,
+    title: 'Як посилити захист акаунта?',
+    detail:
+      'Використовуйте складний пароль і регулярно змінюйте його. Оновити пароль можна в розділі «Пароль».',
+  },
+];
+
+const [openId, setOpenId] = React.useState(2);
+
+return (
+  <Group layoutMode="card" separator="hide">
+    {data.map(({ id, title, detail }) => (
+      <Accordion
+        key={id}
+        expanded={openId === id}
+        onChange={(e) => (e ? setOpenId(id) : setOpenId(null))}
+      >
+        <Accordion.Summary>{title}</Accordion.Summary>
+        <Accordion.Content>
+          <Box padding="system">
+            <Text>{detail}</Text>
+          </Box>
+        </Accordion.Content>
+      </Accordion>
+    ))}
+  </Group>
+);28:["$","$L1f",null,{"Wrapper":"$20","code":"$47","previewId":"1a8142af612d91fd568ab615"}]
+29:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vizualne-oformlennya","children":["$","a",null,{"href":"#vizualne-oformlennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Візуальне оформлення»","children":["Візуальне оформлення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2a:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"ikonky","children":["$","a",null,{"href":"#ikonky","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Іконки»","children":["Іконки",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2b:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб замінити іконки розгортання й згортання, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ExpandIcon"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CollapseIcon"}],"."]}]
+2c:["$","$L1f",null,{"Wrapper":"$20","style":{"height":180},"code":"<Accordion>\n  <Accordion.Summary\n    iconPosition=\"before\"\n    ExpandIcon={Icon28AddCircleOutline}\n    CollapseIcon={Icon28RemoveCircleOutline}\n  >\n    Новий дизайн профілю\n  </Accordion.Summary>\n  <Accordion.Content>\n    <Box padding=\"system\">\n      Вигляд профілю справді оновився. Повернутися до попереднього варіанта вже не\n      вийде. У центрі уваги нового дизайну — особистість людини та її захоплення. Новий\n      формат профілю особливо зручний для авторів контенту й стане для них цифровою візитівкою.\n    </Box>\n  </Accordion.Content>\n</Accordion>","previewId":"b944f74a4a7015e9a8ab0bd9"}]
+2d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб розмістити іконку в потрібному місці, використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<Accordion.Icon />"}],"."]}]
+48:T4a1,const users = [
+{
+  id: 1771114,
+  first_name: 'Олена',
+  last_name: 'Коваленко',
+  screen_name: 'inomdzhon',
+  photo_50: 'https://avatars.githubusercontent.com/u/5850354?s=50',
+},
+{
+  id: 58690866,
+  first_name: 'Андрій',
+  last_name: 'Мельник',
+  screen_name: 'e.muhamethanov',
+  photo_50: 'https://avatars.githubusercontent.com/u/61377022?s=50',
+},
+{
+  id: 117253521,
+  first_name: 'Данило',
+  last_name: 'Бондаренко',
+  screen_name: 'SevereCloud',
+  photo_50: 'https://avatars.githubusercontent.com/u/14944123?s=50',
+},
+];
+
+return(
+<Accordion>
+  <Accordion.Summary
+    iconPosition="none"
+    after={
+      <UsersStack
+        photos={users.map(user=>user.photo_50)}
+      />
+    }
+    badgeAfterTitle={<Accordion.Icon />}
+  >
+    Розробники
+  </Accordion.Summary>
+  <Accordion.Content>
+    {users.map(user => (
+      <SimpleCell
+        key={user.id}
+        href={`https://example.com/id${user.id}`}
+        target="_blank"
+        before={<Avatar size={28} src={user.photo_50} alt="Фотографія" />}
+      >
+        {user.first_name} {user.last_name}
+      </SimpleCell>
+    ))}
+  </Accordion.Content>
+</Accordion>
+);2e:["$","$L1f",null,{"Wrapper":"$20","style":{"height":200},"code":"$48","previewId":"4048c4164feb09c0c851c7ec"}]
+2f:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"animatsiya","children":["$","a",null,{"href":"#animatsiya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Анімація»","children":["Анімація",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+30:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Компонент обчислює висоту вмісту, щоб плавно розгортати й згортати його. Повторне натискання на заголовок може перервати поточну анімацію."}]
+31:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"produktyvnist","children":["$","a",null,{"href":"#produktyvnist","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Продуктивність»","children":["Продуктивність",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+32:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Типово компонент монтує вміст навіть у згорнутому стані. Це важливо для серверного рендерингу та SEO."}]
+33:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб зменшити навантаження за великої кількості акордеонів або глибокої вкладеності компонентів, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"unmountOnCollapsed"}],". Тоді компонент монтує вміст під час розгортання й розмонтовує під час згортання."]}]
+34:["$","$L3f",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" unmountOnCollapsed"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" />"}]]}]}],"copy":true,"wrap":false}]
+35:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"stan-zavantazhennya","children":["$","a",null,{"href":"#stan-zavantazhennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Стан завантаження»","children":["Стан завантаження",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+36:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["У розгорнутому ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Accordion"}]," помістіть заглушку заголовка в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Accordion.Summary"}],", а заглушки рядків — в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Accordion.Content"}],"."]}]
+37:["$","$L1f",null,{"Wrapper":"$20","style":{"height":180},"code":"<Group layoutMode=\"card\" separator=\"hide\">\n  <Accordion expanded>\n    <Accordion.Summary>\n      <Skeleton width={180} />\n    </Accordion.Summary>\n    <Accordion.Content>\n      <Box padding=\"system\">\n        <Skeleton width=\"100%\" />\n        <Skeleton width=\"100%\" />\n        <Skeleton width=\"75%\" />\n      </Box>\n    </Accordion.Content>\n  </Accordion>\n</Group>","previewId":"cd06f5d040c26688d309aff4"}]
+38:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+39:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Компонент дотримується рекомендацій ",["$","$L21",null,{"href":"https://www.w3.org/WAI/ARIA/apg/patterns/accordion/","children":"WAI-ARIA для акордеона"}],"."]}]
+3a:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3b:[["$","div","Accordion/.0",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"accordion-api","children":["$","a",null,{"href":"#accordion-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Accordion»","children":["Accordion",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L49",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","Accordion"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@4a","$@4b","$@4c","$@4d","$@4e","$@4f"]}]]}]}]]}],["$","div","Accordion.Summary/.1",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"accordion-summary-api","children":["$","a",null,{"href":"#accordion-summary-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Accordion.Summary»","children":["Accordion.Summary",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L49",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","Accordion.Summary"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@50","$@51","$@52","$@53","$@54","$@55","$@56","$@57","$@58","$@59","$@5a","$@5b","$@5c","$@5d","$@5e","$@5f","$@60","$@61","$@62","$@63","$@64","$@65","$@66","$@67","$@68","$@69","$@6a","$@6b","$@6c","$@6d","$@6e","$@6f","$@70"]}]]}]}]]}],["$","div","Accordion.Icon/.2",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"accordion-icon-api","children":["$","a",null,{"href":"#accordion-icon-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Accordion.Icon»","children":["Accordion.Icon",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"$L71"]}],"$L72"]
+3e:null
+7:C
+40:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" expanded"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{expanded} "}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"onChange"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{setExpanded}>"}]]}]
+41:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion.Summary"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Заголовок</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion.Summary"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]
+42:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion.Content"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]
+43:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"      <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Box"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" padding"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"system\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Вміст</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Box"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]
+44:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    </"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion.Content"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]
+45:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  </"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Accordion"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]
+46:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]}]
+4a:["$","tr","defaultExpanded",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"defaultExpanded"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Default value."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4b:["$","tr","disabled",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Disables interaction with the component."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4c:["$","tr","expanded",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"expanded"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Controls expanding and collapsing the content."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4d:["$","tr","id",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Used to generate ids for the summary and content (a11y)."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4e:["$","tr","onChange",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onChange"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"((newValue: boolean) => void)"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Returns the new value when the content expands/collapses."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+4f:["$","tr","unmountOnCollapsed",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"unmountOnCollapsed"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Whether to remove the content from the DOM when collapsed."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]]}]]}]],"className":"Table_tr__kThW0"}]
+50:["$","tr","activated",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activated"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets you control the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activated"}]," state from outside."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+51:["$","tr","activeClassName",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activeClassName"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Will be removed in a future major version."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Use the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activeMode"}]," prop."]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+52:["$","tr","activeEffectDelay",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activeEffectDelay"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"number"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Duration of the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"active"}]," state."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+53:["$","tr","activeMode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activeMode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"StateModeLiteral"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Highlight style of the active state. An arbitrary string is added as a css class while active."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+54:["$","tr","after",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["An icon 24|28 or ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<Switch />"}],". Placed to the right of ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"indicator"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+55:["$","tr","badgeAfterSubtitle",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"badgeAfterSubtitle"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["An icon 12. Added to the right of the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"subtitle"}]," text."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+56:["$","tr","badgeAfterTitle",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"badgeAfterTitle"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["An icon 12 or ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<Badge />"}],". Added to the right of the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}]," text."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+57:["$","tr","badgeBeforeSubtitle",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"badgeBeforeSubtitle"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["An icon 12. Added to the left of the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"subtitle"}]," text."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+58:["$","tr","badgeBeforeTitle",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"badgeBeforeTitle"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["An icon 12 or ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<Badge />"}],". Added to the left of the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}]," text."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+59:["$","tr","before",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["An icon 28 or ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<Avatar size={28|32|40|48|72} />"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5a:["$","tr","borderRadiusMode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"borderRadiusMode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"auto\" | \"inherit\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Sets the element border-radius\nIn ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"auto"}]," mode ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"border-radius: 0"}]," on small screens, otherwise set by the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"--spaces--size_border_radius--regular"}]," token."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5b:["$","tr","chevronSize",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"chevronSize"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"s\" | \"m\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Chevron size."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5c:["$","tr","CollapseIcon",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CollapseIcon"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Icon for collapsing the content."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5d:["$","tr","Component",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5e:["$","tr","disabled",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Disables interaction with the component."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5f:["$","tr","ExpandIcon",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ExpandIcon"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Icon for expanding the content."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+60:["$","tr","extraSubtitle",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"extraSubtitle"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Extra line of text below ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}]," and ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"subtitle"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+61:["$","tr","focusVisibleMode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"focusVisibleMode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FocusVisibleMode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Focus visible outline style. An arbitrary string is added as a css class on :focus-visible"}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+62:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+63:["$","tr","hasActive",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hasActive"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Whether the component reacts to the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"active"}]," state."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+64:["$","tr","hasHover",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hasHover"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Whether the component reacts to the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hover"}]," state."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+65:["$","tr","hasHoverWithChildren",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hasHoverWithChildren"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets the parent component\nhave the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hovered"}]," state when hovering\nany child element.\nBy default the parent’s hovered state is reset."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Set on the parent component."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+66:["$","tr","hoverClassName",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hoverClassName"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Will be removed in a future major version."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Use the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hoverMode"}]," prop."]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+67:["$","tr","hovered",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hovered"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets you control the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hovered"}]," state from outside."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+68:["$","tr","hoverMode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hoverMode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"StateModeLiteral"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Highlight style of the hover state. An arbitrary string is added as a css class while hovered."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+69:["$","tr","iconPosition",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"iconPosition"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"after\" | \"before\" | \"none\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Icon position."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6a:["$","tr","indicator",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"indicator"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Container for text to the right of ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6b:["$","tr","multiline",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"multiline"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Enables multiline mode for the text."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6c:["$","tr","overTitle",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"overTitle"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Extra line of text above ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6d:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6e:["$","tr","render",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"render"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, \"ref\">) => ReactNode)"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets you override the component render, receiving the assembled props\n(including the computed ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"className"}]," and ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"style"}],"). Used instead of ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}],"."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Lets you combine several components flexibly without creating\nintermediate DOM nodes and without remounting the subtree on every render."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6f:["$","tr","subtitle",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"subtitle"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Extra line of text below ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+70:["$","tr","unlockParentHover",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"unlockParentHover"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Lets the parent component show the hovered state when hovering\nthe current child component."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Set on the child component."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+71:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L49",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","Accordion.Icon"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@73","$@74"]}]]}]}]
+72:["$","div","Accordion.Content/.3",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"accordion-content-api","children":["$","a",null,{"href":"#accordion-content-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Accordion.Content»","children":["Accordion.Content",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L49",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","Accordion.Content"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@75","$@76","$@77"]}]]}]}]]}]
+73:["$","tr","CollapseIcon",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CollapseIcon"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Icon for collapsing the content."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+74:["$","tr","ExpandIcon",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ExpandIcon"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Icon for expanding the content."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+75:["$","tr","getRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+76:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+77:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

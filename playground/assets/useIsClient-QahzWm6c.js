@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./react-Dl6wxFMh.js";import{n as r,t as i}from"./useIsomorphicLayoutEffect-BS_2Ck2P.js";function a(e=!1){let[t,n]=o.useState(e);return r(()=>{n(!0)},[]),t}var o;function s(){return(s=t((()=>{o=e(n(),1),i()})))()}export{a as n,s as t};

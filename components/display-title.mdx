@@ -1,0 +1,38 @@
+﻿---
+description: Великий заголовок для обкладинок, вступних екранів та інших помітних написів.
+tags: heading, display
+title: DisplayTitle
+canonical_url: https://spaces-ui.github.io/ui/components/display-title/
+---
+
+# DisplayTitle \[tag:component]
+
+Великий заголовок для обкладинок, вступних екранів та інших написів, які треба виділити розміром.
+
+```jsx
+<Flex direction="column">
+  <DisplayTitle level="1">DisplayTitle рівень 1</DisplayTitle>
+  <DisplayTitle level="2">DisplayTitle рівень 2</DisplayTitle>
+  <DisplayTitle level="3">DisplayTitle рівень 3</DisplayTitle>
+  <DisplayTitle level="4">DisplayTitle рівень 4</DisplayTitle>
+</Flex>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість       | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `align`           | `"start" \| "center" \| "end"`                                                                  | `-`     | Text alignment. Has no effect with inline=\{true}.                                                                                                                                                                                                                                             |
+| `Component`       | `ElementType<any, keyof IntrinsicElements>`                                                     | `span`  |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`      | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `inline`          | `boolean`                                                                                       | `false` | Makes the block inline.                                                                                                                                                                                                                                                                        |
+| `level`           | `"1" \| "2" \| "3" \| "4"`                                                                      | `1`     | Heading level (1 to 4).                                                                                                                                                                                                                                                                        |
+| `normalize`       | `boolean`                                                                                       | `true`  | Removes the outer margins.                                                                                                                                                                                                                                                                     |
+| `ref`             | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`          | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `useAccentWeight` | `boolean`                                                                                       | `-`     | Enables the accent font weight. The fontWeightAccent\[1, 2, 3] tokens are used Used only together with `weight`.                                                                                                                                                                               |
+| `weight`          | `"1" \| "2" \| "3"`                                                                             | `-`     | Sets a font weight other than the default.                                                                                                                                                                                                                                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

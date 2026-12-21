@@ -1,0 +1,67 @@
+﻿---
+description: Обгортка зі стандартними відступами для поточної платформи.
+title: Div
+canonical_url: https://spaces-ui.github.io/ui/components/div/
+---
+
+> Компонент **застарів** і буде **видалений** у наступних мажорних оновленнях.
+>
+> Використовуйте замість нього [`Box`](/components/box).
+
+# Div \[tag:component]
+
+Обгортка зі стандартними відступами для поточної платформи. Допомагає вирівняти вміст за сусідніми компонентами Spaces UI.
+
+```jsx
+<Div style={{ border: '1px dashed blue' }}>
+  {/** !!! властивість style використовується з демонстраційною метою !!! **/}
+  <Div style={{ border: '1px dashed green' }}>Вміст</Div>
+</Div>
+```
+
+## Приклад використання
+
+[`Header`](/components/group#header) і [`SimpleCell`](/components/simple-cell) уже мають стандартні відступи для поточної платформи. Огорніть текст або власний компонент у `Div`, щоб вирівняти його за цими елементами.
+
+```jsx
+<Group layoutMode="card" header={<Header size="s">Розділи</Header>}>
+  <Text>Примітка до сторінки без стандартних відступів</Text>
+  <Div>
+    <Text>Примітка до сторінки з відступами</Text>
+  </Div>
+  <SimpleCell onClick={() => {}}>Акаунт</SimpleCell>
+  <SimpleCell onClick={() => {}}>Налаштування</SimpleCell>
+</Group>
+```
+
+## Альтернатива
+
+Відступи можна задати напряму через CSS-змінні. Для вертикальних відступів використовуйте `--spaces--size_base_padding_vertical--regular`, для горизонтальних — `--spaces--size_base_padding_horizontal--regular`.
+
+```jsx filename="MyComponent.tsx"
+import styles from './MyComponent.module.css';
+
+function MyComponent({ children }) {
+  return <div className={styles.paddings}>{children}</div>;
+}
+```
+
+```css filename="MyComponent.module.css"
+.paddings {
+  padding-top: var(--spaces--size_base_padding_vertical--regular);
+  padding-bottom: var(--spaces--size_base_padding_vertical--regular);
+  padding-left: var(--spaces--size_base_padding_horizontal--regular);
+  padding-right: var(--spaces--size_base_padding_horizontal--regular);
+}
+```
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                   | Типово | Опис |
+| ------------ | --------------------- | ------ | ---- |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`    |      |
+| `ref`        | `Ref<HTMLDivElement>` | `-`    |      |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

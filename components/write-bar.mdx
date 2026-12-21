@@ -1,0 +1,281 @@
+﻿---
+description: Поле введення повідомлення з кнопками дій.
+keywords:
+  - WriteBarIcon
+title: WriteBar
+canonical_url: https://spaces-ui.github.io/ui/components/write-bar/
+---
+
+# WriteBar \[tag:component]
+
+`WriteBar` — поле введення повідомлення, як у месенджері. Приймає властивості нативного `<textarea>`.
+
+```jsx
+<WriteBar name="message" before={<WriteBarIcon mode="attach" />} placeholder="Введіть повідомлення..." />
+```
+
+## Режим роботи
+
+Поле підтримує контрольований і неконтрольований режими. [Документація React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не вказуйте `value`. Початкове значення можна задати через `defaultValue`.
+У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+```jsx
+// Неконтрольований стан
+<WriteBar defaultValue="Текст" />;
+
+// Контрольований стан
+const [text, setText] = React.useState('Текст');
+
+<WriteBar value={text} onChange={(event) => setText(event.target.value)} />;
+```
+
+## Основні елементи
+
+* `before` — елементи ліворуч від поля введення.
+* `after` — елементи праворуч.
+* `inlineAfter` — елементи поверх поля (актуально для iOS).
+
+```jsx
+<WriteBar
+  name="message-with-actions"
+  before={<WriteBarIcon mode="attach" />}
+  after={
+    <WriteBarIcon label="Записати голосове повідомлення">
+      <Icon24VoiceOutline />
+    </WriteBarIcon>
+  }
+  inlineAfter={
+    <WriteBarIcon label="Смайли та стікери">
+      <Icon24SmileOutline />
+    </WriteBarIcon>
+  }
+  placeholder="Введіть повідомлення..."
+/>
+```
+
+## Використання іконок \[#icons]
+
+Для бічних кнопок використовуйте `WriteBarIcon`, а для вибору розміру іконки за щільністю інтерфейсу — [`AdaptiveIconRenderer`](/components/adaptive-icon-renderer).
+
+За правилами дизайн-системи використовуйте розмір `28px` за щільності `"regular"` і `24px` за `"compact"`. На iOS за щільності `"compact"` допустимі іконки розміром `28px`.
+
+```jsx
+const [text, setText] = React.useState('');
+const platform = usePlatform();
+
+const SmileOutlineIcon = (
+  <AdaptiveIconRenderer
+    IconCompact={platform === 'ios' ? Icon28SmileOutline : Icon24SmileOutline}
+    IconRegular={Icon28SmileOutline}
+  />
+);
+
+const VoiceOutlineIcon = (
+  <AdaptiveIconRenderer
+    IconCompact={platform === 'ios' ? Icon28VoiceOutline : Icon24VoiceOutline}
+    IconRegular={Icon28VoiceOutline}
+  />
+);
+
+const KeyboardBotsOutlineIcon = (
+  <AdaptiveIconRenderer
+    IconCompact={platform === 'ios' ? Icon28KeyboardBotsOutline : Icon24KeyboardBotsOutline}
+    IconRegular={Icon28KeyboardBotsOutline}
+  />
+);
+
+return (
+  <WriteBar
+    name="chat-message"
+    value={text}
+    onChange={(e) => setText(e.target.value)}
+    before={<WriteBarIcon mode="attach" />}
+    inlineAfter={
+      <>
+        {text.length === 0 && (
+          <WriteBarIcon label="Відкрити меню бота">{KeyboardBotsOutlineIcon}</WriteBarIcon>
+        )}
+        {text.length > 0 && (
+          <WriteBarIcon label="Емодзі та стікери">{SmileOutlineIcon}</WriteBarIcon>
+        )}
+      </>
+    }
+    after={
+      <>
+        {text.length === 0 && (
+          <WriteBarIcon label="Емодзі та стікери">{SmileOutlineIcon}</WriteBarIcon>
+        )}
+        {text.length === 0 && (
+          <WriteBarIcon label="Записати голосове повідомлення">{VoiceOutlineIcon}</WriteBarIcon>
+        )}
+        {text.length > 0 && <WriteBarIcon mode="send" />}
+      </>
+    }
+    placeholder="Повідомлення"
+  />
+);
+```
+
+## WriteBarIcon \[tag:component]
+
+`WriteBarIcon` — кнопка з іконкою всередині `WriteBar`.
+
+### Особливості поведінки
+
+* Успадковує всі властивості `<button>`.
+* Добирає іконку й підпис для Android та iOS у попередньо встановлених режимах.
+
+### Попередньо встановлені режими
+
+Виберіть попередньо встановлений режим, щоб компонент дібрав іконку й підпис для платформи. Якщо режим розпізнано, компонент ігнорує `children` і типово використовує англійський підпис у `label`.
+
+* `attach` — «Attach a file».
+* `send` — «Send».
+* `done` — «Done».
+
+```jsx
+<WriteBarIcon mode="attach" />
+<WriteBarIcon mode="send" />
+<WriteBarIcon mode="done" />
+```
+
+### Використання власної іконки \[#custom-icon]
+
+```jsx
+const platform = usePlatform();
+
+return (
+  <WriteBarIcon label="Голосове повідомлення">
+    <AdaptiveIconRenderer
+      IconCompact={platform === 'ios' ? Icon28VoiceOutline : Icon24VoiceOutline}
+      IconRegular={Icon28VoiceOutline}
+    />
+  </WriteBarIcon>
+);
+```
+
+### Відображення лічильника
+
+Властивість `count` додає до кнопки лічильник, наприклад кількість прикріплених файлів.
+
+```jsx
+<WriteBarIcon mode="attach" count={3} label="Прикріплені файли" />
+```
+
+## Кастомізація
+
+Передавайте властивості внутрішнім елементам через `slotProps`. Це можуть бути CSS-класи, атрибути `data-*` і `aria-*`,
+обробники подій або `getRootRef` для доступу до DOM-елемента.
+
+```jsx
+const textareaRef = React.useRef();
+
+return (
+  <WriteBar
+    before={<WriteBarIcon mode="attach" />}
+    placeholder="Введіть повідомлення..."
+    className="my-root-class"
+    data-testid="write-bar-root"
+    id="write-bar-textarea-id"
+    slotProps={{
+      root: {
+        id: 'write-bar-root-id',
+      },
+      input: {
+        className: 'my-textarea-class',
+        'aria-label': 'Приклад slotProps',
+        getRootRef: textareaRef,
+      },
+    }}
+  />
+)
+```
+
+### Доступність (a11y) \[#a11y]
+
+Укажіть текстовий опис одним зі способів:
+
+* Через властивість `label`:
+
+  ```jsx
+  <WriteBarIcon label="Прикріпити файл">
+    <Icon24Attachment />
+  </WriteBarIcon>
+  ```
+
+* Через ARIA-атрибути:
+
+  ```jsx
+  <WriteBarIcon aria-label="Надіслати повідомлення">
+    <Icon24Send />
+  </WriteBarIcon>
+  ```
+
+* Через `VisuallyHidden`:
+
+  ```jsx
+  <WriteBarIcon>
+    <Icon24SmileOutline />
+    <VisuallyHidden>Емодзі</VisuallyHidden>
+  </WriteBarIcon>
+  ```
+
+* Через `aria-labelledby` з посиланням на `id` підпису:
+
+  ```jsx
+  <VisuallyHidden id="write_bar_icon_voice">Записати голосове повідомлення</VisuallyHidden>
+    <WriteBarIcon aria-labelledby="write_bar_icon_voice">
+    <Icon28VoiceOutline />
+  </WriteBarIcon>
+  ```
+
+## Підкомпоненти
+
+```jsx
+<WriteBar.Root>
+  <WriteBar.Before>
+    <WriteBarIcon mode="attach" />
+  </WriteBar.Before>
+  <WriteBar.FormField>
+    <WriteBar.Textarea name="composed-message" placeholder="Введіть повідомлення..." />
+    <WriteBar.FormField.InlineAfter>
+      <WriteBarIcon label="Смайли та стікери">
+        <Icon24SmileOutline />
+      </WriteBarIcon>
+    </WriteBar.FormField.InlineAfter>
+  </WriteBar.FormField>
+  <WriteBar.After>
+    <WriteBarIcon mode="attach" />
+  </WriteBar.After>
+</WriteBar.Root>
+```
+
+## Властивості й методи \[#api]
+
+### WriteBar \[#write-bar-api]
+
+| Властивість      | Тип                                                                                                                                                                                                                      | Типово  | Опис                                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `after`          | `ReactNode`                                                                                                                                                                                                              | `-`     | Content shown to the right of the input.                                                                                            |
+| `before`         | `ReactNode`                                                                                                                                                                                                              | `-`     | Content shown to the left of the input.                                                                                             |
+| `getRef`         | `Ref<HTMLTextAreaElement>`                                                                                                                                                                                               | `-`     | **Deprecated**: Use `slotProps={ textArea: { getRootRef: ... } }` instead.                                                          |
+| `getRootRef`     | `Ref<HTMLDivElement>`                                                                                                                                                                                                    | `-`     |                                                                                                                                     |
+| `inlineAfter`    | `ReactNode`                                                                                                                                                                                                              | `-`     | Content shown over the input (relevant for iOS).                                                                                    |
+| `onHeightChange` | `VoidFunction`                                                                                                                                                                                                           | `-`     | Called when the input height changes.                                                                                               |
+| `ref`            | `Ref<HTMLDivElement>`                                                                                                                                                                                                    | `-`     |                                                                                                                                     |
+| `shadow`         | `boolean`                                                                                                                                                                                                                | `false` | Adds a shadow around the input.                                                                                                     |
+| `slotProps`      | `{ root?: (Omit<HTMLAttributes<HTMLDivElement>, "children"> & HasRootRef<HTMLDivElement> & HasDataAttribute); textArea?: (TextareaHTMLAttributes<...> & ... 1 more ... & HasDataAttribute) \| undefined; } \| undefined` | `-`     | Props that can be passed into the component: - `root`: props passed to the component root; - `textArea`: props passed to the input. |
+
+### WriteBarIcon \[#write-bar-icon-api]
+
+| Властивість | Тип                            | Типово | Опис                                                                                                                                                                                                                                                                                                                                                                          |
+| ----------- | ------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `count`     | `number`                       | `-`    | Counter value for the button. For example, the number of attached files.                                                                                                                                                                                                                                                                                                      |
+| `label`     | `string`                       | `-`    | Button text. Required for assistive technologies.                                                                                                                                                                                                                                                                                                                             |
+| `mode`      | `"done" \| "send" \| "attach"` | `-`    | Preset button types in WriteBar that set the icon and button text depending on the platform. If a valid value is passed for this prop, `children` are ignored and `label` defaults to English text.  Valid values: - `attach` – attach icon, default text "Attach a file"; - `send` – send icon, default text "Send"; - `done` – send icon in edit mode, default text "Done". |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[8874],{38874:(e,r,n)=>{n.r(r),n.d(r,{Preview_03149da3b7482f7a4e386e95:()=>s});var a=n(73365),c=n(68866),l=n(95826);function s(){return(0,a.jsx)(a.Fragment,{children:(0,a.jsx)(c.Tappable,{onClick:()=>alert("Обробник натискання"),children:(0,a.jsx)(l.Text,{children:"Я — кнопка"})})})}}}]);

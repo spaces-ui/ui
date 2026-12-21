@@ -1,0 +1,88 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+10:"OverviewHeaderLinks"
+11:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$10",1]
+21:"ViewportBoundary"
+22:I[31872,[],"$21"]
+23:"MetadataBoundary"
+24:I[31872,[],"$23"]
+25:"$Sreact.suspense"
+26:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Tc28,---
+description:
+  Дизайн-токени Spaces UI задають відступи, кольори, типографіку й анімації для різних платформ і колірних схем.
+---
+
+<Overview type="doc">
+# Дизайн-токени
+
+Дизайн-токени — змінні для відступів, кольорів, типографіки й анімацій. Компоненти Spaces UI використовують їх, щоб отримувати значення з теми, вибраної для поточної платформи й колірної схеми. [Про дизайн-токени](https://foundation.mozilla.org/en/docs/design/websites/design-tokens/)
+
+</Overview>
+
+Готові набори токенів постачаються в пакеті [`@spaces-ui/tokens`](https://github.com/spaces-ui/tokens).
+
+Пакет надає токени у форматах `css`, `scss`, `less`, `pcss`, `styl`, `js` і `json`. Spaces UI використовує CSS.
+
+Кожен набір токенів оголошено в CSS-класі вигляду `spaces--<themeName>--<colorScheme>`. У Spaces UI вбудовано теми `spacesBase`, `spacesIOS` і `spacesWeb`, кожна зі світлою й темною схемами. [Теми](/overview/themes)
+
+Наприклад, для темної схеми теми `spacesBase` використовується клас `spaces--spacesBase--dark`. [CSS-файл темної схеми](https://spaces-ui.github.io/tokens/themes/spacesBaseDark/cssVars/declarations/onlyVariablesLocal.css)
+
+Усі CSS-змінні токенів починаються з `--spaces--`. Використовуйте змінні підключеної теми в CSS або у властивості `style`.
+
+```jsx
+<div style={{ color: `var(--spaces--color_accent_lime)` }}>
+  Я використовую колірний токен кольору лайма.
+</div>
+```
+
+## Перевизначення токенів
+
+Щоб перевизначити токен для частини інтерфейсу, задайте нове значення CSS-змінної в класі батьківського елемента.
+
+```css filename="app-styles.css"
+.forceColorRed {
+  --spaces--color_text_primary: red;
+}
+```
+
+У прикладі нащадки елемента з класом `forceColorRed` успадковують значення `red` для токена `--spaces--color_text_primary`, поки на них не задано власне значення.
+
+Якщо класи теми й перевизначення стоять на одному елементі, враховуйте каскад CSS. За однакової специфічності й в одному шарі застосовується правило, оголошене пізніше. Для набору перевизначень можна створити власну тему на основі готової. [Документація з токенів](https://spaces-ui.github.io/tokens)8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Дизайн-токени Spaces UI задають відступи, кольори, типографіку й анімації для різних платформ і колірних схем.","title":"Дизайн-токени","filePath":"content/overview/design-tokens.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Дизайн-токени\",\"description\":\"Дизайн-токени Spaces UI задають відступи, кольори, типографіку й анімації для різних платформ і колірних схем.\",\"url\":\"https://spaces-ui.github.io/ui/overview/design-tokens/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L11",null,{"type":"doc"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","children":"Дизайн-токени"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Дизайн-токени — змінні для відступів, кольорів, типографіки й анімацій. Компоненти Spaces UI використовують їх, щоб отримувати значення з теми, вибраної для поточної платформи й колірної схеми. ","$L12"]}]]]}],"\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d"]]}],"$L1e"],null,"$L1f"]}],"p":"$@20","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"overview/design-tokens","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L22",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$25",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Дизайн-токени | Spaces UI"}],["$","meta","1",{"name":"description","content":"Дизайн-токени Spaces UI задають відступи, кольори, типографіку й анімації для різних платформ і колірних схем."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/overview/design-tokens/"}],["$","meta","3",{"property":"og:title","content":"Дизайн-токени"}],["$","meta","4",{"property":"og:description","content":"Дизайн-токени Spaces UI задають відступи, кольори, типографіку й анімації для різних платформ і колірних схем."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/overview/design-tokens/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Дизайн-токени"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Дизайн-токени"}],["$","meta","12",{"name":"twitter:description","content":"Дизайн-токени Spaces UI задають відступи, кольори, типографіку й анімації для різних платформ і колірних схем."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Дизайн-токени"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L26","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@27","v":null,"s":"$7"}},"u":"$@28","b":"BhXiLbwBTF67TF6KInchC"}
+29:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+2a:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+2b:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+2c:I[31872,[],"OutletBoundary"]
+12:["$","$L29",null,{"href":"https://foundation.mozilla.org/en/docs/design/websites/design-tokens/","children":"Про дизайн-токени"}]
+13:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Готові набори токенів постачаються в пакеті ",["$","$L29",null,{"href":"https://github.com/spaces-ui/tokens","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"@spaces-ui/tokens"}]}],"."]}]
+14:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Пакет надає токени у форматах ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"css"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scss"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"less"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"pcss"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"styl"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"js"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"json"}],". Spaces UI використовує CSS."]}]
+15:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Кожен набір токенів оголошено в CSS-класі вигляду ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"spaces--<themeName>--<colorScheme>"}],". У Spaces UI вбудовано теми ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"spacesBase"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"spacesIOS"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"spacesWeb"}],", кожна зі світлою й темною схемами. ",["$","$L29",null,{"href":"/overview/themes","children":"Теми"}]]}]
+16:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Наприклад, для темної схеми теми ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"spacesBase"}]," використовується клас ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"spaces--spacesBase--dark"}],". ",["$","$L29",null,{"href":"https://spaces-ui.github.io/tokens/themes/spacesBaseDark/cssVars/declarations/onlyVariablesLocal.css","children":"CSS-файл темної схеми"}]]}]
+17:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Усі CSS-змінні токенів починаються з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"--spaces--"}],". Використовуйте змінні підключеної теми в CSS або у властивості ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"style"}],"."]}]
+18:["$","$L2a",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"div"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" style"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{{ color: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"`var(--spaces--color_accent_lime)`"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" }}>"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  Я використовую колірний токен кольору лайма."}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"div"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]]}],"copy":true,"wrap":false}]
+19:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"perevyznachennya-tokeniv","children":["$","a",null,{"href":"#perevyznachennya-tokeniv","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Перевизначення токенів»","children":["Перевизначення токенів",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Щоб перевизначити токен для частини інтерфейсу, задайте нове значення CSS-змінної в класі батьківського елемента."}]
+1b:["$","$L2a",null,{"tabIndex":"0","data-language":"css","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-css","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":".forceColorRed"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" {"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#E36209","--shiki-dark":"#FFAB70"},"children":"  --spaces--color_text_primary"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":": "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"red"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":";"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"}"}]}]]}],"filename":"app-styles.css","copy":true,"wrap":false}]
+1c:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["У прикладі нащадки елемента з класом ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"forceColorRed"}]," успадковують значення ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"red"}]," для токена ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"--spaces--color_text_primary"}],", поки на них не задано власне значення."]}]
+1d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо класи теми й перевизначення стоять на одному елементі, враховуйте каскад CSS. За однакової специфічності й в одному шарі застосовується правило, оголошене пізніше. Для набору перевизначень можна створити власну тему на основі готової. ",["$","$L29",null,{"href":"https://spaces-ui.github.io/tokens","children":"Документація з токенів"}]]}]
+1e:["$","$L2b",null,{"toc":[{"value":"Перевизначення токенів","id":"perevyznachennya-tokeniv","depth":2}]}]
+1f:["$","$L2c",null,{"children":["$","$25",null,{"name":"Next.MetadataOutlet","children":"$@2d"}]}]
+28:true
+7:300
+2d:null
+7:C
+5:"$undefined"
+27:"$undefined"
+20:"$undefined"

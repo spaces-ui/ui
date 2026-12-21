@@ -1,0 +1,275 @@
+﻿---
+description: Контейнер для багатоколонкового інтерфейсу.
+tags: navigation
+keywords:
+  - SplitCol
+title: SplitLayout
+canonical_url: https://spaces-ui.github.io/ui/components/split-layout/
+---
+
+# SplitLayout \[tag:component]
+
+`SplitLayout` організовує багатоколонковий інтерфейс. Для кожної колонки використовуйте [`SplitCol`](#split-col).
+
+Щоб додати бічні відступи екранам на базі [`Panel`](/components/panel), передайте в [`SplitCol`](#split-col) властивість `autoSpaced`.
+
+Пов’язані сторінки й компоненти:
+
+* [Навігація](/overview/navigation)
+* [`Panel`](/components/panel)
+* [`PanelHeader`](/components/panel-header)
+
+```jsx
+const { viewWidth } = useAdaptivityConditionalRender();
+
+return (
+  <SplitLayout>
+    {viewWidth.tabletPlus && (
+      <SplitCol className={viewWidth.tabletPlus.className}>
+        <div
+          style={{
+            padding: 12,
+            color: 'white',
+            backgroundColor: 'tomato',
+          }}
+        >
+          Фіксована колонка ліворуч
+        </div>
+      </SplitCol>
+    )}
+    <SplitCol>
+      <div
+        style={{
+          padding: 12,
+          color: 'white',
+          backgroundColor: 'steelblue',
+        }}
+      >
+        Колонка праворуч
+        {viewWidth.tabletMinus && (
+          <p className={viewWidth.tabletMinus.className}>
+            ⚠️ колонку ліворуч приховано за умовою адаптивності
+          </p>
+        )}
+      </div>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+```jsx
+const { viewWidth } = useAdaptivityConditionalRender();
+
+return (
+  <SplitLayout>
+    {viewWidth.tabletPlus && (
+      <SplitCol fixed width={280} maxWidth={280} className={viewWidth.tabletPlus.className}>
+        <div
+          style={{
+            padding: 12,
+            color: 'white',
+            backgroundColor: 'tomato',
+          }}
+        >
+          Фіксована колонка ліворуч
+        </div>
+      </SplitCol>
+    )}
+    <SplitCol>
+      <div
+        style={{
+          padding: 12,
+          color: 'white',
+          backgroundColor: 'steelblue',
+        }}
+      >
+        Колонка праворуч
+        {viewWidth.tabletMinus && (
+          <p className={viewWidth.tabletMinus.className}>
+            ⚠️ колонку ліворуч приховано за умовою адаптивності
+          </p>
+        )}
+      </div>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+## Застосування компонента
+
+Використовуйте один `SplitLayout` на весь застосунок.
+
+Розмістіть `SplitLayout` ближче до кореня застосунку. [Попереднє налаштування навігації](/overview/navigation#initial-setup).
+
+## Вирівнювання
+
+Властивість `center` керує горизонтальним вирівнюванням вмісту.
+
+* `true` — увесь вміст вирівнюється за центром;
+* `false` — вирівнювання не застосовується.
+
+## Наскрізна шапка
+
+Щоб додати спільну шапку над колонками, передайте [`PanelHeader`](/components/panel-header) у властивість `header`.
+
+```jsx
+const platform = usePlatform();
+const hasHeader = platform !== 'web';
+const { viewWidth } = useAdaptivityConditionalRender();
+
+return (
+  <SplitLayout header={hasHeader && <PanelHeader delimiter="none" />}>
+    {viewWidth.tabletPlus && (
+      <SplitCol className={viewWidth.tabletPlus.className} fixed width={280} maxWidth={280}>
+        <Panel layoutMode="card">
+          {hasHeader && <PanelHeader />}
+          <Group>
+            <Box padding="system">Колонка ліворуч</Box>
+          </Group>
+        </Panel>
+      </SplitCol>
+    )}
+    <SplitCol maxWidth="560px" stretchedOnMobile autoSpaced>
+      <Panel layoutMode="card">
+        <PanelHeader>Шапка</PanelHeader>
+        <Group layoutMode="card">
+          <Box padding="system">Колонка праворуч</Box>
+        </Group>
+      </Panel>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+На платформі `web` властивість `header` можна не вказувати. Платформу визначає хук [`usePlatform`](/components/platform-provider#use-platform).
+
+```jsx showLineNumbers filename="src/App.tsx"
+import { SplitLayout, SplitCol, usePlatform } from '@spaces-ui/ui';
+
+export default function App() {
+  const platform = usePlatform();
+  const hasHeader = platform !== 'web';
+
+  return (
+    <SplitLayout header={hasHeader && <PanelHeader delimiter="none" />}>
+      {/* решта вмісту */}
+    </SplitLayout>
+  );
+}
+```
+
+## Кастомізація
+
+Передавайте властивості внутрішнім елементам через `slotProps`. Це можуть бути CSS-класи, атрибути `data-*` і `aria-*`,
+обробники подій або `getRootRef` для доступу до DOM-елемента.
+
+```jsx
+const { viewWidth } = useAdaptivityConditionalRender();
+const contentRef = React.useRef();
+
+return (
+  <SplitLayout
+    className="my-root-class"
+    data-testid="split-layout-root"
+    slotProps={{
+      content: {
+         className: 'my-content-class',
+        'data-testid': 'split-layout-content',
+        getRootRef: contentRef,
+      },
+    }}
+  >
+    {viewWidth.tabletPlus && (
+      <SplitCol fixed width={280} maxWidth={280} className={viewWidth.tabletPlus.className}>
+        <div
+          style={{
+            padding: 12,
+            color: 'white',
+            backgroundColor: 'tomato',
+          }}
+        >
+          Фіксована колонка ліворуч
+        </div>
+      </SplitCol>
+    )}
+    <SplitCol>
+      <div
+        style={{
+          padding: 12,
+          color: 'white',
+          backgroundColor: 'steelblue',
+        }}
+      >
+        Колонка праворуч
+        {viewWidth.tabletMinus && (
+          <p className={viewWidth.tabletMinus.className}>
+            ⚠️ колонку ліворуч приховано за умовою адаптивності
+          </p>
+        )}
+      </div>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+## SplitCol \[#split-col] \[tag:component]
+
+Колонка багатоколонкового інтерфейсу.
+
+### Позиціонування
+
+Властивість `fixed` застосовує до колонки `position: fixed`. Її часто використовують для бічних колонок, щоб вони лишалися на екрані під час прокручування основного вмісту.
+
+### Розміри
+
+Властивості `width`, `minWidth` і `maxWidth` задають ширину колонки та її обмеження. Вказуйте числа в пікселях або рядки з токенами чи іншими одиницями вимірювання.
+
+```jsx
+<SplitCol width="100%" maxWidth={560}>
+  {/* вміст */}
+</SplitCol>
+```
+
+Властивість `stretchedOnMobile` розтягує колонку на всю доступну ширину, якщо ширина екрана менша за `tablet`.
+
+### Відступи
+
+Властивість `autoSpaced` додає колонці фіксовані бічні відступи на пристроях із шириною більшою за `smallTablet`.
+
+### Анімації \[#animation]
+
+Властивість `animate` вмикає або вимикає анімації переходів у [`View`](/components/view). Типово анімації ввімкнено лише на мобільних пристроях.
+
+## Властивості й методи \[#api]
+
+### SplitLayout \[#split-layout-api]
+
+| Властивість      | Тип                                                                                                                                                                                           | Типово | Опис                                                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `center`         | `boolean`                                                                                                                                                                                     | `-`    | Centers the content.                                                                                                                                                                                                                          |
+| `getRef`         | `Ref<HTMLDivElement>`                                                                                                                                                                         | `-`    | **Deprecated**: Will be removed in a future major version. Use `slotProps={ content: { getRootRef: ... } }` instead.                                                                                                                          |
+| `getRootRef`     | `Ref<HTMLDivElement>`                                                                                                                                                                         | `-`    |                                                                                                                                                                                                                                               |
+| `header`         | `ReactNode`                                                                                                                                                                                   | `-`    | Component for rendering the header.                                                                                                                                                                                                           |
+| `modal`          | `ReactNode`                                                                                                                                                                                   | `-`    | **Deprecated**: Will be removed in a future major version. `ModalRoot` can be placed anywhere in the app within `AppRoot`.                                                                                                                    |
+| `popout`         | `ReactNode`                                                                                                                                                                                   | `-`    | **Deprecated**: Will be removed in a future major version. These components can be placed anywhere in the app within `AppRoot`.                                                                                                               |
+| `ref`            | `Ref<HTMLDivElement>`                                                                                                                                                                         | `-`    |                                                                                                                                                                                                                                               |
+| `reverseColumns` | `boolean`                                                                                                                                                                                     | `-`    | Visually reverses the column order.  Used for accessibility: lets you put the column that matters for screen readers first in the DOM but render it last visually. The DOM order does not change, so the screen reader reading order is kept. |
+| `slotProps`      | `{ root?: (HTMLAttributes<HTMLDivElement> & HasRootRef<HTMLDivElement> & HasDataAttribute); content?: (HTMLAttributes<...> & ... 1 more ... & HasDataAttribute) \| undefined; } \| undefined` | `-`    | Props that can be passed into the component: - `root`: props passed to the component root; - `content`: props passed to the content.                                                                                                          |
+
+### SplitCol \[#split-col-api]
+
+| Властивість         | Тип                   | Типово | Опис                                                                            |
+| ------------------- | --------------------- | ------ | ------------------------------------------------------------------------------- |
+| `animate`           | `boolean`             | `-`    | If false, transitions between Panels have no animation.                         |
+| `autoSpaced`        | `boolean`             | `-`    | If true, adds fixed side paddings when the width is greater than `smallTablet`. |
+| `fixed`             | `boolean`             | `-`    | Fixed column position.                                                          |
+| `getRootRef`        | `Ref<HTMLDivElement>` | `-`    |                                                                                 |
+| `maxWidth`          | `string \| number`    | `-`    | Maximum column width.                                                           |
+| `minWidth`          | `string \| number`    | `-`    | Minimum column width.                                                           |
+| `ref`               | `Ref<HTMLDivElement>` | `-`    |                                                                                 |
+| `stretchedOnMobile` | `boolean`             | `-`    | If true, the container width becomes 100% when the width is less than `tablet`. |
+| `width`             | `string \| number`    | `-`    | Column width.                                                                   |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

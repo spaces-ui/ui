@@ -1,0 +1,101 @@
+﻿---
+description: Календар для вибору початкової й кінцевої дат.
+tags: forms
+title: CalendarRange
+canonical_url: https://spaces-ui.github.io/ui/components/calendar-range/
+---
+
+# CalendarRange \[tag:component]
+
+Календар для вибору початкової й кінцевої дат.
+Компонент показує два місяці одночасно, щоб було простіше вибрати довгий діапазон.
+
+```jsx
+<CalendarRange defaultValue={[new Date(2024, 2, 1), new Date(2024, 2, 10)]} />
+```
+
+## Застосування компонента
+
+> Компонент розрахований на планшети й настільні пристрої. На смартфонах його робота не гарантується.
+
+Для введення діапазону дат у поле зі спливним календарем використовуйте [`DateRangeInput`](/components/date-range-input).
+
+Для вибору однієї дати й часу використовуйте [`Calendar`](/components/calendar).
+
+## Режим роботи
+
+Докладніше про режими роботи читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не передавайте `value`. Щоб задати початкове значення, використовуйте `defaultValue`.
+У контрольованому режимі задавайте значення через `value` і обробляйте його зміни в `onChange`.
+
+```jsx
+// Неконтрольований стан
+<CalendarRange defaultValue={[new Date(2024, 2, 1), new Date(2024, 2, 10)]} />;
+
+// Контрольований стан
+const [date, setDate] = React.useState([new Date(2024, 2, 1), new Date(2024, 2, 10)]);
+
+<CalendarRange value={date} onChange={setDate} />;
+```
+
+## Локалізація
+
+Щоб змінити підписи, використовуйте `changeMonthLabel`, `changeYearLabel` та інші властивості `*Label`.
+
+> Назви місяців і днів тижня залежать від `locale` у [`ConfigProvider`](/components/config-provider).
+
+## Тестування (e2e) \[#e2e]
+
+Для тестування компонента доступні такі data-атрибути:
+
+```jsx
+<CalendarRange
+  dayTestId={(day) => format(day, 'dd.MM.yyyy')}
+  leftPartHeaderTestsData={{
+    monthDropdownTestId: 'left-month-dropdown',
+  }}
+  rightPartHeaderTestsData={{
+    monthDropdownTestId: 'right-month-dropdown',
+  }}
+/>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Компонент підтримує навігацію з клавіатури й додає атрибути `aria-*` інтерактивним елементам.
+
+Під час використання компонента переконайтеся, що всі текстові мітки
+(`changeMonthLabel`, `changeYearLabel` та інші властивості `*Label`) коректно описують дії для користувачів скрінрідерів.
+
+## Властивості й методи \[#api]
+
+| Властивість                 | Тип                                 | Типово           | Опис                                                                                                                                                                                                                                                     |
+| --------------------------- | ----------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `changeDayLabel`            | `string`                            | `-`              | **Deprecated**: Will be removed in a future major version.  Was used to set the aria-label of the calendar days container. Now this container is a table (via role="grid") and its aria-label renders the month and year currently open in the calendar. |
+| `changeMonthLabel`          | `string`                            | `Change month`   | `aria-label` for the month select.                                                                                                                                                                                                                       |
+| `changeYearLabel`           | `string`                            | `Change year`    | `aria-label` for the year select.                                                                                                                                                                                                                        |
+| `dayTestId`                 | `string \| ((day: Date) => string)` | `-`              | Sets the `data-testid` attribute of the calendar day.                                                                                                                                                                                                    |
+| `defaultValue`              | `DateRangeType \| null`             | `-`              | Initial range on mount.                                                                                                                                                                                                                                  |
+| `disableFuture`             | `boolean`                           | `-`              | Disables selecting dates in the future. Applies if `shouldDisableDate` is not set.                                                                                                                                                                       |
+| `disablePast`               | `boolean`                           | `-`              | Disables selecting dates in the past. Applies if `shouldDisableDate` and `disableFuture` are not set.                                                                                                                                                    |
+| `disablePickers`            | `boolean`                           | `-`              | Disables the month/year selects.                                                                                                                                                                                                                         |
+| `getRootRef`                | `Ref<HTMLDivElement>`               | `-`              |                                                                                                                                                                                                                                                          |
+| `leftPartHeaderTestsData`   | `CalendarHeaderTestsProps`          | `-`              | Sets `data-testid` attributes of the interactive elements in the left calendar header.                                                                                                                                                                   |
+| `listenDayChangesForUpdate` | `boolean`                           | `-`              | Watch day changes to update the UI.                                                                                                                                                                                                                      |
+| `nextMonthIcon`             | `ReactNode`                         | `-`              | Custom icon for the next month button.                                                                                                                                                                                                                   |
+| `nextMonthLabel`            | `string`                            | `Next month`     | `aria-label` for the next month button.                                                                                                                                                                                                                  |
+| `onChange`                  | `((value: DateRangeType) => void)`  | `-`              | Selected range change handler.                                                                                                                                                                                                                           |
+| `onClose`                   | `(() => void)`                      | `-`              | **Deprecated**: Will be removed in a future major version.                                                                                                                                                                                               |
+| `prevMonthIcon`             | `ReactNode`                         | `-`              | Custom icon for the previous month button.                                                                                                                                                                                                               |
+| `prevMonthLabel`            | `string`                            | `Previous month` | `aria-label` for the previous month button.                                                                                                                                                                                                              |
+| `ref`                       | `Ref<HTMLDivElement>`               | `-`              |                                                                                                                                                                                                                                                          |
+| `renderDayContent`          | `((day: Date) => ReactNode)`        | `-`              | Customizes rendering of the day content.                                                                                                                                                                                                                 |
+| `rightPartHeaderTestsData`  | `CalendarHeaderTestsProps`          | `-`              | Sets `data-testid` attributes of the interactive elements in the right calendar header.                                                                                                                                                                  |
+| `shouldDisableDate`         | `((value: Date) => boolean)`        | `-`              | Function that checks whether a date is disabled.                                                                                                                                                                                                         |
+| `value`                     | `DateRangeType \| null`             | `-`              | Currently selected range.                                                                                                                                                                                                                                |
+| `weekStartsOn`              | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6`   | `1`              | Day the week starts on.                                                                                                                                                                                                                                  |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

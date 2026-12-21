@@ -1,0 +1,133 @@
+﻿---
+description: Окремий екран застосунку.
+keywords:
+  - PanelSpinner
+title: Panel
+canonical_url: https://spaces-ui.github.io/ui/components/panel/
+---
+
+# Panel \[tag:component]
+
+Окремий екран застосунку.
+
+Пов’язані сторінки:
+
+* [View](/components/view)
+* [Навігація](/overview/navigation)
+
+```jsx
+<Panel>
+  <PanelHeader>Заголовок екрана</PanelHeader>
+  <Placeholder stretched>Вміст екрана</Placeholder>
+</Panel>
+```
+
+## Візуальне оформлення
+
+### Тип відображення
+
+Властивість `mode` задає оформлення панелі.
+
+* `"card"` оформлює панель як картку з тінню й заокругленими кутами.
+* `"plain"` прибирає тінь і заокруглення.
+
+Типово оформлення залежить від [`viewWidth`](/overview/adaptivity#viewwidth).
+
+| `viewWidth`    | `mode`    |
+| -------------- | --------- |
+| `SMALL_TABLET` | `"card"`  |
+| `MOBILE`       | `"plain"` |
+
+### Центрування вмісту
+
+Щоб вирівняти вміст за центром панелі, передайте `centered`.
+
+```jsx
+<Panel centered>
+  <PanelHeader>Заголовок екрана</PanelHeader>
+  <div>Центрований вміст</div>
+</Panel>
+```
+
+### Фон сторінки
+
+Передайте `disableBackground`, щоб зробити фон панелі прозорим.
+
+```jsx
+<Panel disableBackground>
+  <PanelHeader>Заголовок екрана</PanelHeader>
+  <Placeholder stretched>За мною немає фону</Placeholder>
+</Panel>
+```
+
+## PanelSpinner \[tag:component]
+
+Індикатор завантаження всередині екрана. Компонент центрує індикатор і додає стандартні відступи.
+
+```jsx
+<Panel centered>
+  <PanelHeader>PanelSpinner</PanelHeader>
+  <PanelSpinner />
+</Panel>
+```
+
+### Властивості
+
+Успадковує всі властивості компонента [`Spinner`](/components/spinner).
+
+* `size` — розмір індикатора.
+* `disableAnimation` — вимкнення анімації.
+* `noColor` — успадкування кольору.
+
+#### Висота компонента
+
+Властивість `height` задає висоту області індикатора.
+
+```jsx
+<PanelSpinner height={300} />
+```
+
+### Коли використовувати
+
+* Під час завантаження вмісту всередині екрана.
+* Коли потрібен центрований спінер із відступами.
+* Для індикації завантаження всієї сторінки вкажіть потрібну висоту через `height`.
+
+### Альтернативи
+
+* [`Spinner`](/components/spinner) — для індикації завантаження всередині елемента.
+* [`ScreenSpinner`](/components/screen-spinner) — для індикації завантаження поверх інтерфейсу.
+
+### Доступність (a11y) \[#a11y]
+
+Дотримуйтеся рекомендацій із доступності для [`Spinner`](/components/spinner).
+
+## Властивості й методи \[#api]
+
+### Panel \[#panel-api]
+
+| Властивість         | Тип                   | Типово  | Опис                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------- | --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `centered`          | `boolean`             | `false` | Centers the content.                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `disableBackground` | `boolean`             | `-`     | Disables the background.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `getRootRef`        | `Ref<HTMLDivElement>` | `-`     |                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `layoutMode`        | `"card" \| "plain"`   | `-`     | Panel style.  Lets you override the panel style set via adaptivity or the layoutMode prop of [AppRoot](https://spaces-ui.github.io/ui/components/app-root), which sets the layout style globally.  With `card`, the Panel background differs from the content background. Lets a [Group](https://spaces-ui.github.io/ui/components/group) with layoutMode='card' look like a card locally. The `plain` type matches the default background. |
+| `mode`              | `"card" \| "plain"`   | `-`     | **Deprecated**: Use `layoutMode`.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `nav`               | `string`              | `-`     | Unique id of a navigation element (instead of id)                                                                                                                                                                                                                                                                                                                                                                                           |
+| `ref`               | `Ref<HTMLDivElement>` | `-`     |                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+
+### PanelSpinner \[#panel-spinner-api]
+
+| Властивість        | Тип                         | Типово | Опис                                                              |
+| ------------------ | --------------------------- | ------ | ----------------------------------------------------------------- |
+| `disableAnimation` | `boolean`                   | `-`    | Disables the animation.                                           |
+| `getRootRef`       | `Ref<HTMLSpanElement>`      | `-`    |                                                                   |
+| `height`           | `number`                    | `-`    | Component height.                                                 |
+| `noColor`          | `boolean`                   | `-`    | The color can be set with the parent's color property.            |
+| `ref`              | `Ref<HTMLSpanElement>`      | `-`    |                                                                   |
+| `size`             | `"s" \| "m" \| "l" \| "xl"` | `-`    | Spinner size.                                                     |
+| `visibilityDelay`  | `number`                    | `-`    | Delays rendering the element by the given number of milliseconds. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

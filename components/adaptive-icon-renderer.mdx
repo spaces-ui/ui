@@ -1,0 +1,53 @@
+﻿---
+description: Компонент, який вибирає іконку за щільністю інтерфейсу.
+tags: media
+title: AdaptiveIconRenderer
+canonical_url: https://spaces-ui.github.io/ui/components/adaptive-icon-renderer/
+---
+
+# AdaptiveIconRenderer \[tag:component]
+
+Компонент вибирає іконку за [щільністю інтерфейсу](/overview/adaptivity#density) — `compact` або `regular`.
+
+Пов’язані сторінки:
+
+* [Адаптивність](/overview/adaptivity)
+
+## Коли використовувати? \[#when-to-use]
+
+Використовуйте менші іконки на настільних екранах і більші на мобільних. Рекомендовані розміри вказано в документації окремих компонентів.
+
+## Приклад використання \[#example]
+
+У прикладі [`AdaptivityProvider`](/components/adaptivity-provider) задає щільність, щоб показати обидва розміри іконки. У застосунку `AdaptiveIconRenderer` вибирає іконку за поточною щільністю інтерфейсу.
+
+```jsx
+<AdaptivityProvider density="compact">
+  <Text>Icon size 24</Text>
+  <AdaptiveIconRenderer IconCompact={Icon24SmileOutline} IconRegular={Icon28SmileOutline} />
+</AdaptivityProvider>
+<AdaptivityProvider density="regular">
+  <Text>Icon size 28</Text>
+  <AdaptiveIconRenderer IconCompact={Icon24SmileOutline} IconRegular={Icon28SmileOutline} />
+</AdaptivityProvider>
+```
+
+## Передавання властивостей в іконки \[#providing-props-to-icons]
+
+```jsx
+const StyledIcon24 = (props) => <Icon24SmileOutline {...props} className="my-class-24" />;
+const StyledIcon28 = (props) => <Icon28SmileOutline {...props} className="my-class-28" />;
+
+<AdaptiveIconRenderer IconCompact={StyledIcon24} IconRegular={StyledIcon28} />;
+```
+
+## Властивості й методи \[#api]
+
+| Властивість          | Тип                                      | Типово | Опис                                 |
+| -------------------- | ---------------------------------------- | ------ | ------------------------------------ |
+| `**IconCompact** \*` | `ComponentType<{ className?: string; }>` | `-`    | Icon component for the compact size. |
+| `**IconRegular** \*` | `ComponentType<{ className?: string; }>` | `-`    | Icon component for the regular size. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

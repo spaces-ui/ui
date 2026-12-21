@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,l as n,n as r,u as i}from"./blocks-BKU8FLmd.js";import{t as a}from"./jsx-runtime-DclU3Yl9.js";import{n as o,t as s}from"./AppRoot-i39Q8CwQ.js";import{i as c,r as l}from"./react-8OPoRgPO.js";function u(e){return(0,f.jsxs)(f.Fragment,{children:[(0,f.jsx)(t,{title:`Configuration/AppRoot`,tags:[`Configuration`]}),`
+`,(0,f.jsx)(n,{children:`AppRoot`}),`
+`,(0,f.jsx)(r,{of:s})]})}function d(e={}){let{wrapper:t}={...c(),...e.components};return t?(0,f.jsx)(t,{...e,children:(0,f.jsx)(u,{...e})}):u(e)}var f;function p(){return(p=e((()=>{f=a(),l(),i(),o()})))()}p();export{d as default};

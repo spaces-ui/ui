@@ -1,0 +1,216 @@
+﻿---
+description: Поле для введення дати й часу зі спливним календарем.
+tags: forms
+title: DateInput
+canonical_url: https://spaces-ui.github.io/ui/components/date-input/
+---
+
+# DateInput \[tag:component]
+
+Поле для введення дати й часу. Дату можна ввести вручну або вибрати в календарі.
+
+```jsx
+<FormItem top="Дата" htmlFor="date-input-date">
+  <DateInput id="date-input-date" aria-label="Дата" name="date" />
+</FormItem>
+```
+
+## Застосування компонента
+
+> Компонент розрахований на планшети й настільні комп’ютери. На інших мобільних пристроях його робота не гарантується.
+
+Для введення діапазону дат зі спливним календарем використовуйте [`DateRangeInput`](/components/date-range-input).
+
+Якщо поле введення не потрібне, використовуйте [`Calendar`](/components/calendar) для вибору дати й часу.
+
+## Режим роботи
+
+Компонент працює в контрольованому й неконтрольованому режимах. Докладніше про ці режими читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не вказуйте `value`. Щоб задати початкове значення, передайте `defaultValue`.
+У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+```jsx
+// Неконтрольований стан
+<DateInput defaultValue={new Date()} />;
+
+// Контрольований стан
+const [date, setDate] = React.useState(new Date());
+
+<DateInput value={date} onChange={setDate} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і змінює його вигляд.
+
+```jsx
+<FormItem top="Дата" htmlFor="date-input-disabled-date" disabled>
+  <DateInput
+    id="date-input-disabled-date"
+    aria-label="Дата"
+    name="disabled-date"
+    defaultValue={new Date()}
+    disabled
+  />
+</FormItem>
+```
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Значення `"error"` позначає помилку, `"valid"` — успішну перевірку.
+
+> Якщо ви використовуєте `DateInput` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+```jsx
+<Flex direction="column" gap="m">
+  <FormItem top="Дата" htmlFor="date-input-invalid-date" status="error">
+    <DateInput
+      id="date-input-invalid-date"
+      aria-label="Дата"
+      name="invalid-date"
+      defaultValue={new Date()}
+    />
+  </FormItem>
+  <FormItem top="Дата" htmlFor="date-input-valid-date" status="valid">
+    <DateInput
+      id="date-input-valid-date"
+      aria-label="Дата"
+      name="valid-date"
+      defaultValue={new Date()}
+    />
+  </FormItem>
+</Flex>
+```
+
+## Тестування (e2e) \[#e2e]
+
+У тестах використовуйте такі властивості, щоб задати атрибути `data-testid` полів:
+
+* `dayFieldTestId` — поле введення дня;
+* `monthFieldTestId` — поле введення місяця;
+* `yearFieldTestId` — поле введення року;
+* `hourFieldTestId` — поле введення години;
+* `minuteFieldTestId` — поле введення хвилин.
+
+Подробиці в розділі [«Властивості й методи»](#api).
+
+## Доступність (a11y) \[#a11y]
+
+Властивість `accessible` змінює вигляд календаря й керування ним для користувачів асистивних технологій. Вона ввімкнена типово. Лишайте її ввімкненою. Властивість планується видалити в одній із наступних мажорних версій.
+
+З увімкненою `accessible`:
+
+* Кнопку календаря видно і в порожньому, і в заповненому полі.
+* Календар відкривається після натискання на кнопку календаря або на поле. Якщо поле у фокусі, календар можна відкрити клавішею `Space`.
+* Під час відкриття фокус переходить у календар, під час закриття повертається на `DateInput`. Щоб вимкнути захоплення фокусу, передайте `disableFocusTrap`. Щоб вибрати, куди повертати фокус, використовуйте `restoreFocus`.
+
+Натискання на пов’язаний із полем `<label>` переводить фокус на `DateInput`, але скрінрідер не озвучує підпис. Щоб скрінрідер міг озвучити його, продублюйте текст в `aria-label`.
+
+```jsx
+<label>
+  День народження
+  <DateInput aria-label="День народження" />
+</label>
+```
+
+```jsx
+<label htmlFor="date"> День народження</label>
+<DateInput id="date" aria-label="День народження" />
+```
+
+```jsx
+<FormItem top="День народження" htmlFor="date">
+  <DateInput id="date" aria-label="День народження" />
+</FormItem>
+```
+
+## Інтернаціоналізація (i18n) \[#i18n]
+
+> Назви місяців і днів тижня залежать від `locale` у [`ConfigProvider`](/components/config-provider).
+
+Компонент форматує дати через [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
+Підписи інтерактивних елементів, зокрема календаря, перекладіть окремо. Скрінрідери озвучують ці підписи, навіть якщо їх немає на екрані.
+
+Нижче перелічено основні властивості для перекладу. Повний список є в [таблиці властивостей](#api).
+
+* `changeHoursLabel`;
+* `changeMinutsLabel`;
+* `changeDayLabel`;
+* `changeMonthLabel`;
+* `changeYearLabel`;
+* `prevMonthLabel`;
+* `nextMonthLabel`;
+* `clearFieldLabel`;
+* `showCalendarLabel`;
+* `calendarLabel`.
+
+## Властивості й методи \[#api]
+
+| Властивість                | Тип                                         | Типово           | Опис                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------------- | ------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `accessible`               | `boolean`                                   | `true`           | **Deprecated**: Will be removed in a future major version.  Enables the mode in which DateInput is accessible to assistive technologies. In this mode: - the calendar no longer opens on DateInput focus; - the calendar icon is always visible so users of assistive technologies can open the calendar by clicking the icon; - the calendar gets focus when opened; keyboard focus is trapped and does not leave the calendar until it is closed. |
+| `after`                    | `ReactNode`                                 | `-`              | Adds an icon on the right.  Recommendations:  - Use the following icon sizes: `12` \| `16` \| `20` \| `24` \| `28`. - Use [IconButton](https://spaces-ui.github.io/ui/components/icon-button) if you need an icon that reacts to clicks.                                                                                                                                                                                                            |
+| `afterAlign`               | `FieldIconsAlign`                           | `-`              | Vertical alignment of the right icon.                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `before`                   | `ReactNode`                                 | `-`              | Adds an icon on the left.  Recommendations:  - Use the following icon sizes: `12` \| `16` \| `20` \| `24` \| `28`. - Use [IconButton](https://spaces-ui.github.io/ui/components/icon-button) if you need an icon that reacts to clicks.                                                                                                                                                                                                             |
+| `beforeAlign`              | `FieldIconsAlign`                           | `-`              | Vertical alignment of the left icon.                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `calendarLabel`            | `string`                                    | `Calendar`       | `aria-label` for the calendar.                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `calendarPlacement`        | `PlacementWithAuto`                         | `bottom-start`   | Calendar placement relative to the input.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `calendarTestsProps`       | `CalendarTestsProps`                        | `-`              | Sets `data-testid` attributes of the interactive elements in the calendar.                                                                                                                                                                                                                                                                                                                                                                          |
+| `changeDayLabel`           | `string`                                    | `Day`            | `aria-label` for the day field.                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `changeHoursLabel`         | `string`                                    | `Hour`           | Text of the hour dropdown. Makes it accessible to assistive technologies.                                                                                                                                                                                                                                                                                                                                                                           |
+| `changeMinutesLabel`       | `string`                                    | `Minute`         | Text of the minute dropdown. Makes it accessible to assistive technologies.                                                                                                                                                                                                                                                                                                                                                                         |
+| `changeMonthLabel`         | `string`                                    | `Month`          | `aria-label` for the month select.                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `changeYearLabel`          | `string`                                    | `Year`           | `aria-label` for the year select.                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `clearButtonTestId`        | `string`                                    | `-`              | Sets the `data-testid` attribute of the clear date button.                                                                                                                                                                                                                                                                                                                                                                                          |
+| `clearFieldLabel`          | `string`                                    | `Clear field`    | Label of the clear button. Makes it accessible to assistive technologies.                                                                                                                                                                                                                                                                                                                                                                           |
+| `closeOnChange`            | `boolean`                                   | `true`           | Close the calendar automatically on changes.                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `dayFieldTestId`           | `string`                                    | `-`              | Sets the `data-testid` attribute of the day input.                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `defaultValue`             | `Date \| null`                              | `-`              | Initial date on mount.                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `disableCalendar`          | `boolean`                                   | `false`          | Disables opening the calendar.                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `disableFocusTrap`         | `boolean`                                   | `-`              | Disables focus trapping when the calendar appears.                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `disableFuture`            | `boolean`                                   | `-`              | Disables selecting dates in the future. Applies if `shouldDisableDate` is not set.                                                                                                                                                                                                                                                                                                                                                                  |
+| `disablePast`              | `boolean`                                   | `-`              | Disables selecting dates in the past. Applies if `shouldDisableDate` and `disableFuture` are not set.                                                                                                                                                                                                                                                                                                                                               |
+| `disablePickers`           | `boolean`                                   | `-`              | Disables the month/year selects.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `DoneButton`               | `ComponentType<ButtonProps>`                | `-`              | Custom rendering of the `"Done"` button.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `doneButtonText`           | `string`                                    | `-`              | Text shown in the `"Done"` button.                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `enableTime`               | `boolean`                                   | `-`              | Enables time selection.                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `getRootRef`               | `Ref<HTMLDivElement>`                       | `-`              |                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `hourFieldTestId`          | `string`                                    | `-`              | Sets the `data-testid` attribute of the hour input.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `maxDateTime`              | `Date`                                      | `-`              | Maximum selectable date and time. Applies if `shouldDisableDate` and `disablePast`/`disableFuture` are not set.                                                                                                                                                                                                                                                                                                                                     |
+| `minDateTime`              | `Date`                                      | `-`              | Minimum selectable date and time. Applies if `shouldDisableDate` and `disablePast`/`disableFuture` are not set.                                                                                                                                                                                                                                                                                                                                     |
+| `minuteFieldTestId`        | `string`                                    | `-`              | Sets the `data-testid` attribute of the minute input.                                                                                                                                                                                                                                                                                                                                                                                               |
+| `mode`                     | `"default" \| "plain"`                      | `-`              | Display mode.  - `default` — shows the background, the border and the placeholder text, if any. - `plain` — shows only the placeholder text.                                                                                                                                                                                                                                                                                                        |
+| `monthFieldTestId`         | `string`                                    | `-`              | Sets the `data-testid` attribute of the month input.                                                                                                                                                                                                                                                                                                                                                                                                |
+| `nextMonthIcon`            | `ReactNode`                                 | `-`              | Custom icon for the next month button.                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `nextMonthLabel`           | `string`                                    | `Next month`     | `aria-label` for the next month button.                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `onApply`                  | `((value?: Date) => void) \| undefined`     | `-`              | `"Done"` button click handler. Used together with the `enableTime` flag.                                                                                                                                                                                                                                                                                                                                                                            |
+| `onCalendarOpenChanged`    | `((opened: boolean) => void)`               | `-`              | Calendar open state change handler.                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `onChange`                 | `((value: Date \| null) => void)`           | `-`              | Selected date change handler.                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `onHeaderChange`           | `((value: Date) => void)`                   | `-`              | Handler for date changes in the calendar header.                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `onNextMonth`              | `(() => void)`                              | `-`              | Next month button click.                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `onPrevMonth`              | `(() => void)`                              | `-`              | Previous month button click.                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `prevMonthIcon`            | `ReactNode`                                 | `-`              | Custom icon for the previous month button.                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `prevMonthLabel`           | `string`                                    | `Previous month` | `aria-label` for the previous month button.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `ref`                      | `Ref<HTMLDivElement>`                       | `-`              |                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `renderCustomValue`        | `((date: Date) => ReactNode) \| undefined`  | `-`              | Function for custom formatting of the displayed date value. Lets you override the default date display and return your own representation.                                                                                                                                                                                                                                                                                                          |
+| `renderDayContent`         | `((day: Date) => ReactNode)`                | `-`              | Customizes rendering of the day content.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `restoreFocus`             | `boolean \| (() => boolean \| HTMLElement)` | `true`           | Controls returning focus when the popup closes.                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `shouldDisableDate`        | `((value: Date) => boolean)`                | `-`              | Function that checks whether a date is disabled.                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `showCalendarButtonTestId` | `string`                                    | `-`              | Sets the `data-testid` attribute of the show calendar button.                                                                                                                                                                                                                                                                                                                                                                                       |
+| `showCalendarLabel`        | `string`                                    | `Show calendar`  | Label of the open calendar button. Makes it accessible to assistive technologies.                                                                                                                                                                                                                                                                                                                                                                   |
+| `showNeighboringMonth`     | `boolean`                                   | `-`              | Show days of neighboring months.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `size`                     | `"s" \| "m"`                                | `-`              | Calendar size.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `status`                   | `"default" \| "error" \| "valid"`           | `-`              | Field display status in a form.                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `timezone`                 | `string`                                    | `-`              | Time zone for displaying the date.                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `value`                    | `Date \| null`                              | `-`              | Currently selected date.                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `viewDate`                 | `Date`                                      | `-`              | Date of the displayed month. When used, the date must be updated outside the component.                                                                                                                                                                                                                                                                                                                                                             |
+| `weekStartsOn`             | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6`           | `-`              | Day the week starts on.                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `yearFieldTestId`          | `string`                                    | `-`              | Sets the `data-testid` attribute of the year input.                                                                                                                                                                                                                                                                                                                                                                                                 |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

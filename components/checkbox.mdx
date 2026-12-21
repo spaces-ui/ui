@@ -1,0 +1,160 @@
+﻿---
+description: Чекбокс для вибору одного або кількох варіантів зі списку.
+tags: selection
+title: Checkbox
+canonical_url: https://spaces-ui.github.io/ui/components/checkbox/
+---
+
+# Checkbox \[tag:component]
+
+Чекбокс для вибору одного або кількох варіантів зі списку.
+Підтримує три стани — «вибрано», «не вибрано» і «не визначено».
+
+```jsx
+<Checkbox name="notifications">Сповіщення ввімкнено</Checkbox>
+```
+
+## Застосування компонента
+
+* Якщо один чекбокс керує групою, використовуйте `indeterminate`, коли вибрано лише частину елементів.
+* Для вибору одного з трьох і більше взаємовиключних варіантів використовуйте групу [`Radio`](/components/radio).
+
+## Режим роботи
+
+Докладніше про режими роботи читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не передавайте `checked`. Щоб задати початковий стан, використовуйте `defaultChecked`.
+У контрольованому режимі задавайте стан через `checked` і обробляйте його зміни в `onChange`.
+
+Щоб задати стан «не визначено», передайте `defaultIndeterminate` у неконтрольованому режимі або `indeterminate` у контрольованому. Обробник `onChange` не повертає цей стан.
+
+```jsx
+// Неконтрольований стан, типово "вибрано"
+<Checkbox defaultChecked />
+
+// Неконтрольований стан, типово "не визначено"
+<Checkbox defaultIndeterminate />
+
+// Контрольований стан, значення "не вибрано"
+const [checked, setChecked] = React.useState(false);
+
+<Checkbox checked={checked} onChange={(event) => setChecked(event.target.checked)} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і додає візуальну індикацію недоступності.
+
+```jsx
+<Checkbox name="notifications" disabled>
+  Сповіщення ввімкнено
+</Checkbox>
+```
+
+## Візуальне оформлення
+
+Типово компонент використовує два набори іконок для трьох станів — для режимів `regular` і `compact`. Щоб замінити іконки, використовуйте такі властивості.
+
+* `IconIndeterminate` — іконка для невизначеного стану;
+* `IconOffCompact` — іконка для невибраного стану в режимі `"compact"` (планшети, комп’ютери);
+* `IconOffRegular` — іконка для невибраного стану в режимі `"regular"` (мобільні пристрої);
+* `IconOnCompact` — іконка для вибраного стану в режимі `"compact"` (планшети, комп’ютери);
+* `IconOnRegular` — іконка для вибраного стану в режимі `"regular"` (мобільні пристрої).
+
+Радимо використовувати іконки розміром `24px` для режиму `"regular"` і `20px` для режиму `"compact"`.
+
+```jsx
+<Checkbox
+  IconOffCompact={Icon20LikeOutline}
+  IconOffRegular={Icon24LikeOutline}
+  IconOnCompact={Icon20Like}
+  IconOnRegular={Icon24Like}
+>
+  Піца з ананасами
+</Checkbox>
+```
+
+## Кастомізація
+
+Передавайте властивості внутрішнім елементам через `slotProps`.
+
+Наприклад, передайте CSS-клас, атрибут `data-*` або `aria-*`, обробник події чи `getRootRef` для доступу до елемента.
+
+```jsx
+const inputRef = React.useRef();
+
+return (
+  <Checkbox
+    defaultChecked={false}
+    className="my-root-class"
+    data-testid="checkbox-root"
+    id="checkbox-input-id"
+    slotProps={{
+      root: {
+        id: 'checkbox-root-id',
+      },
+      input: {
+        className: 'my-input-class',
+        'aria-label': 'checkbox',
+        getRootRef: inputRef,
+      },
+    }}
+  >
+    Сповіщення ввімкнено
+  </Checkbox>
+)
+```
+
+## Доступність (a11y) \[#a11y]
+
+Компонент `Checkbox` забезпечує базову доступність, використовуючи нативні `HTML`-елементи `input[type="checkbox"]` і `label`.
+
+Щоб задати доступне ім’я або опис, передайте `aria-labelledby`, `aria-label` або `aria-describedby`.
+
+## Властивості й методи \[#api]
+
+### Checkbox \[#checkbox-api]
+
+| Властивість            | Тип                                                                                                                                                                                                                     | Типово | Опис                                                                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeMode`           | `StateModeLiteral`                                                                                                                                                                                                      | `-`    | Highlight style of the active state. An arbitrary string is added as a css class while active.                                            |
+| `defaultIndeterminate` | `boolean`                                                                                                                                                                                                               | `-`    | Default indeterminate checkbox state.                                                                                                     |
+| `description`          | `ReactNode`                                                                                                                                                                                                             | `-`    | Caption below the main text.                                                                                                              |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                                                                                                                                                      | `-`    | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                |
+| `getRef`               | `Ref<HTMLInputElement>`                                                                                                                                                                                                 | `-`    | **Deprecated**: Use `slotProps={ input: { getRootRef: ... } }` instead.                                                                   |
+| `getRootRef`           | `Ref<HTMLLabelElement>`                                                                                                                                                                                                 | `-`    |                                                                                                                                           |
+| `hasActive`            | `boolean`                                                                                                                                                                                                               | `-`    | Whether the component reacts to the `active` state.                                                                                       |
+| `hasHover`             | `boolean`                                                                                                                                                                                                               | `-`    | Whether the component reacts to the `hover` state.                                                                                        |
+| `hoverMode`            | `StateModeLiteral`                                                                                                                                                                                                      | `-`    | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                            |
+| `IconIndeterminate`    | `CheckboxInputIconType`                                                                                                                                                                                                 | `-`    | Icon for the indeterminate state.                                                                                                         |
+| `IconOffCompact`       | `CheckboxInputIconType`                                                                                                                                                                                                 | `-`    | Icon for the unchecked state in compact mode.                                                                                             |
+| `IconOffRegular`       | `CheckboxInputIconType`                                                                                                                                                                                                 | `-`    | Icon for the unchecked state in regular mode.                                                                                             |
+| `IconOnCompact`        | `CheckboxInputIconType`                                                                                                                                                                                                 | `-`    | Icon for the checked state in compact mode.                                                                                               |
+| `IconOnRegular`        | `CheckboxInputIconType`                                                                                                                                                                                                 | `-`    | Icon for the checked state in regular mode.                                                                                               |
+| `indeterminate`        | `boolean`                                                                                                                                                                                                               | `-`    | Indeterminate checkbox state.                                                                                                             |
+| `noPadding`            | `boolean`                                                                                                                                                                                                               | `-`    | Removes the checkbox paddings. With this prop, `hoverMode` and `activeMode` default to `"opacity"`.                                       |
+| `ref`                  | `Ref<HTMLLabelElement>`                                                                                                                                                                                                 | `-`    |                                                                                                                                           |
+| `slotProps`            | `{ root?: (Omit<LabelHTMLAttributes<HTMLLabelElement>, "children"> & HasRootRef<HTMLLabelElement> & HasDataAttribute); input?: (ClassAttributes<...> & ... 2 more ... & HasDataAttribute) \| undefined; } \| undefined` | `-`    | Props that can be passed into the component: - `root`: props passed to the component root; - `input`: props passed to the hidden `input`. |
+| `titleAfter`           | `ReactNode`                                                                                                                                                                                                             | `-`    | Content after the main text.                                                                                                              |
+
+### Checkbox.Input \[#checkbox-input-api]
+
+| Властивість            | Тип                                                                                                                                                                                                            | Типово | Опис                                                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultIndeterminate` | `boolean`                                                                                                                                                                                                      | `-`    | Default indeterminate checkbox state.                                                                                                     |
+| `getRef`               | `Ref<HTMLInputElement>`                                                                                                                                                                                        | `-`    | **Deprecated**: Use `slotProps={ input: { getRootRef: ... } }` instead.                                                                   |
+| `getRootRef`           | `Ref<HTMLDivElement>`                                                                                                                                                                                          | `-`    |                                                                                                                                           |
+| `IconIndeterminate`    | `CheckboxInputIconType`                                                                                                                                                                                        | `-`    | Icon for the indeterminate state.                                                                                                         |
+| `IconOffCompact`       | `CheckboxInputIconType`                                                                                                                                                                                        | `-`    | Icon for the unchecked state in compact mode.                                                                                             |
+| `IconOffRegular`       | `CheckboxInputIconType`                                                                                                                                                                                        | `-`    | Icon for the unchecked state in regular mode.                                                                                             |
+| `IconOnCompact`        | `CheckboxInputIconType`                                                                                                                                                                                        | `-`    | Icon for the checked state in compact mode.                                                                                               |
+| `IconOnRegular`        | `CheckboxInputIconType`                                                                                                                                                                                        | `-`    | Icon for the checked state in regular mode.                                                                                               |
+| `indeterminate`        | `boolean`                                                                                                                                                                                                      | `-`    | Indeterminate checkbox state.                                                                                                             |
+| `ref`                  | `Ref<HTMLDivElement>`                                                                                                                                                                                          | `-`    |                                                                                                                                           |
+| `slotProps`            | `{ root?: (Omit<HTMLAttributes<HTMLDivElement>, "children"> & HasRootRef<HTMLDivElement> & HasDataAttribute); input?: (ClassAttributes<...> & ... 2 more ... & HasDataAttribute) \| undefined; } \| undefined` | `-`    | Props that can be passed into the component: - `root`: props passed to the component root; - `input`: props passed to the hidden `input`. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

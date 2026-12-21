@@ -1,0 +1,191 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T1739,---
+description: Контейнер, який розміщує поля форми в рядок або стовпець.
+tags: forms, layout
+---
+
+<Overview group="layout">
+# FormLayoutGroup [tag:component]
+
+Контейнер для кількох полів форми (`FormItem`). Розміщує їх у рядок або стовпець.
+
+</Overview>
+
+{/* @example-description: Горизонтальне групування двох полів форми в `FormLayoutGroup`. */}
+<Playground>
+  ```jsx
+  <FormLayoutGroup mode="horizontal">
+    <FormItem htmlFor="name" top="Ім’я">
+      <Input id="name" autoComplete="given-name" />
+    </FormItem>
+    <FormItem htmlFor="lastName" top="Прізвище">
+      <Input id="lastName" autoComplete="family-name" />
+    </FormItem>
+  </FormLayoutGroup>
+  ```
+</Playground>
+
+## Варіант групування
+
+Задається властивістю `mode`.
+
+- `"vertical"` — поля розташовуються в стовпець (типово);
+- `"horizontal"` — поля розташовуються в рядок.
+
+На вузькому екрані поля стискаються пропорційно. У режимі `"horizontal"` розміщуйте не більше трьох `FormItem` у рядку.
+
+{/* @example-description: Вертикальна сегментована група пов’язаних полів документа. */}
+<Playground>
+  ```jsx
+  <FormLayoutGroup mode="vertical" segmented>
+    <FormItem htmlFor="doctype" top="Документ, що посвідчує особу">
+      <Select
+        name="form-layout-group-option-1"
+        id="doctype"
+        options={['Паспорт громадянина України', 'Закордонний паспорт'].map((i) => ({
+          label: i,
+          value: i,
+        }))}
+        defaultValue={'Закордонний паспорт'}
+      />
+    </FormItem>
+    <FormItem htmlFor="docnumber">
+      <Input id="docnumber" placeholder="Номер документа" />
+    </FormItem>
+  </FormLayoutGroup>
+  ```
+</Playground>
+
+## Видалення групи
+
+> Підтримується лише для `mode="horizontal"`.
+
+Властивість `removable` додає кнопку видалення групи в стилі поточної платформи. Значення `"indent"` додає відступ, щоб вирівняти групу за сусідніми групами з кнопкою видалення.
+
+З `removable={true}` можна використовувати такі властивості:
+
+- `removePlaceholder` — підпис кнопки видалення (типово `Delete`). Скрінрідер озвучує його, на iOS він відображається під час взаємодії з кнопкою.
+- `onRemove` — обробник натискання на кнопку видалення.
+
+{/* @example-description: Горизонтальна група дат із кнопкою видалення групи. */}
+<Playground>
+  ```jsx
+  <FormLayoutGroup mode="horizontal" removable onRemove={() => alert('Обробник видалення')}>
+    <FormItem top="Дата початку поїздки" htmlFor="start" topMultiline>
+      <DateInput id="start" disableCalendar />
+    </FormItem>
+    <FormItem top="Дата кінця поїздки" htmlFor="end" topMultiline>
+      <DateInput id="end" disableCalendar />
+    </FormItem>
+  </FormLayoutGroup>
+  ```
+</Playground>
+
+## Сегментований вигляд
+
+Властивість `segmented` візуально об’єднує пов’язані поля в режимах `"vertical"` і `"horizontal"`. Якщо `FormItem` не має `htmlFor` або `top`, див. [рекомендації щодо доступності](#a11y).
+
+{/* @example-description: Сегментована горизонтальна група з `Input` і `Select` для єдиного поля e-mail. */}
+<Playground>
+  ```jsx
+  <FormLayoutGroup mode="horizontal" segmented>
+    <FormItem htmlFor="email" top="E-mail">
+      <Input id="email" autoComplete="username" slotProps={{ input: { 'aria-label': 'Ім’я користувача' } }} />
+    </FormItem>
+    <FormItem>
+      <Select
+        name="form-layout-group-option-2"
+        id="form-layout-group-input-2"
+        slotProps={{ input: { 'aria-label': 'Ім’я домену' } }}
+        options={['@gmail.com', '@outlook.com', '@icloud.com', '@proton.me', '@example.com'].map((i) => ({
+          label: i,
+          value: i,
+        }))}
+        defaultValue="@gmail.com"
+      />
+    </FormItem>
+  </FormLayoutGroup>
+  ```
+</Playground>
+
+## Тестування
+
+Для пошуку елементів у тестах задайте ідентифікатори через властивості:
+
+- `removeButtonTestId` — `id` кнопки видалення з `removable={true}`;
+- `toggleButtonTestId` — `id` кнопки підтвердження видалення (**лише для iOS**).
+
+## Доступність (a11y) [#a11y]
+
+Компонент використовує тег `<fieldset>`, якому відповідає роль [`group`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role). Задайте назву групи через `aria-labelledby` або `aria-label`, опис — через `aria-describedby`.
+
+Якщо в сегментованому режимі [`FormItem`](/components/form-item) не має `htmlFor` і `top`, продублюйте текст із `placeholder` у прихованому підписі. Використовуйте [`VisuallyHidden`](/components/visually-hidden) і зв’яжіть підпис із полем через `htmlFor` і `id`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="FormLayoutGroup" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Контейнер, який розміщує поля форми в рядок або стовпець.","tags":"forms, layout","title":"FormLayoutGroup","filePath":"content/components/form-layout-group.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/form-layout-group","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"FormLayoutGroup | Spaces UI"}],["$","meta","1",{"name":"description","content":"Контейнер, який розміщує поля форми в рядок або стовпець."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/form-layout-group/"}],["$","meta","3",{"property":"og:title","content":"FormLayoutGroup"}],["$","meta","4",{"property":"og:description","content":"Контейнер, який розміщує поля форми в рядок або стовпець."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/form-layout-group/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"FormLayoutGroup"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"FormLayoutGroup"}],["$","meta","12",{"name":"twitter:description","content":"Контейнер, який розміщує поля форми в рядок або стовпець."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"FormLayoutGroup"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+31:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+32:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"FormLayoutGroup\",\"description\":\"Контейнер, який розміщує поля форми в рядок або стовпець.\",\"url\":\"https://spaces-ui.github.io/ui/components/form-layout-group/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"layout"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"FormLayoutGroup"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Контейнер для кількох полів форми (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}],"). Розміщує їх у рядок або стовпець."]}]]]}],"\n","\n",["$","$L1f",null,{"code":"<FormLayoutGroup mode=\"horizontal\">\n  <FormItem htmlFor=\"name\" top=\"Ім’я\">\n    <Input id=\"name\" autoComplete=\"given-name\" />\n  </FormItem>\n  <FormItem htmlFor=\"lastName\" top=\"Прізвище\">\n    <Input id=\"lastName\" autoComplete=\"family-name\" />\n  </FormItem>\n</FormLayoutGroup>","previewId":"163ee0894c8d07f52756c928"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"variant-hrupuvannya","children":["$","a",null,{"href":"#variant-hrupuvannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Варіант групування»","children":["Варіант групування",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Задається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}],"."]}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"vertical\""}]," — поля розташовуються в стовпець (типово);"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"horizontal\""}]," — поля розташовуються в рядок."]}],"\n"]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["На вузькому екрані поля стискаються пропорційно. У режимі ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"horizontal\""}]," розміщуйте не більше трьох ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]," у рядку."]}],"\n","\n",["$","$L1f",null,{"code":"<FormLayoutGroup mode=\"vertical\" segmented>\n  <FormItem htmlFor=\"doctype\" top=\"Документ, що посвідчує особу\">\n    <Select\n      name=\"form-layout-group-option-1\"\n      id=\"doctype\"\n      options={['Паспорт громадянина України', 'Закордонний паспорт'].map((i) => ({\n        label: i,\n        value: i,\n      }))}\n      defaultValue={'Закордонний паспорт'}\n    />\n  </FormItem>\n  <FormItem htmlFor=\"docnumber\">\n    <Input id=\"docnumber\" placeholder=\"Номер документа\" />\n  </FormItem>\n</FormLayoutGroup>","previewId":"decb4ba7a2fa211db6ed50cd"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vydalennya-hrupy","children":["$","a",null,{"href":"#vydalennya-hrupy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Видалення групи»","children":["Видалення групи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined","$L20"]]}]]}]}],"\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","\n","$L25","\n","$L26","\n","$L27","\n","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30"]
+12:["$","$L31",null,{"toc":[{"value":"Варіант групування","id":"variant-hrupuvannya","depth":2},{"value":"Видалення групи","id":"vydalennya-hrupy","depth":2},{"value":"Сегментований вигляд","id":"sehmentovanyy-vyhlyad","depth":2},{"value":"Тестування","id":"testuvannya","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+13:["$","$L32",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@33"}]}]
+1c:true
+34:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+35:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+20:["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]
+21:["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Підтримується лише для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode=\"horizontal\""}],"."]}],"\n"]}]}]
+22:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"removable"}]," додає кнопку видалення групи в стилі поточної платформи. Значення ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"indent\""}]," додає відступ, щоб вирівняти групу за сусідніми групами з кнопкою видалення."]}]
+23:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["З ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"removable={true}"}]," можна використовувати такі властивості:"]}]
+24:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"removePlaceholder"}]," — підпис кнопки видалення (типово ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Delete"}],"). Скрінрідер озвучує його, на iOS він відображається під час взаємодії з кнопкою."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onRemove"}]," — обробник натискання на кнопку видалення."]}],"\n"]}]
+25:["$","$L1f",null,{"code":"<FormLayoutGroup mode=\"horizontal\" removable onRemove={() => alert('Обробник видалення')}>\n  <FormItem top=\"Дата початку поїздки\" htmlFor=\"start\" topMultiline>\n    <DateInput id=\"start\" disableCalendar />\n  </FormItem>\n  <FormItem top=\"Дата кінця поїздки\" htmlFor=\"end\" topMultiline>\n    <DateInput id=\"end\" disableCalendar />\n  </FormItem>\n</FormLayoutGroup>","previewId":"e0b6ed3c817d7917c7e30e30"}]
+26:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"sehmentovanyy-vyhlyad","children":["$","a",null,{"href":"#sehmentovanyy-vyhlyad","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Сегментований вигляд»","children":["Сегментований вигляд",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+27:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"segmented"}]," візуально об’єднує пов’язані поля в режимах ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"vertical\""}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"horizontal\""}],". Якщо ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]," не має ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"htmlFor"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"top"}],", див. ",["$","$L34",null,{"href":"#a11y","children":"рекомендації щодо доступності"}],"."]}]
+28:["$","$L1f",null,{"code":"<FormLayoutGroup mode=\"horizontal\" segmented>\n  <FormItem htmlFor=\"email\" top=\"E-mail\">\n    <Input id=\"email\" autoComplete=\"username\" slotProps={{ input: { 'aria-label': 'Ім’я користувача' } }} />\n  </FormItem>\n  <FormItem>\n    <Select\n      name=\"form-layout-group-option-2\"\n      id=\"form-layout-group-input-2\"\n      slotProps={{ input: { 'aria-label': 'Ім’я домену' } }}\n      options={['@gmail.com', '@outlook.com', '@icloud.com', '@proton.me', '@example.com'].map((i) => ({\n        label: i,\n        value: i,\n      }))}\n      defaultValue=\"@gmail.com\"\n    />\n  </FormItem>\n</FormLayoutGroup>","previewId":"8a47c1c8494a914b7b8236be"}]
+29:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"testuvannya","children":["$","a",null,{"href":"#testuvannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Тестування»","children":["Тестування",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Для пошуку елементів у тестах задайте ідентифікатори через властивості:"}]
+2b:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"removeButtonTestId"}]," — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}]," кнопки видалення з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"removable={true}"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"toggleButtonTestId"}]," — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}]," кнопки підтвердження видалення (",["$","strong",null,{"className":"mdx_strong__UwNMs","children":"лише для iOS"}],")."]}],"\n"]}]
+2c:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Компонент використовує тег ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<fieldset>"}],", якому відповідає роль ",["$","$L34",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"group"}]}],". Задайте назву групи через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-labelledby"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-label"}],", опис — через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-describedby"}],"."]}]
+2e:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо в сегментованому режимі ",["$","$L34",null,{"href":"/components/form-item","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]}]," не має ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"htmlFor"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"top"}],", продублюйте текст із ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"placeholder"}]," у прихованому підписі. Використовуйте ",["$","$L34",null,{"href":"/components/visually-hidden","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"VisuallyHidden"}]}]," і зв’яжіть підпис із полем через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"htmlFor"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}],"."]}]
+2f:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+30:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L35",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","FormLayoutGroup"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@36","$@37","$@38","$@39","$@3a","$@3b","$@3c","$@3d","$@3e","$@3f","$@40"]}]]}]}]
+33:null
+7:C
+36:["$","tr","disabled",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Disables interaction with the component."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+37:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+38:["$","tr","mode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"horizontal\" | \"vertical\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Display direction of the form items."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"vertical"}]]}]]}]],"className":"Table_tr__kThW0"}]
+39:["$","tr","noPadding",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"noPadding"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Removes the outer margins around the component."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3a:["$","tr","onRemove",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onRemove"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"((e: MouseEvent<Element, MouseEvent>, rootEl?: HTMLElement | null) => void) | undefined"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Handler called when the remove control is clicked."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3b:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3c:["$","tr","removable",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"removable"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean | \"indent\""}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Only for horizontal mode. Allows removing the whole ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]," group."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["The ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"indent"}]," mode is for visual indentation."]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3d:["$","tr","removeButtonTestId",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"removeButtonTestId"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Sets the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," attribute of the remove button."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3e:["$","tr","removePlaceholder",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"removePlaceholder"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Text of the cell remove button. Visually hidden everywhere except iOS. On iOS it appears in the sliding remove button."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Delete"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3f:["$","tr","segmented",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"segmented"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Allows joining several ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}],"s together."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+40:["$","tr","toggleButtonTestId",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"toggleButtonTestId"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Sets the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," attribute of the button that reveals the remove button (iOS only)."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

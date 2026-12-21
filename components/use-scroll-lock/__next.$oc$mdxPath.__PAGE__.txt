@@ -1,0 +1,113 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+10:"OverviewHeaderLinks"
+11:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$10",1]
+1e:"ViewportBoundary"
+1f:I[31872,[],"$1e"]
+20:"MetadataBoundary"
+21:I[31872,[],"$20"]
+22:"$Sreact.suspense"
+23:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Tb23,---
+description: Хук для блокування прокручування сторінки.
+---
+
+<Overview type="hook" forcedPath="components/AppRoot/ScrollContext.tsx">
+
+# useScrollLock
+
+`useScrollLock` блокує прокручування сторінки, наприклад поки відкрите модальне вікно.
+
+</Overview>
+
+## Обов’язкові умови
+
+> Огорніть застосунок в [`AppRoot`](/components/app-root). Він надає хуку контекст для керування прокручуванням.
+
+## API
+
+### Параметри
+
+| Параметр  | Тип       | Типово       | Опис |
+| --------- | --------- | ------------ | -------- |
+| `enabled` | `boolean` | `true`       | Вмикає або вимикає блокування прокручування. |
+
+## Особливості роботи
+
+- У режимі `scroll="global"` хук блокує прокручування елемента `html`, а в режимі `scroll="contain"` — прокручування контейнера застосунку.
+- Блокування автоматично знімається під час розмонтування компонента.
+- Якщо кілька компонентів заблокували прокручування, сторінка лишиться заблокованою, поки кожен із них не зніме блокування.
+
+## Приклад використання
+
+{/* @example-description: Блокування прокручування під час відкриття спливного елемента. */}
+<Playground direction="column" align="stretch" scroll="global">
+  ```jsx
+  const [opened, setOpened] = React.useState(false);
+
+  // Блокуємо прокручування фону, поки відкрито popout.
+  useScrollLock(opened);
+
+  return (
+    <Box position="relative" inlineSize="100%">
+      <Flex direction="column" align="start" gap="m">
+        <Button size="m" onClick={() => setOpened(true)}>
+          Відкрити popout і заблокувати прокручування
+        </Button>
+      </Flex>
+
+      {opened && (
+        <PopoutWrapper onClick={() => setOpened(false)}>
+          <Card>
+            <Flex direction="column" gap="xl" padding="system">
+              <Title level="3">
+                Popout відкрито
+              </Title>
+              <Caption level="1">
+                Закрийте вікно, щоб знову дозволити прокручування.
+              </Caption>
+              <Button stretched onClick={() => setOpened(false)}>
+                Закрити
+              </Button>
+            </Flex>
+          </Card>
+        </PopoutWrapper>
+      )}
+    </Box>
+  );
+  ```
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Хук для блокування прокручування сторінки.","title":"useScrollLock","filePath":"content/components/use-scroll-lock.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"useScrollLock\",\"description\":\"Хук для блокування прокручування сторінки.\",\"url\":\"https://spaces-ui.github.io/ui/components/use-scroll-lock/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L11",null,{"type":"hook","forcedPath":"components/AppRoot/ScrollContext.tsx"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","children":"useScrollLock"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useScrollLock"}]," блокує прокручування сторінки, наприклад поки відкрите модальне вікно."]}]]]}],"\n","$L12","\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","\n","$L1a"]]}],"$L1b"],null,"$L1c"]}],"p":"$@1d","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/use-scroll-lock","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$22",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"useScrollLock | Spaces UI"}],["$","meta","1",{"name":"description","content":"Хук для блокування прокручування сторінки."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/use-scroll-lock/"}],["$","meta","3",{"property":"og:title","content":"useScrollLock"}],["$","meta","4",{"property":"og:description","content":"Хук для блокування прокручування сторінки."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/use-scroll-lock/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"useScrollLock"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"useScrollLock"}],["$","meta","12",{"name":"twitter:description","content":"Хук для блокування прокручування сторінки."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"useScrollLock"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L23","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@24","v":null,"s":"$7"}},"u":"$@25","b":"BhXiLbwBTF67TF6KInchC"}
+26:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+27:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+28:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+29:I[31872,[],"OutletBoundary"]
+12:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"obovyazkovi-umovy","children":["$","a",null,{"href":"#obovyazkovi-umovy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Обов’язкові умови»","children":["Обов’язкові умови",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+13:["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Огорніть застосунок в ",["$","$L26",null,{"href":"/components/app-root","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AppRoot"}]}],". Він надає хуку контекст для керування прокручуванням."]}],"\n"]}]}]
+14:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «API»","children":["API",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+15:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"parametry","children":["$","a",null,{"href":"#parametry","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Параметри»","children":["Параметри",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+16:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Параметр","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Тип","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Типово","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"enabled"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"true"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Вмикає або вимикає блокування прокручування.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]}]],"className":"Table_table__bFSl4"}]}]
+17:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"osoblyvosti-roboty","children":["$","a",null,{"href":"#osoblyvosti-roboty","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Особливості роботи»","children":["Особливості роботи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+18:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["У режимі ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scroll=\"global\""}]," хук блокує прокручування елемента ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"html"}],", а в режимі ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scroll=\"contain\""}]," — прокручування контейнера застосунку."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"Блокування автоматично знімається під час розмонтування компонента."}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"Якщо кілька компонентів заблокували прокручування, сторінка лишиться заблокованою, поки кожен із них не зніме блокування."}],"\n"]}]
+19:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"pryklad-vykorystannya","children":["$","a",null,{"href":"#pryklad-vykorystannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Приклад використання»","children":["Приклад використання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1a:["$","$L27",null,{"direction":"column","align":"stretch","scroll":"global","code":"const [opened, setOpened] = React.useState(false);\n\n// Блокуємо прокручування фону, поки відкрито popout.\nuseScrollLock(opened);\n\nreturn (\n  <Box position=\"relative\" inlineSize=\"100%\">\n    <Flex direction=\"column\" align=\"start\" gap=\"m\">\n      <Button size=\"m\" onClick={() => setOpened(true)}>\n        Відкрити popout і заблокувати прокручування\n      </Button>\n    </Flex>\n\n    {opened && (\n      <PopoutWrapper onClick={() => setOpened(false)}>\n        <Card>\n          <Flex direction=\"column\" gap=\"xl\" padding=\"system\">\n            <Title level=\"3\">\n              Popout відкрито\n            </Title>\n            <Caption level=\"1\">\n              Закрийте вікно, щоб знову дозволити прокручування.\n            </Caption>\n            <Button stretched onClick={() => setOpened(false)}>\n              Закрити\n            </Button>\n          </Flex>\n        </Card>\n      </PopoutWrapper>\n    )}\n  </Box>\n);","previewId":"39feaa8cefa7dd8aa2bbee47"}]
+1b:["$","$L28",null,{"toc":[{"value":"Обов’язкові умови","id":"obovyazkovi-umovy","depth":2},{"value":"API","id":"api","depth":2},{"value":"Параметри","id":"parametry","depth":3},{"value":"Особливості роботи","id":"osoblyvosti-roboty","depth":2},{"value":"Приклад використання","id":"pryklad-vykorystannya","depth":2}]}]
+1c:["$","$L29",null,{"children":["$","$22",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+25:true
+7:300
+2a:null
+7:C
+5:"$undefined"
+24:"$undefined"
+1d:"$undefined"

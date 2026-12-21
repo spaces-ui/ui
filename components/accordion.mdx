@@ -1,0 +1,292 @@
+﻿---
+description: Компонент для розміщення вмісту в розгортних блоках.
+tags: list
+title: Accordion
+canonical_url: https://spaces-ui.github.io/ui/components/accordion/
+---
+
+# Accordion \[tag:component]
+
+Компонент для розміщення вмісту в розгортних блоках.
+
+```jsx
+<Accordion defaultExpanded>
+  <Accordion.Summary>Новий дизайн профілю</Accordion.Summary>
+  <Accordion.Content>
+    <Box padding="system">
+      Вигляд профілю справді оновився. Повернутися до попереднього варіанта вже не
+      вийде. У центрі уваги нового дизайну — особистість людини та її захоплення. Новий
+      формат профілю особливо зручний для авторів контенту й стане для них цифровою візитівкою.
+    </Box>
+  </Accordion.Content>
+</Accordion>
+```
+
+## Структура
+
+Об’єднайте заголовок і вміст блока в `Accordion`. Передайте заголовок в `Accordion.Summary`, який успадковує всі властивості [`SimpleCell`](/components/simple-cell), а вміст — в `Accordion.Content`.
+
+## Режим роботи
+
+Докладніше про режими роботи читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не передавайте `expanded`. Щоб розгорнути блок типово, передайте `defaultExpanded`.
+У контрольованому режимі задавайте стан через `expanded` і обробляйте його зміни в `onChange`.
+
+```jsx
+// Неконтрольований стан, типово розгорнутий
+<Accordion defaultExpanded>
+  <Accordion.Summary>Заголовок</Accordion.Summary>
+  <Accordion.Content>
+    <Box padding="system">Вміст</Box>
+  </Accordion.Content>
+</Accordion>;
+
+// Контрольований стан, типово розгорнутий
+const [expanded, setExpanded] = React.useState(true);
+return (
+  <Accordion expanded={expanded} onChange={setExpanded}>
+    <Accordion.Summary>Заголовок</Accordion.Summary>
+    <Accordion.Content>
+      <Box padding="system">Вміст</Box>
+    </Accordion.Content>
+  </Accordion>
+);
+```
+
+## Група акордеонів
+
+Компонент `Group` дає змогу показати кілька `Accordion`.
+
+```jsx
+const data = [
+  {
+    id: 1,
+    title: 'Як змінити номер телефону?',
+    detail: 'Перейдіть у розділ «Безпека та вхід». Укажіть новий номер телефону й підтвердьте його.',
+  },
+  {
+    id: 2,
+    title: 'Як змінити пароль?',
+    detail:
+      'Для входу в усі сервіси використовується один пароль. Якщо вас турбує безпека, цей пароль можна змінити.',
+  },
+  {
+    id: 3,
+    title: 'Як посилити захист акаунта?',
+    detail:
+      'Використовуйте складний пароль і регулярно змінюйте його. Оновити пароль можна в розділі «Пароль».',
+  },
+];
+
+const [openId, setOpenId] = React.useState(2);
+
+return (
+  <Group layoutMode="card" separator="hide">
+    {data.map(({ id, title, detail }) => (
+      <Accordion
+        key={id}
+        expanded={openId === id}
+        onChange={(e) => (e ? setOpenId(id) : setOpenId(null))}
+      >
+        <Accordion.Summary>{title}</Accordion.Summary>
+        <Accordion.Content>
+          <Box padding="system">
+            <Text>{detail}</Text>
+          </Box>
+        </Accordion.Content>
+      </Accordion>
+    ))}
+  </Group>
+);
+```
+
+## Візуальне оформлення
+
+### Іконки
+
+Щоб замінити іконки розгортання й згортання, передайте `ExpandIcon` і `CollapseIcon`.
+
+```jsx
+<Accordion>
+  <Accordion.Summary
+    iconPosition="before"
+    ExpandIcon={Icon28AddCircleOutline}
+    CollapseIcon={Icon28RemoveCircleOutline}
+  >
+    Новий дизайн профілю
+  </Accordion.Summary>
+  <Accordion.Content>
+    <Box padding="system">
+      Вигляд профілю справді оновився. Повернутися до попереднього варіанта вже не
+      вийде. У центрі уваги нового дизайну — особистість людини та її захоплення. Новий
+      формат профілю особливо зручний для авторів контенту й стане для них цифровою візитівкою.
+    </Box>
+  </Accordion.Content>
+</Accordion>
+```
+
+Щоб розмістити іконку в потрібному місці, використовуйте `<Accordion.Icon />`.
+
+```jsx
+const users = [
+{
+  id: 1771114,
+  first_name: 'Олена',
+  last_name: 'Коваленко',
+  screen_name: 'inomdzhon',
+  photo_50: 'https://avatars.githubusercontent.com/u/5850354?s=50',
+},
+{
+  id: 58690866,
+  first_name: 'Андрій',
+  last_name: 'Мельник',
+  screen_name: 'e.muhamethanov',
+  photo_50: 'https://avatars.githubusercontent.com/u/61377022?s=50',
+},
+{
+  id: 117253521,
+  first_name: 'Данило',
+  last_name: 'Бондаренко',
+  screen_name: 'SevereCloud',
+  photo_50: 'https://avatars.githubusercontent.com/u/14944123?s=50',
+},
+];
+
+return(
+<Accordion>
+  <Accordion.Summary
+    iconPosition="none"
+    after={
+      <UsersStack
+        photos={users.map(user=>user.photo_50)}
+      />
+    }
+    badgeAfterTitle={<Accordion.Icon />}
+  >
+    Розробники
+  </Accordion.Summary>
+  <Accordion.Content>
+    {users.map(user => (
+      <SimpleCell
+        key={user.id}
+        href={`https://example.com/id${user.id}`}
+        target="_blank"
+        before={<Avatar size={28} src={user.photo_50} alt="Фотографія" />}
+      >
+        {user.first_name} {user.last_name}
+      </SimpleCell>
+    ))}
+  </Accordion.Content>
+</Accordion>
+);
+```
+
+## Анімація
+
+Компонент обчислює висоту вмісту, щоб плавно розгортати й згортати його. Повторне натискання на заголовок може перервати поточну анімацію.
+
+## Продуктивність
+
+Типово компонент монтує вміст навіть у згорнутому стані. Це важливо для серверного рендерингу та SEO.
+
+Щоб зменшити навантаження за великої кількості акордеонів або глибокої вкладеності компонентів, передайте `unmountOnCollapsed`. Тоді компонент монтує вміст під час розгортання й розмонтовує під час згортання.
+
+```jsx
+<Accordion unmountOnCollapsed />
+```
+
+## Стан завантаження
+
+У розгорнутому `Accordion` помістіть заглушку заголовка в `Accordion.Summary`, а заглушки рядків — в `Accordion.Content`.
+
+```jsx
+<Group layoutMode="card" separator="hide">
+  <Accordion expanded>
+    <Accordion.Summary>
+      <Skeleton width={180} />
+    </Accordion.Summary>
+    <Accordion.Content>
+      <Box padding="system">
+        <Skeleton width="100%" />
+        <Skeleton width="100%" />
+        <Skeleton width="75%" />
+      </Box>
+    </Accordion.Content>
+  </Accordion>
+</Group>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Компонент дотримується рекомендацій [WAI-ARIA для акордеона](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).
+
+## Властивості й методи \[#api]
+
+### Accordion \[#accordion-api]
+
+| Властивість          | Тип                             | Типово  | Опис                                                       |
+| -------------------- | ------------------------------- | ------- | ---------------------------------------------------------- |
+| `defaultExpanded`    | `boolean`                       | `false` | Default value.                                             |
+| `disabled`           | `boolean`                       | `-`     | Disables interaction with the component.                   |
+| `expanded`           | `boolean`                       | `-`     | Controls expanding and collapsing the content.             |
+| `id`                 | `string`                        | `-`     | Used to generate ids for the summary and content (a11y).   |
+| `onChange`           | `((newValue: boolean) => void)` | `-`     | Returns the new value when the content expands/collapses.  |
+| `unmountOnCollapsed` | `boolean`                       | `false` | Whether to remove the content from the DOM when collapsed. |
+
+### Accordion.Summary \[#accordion-summary-api]
+
+| Властивість            | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`     | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`     | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`     | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `after`                | `ReactNode`                                                                                     | `-`     | An icon 24\|28 or `<Switch />`. Placed to the right of `indicator`.                                                                                                                                                                                                                            |
+| `badgeAfterSubtitle`   | `ReactNode`                                                                                     | `-`     | An icon 12. Added to the right of the `subtitle` text.                                                                                                                                                                                                                                         |
+| `badgeAfterTitle`      | `ReactNode`                                                                                     | `-`     | An icon 12 or `<Badge />`. Added to the right of the `children` text.                                                                                                                                                                                                                          |
+| `badgeBeforeSubtitle`  | `ReactNode`                                                                                     | `-`     | An icon 12. Added to the left of the `subtitle` text.                                                                                                                                                                                                                                          |
+| `badgeBeforeTitle`     | `ReactNode`                                                                                     | `-`     | An icon 12 or `<Badge />`. Added to the left of the `children` text.                                                                                                                                                                                                                           |
+| `before`               | `ReactNode`                                                                                     | `-`     | An icon 28 or `<Avatar size={28\|32\|40\|48\|72} />`.                                                                                                                                                                                                                                          |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`     | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `chevronSize`          | `"s" \| "m"`                                                                                    | `-`     | Chevron size.                                                                                                                                                                                                                                                                                  |
+| `CollapseIcon`         | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`     | Icon for collapsing the content.                                                                                                                                                                                                                                                               |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`     |                                                                                                                                                                                                                                                                                                |
+| `disabled`             | `boolean`                                                                                       | `-`     | Disables interaction with the component.                                                                                                                                                                                                                                                       |
+| `ExpandIcon`           | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`     | Icon for expanding the content.                                                                                                                                                                                                                                                                |
+| `extraSubtitle`        | `ReactNode`                                                                                     | `-`     | Extra line of text below `children` and `subtitle`.                                                                                                                                                                                                                                            |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`     | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`     | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`     | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`     | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`     | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`     | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`     | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `iconPosition`         | `"after" \| "before" \| "none"`                                                                 | `after` | Icon position.                                                                                                                                                                                                                                                                                 |
+| `indicator`            | `ReactNode`                                                                                     | `-`     | Container for text to the right of `children`.                                                                                                                                                                                                                                                 |
+| `multiline`            | `boolean`                                                                                       | `-`     | Enables multiline mode for the text.                                                                                                                                                                                                                                                           |
+| `overTitle`            | `ReactNode`                                                                                     | `-`     | Extra line of text above `children`.                                                                                                                                                                                                                                                           |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `subtitle`             | `ReactNode`                                                                                     | `-`     | Extra line of text below `children`.                                                                                                                                                                                                                                                           |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`     | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+### Accordion.Icon \[#accordion-icon-api]
+
+| Властивість    | Тип                                         | Типово | Опис                             |
+| -------------- | ------------------------------------------- | ------ | -------------------------------- |
+| `CollapseIcon` | `ElementType<any, keyof IntrinsicElements>` | `-`    | Icon for collapsing the content. |
+| `ExpandIcon`   | `ElementType<any, keyof IntrinsicElements>` | `-`    | Icon for expanding the content.  |
+
+### Accordion.Content \[#accordion-content-api]
+
+| Властивість  | Тип                   | Типово | Опис |
+| ------------ | --------------------- | ------ | ---- |
+| `getRef`     | `Ref<HTMLDivElement>` | `-`    |      |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`    |      |
+| `ref`        | `Ref<HTMLDivElement>` | `-`    |      |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

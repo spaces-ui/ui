@@ -1,0 +1,32 @@
+﻿---
+description: Основний текст інтерфейсу для описів, підписів комірок і вмісту карток.
+tags: body
+title: Text
+canonical_url: https://spaces-ui.github.io/ui/components/text/
+---
+
+# Text \[tag:component]
+
+`Text` призначений для основного тексту інтерфейсу. Підходить для описів, підписів комірок і вмісту карток.
+
+```jsx
+<Text>Основний текст інтерфейсу</Text>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість       | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `align`           | `"start" \| "center" \| "end"`                                                                  | `-`     | Text alignment. Has no effect with inline=\{true}.                                                                                                                                                                                                                                             |
+| `Component`       | `ElementType<any, keyof IntrinsicElements>`                                                     | `span`  |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`      | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `inline`          | `boolean`                                                                                       | `false` | Makes the block inline.                                                                                                                                                                                                                                                                        |
+| `normalize`       | `boolean`                                                                                       | `true`  | Removes the outer margins.                                                                                                                                                                                                                                                                     |
+| `ref`             | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`          | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `useAccentWeight` | `boolean`                                                                                       | `-`     | Enables the accent font weight. The fontWeightAccent\[1, 2, 3] tokens are used Used only together with `weight`.                                                                                                                                                                               |
+| `weight`          | `"1" \| "2" \| "3"`                                                                             | `-`     | Sets a font weight other than the default.                                                                                                                                                                                                                                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

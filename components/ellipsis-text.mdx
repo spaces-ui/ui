@@ -1,0 +1,66 @@
+﻿---
+description: Компонент обмежує кількість рядків тексту й позначає обрізаний
+  кінець трьома крапками.
+title: EllipsisText
+canonical_url: https://spaces-ui.github.io/ui/components/ellipsis-text/
+---
+
+# EllipsisText \[tag:component]
+
+Компонент обмежує кількість рядків тексту. Якщо текст не вміщується, у кінці з’являються три крапки.
+
+```jsx
+<EllipsisText maxWidth={200}>
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+  labore et dolore magna aliqua.
+</EllipsisText>
+```
+
+## Типографіка
+
+Передайте типографічний компонент, наприклад [`Text`](/components/text) або [`Paragraph`](/components/paragraph), у властивість `Component`.
+
+```jsx
+<EllipsisText Component={Footnote} maxWidth={100}>
+  Дрібний текст приховано за трьома крапками
+</EllipsisText>
+```
+
+## Відомі обмеження \[#limitations]
+
+Щоб `EllipsisText` працював, обмежте ширину найближчого батьківського елемента, якщо її ще не обмежено.
+
+Наприклад, у [`HorizontalCell`](/components/horizontal-cell) з `size="auto"` ширину не обмежено. У прикладі її обмежено шириною зображення.
+
+```jsx
+<HorizontalCell
+  size="auto"
+  title={
+    <EllipsisText maxWidth={100} maxLines={2}>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit
+    </EllipsisText>
+  }
+>
+  <Image
+    size={100}
+    borderRadius="l"
+    src="https://placehold.co/400x400/png"
+  />
+</HorizontalCell>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість          | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| -------------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Component`          | `ElementType<any, keyof IntrinsicElements>`                                                     | `span`  |                                                                                                                                                                                                                                                                                                |
+| `disableNativeTitle` | `boolean`                                                                                       | `false` | Disables the native tooltip with the full text.                                                                                                                                                                                                                                                |
+| `getRootRef`         | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `maxLines`           | `number`                                                                                        | `1`     | Maximum number of visible lines.  > With `maxLines > 1` the line-clamp property is used, which not all browser versions support. Use with care >                                                                                                                                               |
+| `maxWidth`           | `number`                                                                                        | `-`     | Custom maximum width.  Use it when the container width depends on the content size, in other words, when the width is not limited.                                                                                                                                                             |
+| `ref`                | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`             | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

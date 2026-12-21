@@ -1,0 +1,89 @@
+﻿---
+description: Читання координат прокручування і прокручування в режимах contain і global.
+title: useScroll
+canonical_url: https://spaces-ui.github.io/ui/components/use-scroll/
+---
+
+# useScroll
+
+`useScroll` читає координати прокручування й прокручує сторінку або контейнер залежно від налаштування `AppRoot`. Хук враховує блокування через `useScrollLock`.
+
+## Обов’язкові умови
+
+> Огорніть застосунок в [`AppRoot`](/components/app-root). Він надає хуку контекст для керування прокручуванням.
+
+## API
+
+### Значення, що повертається
+
+Об’єкт із методами:
+
+| Метод       | Тип                                                        | Опис                                      |
+| ----------- | ---------------------------------------------------------- | ----------------------------------------- |
+| `getScroll` | `(options?: GetScrollOptions) => { x: number; y: number }` | Повертає поточні координати прокручування |
+| `scrollTo`  | `(x?: number, y?: number) => void`                         | Прокручує до вказаних координат           |
+
+## Особливості роботи
+
+### Параметр `scroll` в `AppRoot`
+
+Властивість `scroll` в `AppRoot` визначає, чим керує хук.
+
+| `scroll`    | Поведінка                                                |
+| ----------- | -------------------------------------------------------- |
+| `"contain"` | Керує прокручуванням внутрішнього контейнера застосунку. |
+| `"global"`  | Керує прокручуванням сторінки у вікні браузера.          |
+
+## Практичний приклад
+
+```jsx
+const [opened, setOpened] = React.useState(false);
+const { getScroll, scrollTo } = useScroll();
+
+// Блокуємо прокручування, поки відкрито popout.
+useScrollLock(opened);
+
+const scrollDown = () => {
+  const currentY = getScroll().y;
+  scrollTo(0, currentY + 120);
+};
+
+const scrollUp = () => {
+  const currentY = getScroll().y;
+  scrollTo(0, currentY - 120);
+};
+
+return (
+  <Box position="relative" inlineSize="100%">
+    <Flex direction="column" align="start" gap="m">
+      <Button onClick={() => setOpened(true)}>Відкрити popout</Button>
+    </Flex>
+
+    {opened && (
+      <PopoutWrapper onClick={() => setOpened(false)}>
+        <Card>
+          <Flex direction="column" gap="xl" padding="system">
+            <Title level="3">
+              Popout
+            </Title>
+            <Caption level="1">
+              Під час блокування можна програмно прокручувати вміст через useScroll.
+            </Caption>
+            <Flex gap="s">
+              <Button onClick={scrollDown}>Прокрутити вниз</Button>
+              <Button onClick={scrollUp}>Прокрутити вгору</Button>
+              <Button mode="secondary" onClick={() => setOpened(false)}>
+                Закрити
+              </Button>
+            </Flex>
+          </Flex>
+        </Card>
+      </PopoutWrapper>
+    )}
+  </Box>
+);
+```
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

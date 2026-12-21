@@ -1,0 +1,166 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T10be,---
+description: Компонент надає смузі прокручування єдиного вигляду на різних платформах.
+tags: layout
+---
+
+<Overview group="utils">
+
+# CustomScrollView [tag:component]
+
+Компонент надає смузі прокручування єдиного вигляду на різних платформах.
+
+</Overview>
+
+> Компонент оформлює смугу прокручування засобами браузера. У Firefox до версії 64 смуга зберігає стандартний вигляд.
+
+{/* @example-description: Список із налаштованою вертикальною смугою прокручування. */}
+<Playground style={{ height: 150 }}>
+  ```jsx
+  <CustomScrollView>
+    {['Say', 'Hello', 'To', 'My', 'Little', 'Friend'].map((item) => (
+      <Cell key={item} before={<Avatar />}>
+        {item}
+      </Cell>
+    ))}
+  </CustomScrollView>
+  ```
+</Playground>
+
+## Прокручуваний вміст
+
+Передайте прокручуваний вміст у `children`.
+
+## Параметри прокручування
+
+### `overscrollBehavior`
+
+Властивість `overscrollBehavior` задає поведінку після досягнення краю прокручуваної області. Можливі значення описано в [документації `overscroll-behavior`](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior).
+
+### `scrollBehavior`
+
+Властивість `scrollBehavior` задає анімацію прокручування. Можливі значення описано в [документації `scroll-behavior`](https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior).
+
+### Приховування смуги прокручування
+
+Властивість `scrollbarHidden` дає змогу керувати видимістю смуги прокручування.
+
+- `true` — смугу прокручування приховано;
+- `false` — смугу прокручування видно (типово).
+
+## Горизонтальна смуга прокручування
+
+Властивість `enableHorizontalScroll` дає змогу показувати горизонтальну смугу прокручування.
+
+- `true` — горизонтальну смугу прокручування видно;
+- `false` — горизонтальну смугу прокручування приховано (типово).
+
+{/* @example-description: Горизонтальне прокручування вмісту з увімкненим `enableHorizontalScroll`. */}
+<Playground>
+  ```jsx
+  <CustomScrollView enableHorizontalScroll>
+    <Flex gap="m" noWrap>
+      {Array.from({ length: 20 }).map((_, index) => (
+        <Avatar key={index} size={56} />
+      ))}
+    </Flex>
+  </CustomScrollView>
+  ```
+</Playground>
+
+## Обробники подій
+
+Передайте обробник події `scroll` в `onScroll`.
+
+## useCustomScrollViewTint
+
+Хук додає тінь через CSS-маску (`maskImage`) біля країв, за якими лишився вміст.
+
+Хук повертає об’єкт із трьома властивостями, які треба передати прокручуваному елементу:
+
+- `getRootRef` — посилання на прокручуваний елемент;
+- `onScroll` — обробник події `scroll`;
+- `style` — об’єкт зі стилями `maskImage` і `maskComposite`.
+
+{/* @example-description: Підсвічування країв прокручуваної області через useCustomScrollViewTint. */}
+<Playground style={{ height: 150 }}>
+  ```jsx
+  const { getRootRef, onScroll, style } = useCustomScrollViewTint();
+
+  return (
+    <CustomScrollView getRootRef={getRootRef} onScroll={onScroll} style={style}>
+      {['Say', 'Hello', 'To', 'My', 'Little', 'Friend'].map((item) => (
+        <Cell key={item} before={<Avatar />}>
+          {item}
+        </Cell>
+      ))}
+    </CustomScrollView>
+  );
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="CustomScrollView" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Компонент надає смузі прокручування єдиного вигляду на різних платформах.","tags":"layout","title":"CustomScrollView","filePath":"content/components/custom-scroll-view.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/custom-scroll-view","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"CustomScrollView | Spaces UI"}],["$","meta","1",{"name":"description","content":"Компонент надає смузі прокручування єдиного вигляду на різних платформах."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/custom-scroll-view/"}],["$","meta","3",{"property":"og:title","content":"CustomScrollView"}],["$","meta","4",{"property":"og:description","content":"Компонент надає смузі прокручування єдиного вигляду на різних платформах."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/custom-scroll-view/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"CustomScrollView"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"CustomScrollView"}],["$","meta","12",{"name":"twitter:description","content":"Компонент надає смузі прокручування єдиного вигляду на різних платформах."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"CustomScrollView"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+33:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+34:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"CustomScrollView\",\"description\":\"Компонент надає смузі прокручування єдиного вигляду на різних платформах.\",\"url\":\"https://spaces-ui.github.io/ui/components/custom-scroll-view/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"utils"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"CustomScrollView"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Компонент надає смузі прокручування єдиного вигляду на різних платформах."}]]]}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Компонент оформлює смугу прокручування засобами браузера. У Firefox до версії 64 смуга зберігає стандартний вигляд."}],"\n"]}]}],"\n","\n",["$","$L1f",null,{"style":{"height":150},"code":"<CustomScrollView>\n  {['Say', 'Hello', 'To', 'My', 'Little', 'Friend'].map((item) => (\n    <Cell key={item} before={<Avatar />}>\n      {item}\n    </Cell>\n  ))}\n</CustomScrollView>","previewId":"c391960615a8bac3eb06396b"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"prokruchuvanyy-vmist","children":["$","a",null,{"href":"#prokruchuvanyy-vmist","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Прокручуваний вміст»","children":["Прокручуваний вміст",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Передайте прокручуваний вміст у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}],"."]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"parametry-prokruchuvannya","children":["$","a",null,{"href":"#parametry-prokruchuvannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Параметри прокручування»","children":["Параметри прокручування",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"overscrollbehavior","children":["$","a",null,{"href":"#overscrollbehavior","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"overscrollBehavior"}],["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","\n","$L30","\n","$L31","\n","$L32"]
+12:["$","$L33",null,{"toc":[{"value":"Прокручуваний вміст","id":"prokruchuvanyy-vmist","depth":2},{"value":"Параметри прокручування","id":"parametry-prokruchuvannya","depth":2},{"value":"$11:13:props:children:props:children:0","id":"overscrollbehavior","depth":3},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scrollBehavior"}],"id":"scrollbehavior","depth":3},{"value":"Приховування смуги прокручування","id":"prykhovuvannya-smuhy-prokruchuvannya","depth":3},{"value":"Горизонтальна смуга прокручування","id":"horyzontalna-smuha-prokruchuvannya","depth":2},{"value":"Обробники подій","id":"obrobnyky-podiy","depth":2},{"value":"useCustomScrollViewTint","id":"usecustomscrollviewtint","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+13:["$","$L34",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@35"}]}]
+1c:true
+36:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+37:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+20:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"overscrollBehavior"}]," задає поведінку після досягнення краю прокручуваної області. Можливі значення описано в ",["$","$L36",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior","children":["документації ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"overscroll-behavior"}]]}],"."]}]
+21:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"scrollbehavior","children":["$","a",null,{"href":"#scrollbehavior","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:3:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+22:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scrollBehavior"}]," задає анімацію прокручування. Можливі значення описано в ",["$","$L36",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior","children":["документації ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scroll-behavior"}]]}],"."]}]
+23:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"prykhovuvannya-smuhy-prokruchuvannya","children":["$","a",null,{"href":"#prykhovuvannya-smuhy-prokruchuvannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Приховування смуги прокручування»","children":["Приховування смуги прокручування",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+24:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scrollbarHidden"}]," дає змогу керувати видимістю смуги прокручування."]}]
+25:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"true"}]," — смугу прокручування приховано;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]," — смугу прокручування видно (типово)."]}],"\n"]}]
+26:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"horyzontalna-smuha-prokruchuvannya","children":["$","a",null,{"href":"#horyzontalna-smuha-prokruchuvannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Горизонтальна смуга прокручування»","children":["Горизонтальна смуга прокручування",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+27:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"enableHorizontalScroll"}]," дає змогу показувати горизонтальну смугу прокручування."]}]
+28:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"true"}]," — горизонтальну смугу прокручування видно;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]," — горизонтальну смугу прокручування приховано (типово)."]}],"\n"]}]
+29:["$","$L1f",null,{"code":"<CustomScrollView enableHorizontalScroll>\n  <Flex gap=\"m\" noWrap>\n    {Array.from({ length: 20 }).map((_, index) => (\n      <Avatar key={index} size={56} />\n    ))}\n  </Flex>\n</CustomScrollView>","previewId":"2444c7b64ef865fa02e9e3a5"}]
+2a:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"obrobnyky-podiy","children":["$","a",null,{"href":"#obrobnyky-podiy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Обробники подій»","children":["Обробники подій",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2b:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Передайте обробник події ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scroll"}]," в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onScroll"}],"."]}]
+2c:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"usecustomscrollviewtint","children":["$","a",null,{"href":"#usecustomscrollviewtint","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «useCustomScrollViewTint»","children":["useCustomScrollViewTint",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Хук додає тінь через CSS-маску (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"maskImage"}],") біля країв, за якими лишився вміст."]}]
+2e:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Хук повертає об’єкт із трьома властивостями, які треба передати прокручуваному елементу:"}]
+2f:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]," — посилання на прокручуваний елемент;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onScroll"}]," — обробник події ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scroll"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"style"}]," — об’єкт зі стилями ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"maskImage"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"maskComposite"}],"."]}],"\n"]}]
+30:["$","$L1f",null,{"style":{"height":150},"code":"const { getRootRef, onScroll, style } = useCustomScrollViewTint();\n\nreturn (\n  <CustomScrollView getRootRef={getRootRef} onScroll={onScroll} style={style}>\n    {['Say', 'Hello', 'To', 'My', 'Little', 'Friend'].map((item) => (\n      <Cell key={item} before={<Avatar />}>\n        {item}\n      </Cell>\n    ))}\n  </CustomScrollView>\n);","previewId":"2adb00f4a2ed30fc677077ec"}]
+31:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+32:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L37",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","CustomScrollView"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@38","$@39","$@3a","$@3b","$@3c","$@3d"]}]]}]}]
+35:null
+7:C
+38:["$","tr","enableHorizontalScroll",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"enableHorizontalScroll"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Enables the horizontal scrollbar."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]]}]]}]],"className":"Table_tr__kThW0"}]
+39:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3a:["$","tr","overscrollBehavior",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"overscrollBehavior"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"none\" | \"auto\" | \"contain\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Overscroll behavior, see the ",["$","$L36",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior","children":"documentation"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"auto"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3b:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3c:["$","tr","scrollbarHidden",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scrollbarHidden"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Hides the scrollbar."}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Below Firefox 64 the scrollbar is visible."}],"\n"]}]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]]}]]}]],"className":"Table_tr__kThW0"}]
+3d:["$","tr","scrollBehavior",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"scrollBehavior"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"auto\" | \"smooth\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Scroll behavior, see the ",["$","$L36",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior","children":"documentation"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"auto"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

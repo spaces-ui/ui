@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[6810],{86810:(e,c,r)=>{r.r(c),r.d(c,{Preview_5565066f714bacf35ca338c2:()=>a});var n=r(73365),s=r(6182);function a(){return(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(s.L,{children:"Підзаголовок другого рівня"})})}}}]);

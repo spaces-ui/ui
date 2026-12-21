@@ -1,0 +1,112 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+1c:"ViewportBoundary"
+1d:I[31872,[],"$1c"]
+1e:"MetadataBoundary"
+1f:I[31872,[],"$1e"]
+20:"$Sreact.suspense"
+21:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Ta6b,import { BlockWrapper } from '@/components/wrappers';
+
+Щоб додати заголовок групи, передайте `Header` у властивість `header` або першим елементом у `children`. Можна також використати `Group.Header`.
+
+{/* @example-description: Окремий `Header` з індикатором і елементом керування праворуч. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Header indicator={<Badge mode="prominent">12</Badge>} after={<Switch label="Сповіщення" />}>Сповіщення</Header>
+  ```
+</Playground>
+
+### Рекомендовані розміри іконок
+
+| Властивість      | Розташування             | Рекомендований розмір |
+| ---------------- | ----------------------- | -------------------- |
+| `before`         | Ліворуч від усього вмісту | `28px`               |
+| `beforeTitle`    | Ліворуч від заголовка    | `16px`                |
+| `afterTitle`     | Праворуч від заголовка   | `16px`                |
+| `beforeSubtitle` | Ліворуч від підзаголовка | `12px`                |
+| `afterSubtitle`  | Праворуч від підзаголовка | `12px`               |
+
+### Додаткові елементи
+
+- `indicator` — лічильник або статус.
+
+  ```jsx
+  <Header indicator={<Badge mode="prominent">12</Badge>}>Сповіщення</Header>
+  ```
+
+- `after` — вміст праворуч від усього заголовка.
+
+  ```jsx
+  <Header after={<Switch label="Налаштування" />}>Налаштування</Header>
+  ```
+
+### Приклад використання
+
+{/* @example-description: `Header` з іконками, підзаголовком, лічильником і посиланням. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Group
+    mode="card"
+    separator="hide"
+    header={
+      <Header
+        before={<Icon28UserCircleFillBlue />}
+        beforeTitle={<Icon16LockOutline />}
+        afterTitle={<Icon16UnlockOutline />}
+        beforeSubtitle={<Icon12Tag />}
+        afterSubtitle={<Icon12Fire />}
+        subtitle="SOHN — Conrad"
+        subtitleComponent="h3"
+        indicator={
+          <Counter size="s" mode="primary" appearance="accent-red">
+            3
+          </Counter>
+        }
+        after={<Link href="#">Показати всі</Link>}
+      >
+        Плейлисти
+      </Header>
+    }
+  >
+    <Box padding="system">
+      <Text>Вміст</Text>
+    </Box>
+  </Group>
+  ```
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"title":"Header Content","filePath":"content/components/_partials/header-content.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Header Content\",\"description\":\"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків.\",\"url\":\"https://spaces-ui.github.io/ui/components/_partials/header-content/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб додати заголовок групи, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Header"}]," у властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"header"}]," або першим елементом у ","$L10",". Можна також використати ","$L11","."]}],"\n","\n","$L12","\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","\n","$L18"]]}],"$L19"],null,"$L1a"]}],"p":"$@1b","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/_partials/header-content","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Header Content | Spaces UI"}],["$","meta","1",{"name":"description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/_partials/header-content/"}],["$","meta","3",{"property":"og:title","content":"Header Content"}],["$","meta","4",{"property":"og:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/_partials/header-content/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Header Content"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Header Content"}],["$","meta","12",{"name":"twitter:description","content":"Spaces UI — бібліотека адаптивних React-компонентів для мобільних і вебзастосунків."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Header Content"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L21","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$7"}},"u":"$@23","b":"BhXiLbwBTF67TF6KInchC"}
+24:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+25:I[66369,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"BlockWrapper"]
+26:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+27:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+28:I[31872,[],"OutletBoundary"]
+10:["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}]
+11:["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Group.Header"}]
+12:["$","$L24",null,{"Wrapper":"$25","code":"<Header indicator={<Badge mode=\"prominent\">12</Badge>} after={<Switch label=\"Сповіщення\" />}>Сповіщення</Header>","previewId":"6d486bf1557ef67b220b8866"}]
+13:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"rekomendovani-rozmiry-ikonok","children":["$","a",null,{"href":"#rekomendovani-rozmiry-ikonok","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Рекомендовані розміри іконок»","children":["Рекомендовані розміри іконок",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+14:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Розташування","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Рекомендований розмір","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Ліворуч від усього вмісту","className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"28px"}],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"beforeTitle"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Ліворуч від заголовка","className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16px"}],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"afterTitle"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Праворуч від заголовка","className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16px"}],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"beforeSubtitle"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Ліворуч від підзаголовка","className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12px"}],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"afterSubtitle"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Праворуч від підзаголовка","className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12px"}],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]]}]],"className":"Table_table__bFSl4"}]}]
+15:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"dodatkovi-elementy","children":["$","a",null,{"href":"#dodatkovi-elementy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Додаткові елементи»","children":["Додаткові елементи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+16:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"indicator"}]," — лічильник або статус."]}],"\n",["$","$L26",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Header"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" indicator"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Badge"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" mode"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"prominent\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">12</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Badge"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">}>Сповіщення</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Header"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]}],"copy":true,"wrap":false}],"\n"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]," — вміст праворуч від усього заголовка."]}],"\n",["$","$L26",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Header"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" after"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Switch"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" label"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Налаштування\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" />}>Налаштування</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Header"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]}],"copy":true,"wrap":false}],"\n"]}],"\n"]}]
+17:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"pryklad-vykorystannya","children":["$","a",null,{"href":"#pryklad-vykorystannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Приклад використання»","children":["Приклад використання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+18:["$","$L24",null,{"Wrapper":"$25","code":"<Group\n  mode=\"card\"\n  separator=\"hide\"\n  header={\n    <Header\n      before={<Icon28UserCircleFillBlue />}\n      beforeTitle={<Icon16LockOutline />}\n      afterTitle={<Icon16UnlockOutline />}\n      beforeSubtitle={<Icon12Tag />}\n      afterSubtitle={<Icon12Fire />}\n      subtitle=\"SOHN — Conrad\"\n      subtitleComponent=\"h3\"\n      indicator={\n        <Counter size=\"s\" mode=\"primary\" appearance=\"accent-red\">\n          3\n        </Counter>\n      }\n      after={<Link href=\"#\">Показати всі</Link>}\n    >\n      Плейлисти\n    </Header>\n  }\n>\n  <Box padding=\"system\">\n    <Text>Вміст</Text>\n  </Box>\n</Group>","previewId":"df33436307d8b70d6144bb47"}]
+19:["$","$L27",null,{"toc":[{"value":"Рекомендовані розміри іконок","id":"rekomendovani-rozmiry-ikonok","depth":3},{"value":"Додаткові елементи","id":"dodatkovi-elementy","depth":3},{"value":"Приклад використання","id":"pryklad-vykorystannya","depth":3}]}]
+1a:["$","$L28",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@29"}]}]
+23:true
+7:300
+29:null
+7:C
+5:"$undefined"
+22:"$undefined"
+1b:"$undefined"

@@ -1,0 +1,1184 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T59a5,---
+description: Керування модальними вікнами ModalPage і ModalCard.
+---
+
+<Overview group="utils" type="hook" forcedPath="hooks/useModalManager/useModalManager.tsx">
+
+# useModalManager
+
+`useModalManager` відкриває, оновлює й закриває вікна [`ModalPage`](/components/modal-page) і [`ModalCard`](/components/modal-card).
+
+Пов’язані компоненти:
+
+- [ModalPage](/components/modal-page)
+- [ModalCard](/components/modal-card)
+
+</Overview>
+
+## Швидкий старт
+
+Викличте хук, щоб отримати методи керування вікнами, і додайте повернутий React-елемент у розмітку.
+
+```jsx
+const [api, contextHolder] = useModalManager();
+
+// Відкрити модальне вікно
+api.openModalCard({
+  title: "Привіт, світе!",
+  children: "Вміст модалки",
+});
+
+// Не забудьте додати holder у JSX
+return (
+  <>
+    {/* Ваш вміст */}
+    {contextHolder}
+  </>
+);
+```
+
+## API
+
+### Параметри
+
+Усі параметри необов’язкові. Хук можна викликати без аргументів — `useModalManager()`.
+
+| Параметр                | Тип                    | Опис |
+| ----------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `saveHistory` | `boolean` | З `true` (типово) кнопка «Назад» повертає до попереднього вікна. З `false` відкриття нового вікна закриває попереднє. |
+| `modalOverlayTestId`    | `string`               | `data-testid` для маски модального вікна. |
+| `noFocusToDialog` | `boolean` | Вимикає переведення фокусу на контейнер діалогу під час відкриття. |
+| `disableModalOverlay` | `boolean` | Вимикає показ підкладки та взаємодію з нею. |
+| `disableOpenAnimation`  | `boolean`              | Вимикає анімацію появи. |
+| `disableCloseAnimation` | `boolean`              | Вимикає анімацію закриття. |
+| `usePortal` | `boolean` | Визначає, чи виводити вікно через портал. |
+| `onOpen` | `(id: string) => void` | Обробник початку відкриття вікна. |
+| `onOpened` | `(id: string) => void` | Обробник завершення відкриття вікна. |
+| `onClose` | `(id: string) => void` | Обробник початку закриття вікна. |
+| `onClosed` | `(id: string) => void` | Обробник завершення закриття вікна. |
+
+### Значення, що повертається
+
+Хук повертає масив із двох елементів:
+
+1. **`api`** — методи керування модальними вікнами.
+2. **`contextHolder`** — React-елемент, який треба додати в JSX компонента.
+
+### Методи
+
+#### `openModalCard(props)` — відкрити ModalCard
+
+Показує модальну картку. Приймає ті самі властивості, що й компонент `ModalCard` (крім `open` і `keepMounted`).
+
+Метод повертає об’єкт [OpenModalReturn](#open-modal-return) для керування відкритим вікном.
+
+```jsx
+const result = api.openModalCard({
+  title: "Заголовок",
+  children: "Вміст",
+  actions: <Button onClick={() => result.close()}>Закрити</Button>,
+});
+```
+
+#### `openModalPage(props)` — відкрити ModalPage
+
+Показує модальну сторінку. Приймає ті самі властивості, що й компонент `ModalPage` (крім `open` і `keepMounted`).
+
+Метод повертає об’єкт [OpenModalReturn](#open-modal-return) для керування відкритим вікном.
+
+```jsx
+const result = api.openModalPage({
+  header: <ModalPageHeader>Заголовок</ModalPageHeader>,
+  children: <Group>Вміст</Group>,
+});
+```
+
+#### `openCustomModalCard(payload)` і `openCustomModalPage(payload)` — відкрити власну модалку
+
+Використовуйте ці методи, щоб відкрити вікно зі своєю розміткою. [Користувацькі модальні вікна](#custom-modals).
+
+#### `getState()` — отримати стан модальних вікон
+
+Метод повертає знімок стану на момент виклику. Щоб дізнатися актуальний стан, викличте `api.getState()` ще раз.
+
+- `activeModal` — ідентифікатор активного вікна. Його можна порівняти з `id`, який повернув будь-який метод відкриття вікна, навіть якщо ідентифікатор створено автоматично.
+- `history` — масив ідентифікаторів відкритих вікон у порядку відкриття, включно з активним. Вікно зникає з історії на початку закриття, ще до завершення анімації.
+
+Якщо відкритих вікон немає, метод повертає `{ activeModal: null, history: [] }`.
+
+```jsx
+const handleBackClick = () => {
+  const { activeModal, history } = api.getState();
+  if (activeModal !== null && history.length > 1) {
+    api.close(activeModal);
+  }
+};
+```
+
+#### `close(id)` — закрити модалку
+
+Закриває модальне вікно за його ідентифікатором.
+
+```jsx
+const result = api.openModalCard({ title: "Модалка" });
+api.close(result.id);
+```
+
+#### `closeAll()` — закрити всі модалки
+
+Закриває всі відкриті модальні вікна одночасно.
+
+```jsx
+api.closeAll();
+```
+
+#### `update(id, type, props)` — оновити властивості модалки
+
+Оновлює властивості відкритого вікна. Властивість `id` змінити не можна.
+
+```jsx
+const result = api.openModalCard({ title: "Старий заголовок" });
+
+// Пізніше оновлюємо
+api.update(result.id, "card", {
+  title: "Новий заголовок",
+});
+```
+
+#### `setSaveHistory(value)` — змінити збереження історії
+
+Вмикає або вимикає збереження історії вікон.
+
+```jsx
+api.setSaveHistory(false); // Попередні модалки закриватимуться
+```
+
+### OpenModalReturn [#open-modal-return]
+
+Методи `openModalCard`, `openModalPage`, `openCustomModalCard` і `openCustomModalPage` повертають цей об’єкт для керування відкритим вікном.
+
+| Властивість         | Тип                     | Опис                                                                                           |
+| ------------------- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| `id`                | `string`                | Ідентифікатор вікна. Якщо під час відкриття його не задали, хук створює його автоматично. |
+| `close()`           | `() => void`            | Закриває вікно. |
+| `update(props)`     | `(props) => void`       | Оновлює властивості вікна. Тип `props` залежить від типу вікна (`ModalCard` або `ModalPage`). |
+| `onClose(resolve?)` | `(resolve?) => Promise` | Повертає проміс, який вирішується після закриття вікна. |
+
+**Приклад використання `onClose`:**
+
+```jsx
+const result = api.openModalCard({ title: "Модалка" });
+
+// Виконати дію після закриття
+result.onClose().then(() => {
+  console.log("Модалку закрито!");
+});
+```
+
+## Приклади використання
+
+### Базовий приклад
+
+{/* @example-description: Базове використання `useModalManager` для відкриття `ModalPage` і `ModalCard` через API. */}
+<Playground>
+
+```jsx
+const [api, contextHolder] = useModalManager();
+
+const openModalCard = () => {
+  const { close } = api.openModalCard({
+    icon: <Icon56NotificationOutline />,
+    title: "Застосунок просить дозволу надсилати Вам сповіщення",
+    actions: (
+      <React.Fragment>
+        <Spacing size={16} />
+        <ButtonGroup gap="m" stretched>
+          <Button
+            key="deny"
+            size="l"
+            mode="secondary"
+            stretched
+            onClick={() => close()}
+          >
+            Заборонити
+          </Button>
+          <Button
+            key="allow"
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => close()}
+          >
+            Дозволити
+          </Button>
+        </ButtonGroup>
+      </React.Fragment>
+    ),
+  });
+};
+
+const openModalPage = () => {
+  const { close } = api.openModalPage({
+    dynamicContentHeight: true,
+    header: (
+      <ModalPageHeader
+        before={<PanelHeaderBack label="Назад" onClick={() => close()} />}
+      >
+        Інформація про користувача
+      </ModalPageHeader>
+    ),
+    children: (
+      <Group>
+        <Cell>
+          <InfoRow header="Дата народження">5 листопада 1994</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Рідне місто">Львів</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Місце роботи">Команда Spaces UI</InfoRow>
+        </Cell>
+      </Group>
+    ),
+  });
+};
+
+return (
+  <>
+    <Flex gap="2xl">
+      <Button mode="primary" appearance="overlay" onClick={openModalPage}>
+        Відкрити ModalPage
+      </Button>
+      <Button mode="secondary" onClick={openModalCard}>
+        Відкрити ModalCard
+      </Button>
+    </Flex>
+    {contextHolder}
+  </>
+);
+```
+
+</Playground>
+
+## Історія відкриття модальних вікон
+
+Типово хук зберігає історію відкритих вікон. Кнопка «Назад» повертає до попереднього вікна.
+
+Щоб відкриття нового вікна закривало попереднє, викличте `useModalManager({ saveHistory: false })` або `setSaveHistory(false)`.
+
+{/* @example-description: Увімкнення й вимкнення історії модальних вікон через `saveHistory`. */}
+<Playground>
+
+```jsx
+import { useRef } from "react";
+
+const [api, contextHolder] = useModalManager();
+const modalCount = useRef(0);
+
+const openModal = (type: "card" | "page") => {
+  modalCount.current += 1;
+  const count = modalCount.current;
+
+  if (type === "card") {
+    const { close } = api.openModalCard({
+      icon: <Icon56NotificationOutline />,
+      title: `#${count} Modal Card Title`,
+      actions: (
+        <ButtonGroup stretched mode="vertical">
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openModal("page")}
+          >
+            Відкрити ModalPage
+          </Button>
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openModal("card")}
+          >
+            Відкрити ModalCard
+          </Button>
+          <Button size="l" mode="secondary" stretched onClick={() => close()}>
+            Закрити
+          </Button>
+        </ButtonGroup>
+      ),
+    });
+  } else {
+    const { close } = api.openModalPage({
+      header: (
+        <ModalPageHeader
+          before={<PanelHeaderBack label="Назад" onClick={() => close()} />}
+        >
+          {`#${count} Вкладена модальна сторінка`}
+        </ModalPageHeader>
+      ),
+      children: (
+        <Group>
+          <CellButton onClick={() => openModal("page")}>
+            Open ModalPage
+          </CellButton>
+          <CellButton onClick={() => openModal("card")}>
+            Open ModalCard
+          </CellButton>
+        </Group>
+      ),
+    });
+  }
+};
+
+return (
+  <>
+    <Flex direction="column" gap="m">
+      <Checkbox
+        defaultChecked
+        onChange={(e) => api.setSaveHistory(e.target.checked)}
+      >
+        Зберігати історію відкриття
+      </Checkbox>
+      <Button appearance="overlay" onClick={() => openModal("page")}>
+        Відкрити ModalPage
+      </Button>
+      <Button appearance="overlay" onClick={() => openModal("card")}>
+        Відкрити ModalCard
+      </Button>
+    </Flex>
+    {contextHolder}
+  </>
+);
+```
+
+</Playground>
+
+## Користувацькі модальні вікна [#custom-modals]
+
+Методи `openCustomModalCard` і `openCustomModalPage` відкривають вікна зі своєю розміткою. Використовуйте їх, щоб передати додаткові дані, задати вміст, який не можна описати властивостями `openModalCard` або `openModalPage`, чи відокремити виклик вікна від його розмітки.
+
+### Як це працює
+
+Передайте React-компонент, який виводить вміст вікна. Він отримає:
+
+- `modalProps` — властивості для `ModalCard` або `ModalPage`;
+- `id` — ідентифікатор вікна;
+- `close()` — функцію закриття вікна;
+- `update(props)` — функцію оновлення властивостей;
+- додаткові властивості, якщо їх передали.
+
+### Два способи використання
+
+Щоб передати додаткові властивості, використовуйте об’єкт налаштувань.
+
+```jsx
+api.openCustomModalCard({
+  component: MyModalComponent,
+  additionalProps: {
+    userName: "Іван",
+  },
+  baseProps: {
+    // Властивості для ModalCard
+    title: "Заголовок",
+  },
+});
+```
+
+Якщо додаткових властивостей немає, передайте компонент напряму.
+
+```jsx
+api.openCustomModalCard(MyModalComponent);
+```
+
+### Типи
+
+**`CustomModalPayload<BaseProps, AdditionalProps>`** — об’єкт із налаштуваннями:
+
+- `component` — React-компонент, який виводить вміст вікна;
+- `additionalProps?` — додаткові властивості для компонента
+- `baseProps?` — базові властивості для `ModalCard` або `ModalPage`
+- `id?` — ідентифікатор (генерується автоматично, якщо не вказано)
+
+**`CustomModalProps<BaseProps, AdditionalProps>`** — властивості, які отримує ваш компонент:
+
+- додаткові властивості з `AdditionalProps`;
+- `modalProps` — властивості для `ModalCard` або `ModalPage`
+- `id` — ідентифікатор вікна;
+- `close()` — функція закриття вікна;
+- `update(props)` — функція оновлення властивостей.
+
+> Ключі `update`, `close`, `id` і `modalProps` зарезервовано. Не додавайте їх в `AdditionalProps`. Типи експортуються разом із хуком.
+
+### Приклад із додатковими властивостями
+
+У прикладі додаткова властивість передає функцію, яка відкриває наступне вікно.
+
+{/* @example-description: Модальні вікна зі своєю розміткою й додатковими властивостями. */}
+<Playground>
+
+```jsx
+import { useRef } from "react";
+
+const ModalCardComponent = ({
+  close,
+  update,
+  openNextModal,
+  modalProps,
+  modalNumber,
+}: CustomModalProps<
+  OpenModalCardProps,
+  { openNextModal: (type: "card" | "page") => void, modalNumber: number }
+>) => {
+  return (
+    <ModalCard
+      icon={<Icon56NotificationOutline />}
+      title={`#${modalNumber} Modal Card Title`}
+      actions={
+        <ButtonGroup stretched mode="vertical">
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openNextModal("page")}
+          >
+            Відкрити ModalPage
+          </Button>
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openNextModal("card")}
+          >
+            Відкрити ModalCard
+          </Button>
+          <Button size="l" mode="secondary" stretched onClick={() => close()}>
+            Закрити
+          </Button>
+        </ButtonGroup>
+      }
+      {...modalProps}
+    >
+      <FormItem top="Заголовок модалки">
+        <Input
+          defaultValue={`#${modalNumber} Modal Card Title`}
+          onChange={(e) => update({ title: e.target.value })}
+        />
+      </FormItem>
+    </ModalCard>
+  );
+};
+
+const ModalPageComponent = ({
+  openNextModal,
+  close,
+  modalProps,
+  modalNumber,
+}: CustomModalProps<
+  OpenModalPageProps,
+  { openNextModal: (type: "card" | "page") => void, modalNumber: number }
+>) => {
+  const platform = usePlatform();
+  const { viewWidth } = useAdaptivityConditionalRender();
+
+  return (
+    <ModalPage
+      header={
+        <ModalPageHeader
+          before={
+            viewWidth.smallTabletMinus &&
+            platform === "android" && (
+              <PanelHeaderClose
+                className={viewWidth.smallTabletMinus.className}
+                onClick={() => close()}
+              />
+            )
+          }
+          after={
+            viewWidth.smallTabletMinus &&
+            platform === "ios" && (
+              <PanelHeaderButton
+                onClick={() => close()}
+                className={viewWidth.smallTabletMinus.className}
+              >
+                <Icon24Dismiss />
+              </PanelHeaderButton>
+            )
+          }
+        >
+          {`#${modalNumber} Dynamic modal`}
+        </ModalPageHeader>
+      }
+      {...modalProps}
+    >
+      <Group>
+        <CellButton onClick={() => openNextModal("page")}>
+          Open ModalPage
+        </CellButton>
+        <CellButton onClick={() => openNextModal("card")}>
+          Open ModalCard
+        </CellButton>
+      </Group>
+    </ModalPage>
+  );
+};
+
+const [api, contextHolder] = useModalManager();
+const modalCount = useRef(0);
+
+const openCustomModal = (type: "card" | "page") => {
+  modalCount.current += 1;
+  const count = modalCount.current;
+
+  if (type === "card") {
+    api.openCustomModalCard({
+      component: ModalCardComponent,
+      additionalProps: {
+        openNextModal: openCustomModal,
+        modalNumber: count,
+      },
+    });
+  } else {
+    api.openCustomModalPage({
+      component: ModalPageComponent,
+      additionalProps: {
+        openNextModal: openCustomModal,
+        modalNumber: count,
+      },
+    });
+  }
+};
+
+return (
+  <>
+    <Flex direction="column" gap="m">
+      <Checkbox
+        defaultChecked
+        onChange={(e) => api.setSaveHistory(e.target.checked)}
+      >
+        Зберігати історію відкриття
+      </Checkbox>
+      <Button appearance="overlay" onClick={() => openCustomModal("page")}>
+        Відкрити ModalPage
+      </Button>
+      <Button appearance="overlay" onClick={() => openCustomModal("card")}>
+        Відкрити ModalCard
+      </Button>
+    </Flex>
+    {contextHolder}
+  </>
+);
+```
+
+</Playground>
+
+### Приклад без додаткових властивостей
+
+Передайте компонент напряму, якщо додаткових властивостей немає.
+
+{/* @example-description: Передавання компонента модального вікна напряму. */}
+<Playground>
+
+```jsx
+const ModalCardComponent = ({
+  close,
+  modalProps,
+}: CustomModalProps<OpenModalCardProps>) => {
+  return (
+    <ModalCard
+      icon={<Icon56NotificationOutline />}
+      title="Застосунок просить дозволу надсилати Вам сповіщення"
+      actions={
+        <React.Fragment>
+          <Spacing size={16} />
+          <ButtonGroup gap="m" stretched>
+            <Button
+              key="deny"
+              size="l"
+              mode="secondary"
+              stretched
+              onClick={() => close()}
+            >
+              Заборонити
+            </Button>
+            <Button
+              key="allow"
+              size="l"
+              mode="primary"
+              stretched
+              onClick={() => close()}
+            >
+              Дозволити
+            </Button>
+          </ButtonGroup>
+        </React.Fragment>
+      }
+      {...modalProps}
+    />
+  );
+};
+
+const ModalPageComponent = ({
+  close,
+  modalProps,
+}: CustomModalProps<OpenModalPageProps>) => {
+  return (
+    <ModalPage
+      dynamicContentHeight
+      header={
+        <ModalPageHeader
+          before={<PanelHeaderBack label="Назад" onClick={() => close()} />}
+        >
+          Інформація про користувача
+        </ModalPageHeader>
+      }
+      {...modalProps}
+    >
+      <Group>
+        <Cell>
+          <InfoRow header="Дата народження">5 листопада 1994</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Рідне місто">Львів</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Місце роботи">Команда Spaces UI</InfoRow>
+        </Cell>
+      </Group>
+    </ModalPage>
+  );
+};
+
+const [api, contextHolder] = useModalManager();
+
+const openModalCard = () => {
+  api.openCustomModalCard(ModalCardComponent);
+};
+
+const openModalPage = () => {
+  api.openCustomModalPage(ModalPageComponent);
+};
+
+return (
+  <Flex gap="2xl">
+    <Button mode="primary" appearance="overlay" onClick={openModalPage}>
+      Відкрити ModalPage
+    </Button>
+    <Button mode="secondary" onClick={openModalCard}>
+      Відкрити ModalCard
+    </Button>
+    {contextHolder}
+  </Flex>
+);
+```
+
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Керування модальними вікнами ModalPage і ModalCard.","title":"useModalManager","filePath":"content/components/use-modal-manager.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/use-modal-manager","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"useModalManager | Spaces UI"}],["$","meta","1",{"name":"description","content":"Керування модальними вікнами ModalPage і ModalCard."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/use-modal-manager/"}],["$","meta","3",{"property":"og:title","content":"useModalManager"}],["$","meta","4",{"property":"og:description","content":"Керування модальними вікнами ModalPage і ModalCard."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/use-modal-manager/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"useModalManager"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"useModalManager"}],["$","meta","12",{"name":"twitter:description","content":"Керування модальними вікнами ModalPage і ModalCard."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"useModalManager"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+20:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+71:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+72:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"useModalManager\",\"description\":\"Керування модальними вікнами ModalPage і ModalCard.\",\"url\":\"https://spaces-ui.github.io/ui/components/use-modal-manager/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"type":"hook","group":"utils","forcedPath":"hooks/useModalManager/useModalManager.tsx"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","children":"useModalManager"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useModalManager"}]," відкриває, оновлює й закриває вікна ",["$","$L1f",null,{"href":"/components/modal-page","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalPage"}]}]," і ",["$","$L1f",null,{"href":"/components/modal-card","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalCard"}]}],"."]}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Пов’язані компоненти:"}],["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/components/modal-page","children":"ModalPage"}]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/components/modal-card","children":"ModalCard"}]}],"\n"]}]]]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"shvydkyy-start","children":["$","a",null,{"href":"#shvydkyy-start","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Швидкий старт»","children":["Швидкий старт",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Викличте хук, щоб отримати методи керування вікнами, і додайте повернутий React-елемент у розмітку."}],"\n",["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ["}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"api"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"contextHolder"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"] "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" useModalManager"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"();"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Відкрити модальне вікно"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"openModalCard"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"({"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  title: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Привіт, світе!\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  children: "}],"$L21","$L22"]}],"\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b"]}],"copy":true,"wrap":false}],"\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","$L46","\n","$L47","\n","$L48","\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55","\n","\n","$L56","\n","$L57","\n","$L58","\n","$L59","\n","\n","$L5a","\n","$L5b","\n","$L5c","\n","$L5d","\n","$L5e","\n","$L5f","\n","$L60","\n","$L61","\n","$L62","\n","$L63","\n","$L64","\n","$L65","\n","$L66","\n","$L67","\n","$L68","\n","$L69","\n","$L6a","\n","$L6b","\n","$L6c","\n","\n","$L6d","\n","$L6e","\n","$L6f","\n","\n","$L70"]
+12:["$","$L71",null,{"toc":[{"value":"Швидкий старт","id":"shvydkyy-start","depth":2},{"value":"API","id":"api","depth":2},{"value":"Параметри","id":"parametry","depth":3},{"value":"Значення, що повертається","id":"znachennya-shcho-povertayetsya","depth":3},{"value":"Методи","id":"metody","depth":3},{"value":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openModalCard(props)"}]," — відкрити ModalCard"],"id":"vidkryty-modalcard","depth":4},{"value":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openModalPage(props)"}]," — відкрити ModalPage"],"id":"vidkryty-modalpage","depth":4},{"value":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openCustomModalCard(payload)"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openCustomModalPage(payload)"}]," — відкрити власну модалку"],"id":"vidkryty-vlasnu-modalku","depth":4},{"value":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getState()"}]," — отримати стан модальних вікон"],"id":"otrymaty-stan-modalnykh-vikon","depth":4},{"value":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"close(id)"}]," — закрити модалку"],"id":"zakryty-modalku","depth":4},{"value":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"closeAll()"}]," — закрити всі модалки"],"id":"zakryty-vsi-modalky","depth":4},{"value":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"update(id, type, props)"}]," — оновити властивості модалки"],"id":"onovyty-vlastyvosti-modalky","depth":4},{"value":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"setSaveHistory(value)"}]," — змінити збереження історії"],"id":"zminyty-zberezhennya-istoriyi","depth":4},{"value":"OpenModalReturn","id":"open-modal-return","depth":3},{"value":"Приклади використання","id":"pryklady-vykorystannya","depth":2},{"value":"Базовий приклад","id":"bazovyy-pryklad","depth":3},{"value":"Історія відкриття модальних вікон","id":"istoriya-vidkryttya-modalnykh-vikon","depth":2},{"value":"Користувацькі модальні вікна","id":"custom-modals","depth":2},{"value":"Як це працює","id":"yak-tse-pratsyuye","depth":3},{"value":"Два способи використання","id":"dva-sposoby-vykorystannya","depth":3},{"value":"Типи","id":"typy","depth":3},{"value":"Приклад із додатковими властивостями","id":"pryklad-iz-dodatkovymy-vlastyvostyamy","depth":3},{"value":"Приклад без додаткових властивостей","id":"pryklad-bez-dodatkovykh-vlastyvostey","depth":3}]}]
+13:["$","$L72",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@73"}]}]
+1c:true
+78:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+7:300
+21:["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Вміст модалки\""}]
+22:["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]
+23:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"});"}]}]
+24:["$","span",null,{"children":" "}]
+25:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Не забудьте додати holder у JSX"}]}]
+26:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"return"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ("}]]}]
+27:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <>"}]}]
+28:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    {"}],["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"/* Ваш вміст */"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"}"}]]}]
+29:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    {contextHolder}"}]}]
+2a:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  </>"}]}]
+2b:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]}]
+2c:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «API»","children":["API",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2d:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"parametry","children":["$","a",null,{"href":"#parametry","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Параметри»","children":["Параметри",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2e:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Усі параметри необов’язкові. Хук можна викликати без аргументів — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useModalManager()"}],"."]}]
+2f:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Параметр","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Тип","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"saveHistory"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["З ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"true"}]," (типово) кнопка «Назад» повертає до попереднього вікна. З ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]," відкриття нового вікна закриває попереднє."],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"modalOverlayTestId"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," для маски модального вікна."],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"noFocusToDialog"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Вимикає переведення фокусу на контейнер діалогу під час відкриття.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disableModalOverlay"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Вимикає показ підкладки та взаємодію з нею.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disableOpenAnimation"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Вимикає анімацію появи.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disableCloseAnimation"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Вимикає анімацію закриття.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"usePortal"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Визначає, чи виводити вікно через портал.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onOpen"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(id: string) => void"}],"className":"Table_td__c_uAy"}],"$L74"],"className":"Table_tr__kThW0"}],"$L75","$L76","$L77"]}]],"className":"Table_table__bFSl4"}]}]
+30:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"znachennya-shcho-povertayetsya","children":["$","a",null,{"href":"#znachennya-shcho-povertayetsya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Значення, що повертається»","children":["Значення, що повертається",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+31:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Хук повертає масив із двох елементів:"}]
+32:["$","ol",null,{"className":"mdx_ol__mvaKe","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"api"}]}]," — методи керування модальними вікнами."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"contextHolder"}]}]," — React-елемент, який треба додати в JSX компонента."]}],"\n"]}]
+33:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"metody","children":["$","a",null,{"href":"#metody","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Методи»","children":["Методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+34:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"vidkryty-modalcard","children":["$","a",null,{"href":"#vidkryty-modalcard","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:5:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+35:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Показує модальну картку. Приймає ті самі властивості, що й компонент ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalCard"}]," (крім ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"open"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"keepMounted"}],")."]}]
+36:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Метод повертає об’єкт ",["$","$L1f",null,{"href":"#open-modal-return","children":"OpenModalReturn"}]," для керування відкритим вікном."]}]
+37:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" result"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"openModalCard"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"({"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  title: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Заголовок\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  children: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Вміст\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  actions: <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Button"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" onClick"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{() "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"=>"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" result."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"close"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"()}>Закрити</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Button"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">,"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"});"}]}]]}],"copy":true,"wrap":false}]
+38:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"vidkryty-modalpage","children":["$","a",null,{"href":"#vidkryty-modalpage","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:6:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+39:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Показує модальну сторінку. Приймає ті самі властивості, що й компонент ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalPage"}]," (крім ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"open"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"keepMounted"}],")."]}]
+3a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Метод повертає об’єкт ",["$","$L1f",null,{"href":"#open-modal-return","children":"OpenModalReturn"}]," для керування відкритим вікном."]}]
+3b:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" result"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"openModalPage"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"({"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  header: <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"ModalPageHeader"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Заголовок</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"ModalPageHeader"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">,"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  children: <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Group"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Вміст</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Group"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">,"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"});"}]}]]}],"copy":true,"wrap":false}]
+3c:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"vidkryty-vlasnu-modalku","children":["$","a",null,{"href":"#vidkryty-vlasnu-modalku","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:7:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Використовуйте ці методи, щоб відкрити вікно зі своєю розміткою. ",["$","$L1f",null,{"href":"#custom-modals","children":"Користувацькі модальні вікна"}],"."]}]
+3e:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"otrymaty-stan-modalnykh-vikon","children":["$","a",null,{"href":"#otrymaty-stan-modalnykh-vikon","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:8:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3f:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Метод повертає знімок стану на момент виклику. Щоб дізнатися актуальний стан, викличте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"api.getState()"}]," ще раз."]}]
+40:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activeModal"}]," — ідентифікатор активного вікна. Його можна порівняти з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}],", який повернув будь-який метод відкриття вікна, навіть якщо ідентифікатор створено автоматично."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"history"}]," — масив ідентифікаторів відкритих вікон у порядку відкриття, включно з активним. Вікно зникає з історії на початку закриття, ще до завершення анімації."]}],"\n"]}]
+41:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо відкритих вікон немає, метод повертає ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"{ activeModal: null, history: [] }"}],"."]}]
+42:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" handleBackClick"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" () "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"=>"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" {"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"  const"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" { "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"activeModal"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"history"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" } "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"getState"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"();"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"  if"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" (activeModal "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"!=="}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" null"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" &&"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" history."}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"length"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" >"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" 1"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":") {"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"close"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(activeModal);"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  }"}]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"};"}]}]]}],"copy":true,"wrap":false}]
+43:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"zakryty-modalku","children":["$","a",null,{"href":"#zakryty-modalku","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:9:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+44:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Закриває модальне вікно за його ідентифікатором."}]
+45:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" result"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"openModalCard"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"({ title: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Модалка\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" });"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"close"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(result.id);"}]]}]]}],"copy":true,"wrap":false}]
+46:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"zakryty-vsi-modalky","children":["$","a",null,{"href":"#zakryty-vsi-modalky","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:10:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+47:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Закриває всі відкриті модальні вікна одночасно."}]
+48:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"closeAll"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"();"}]]}]}],"copy":true,"wrap":false}]
+49:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"onovyty-vlastyvosti-modalky","children":["$","a",null,{"href":"#onovyty-vlastyvosti-modalky","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:11:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+4a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Оновлює властивості відкритого вікна. Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}]," змінити не можна."]}]
+4b:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" result"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"openModalCard"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"({ title: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Старий заголовок\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" });"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Пізніше оновлюємо"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"update"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(result.id, "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"card\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", {"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  title: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Новий заголовок\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"});"}]}]]}],"copy":true,"wrap":false}]
+4c:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"zminyty-zberezhennya-istoriyi","children":["$","a",null,{"href":"#zminyty-zberezhennya-istoriyi","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:12:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+4d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Вмикає або вимикає збереження історії вікон."}]
+4e:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"setSaveHistory"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"("}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"false"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"); "}],["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Попередні модалки закриватимуться"}]]}]}],"copy":true,"wrap":false}]
+4f:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"open-modal-return","children":["$","a",null,{"href":"#open-modal-return","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «OpenModalReturn»","children":["OpenModalReturn",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+50:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Методи ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openModalCard"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openModalPage"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openCustomModalCard"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openCustomModalPage"}]," повертають цей об’єкт для керування відкритим вікном."]}]
+51:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Тип","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Ідентифікатор вікна. Якщо під час відкриття його не задали, хук створює його автоматично.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"close()"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"() => void"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Закриває вікно.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"update(props)"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(props) => void"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["Оновлює властивості вікна. Тип ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"props"}]," залежить від типу вікна (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalCard"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalPage"}],")."],"className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onClose(resolve?)"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(resolve?) => Promise"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Повертає проміс, який вирішується після закриття вікна.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]]}]],"className":"Table_table__bFSl4"}]}]
+52:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["$","strong",null,{"className":"mdx_strong__UwNMs","children":["Приклад використання ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onClose"}],":"]}]}]
+53:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" result"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"openModalCard"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"({ title: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Модалка\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" });"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Виконати дію після закриття"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"result."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"onClose"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"()."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"then"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(() "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"=>"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" {"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  console."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"log"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"("}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Модалку закрито!\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"});"}]}]]}],"copy":true,"wrap":false}]
+54:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"pryklady-vykorystannya","children":["$","a",null,{"href":"#pryklady-vykorystannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Приклади використання»","children":["Приклади використання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+55:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"bazovyy-pryklad","children":["$","a",null,{"href":"#bazovyy-pryklad","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Базовий приклад»","children":["Базовий приклад",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+79:T76e,const [api, contextHolder] = useModalManager();
+
+const openModalCard = () => {
+  const { close } = api.openModalCard({
+    icon: <Icon56NotificationOutline />,
+    title: "Застосунок просить дозволу надсилати Вам сповіщення",
+    actions: (
+      <React.Fragment>
+        <Spacing size={16} />
+        <ButtonGroup gap="m" stretched>
+          <Button
+            key="deny"
+            size="l"
+            mode="secondary"
+            stretched
+            onClick={() => close()}
+          >
+            Заборонити
+          </Button>
+          <Button
+            key="allow"
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => close()}
+          >
+            Дозволити
+          </Button>
+        </ButtonGroup>
+      </React.Fragment>
+    ),
+  });
+};
+
+const openModalPage = () => {
+  const { close } = api.openModalPage({
+    dynamicContentHeight: true,
+    header: (
+      <ModalPageHeader
+        before={<PanelHeaderBack label="Назад" onClick={() => close()} />}
+      >
+        Інформація про користувача
+      </ModalPageHeader>
+    ),
+    children: (
+      <Group>
+        <Cell>
+          <InfoRow header="Дата народження">5 листопада 1994</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Рідне місто">Львів</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Місце роботи">Команда Spaces UI</InfoRow>
+        </Cell>
+      </Group>
+    ),
+  });
+};
+
+return (
+  <>
+    <Flex gap="2xl">
+      <Button mode="primary" appearance="overlay" onClick={openModalPage}>
+        Відкрити ModalPage
+      </Button>
+      <Button mode="secondary" onClick={openModalCard}>
+        Відкрити ModalCard
+      </Button>
+    </Flex>
+    {contextHolder}
+  </>
+);56:["$","$L78",null,{"code":"$79","previewId":"d16a90e411af2920b49bf773"}]
+57:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"istoriya-vidkryttya-modalnykh-vikon","children":["$","a",null,{"href":"#istoriya-vidkryttya-modalnykh-vikon","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Історія відкриття модальних вікон»","children":["Історія відкриття модальних вікон",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+58:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Типово хук зберігає історію відкритих вікон. Кнопка «Назад» повертає до попереднього вікна."}]
+59:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб відкриття нового вікна закривало попереднє, викличте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useModalManager({ saveHistory: false })"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"setSaveHistory(false)"}],"."]}]
+7a:T851,import { useRef } from "react";
+
+const [api, contextHolder] = useModalManager();
+const modalCount = useRef(0);
+
+const openModal = (type: "card" | "page") => {
+  modalCount.current += 1;
+  const count = modalCount.current;
+
+  if (type === "card") {
+    const { close } = api.openModalCard({
+      icon: <Icon56NotificationOutline />,
+      title: `#${count} Modal Card Title`,
+      actions: (
+        <ButtonGroup stretched mode="vertical">
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openModal("page")}
+          >
+            Відкрити ModalPage
+          </Button>
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openModal("card")}
+          >
+            Відкрити ModalCard
+          </Button>
+          <Button size="l" mode="secondary" stretched onClick={() => close()}>
+            Закрити
+          </Button>
+        </ButtonGroup>
+      ),
+    });
+  } else {
+    const { close } = api.openModalPage({
+      header: (
+        <ModalPageHeader
+          before={<PanelHeaderBack label="Назад" onClick={() => close()} />}
+        >
+          {`#${count} Вкладена модальна сторінка`}
+        </ModalPageHeader>
+      ),
+      children: (
+        <Group>
+          <CellButton onClick={() => openModal("page")}>
+            Open ModalPage
+          </CellButton>
+          <CellButton onClick={() => openModal("card")}>
+            Open ModalCard
+          </CellButton>
+        </Group>
+      ),
+    });
+  }
+};
+
+return (
+  <>
+    <Flex direction="column" gap="m">
+      <Checkbox
+        defaultChecked
+        onChange={(e) => api.setSaveHistory(e.target.checked)}
+      >
+        Зберігати історію відкриття
+      </Checkbox>
+      <Button appearance="overlay" onClick={() => openModal("page")}>
+        Відкрити ModalPage
+      </Button>
+      <Button appearance="overlay" onClick={() => openModal("card")}>
+        Відкрити ModalCard
+      </Button>
+    </Flex>
+    {contextHolder}
+  </>
+);5a:["$","$L78",null,{"code":"$7a","previewId":"440ee8f08e3723647be86dd4"}]
+5b:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"custom-modals","children":["$","a",null,{"href":"#custom-modals","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Користувацькі модальні вікна»","children":["Користувацькі модальні вікна",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+5c:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Методи ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openCustomModalCard"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openCustomModalPage"}]," відкривають вікна зі своєю розміткою. Використовуйте їх, щоб передати додаткові дані, задати вміст, який не можна описати властивостями ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openModalCard"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"openModalPage"}],", чи відокремити виклик вікна від його розмітки."]}]
+5d:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"yak-tse-pratsyuye","children":["$","a",null,{"href":"#yak-tse-pratsyuye","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Як це працює»","children":["Як це працює",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+5e:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Передайте React-компонент, який виводить вміст вікна. Він отримає:"}]
+5f:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"modalProps"}]," — властивості для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalCard"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalPage"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}]," — ідентифікатор вікна;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"close()"}]," — функцію закриття вікна;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"update(props)"}]," — функцію оновлення властивостей;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"додаткові властивості, якщо їх передали."}],"\n"]}]
+60:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"dva-sposoby-vykorystannya","children":["$","a",null,{"href":"#dva-sposoby-vykorystannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Два способи використання»","children":["Два способи використання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+61:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Щоб передати додаткові властивості, використовуйте об’єкт налаштувань."}]
+62:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"openCustomModalCard"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"({"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  component: MyModalComponent,"}]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  additionalProps: {"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    userName: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Іван\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  },"}]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  baseProps: {"}]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"    // Властивості для ModalCard"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    title: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Заголовок\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  },"}]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"});"}]}]]}],"copy":true,"wrap":false}]
+63:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Якщо додаткових властивостей немає, передайте компонент напряму."}]
+64:["$","$L20",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"api."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"openCustomModalCard"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(MyModalComponent);"}]]}]}],"copy":true,"wrap":false}]
+65:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"typy","children":["$","a",null,{"href":"#typy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Типи»","children":["Типи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+66:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomModalPayload<BaseProps, AdditionalProps>"}]}]," — об’єкт із налаштуваннями:"]}]
+67:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"component"}]," — React-компонент, який виводить вміст вікна;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"additionalProps?"}]," — додаткові властивості для компонента"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"baseProps?"}]," — базові властивості для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalCard"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalPage"}]]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id?"}]," — ідентифікатор (генерується автоматично, якщо не вказано)"]}],"\n"]}]
+68:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomModalProps<BaseProps, AdditionalProps>"}]}]," — властивості, які отримує ваш компонент:"]}]
+69:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["додаткові властивості з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AdditionalProps"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"modalProps"}]," — властивості для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalCard"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ModalPage"}]]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}]," — ідентифікатор вікна;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"close()"}]," — функція закриття вікна;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"update(props)"}]," — функція оновлення властивостей."]}],"\n"]}]
+6a:["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Ключі ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"update"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"close"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"id"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"modalProps"}]," зарезервовано. Не додавайте їх в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AdditionalProps"}],". Типи експортуються разом із хуком."]}],"\n"]}]}]
+6b:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"pryklad-iz-dodatkovymy-vlastyvostyamy","children":["$","a",null,{"href":"#pryklad-iz-dodatkovymy-vlastyvostyamy","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Приклад із додатковими властивостями»","children":["Приклад із додатковими властивостями",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+6c:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"У прикладі додаткова властивість передає функцію, яка відкриває наступне вікно."}]
+7b:Ted3,import { useRef } from "react";
+
+const ModalCardComponent = ({
+  close,
+  update,
+  openNextModal,
+  modalProps,
+  modalNumber,
+}: CustomModalProps<
+  OpenModalCardProps,
+  { openNextModal: (type: "card" | "page") => void, modalNumber: number }
+>) => {
+  return (
+    <ModalCard
+      icon={<Icon56NotificationOutline />}
+      title={`#${modalNumber} Modal Card Title`}
+      actions={
+        <ButtonGroup stretched mode="vertical">
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openNextModal("page")}
+          >
+            Відкрити ModalPage
+          </Button>
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openNextModal("card")}
+          >
+            Відкрити ModalCard
+          </Button>
+          <Button size="l" mode="secondary" stretched onClick={() => close()}>
+            Закрити
+          </Button>
+        </ButtonGroup>
+      }
+      {...modalProps}
+    >
+      <FormItem top="Заголовок модалки">
+        <Input
+          defaultValue={`#${modalNumber} Modal Card Title`}
+          onChange={(e) => update({ title: e.target.value })}
+        />
+      </FormItem>
+    </ModalCard>
+  );
+};
+
+const ModalPageComponent = ({
+  openNextModal,
+  close,
+  modalProps,
+  modalNumber,
+}: CustomModalProps<
+  OpenModalPageProps,
+  { openNextModal: (type: "card" | "page") => void, modalNumber: number }
+>) => {
+  const platform = usePlatform();
+  const { viewWidth } = useAdaptivityConditionalRender();
+
+  return (
+    <ModalPage
+      header={
+        <ModalPageHeader
+          before={
+            viewWidth.smallTabletMinus &&
+            platform === "android" && (
+              <PanelHeaderClose
+                className={viewWidth.smallTabletMinus.className}
+                onClick={() => close()}
+              />
+            )
+          }
+          after={
+            viewWidth.smallTabletMinus &&
+            platform === "ios" && (
+              <PanelHeaderButton
+                onClick={() => close()}
+                className={viewWidth.smallTabletMinus.className}
+              >
+                <Icon24Dismiss />
+              </PanelHeaderButton>
+            )
+          }
+        >
+          {`#${modalNumber} Dynamic modal`}
+        </ModalPageHeader>
+      }
+      {...modalProps}
+    >
+      <Group>
+        <CellButton onClick={() => openNextModal("page")}>
+          Open ModalPage
+        </CellButton>
+        <CellButton onClick={() => openNextModal("card")}>
+          Open ModalCard
+        </CellButton>
+      </Group>
+    </ModalPage>
+  );
+};
+
+const [api, contextHolder] = useModalManager();
+const modalCount = useRef(0);
+
+const openCustomModal = (type: "card" | "page") => {
+  modalCount.current += 1;
+  const count = modalCount.current;
+
+  if (type === "card") {
+    api.openCustomModalCard({
+      component: ModalCardComponent,
+      additionalProps: {
+        openNextModal: openCustomModal,
+        modalNumber: count,
+      },
+    });
+  } else {
+    api.openCustomModalPage({
+      component: ModalPageComponent,
+      additionalProps: {
+        openNextModal: openCustomModal,
+        modalNumber: count,
+      },
+    });
+  }
+};
+
+return (
+  <>
+    <Flex direction="column" gap="m">
+      <Checkbox
+        defaultChecked
+        onChange={(e) => api.setSaveHistory(e.target.checked)}
+      >
+        Зберігати історію відкриття
+      </Checkbox>
+      <Button appearance="overlay" onClick={() => openCustomModal("page")}>
+        Відкрити ModalPage
+      </Button>
+      <Button appearance="overlay" onClick={() => openCustomModal("card")}>
+        Відкрити ModalCard
+      </Button>
+    </Flex>
+    {contextHolder}
+  </>
+);6d:["$","$L78",null,{"code":"$7b","previewId":"d279ea04d9d19b0f348cc09a"}]
+6e:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"pryklad-bez-dodatkovykh-vlastyvostey","children":["$","a",null,{"href":"#pryklad-bez-dodatkovykh-vlastyvostey","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Приклад без додаткових властивостей»","children":["Приклад без додаткових властивостей",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+6f:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Передайте компонент напряму, якщо додаткових властивостей немає."}]
+7c:T8cd,const ModalCardComponent = ({
+  close,
+  modalProps,
+}: CustomModalProps<OpenModalCardProps>) => {
+  return (
+    <ModalCard
+      icon={<Icon56NotificationOutline />}
+      title="Застосунок просить дозволу надсилати Вам сповіщення"
+      actions={
+        <React.Fragment>
+          <Spacing size={16} />
+          <ButtonGroup gap="m" stretched>
+            <Button
+              key="deny"
+              size="l"
+              mode="secondary"
+              stretched
+              onClick={() => close()}
+            >
+              Заборонити
+            </Button>
+            <Button
+              key="allow"
+              size="l"
+              mode="primary"
+              stretched
+              onClick={() => close()}
+            >
+              Дозволити
+            </Button>
+          </ButtonGroup>
+        </React.Fragment>
+      }
+      {...modalProps}
+    />
+  );
+};
+
+const ModalPageComponent = ({
+  close,
+  modalProps,
+}: CustomModalProps<OpenModalPageProps>) => {
+  return (
+    <ModalPage
+      dynamicContentHeight
+      header={
+        <ModalPageHeader
+          before={<PanelHeaderBack label="Назад" onClick={() => close()} />}
+        >
+          Інформація про користувача
+        </ModalPageHeader>
+      }
+      {...modalProps}
+    >
+      <Group>
+        <Cell>
+          <InfoRow header="Дата народження">5 листопада 1994</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Рідне місто">Львів</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Місце роботи">Команда Spaces UI</InfoRow>
+        </Cell>
+      </Group>
+    </ModalPage>
+  );
+};
+
+const [api, contextHolder] = useModalManager();
+
+const openModalCard = () => {
+  api.openCustomModalCard(ModalCardComponent);
+};
+
+const openModalPage = () => {
+  api.openCustomModalPage(ModalPageComponent);
+};
+
+return (
+  <Flex gap="2xl">
+    <Button mode="primary" appearance="overlay" onClick={openModalPage}>
+      Відкрити ModalPage
+    </Button>
+    <Button mode="secondary" onClick={openModalCard}>
+      Відкрити ModalCard
+    </Button>
+    {contextHolder}
+  </Flex>
+);70:["$","$L78",null,{"code":"$7c","previewId":"582af26f495479f98fa4595c"}]
+73:null
+7:C
+74:["$","td",null,{"children":"Обробник початку відкриття вікна.","className":"Table_td__c_uAy"}]
+75:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onOpened"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(id: string) => void"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Обробник завершення відкриття вікна.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]
+76:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onClose"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(id: string) => void"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Обробник початку закриття вікна.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]
+77:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onClosed"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(id: string) => void"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Обробник завершення закриття вікна.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

@@ -1,0 +1,107 @@
+﻿---
+description: Група кнопок CellButton із роздільниками.
+tags: buttons, list
+title: CellButtonGroup
+canonical_url: https://spaces-ui.github.io/ui/components/cell-button-group/
+---
+
+# CellButtonGroup \[tag:component]
+
+Група кнопок [`CellButton`](/components/cell-button) для пов’язаних дій у списку.
+
+Пов’язані компоненти:
+
+* [`CellButton`](/components/cell-button)
+
+```jsx
+<CellButtonGroup>
+  <CellButton appearance="negative" centered onClick={() => {}}>
+    Поскаржитися
+  </CellButton>
+  <CellButtonGroup.Separator />
+  <CellButton centered onClick={() => {}}>
+    Скасувати
+  </CellButton>
+</CellButtonGroup>
+```
+
+## Особливості використання
+
+* Розмір, колір і стан задавайте на самих кнопках.
+* Група займає всю доступну ширину. Кнопки ділять її порівну.
+* Як роздільник використовуйте підкомпонент [`CellButtonGroup.Separator`](#separator).
+
+### Поєднання з іншими компонентами
+
+Усередині однієї групи можна поєднувати різні варіанти `CellButton`.
+
+```jsx
+<CellButtonGroup>
+  <CellButton appearance="negative" centered onClick={() => {}}>
+    Центрована
+  </CellButton>
+  <CellButtonGroup.Separator />
+  <CellButton before={<Icon24Add />} centered onClick={() => {}}>
+    З іконкою
+  </CellButton>
+</CellButtonGroup>
+```
+
+## CellButtonGroup.Separator \[#separator] \[tag:component]
+
+Роздільник між кнопками. Підтримує всі властивості [`Separator`](/components/separator), крім:
+
+* `direction` (фіксовано `horizontal`);
+* `padding` (автоматично адаптовано).
+
+## Обмеження
+
+`CellButtonGroup` розташовує кнопки лише горизонтально. Для вертикальної розкладки використовуйте [`ButtonGroup`](/components/button-group).
+
+## Доступність (a11y) \[#a11y]
+
+Для забезпечення доступності радимо:
+
+* групувати логічно пов’язані дії;
+
+* використовувати семантичні заголовки за потреби:
+
+  ```jsx
+  <Group header={<Header>Дії з профілем</Header>}>
+    <CellButtonGroup>{/* ...*/}</CellButtonGroup>
+  </Group>
+  ```
+
+* додавати пояснення для скрінрідерів:
+
+  ```jsx
+  <CellButtonGroup role="group" aria-label="Дії із замовленням">
+    {/* ...*/}
+  </CellButtonGroup>
+  ```
+
+## Властивості й методи \[#api]
+
+### CellButtonGroup \[#cell-button-group-api]
+
+| Властивість  | Тип                   | Типово | Опис |
+| ------------ | --------------------- | ------ | ---- |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`    |      |
+| `ref`        | `Ref<HTMLDivElement>` | `-`    |      |
+
+### CellButtonGroup.Separator \[#cell-button-group-separator-api]
+
+| Властивість  | Тип                                           | Типово | Опис                                                                                                        |
+| ------------ | --------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------- |
+| `align`      | `"start" \| "center" \| "end"`                | `-`    | Separator alignment in the container.                                                                       |
+| `appearance` | `"primary" \| "secondary" \| "primary-alpha"` | `-`    | Separator style.                                                                                            |
+| `flexBasis`  | `FlexBasisProp`                               | `-`    | Initial size of the flex item.                                                                              |
+| `flexGrow`   | `FlexGrowProp`                                | `-`    | How much the element grows relative to other flex items.                                                    |
+| `flexShrink` | `FlexShrinkProp`                              | `-`    | How much the element shrinks relative to other flex items.                                                  |
+| `getRootRef` | `Ref<HTMLDivElement>`                         | `-`    |                                                                                                             |
+| `ref`        | `Ref<HTMLDivElement>`                         | `-`    |                                                                                                             |
+| `size`       | `SpacingSizeProp`                             | `-`    | Size of the container the separator is nested in.  Accepts design system values, numbers and css variables. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

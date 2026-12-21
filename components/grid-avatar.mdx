@@ -1,0 +1,123 @@
+﻿---
+description: Сітка для одного, двох, трьох або чотирьох аватарів.
+tags: media
+title: GridAvatar
+canonical_url: https://spaces-ui.github.io/ui/components/grid-avatar/
+---
+
+# GridAvatar \[tag:component]
+
+Сітка для одного, двох, трьох або чотирьох аватарів.
+
+## Використання
+
+Передавайте масив посилань на зображення у властивість `src`:
+
+```jsx
+<GridAvatar
+  src={[
+    'https://avatars.githubusercontent.com/u/61377022?s=50',
+    'https://avatars.githubusercontent.com/u/5850354?s=50',
+    'https://avatars.githubusercontent.com/u/7431217?s=50',
+    'https://avatars.githubusercontent.com/u/14944123?s=50',
+  ]}
+/>
+```
+
+Розмір комірок залежить від кількості аватарів.
+
+* Один займає всю область.
+* Два займають по половині.
+* Із трьох один займає половину, решта — по чверті.
+* Чотири займають по чверті.
+
+```jsx
+<GridAvatar src={['https://avatars.githubusercontent.com/u/61377022?s=50']} />
+<GridAvatar
+  src={[
+    'https://avatars.githubusercontent.com/u/61377022?s=50',
+    'https://avatars.githubusercontent.com/u/5850354?s=50',
+  ]}
+/>
+<GridAvatar
+  src={[
+    'https://avatars.githubusercontent.com/u/61377022?s=50',
+    'https://avatars.githubusercontent.com/u/7431217?s=50',
+    'https://avatars.githubusercontent.com/u/5850354?s=50',
+  ]}
+/>
+<GridAvatar
+  src={[
+    'https://avatars.githubusercontent.com/u/61377022?s=50',
+    'https://avatars.githubusercontent.com/u/5850354?s=50',
+    'https://avatars.githubusercontent.com/u/7431217?s=50',
+    'https://avatars.githubusercontent.com/u/14944123?s=50',
+  ]}
+/>
+```
+
+## Додавання індикатора
+
+Використовуйте підкомпонент `Badge` для індикаторів:
+
+```jsx
+<GridAvatar
+  src={[
+    'https://avatars.githubusercontent.com/u/5850354?s=50',
+    'https://avatars.githubusercontent.com/u/14944123?s=50',
+  ]}
+>
+  <GridAvatar.Badge background="stroke">
+    <Icon20GiftCircleFillRed />
+  </GridAvatar.Badge>
+</GridAvatar>
+```
+
+## Обмеження \[#limitations]
+
+У `src` передавайте від одного до чотирьох зображень. Компонент ігнорує решту.
+
+## Стан завантаження
+
+Якщо кількість зображень ще невідома, використовуйте одну круглу заглушку того самого розміру, що й `GridAvatar`.
+
+```jsx
+<Group layoutMode="card" separator="hide">
+  <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватари завантажуються" />
+</Group>
+```
+
+## Властивості й методи \[#api]
+
+### GridAvatar \[#grid-avatar-api]
+
+| Властивість                 | Тип                                                                                                                                                   | Типово | Опис                                                                                                                                                                                            |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `elementTiming`             | `string`                                                                                                                                              | `-`    | See [https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/elementtiming](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/elementtiming).                                   |
+| `filter`                    | `Filter`                                                                                                                                              | `-`    | Custom filter value. Read more in the [documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/filter).  When this prop is passed, `<img />` is wrapped in an extra container.          |
+| `getRef`                    | `Ref<HTMLImageElement>`                                                                                                                               | `-`    | **Deprecated**: Will be removed in a future major version. Use `slotProps={ img: { getRootRef: ... } }`.                                                                                        |
+| `getRootRef`                | `Ref<HTMLDivElement>`                                                                                                                                 | `-`    |                                                                                                                                                                                                 |
+| `heightSize`                | `string \| number`                                                                                                                                    | `-`    | Image height.                                                                                                                                                                                   |
+| `keepAspectRatio`           | `boolean`                                                                                                                                             | `-`    | Keeps the image aspect ratio. To work correctly, set the size of at least one side of the image.                                                                                                |
+| `noBorder`                  | `boolean`                                                                                                                                             | `-`    | Disables the border.                                                                                                                                                                            |
+| `objectFit`                 | `ObjectFit`                                                                                                                                           | `-`    | Custom object-fit value Read more in the [documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit).                                                                          |
+| `objectPosition`            | `ObjectPosition<string \| number>`                                                                                                                    | `-`    | Custom object-position value Read more in the [documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position).                                                                |
+| `ref`                       | `Ref<HTMLDivElement>`                                                                                                                                 | `-`    |                                                                                                                                                                                                 |
+| `size`                      | `LiteralUnion<16 \| 20 \| 24 \| 28 \| 32 \| 36 \| 40 \| 44 \| 48 \| 56 \| 64 \| 72 \| 80 \| 88 \| 96, number>`                                        | `48`   | Sets the image size.  Use the sizes defined by the design system `16 \| 20 \| 24 \| 28 \| 32 \| 36 \| 40 \| 44 \| 48 \| 56 \| 64 \| 72 \| 80 \| 88 \| 96`.  > ⚠️ A custom size is an edge case. |
+| `slotProps`                 | `{ img?: (ClassAttributes<HTMLImageElement> & ImgHTMLAttributes<HTMLImageElement> & HasRootRef<HTMLImageElement> & HasDataAttribute); } \| undefined` | `-`    | Props that can be passed into the component: - `img`: props passed to the `<img>` tag.                                                                                                          |
+| `src`                       | `string[]`                                                                                                                                            | `[]`   | Array of links. From 1 to 4 items.                                                                                                                                                              |
+| `widthSize`                 | `string \| number`                                                                                                                                    | `-`    | Image width.                                                                                                                                                                                    |
+| `withTransparentBackground` | `boolean`                                                                                                                                             | `-`    | Disables the default background. Useful for images with transparency.                                                                                                                           |
+
+### GridAvatar.Badge \[#grid-avatar-badge-api]
+
+| Властивість       | Тип                                                                              | Типово | Опис                                                                                                                                                                                                                                                                                                                                                                                     |
+| ----------------- | -------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `background`      | `"stroke" \| "shadow"`                                                           | `-`    | Style of the backing under the icon.  - `"stroke"` – imitates a cutout (⚠️ expect a bug if the background under the component is dynamic). - `"shadow"` – adds a small shadow (⚠️ expect a bug if the background under the component is dynamic).                                                                                                                                        |
+| `**children** \*` | `ReactElement<ImageBaseExpectedIconProps, string \| JSXElementConstructor<any>>` | `-`    | Takes an icon.  > 📝 The size needed for `<ImageBase size={...} />` can be found with `getBadgeIconSizeByImageBaseSize()`.  > Prefer icons from `@spaces-ui/icons`.  > 📊️ If you pass a custom icon, name it with the `Icon<size><name>` pattern, or > make sure it receives the `width` parameter. Then we can log a hint to the console about whether you > used the right icon size. |
+| `getRootRef`      | `Ref<HTMLDivElement>`                                                            | `-`    |                                                                                                                                                                                                                                                                                                                                                                                          |
+| `ref`             | `Ref<HTMLDivElement>`                                                            | `-`    |                                                                                                                                                                                                                                                                                                                                                                                          |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

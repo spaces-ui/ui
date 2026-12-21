@@ -1,0 +1,52 @@
+﻿---
+description: Контейнер із заданим співвідношенням сторін.
+tags: layout
+title: AspectRatio
+canonical_url: https://spaces-ui.github.io/ui/components/aspect-ratio/
+---
+
+# AspectRatio \[tag:component]
+
+Контейнер із заданим співвідношенням сторін.
+Його можна використовувати для показу зображень, карт, відео та інших медіафайлів.
+
+```jsx
+<AspectRatio ratio={16 / 9}>
+  <img
+    src="https://placehold.co/400x400/png"
+    loading="lazy"
+    alt="Лаунж-зона в рожевому неоні"
+  />
+</AspectRatio>
+```
+
+## Вміст
+
+Передайте в `children` елемент, який має зберігати пропорції під час зміни розміру контейнера.
+
+## Пропорції
+
+Властивість `ratio` задає відношення ширини контейнера до висоти. Наприклад, `16 / 9` задає пропорції 16:9, `1` — квадрат, а `0.5` — контейнер, висота якого вдвічі більша за ширину. Властивість приймає числа й рядки, наприклад `var(--css-aspect-ratio-var)`.
+
+## Режим відображення
+
+Задається властивістю `mode`.
+
+* `"stretch"` — вкладений вміст розтягується на весь батьківський контейнер відповідно до вказаного `ratio` (типово);
+* `"none"` — зберігаються початкові розміри вмісту.
+
+## Властивості й методи \[#api]
+
+| Властивість    | Тип                                                                                             | Типово    | Опис                                                                                                                                                                                                                                                                                           |
+| -------------- | ----------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `className`    | `string`                                                                                        | `-`       | `className` for the component.                                                                                                                                                                                                                                                                 |
+| `Component`    | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`       |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`   | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `mode`         | `"none" \| "stretch"`                                                                           | `stretch` | By default, the nested content stretches to fill the whole block.                                                                                                                                                                                                                              |
+| `**ratio** \*` | `string \| number`                                                                              | `-`       | For example: - as a number: 16 / 9, 4 / 3, 1920 / 1080, - as a css variable: `var(--css-aspect-ratio-var)` - as a complex expression: `calc(<some calculations>)`.                                                                                                                             |
+| `ref`          | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `render`       | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`       | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

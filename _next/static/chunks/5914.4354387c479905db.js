@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[5914],{95914:(e,r,s)=>{s.r(r),s.d(r,{Preview_94771372058051f65ec7c7a7:()=>i});var c=s(73365),n=s(95826),h=s(60210);function i(){return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(n.Text,{children:"Тут є ще текст для скрінрідера"}),(0,c.jsx)(h.s,{children:"Доступно лише для скрінрідерів"})]})}}}]);

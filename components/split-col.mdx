@@ -1,0 +1,58 @@
+﻿---
+other:
+  hidden: true
+  parent: SplitLayout
+description: Колонка в багатоколонковому інтерфейсі на базі SplitLayout.
+title: SplitCol
+canonical_url: https://spaces-ui.github.io/ui/components/split-layout/
+---
+
+# SplitCol \[tag:component]
+
+Колонка всередині [`SplitLayout`](/components/split-layout).
+
+Колонка багатоколонкового інтерфейсу.
+
+### Позиціонування
+
+Властивість `fixed` застосовує до колонки `position: fixed`. Її часто використовують для бічних колонок, щоб вони лишалися на екрані під час прокручування основного вмісту.
+
+### Розміри
+
+Властивості `width`, `minWidth` і `maxWidth` задають ширину колонки та її обмеження. Вказуйте числа в пікселях або рядки з токенами чи іншими одиницями вимірювання.
+
+```jsx
+<SplitCol width="100%" maxWidth={560}>
+  {/* вміст */}
+</SplitCol>
+```
+
+Властивість `stretchedOnMobile` розтягує колонку на всю доступну ширину, якщо ширина екрана менша за `tablet`.
+
+### Відступи
+
+Властивість `autoSpaced` додає колонці фіксовані бічні відступи на пристроях із шириною більшою за `smallTablet`.
+
+### Анімації \[#animation]
+
+Властивість `animate` вмикає або вимикає анімації переходів у [`View`](/components/view). Типово анімації ввімкнено лише на мобільних пристроях.
+
+## Властивості й методи \[#api]
+
+### SplitCol \[#split-col-api]
+
+| Властивість         | Тип                   | Типово | Опис                                                                            |
+| ------------------- | --------------------- | ------ | ------------------------------------------------------------------------------- |
+| `animate`           | `boolean`             | `-`    | If false, transitions between Panels have no animation.                         |
+| `autoSpaced`        | `boolean`             | `-`    | If true, adds fixed side paddings when the width is greater than `smallTablet`. |
+| `fixed`             | `boolean`             | `-`    | Fixed column position.                                                          |
+| `getRootRef`        | `Ref<HTMLDivElement>` | `-`    |                                                                                 |
+| `maxWidth`          | `string \| number`    | `-`    | Maximum column width.                                                           |
+| `minWidth`          | `string \| number`    | `-`    | Minimum column width.                                                           |
+| `ref`               | `Ref<HTMLDivElement>` | `-`    |                                                                                 |
+| `stretchedOnMobile` | `boolean`             | `-`    | If true, the container width becomes 100% when the width is less than `tablet`. |
+| `width`             | `string \| number`    | `-`    | Column width.                                                                   |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,44 @@
+﻿---
+description: Дизайн-токени Spaces UI задають відступи, кольори, типографіку й
+  анімації для різних платформ і колірних схем.
+title: Дизайн-токени
+canonical_url: https://spaces-ui.github.io/ui/overview/design-tokens/
+---
+
+# Дизайн-токени
+
+Дизайн-токени — змінні для відступів, кольорів, типографіки й анімацій. Компоненти Spaces UI використовують їх, щоб отримувати значення з теми, вибраної для поточної платформи й колірної схеми. [Про дизайн-токени](https://foundation.mozilla.org/en/docs/design/websites/design-tokens/)
+
+Готові набори токенів постачаються в пакеті [`@spaces-ui/tokens`](https://github.com/spaces-ui/tokens).
+
+Пакет надає токени у форматах `css`, `scss`, `less`, `pcss`, `styl`, `js` і `json`. Spaces UI використовує CSS.
+
+Кожен набір токенів оголошено в CSS-класі вигляду `spaces--<themeName>--<colorScheme>`. У Spaces UI вбудовано теми `spacesBase`, `spacesIOS` і `spacesWeb`, кожна зі світлою й темною схемами. [Теми](/overview/themes)
+
+Наприклад, для темної схеми теми `spacesBase` використовується клас `spaces--spacesBase--dark`. [CSS-файл темної схеми](https://spaces-ui.github.io/tokens/themes/spacesBaseDark/cssVars/declarations/onlyVariablesLocal.css)
+
+Усі CSS-змінні токенів починаються з `--spaces--`. Використовуйте змінні підключеної теми в CSS або у властивості `style`.
+
+```jsx
+<div style={{ color: `var(--spaces--color_accent_lime)` }}>
+  Я використовую колірний токен кольору лайма.
+</div>
+```
+
+## Перевизначення токенів
+
+Щоб перевизначити токен для частини інтерфейсу, задайте нове значення CSS-змінної в класі батьківського елемента.
+
+```css filename="app-styles.css"
+.forceColorRed {
+  --spaces--color_text_primary: red;
+}
+```
+
+У прикладі нащадки елемента з класом `forceColorRed` успадковують значення `red` для токена `--spaces--color_text_primary`, поки на них не задано власне значення.
+
+Якщо класи теми й перевизначення стоять на одному елементі, враховуйте каскад CSS. За однакової специфічності й в одному шарі застосовується правило, оголошене пізніше. Для набору перевизначень можна створити власну тему на основі готової. [Документація з токенів](https://spaces-ui.github.io/tokens)
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

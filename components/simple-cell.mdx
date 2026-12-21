@@ -1,0 +1,160 @@
+﻿---
+description: Компактна комірка з основним текстом і додатковими елементами.
+tags: list
+title: SimpleCell
+canonical_url: https://spaces-ui.github.io/ui/components/simple-cell/
+---
+
+# SimpleCell \[tag:component]
+
+Компактна комірка з основним текстом і додатковими елементами.
+
+```jsx
+<SimpleCell before={<Avatar size={28} />} subtitle="Посада" onClick={() => {}}>
+  Іван Іваненко
+</SimpleCell>
+```
+
+## Додаткові елементи
+
+### Іконки й індикатори
+
+Рекомендовані розміри елементів
+
+* У `before` — іконки розміром `28px` або `Avatar` від `28px` до `72px`.
+* У `badgeBeforeTitle`, `badgeAfterTitle`, `badgeBeforeSubtitle` і `badgeAfterSubtitle` — іконки й індикатори розміром `12px`.
+* В `after` — іконки від `24px` до `28px` або `<Switch />`.
+
+```jsx
+<SimpleCell
+  badgeBeforeTitle={<Icon12OnlineMobile />}
+  badgeAfterTitle={<Badge>Є нові</Badge>}
+  indicator="15:30"
+  subtitle="Останнє повідомлення"
+  onClick={() => {}}
+>
+  Чат із підтримкою
+</SimpleCell>
+```
+
+### Багаторядковий текст
+
+Щоб довгий текст відображався в кілька рядків, використовуйте властивість `multiline`.
+Типово текст, який не вміщується в рядок, обрізається з трьома крапками.
+
+```jsx
+<SimpleCell
+  overTitle="Переговорна"
+  subtitle="3 поверх"
+  extraSubtitle="Місткість: 10 осіб"
+  multiline
+>
+  Конференц-зал «Сонячний»
+</SimpleCell>
+<SimpleCell overTitle="Переговорна" subtitle="3 поверх" extraSubtitle="Місткість: 10 осіб">
+  Конференц-зал «Сонячний»
+</SimpleCell>
+```
+
+## Візуальні налаштування
+
+### Шеврон
+
+Властивість `chevron` керує видимістю шеврона `›`, а `chevronSize` — його розміром. З `chevron="auto"` шеврон видно лише на iOS. Щоб показати його на всіх платформах, передайте `chevron="always"`.
+
+```jsx
+<SimpleCell chevron="auto" /> // Типово показується лише на iOS
+<SimpleCell chevron="always" chevronSize="m" /> // Примусовий показ
+```
+
+## Стани
+
+### Блокування
+
+З `disabled` комірка стає напівпрозорою, а її обробник `onClick` перестає спрацьовувати.
+
+> Щоб також заблокувати інтерактивні елементи в `before` і `after`, передайте `disabled` кожному з них.
+
+```jsx
+<SimpleCell Component="label" disabled after={<Switch defaultChecked disabled />}>
+  Сповіщення
+</SimpleCell>
+```
+
+## Стан завантаження
+
+Передайте окремі заглушки для аватара в `before`, для заголовка в `children` і для підзаголовка в `subtitle`.
+
+```jsx
+<Group layoutMode="card" separator="hide">
+  <SimpleCell
+    before={<Skeleton width={48} height={48} borderRadius="50%" />}
+    subtitle={<Skeleton width={90} />}
+  >
+    <Skeleton width={140} />
+  </SimpleCell>
+</Group>
+```
+
+## Доступність (a11y) \[#a11y]
+
+### Поведінка як кнопка
+
+Передайте обробник в `onClick`, щоб комірка поводилася як кнопка й показувала стани наведення та натискання. Компонент автоматично додасть атрибути:
+
+* `role="button"`
+* `tabindex="0"`
+
+### Інтеграція зі `Switch`
+
+Передайте `Switch` в `after`. Щоб зв’язати перемикач із текстом комірки, задайте `Component="label"`.
+
+```jsx
+<SimpleCell Component="label" after={<Switch defaultChecked />}>
+  Стискати фотографії
+</SimpleCell>
+```
+
+### Попередження про вкладені інтерактивні елементи
+
+Уникайте кнопок та інших інтерактивних елементів в `after`, якщо сама комірка діє як кнопка. Вкладені кнопки порушують семантику, ускладнюють навігацію з клавіатури й можуть заважати скрінрідерам розпізнати структуру.
+
+## Властивості й методи \[#api]
+
+| Властивість            | Тип                                                                                             | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`    | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`    | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`    | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`    | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `after`                | `ReactNode`                                                                                     | `-`    | An icon 24\|28 or `<Switch />`. Placed to the right of `indicator`.                                                                                                                                                                                                                            |
+| `badgeAfterSubtitle`   | `ReactNode`                                                                                     | `-`    | An icon 12. Added to the right of the `subtitle` text.                                                                                                                                                                                                                                         |
+| `badgeAfterTitle`      | `ReactNode`                                                                                     | `-`    | An icon 12 or `<Badge />`. Added to the right of the `children` text.                                                                                                                                                                                                                          |
+| `badgeBeforeSubtitle`  | `ReactNode`                                                                                     | `-`    | An icon 12. Added to the left of the `subtitle` text.                                                                                                                                                                                                                                          |
+| `badgeBeforeTitle`     | `ReactNode`                                                                                     | `-`    | An icon 12 or `<Badge />`. Added to the left of the `children` text.                                                                                                                                                                                                                           |
+| `before`               | `ReactNode`                                                                                     | `-`    | An icon 28 or `<Avatar size={28\|32\|40\|48\|72} />`.                                                                                                                                                                                                                                          |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`    | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `chevron`              | `"auto" \| "always"`                                                                            | `-`    | Controls visibility of the chevron icon `›`.  - `auto` - adds a chevron on the right only on the `ios` platform; - `always` - always shows the chevron.                                                                                                                                        |
+| `chevronSize`          | `"s" \| "m"`                                                                                    | `m`    | Chevron size.                                                                                                                                                                                                                                                                                  |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`    |                                                                                                                                                                                                                                                                                                |
+| `disabled`             | `boolean`                                                                                       | `-`    | Disables interaction with the component.                                                                                                                                                                                                                                                       |
+| `extraSubtitle`        | `ReactNode`                                                                                     | `-`    | Extra line of text below `children` and `subtitle`.                                                                                                                                                                                                                                            |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`    | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`    | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`    | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`    | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`    | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`    | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`    | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `indicator`            | `ReactNode`                                                                                     | `-`    | Container for text to the right of `children`.                                                                                                                                                                                                                                                 |
+| `multiline`            | `boolean`                                                                                       | `-`    | Enables multiline mode for the text.                                                                                                                                                                                                                                                           |
+| `overTitle`            | `ReactNode`                                                                                     | `-`    | Extra line of text above `children`.                                                                                                                                                                                                                                                           |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `subtitle`             | `ReactNode`                                                                                     | `-`    | Extra line of text below `children`.                                                                                                                                                                                                                                                           |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`    | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

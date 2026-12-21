@@ -1,0 +1,260 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T1732,---
+description: Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу.
+tags: status
+---
+
+<Overview group="data-display">
+
+# Counter [tag:component]
+
+Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу.
+Приймає відформатовані числа й текст для скрінрідерів.
+
+</Overview>
+
+{/* @example-description: Базовий лічильник сповіщень у режимі `primary`. */}
+<Playground>
+  ```jsx
+  <Counter mode="primary">21</Counter>
+  ```
+</Playground>
+
+## Використання
+
+Передавайте число (`5`) або рядок із відформатованим числом (`"1,234"`, `"5k"`).
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+- `"primary"` — акцентний індикатор для важливих сповіщень;
+- `"contrast"` — індикатор контрастного кольору, заданого дизайн-системою (у стандартних темах — білий);
+- `"tertiary"` — індикатор без фону для сповіщень, які не треба виділяти;
+- `"inherit"` — режим залежить від батьківського компонента.
+
+## Візуальне оформлення
+
+### Колір
+
+Задається властивістю `appearance`.
+
+#### `"accent"`
+
+Значення задає індикатору акцентний колір, який може змінюватися залежно від світлої або темної схеми.
+
+{/* @example-description: Колір `accent` для всіх режимів відображення `Counter`. */}
+<Playground>
+  ```jsx
+  <Counter appearance="accent" mode="primary">
+    4
+  </Counter>
+  <Counter appearance="accent" mode="contrast">
+    4
+  </Counter>
+  <Counter appearance="accent" mode="tertiary">
+    4
+  </Counter>
+  <Counter appearance="accent" mode="inherit">
+    4
+  </Counter>
+  ```
+</Playground>
+
+#### `"neutral"`
+
+Нейтральний колір можна використовувати як альтернативний акцент.
+
+{/* @example-description: Нейтральна колірна схема `Counter` для різних `mode`. */}
+<Playground>
+  ```jsx
+  <Counter appearance="neutral" mode="primary">
+    8
+  </Counter>
+  <Counter appearance="neutral" mode="contrast">
+    8
+  </Counter>
+  <Counter appearance="neutral" mode="tertiary">
+    8
+  </Counter>
+  <Counter appearance="neutral" mode="inherit">
+    8
+  </Counter>
+  ```
+</Playground>
+
+#### `"accent-green"`
+
+Колір для позитивних сповіщень, зазвичай зелений.
+
+{/* @example-description: Позитивний варіант `Counter` з `appearance="accent-green"`. */}
+<Playground>
+  ```jsx
+  <Counter appearance="accent-green" mode="primary">
+    7
+  </Counter>
+  <Counter appearance="accent-green" mode="contrast">
+    7
+  </Counter>
+  <Counter appearance="accent-green" mode="tertiary">
+    7
+  </Counter>
+  <Counter appearance="accent-green" mode="inherit">
+    7
+  </Counter>
+  ```
+</Playground>
+
+#### `"negative"`
+
+Колір для критичних сповіщень, зазвичай червоний.
+
+{/* @example-description: Критичний варіант `Counter` з `appearance="accent-red"`. */}
+<Playground>
+  ```jsx
+  <Counter appearance="accent-red" mode="primary">
+    3
+  </Counter>
+  <Counter appearance="accent-red" mode="contrast">
+    3
+  </Counter>
+  <Counter appearance="accent-red" mode="tertiary">
+    3
+  </Counter>
+  <Counter appearance="accent-red" mode="inherit">
+    3
+  </Counter>
+  ```
+</Playground>
+
+## Користувацький колір
+
+Укажіть `appearance="custom"` і передайте колір у властивість `color`.
+
+- У режимі `"primary"` змінюється колір фону.
+- У режимах `"contrast"` і `"tertiary"` змінюється колір тексту.
+- У режимі `"inherit"`, увімкненому типово, налаштування кольору не діє.
+
+{/* @example-description: Користувацький колір лічильника через `appearance="custom"` і `color`. */}
+<Playground>
+  ```jsx
+  <Counter appearance="custom" mode="primary" color="#FFA500">
+    12
+  </Counter>
+  <Counter appearance="custom" mode="contrast" color="#FFA500">
+    12
+  </Counter>
+  <Counter appearance="custom" mode="tertiary" color="#FFA500">
+    12
+  </Counter>
+  ```
+</Playground>
+
+## Індикатор у кнопці
+
+У кнопці індикатор підлаштовується під її оформлення за правилами дизайн-системи.
+
+{/* @example-description: Приклади використання `Counter` усередині кнопок різних розмірів і режимів. */}
+<Playground>
+  ```jsx
+  <Button mode="secondary" size="m" after={<Counter>16</Counter>}>
+    Secondary medium
+  </Button>
+  <Button mode="tertiary" after={<Counter size="s">6</Counter>}>
+    Tertiary small
+  </Button>
+  <Button mode="outline" size="m" after={<Counter>20</Counter>}>
+    Outline medium
+  </Button>
+  <Button mode="primary" appearance="positive" size="m" after={<Counter>4</Counter>}>
+    Commerce medium
+  </Button>
+  <Button size="l" after={<Counter>8</Counter>}>
+    Primary large
+  </Button>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Для скрінрідерів можна додати пояснювальний текст:
+
+```jsx
+<Counter mode="primary" size="m">
+  5<VisuallyHidden>нових повідомлень</VisuallyHidden>
+</Counter>
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="Counter" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу.","tags":"status","title":"Counter","filePath":"content/components/counter.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/counter","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Counter | Spaces UI"}],["$","meta","1",{"name":"description","content":"Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/counter/"}],["$","meta","3",{"property":"og:title","content":"Counter"}],["$","meta","4",{"property":"og:description","content":"Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/counter/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Counter"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Counter"}],["$","meta","12",{"name":"twitter:description","content":"Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Counter"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+3b:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+3c:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Counter\",\"description\":\"Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу.\",\"url\":\"https://spaces-ui.github.io/ui/components/counter/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"data-display"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"Counter"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Числовий індикатор для комірок, кнопок та інших елементів інтерфейсу.\nПриймає відформатовані числа й текст для скрінрідерів."}]]]}],"\n","\n",["$","$L1f",null,{"code":"<Counter mode=\"primary\">21</Counter>","previewId":"197ce96ce04fd8f5429a8667"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vykorystannya","children":["$","a",null,{"href":"#vykorystannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Використання»","children":["Використання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Передавайте число (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"5"}],") або рядок із відформатованим числом (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"1,234\""}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"5k\""}],")."]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rezhymy-vidobrazhennya","children":["$","a",null,{"href":"#rezhymy-vidobrazhennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Режими відображення»","children":["Режими відображення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Задається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}],"."]}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"primary\""}]," — акцентний індикатор для важливих сповіщень;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"contrast\""}]," — індикатор контрастного кольору, заданого дизайн-системою (у стандартних темах — білий);"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"tertiary\""}]," — індикатор без фону для сповіщень, які не треба виділяти;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"inherit\""}]," — режим залежить від батьківського компонента."]}],"\n"]}],"\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","\n","$L25","\n","$L26","\n","$L27","\n","\n","$L28","\n","$L29","\n","$L2a","\n","\n","$L2b","\n","$L2c","\n","$L2d","\n","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","\n","$L32","\n","$L33","\n","$L34","\n","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a"]
+12:["$","$L3b",null,{"toc":[{"value":"Використання","id":"vykorystannya","depth":2},{"value":"Режими відображення","id":"rezhymy-vidobrazhennya","depth":2},{"value":"Візуальне оформлення","id":"vizualne-oformlennya","depth":2},{"value":"Колір","id":"kolir","depth":3},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"accent\""}],"id":"accent","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"neutral\""}],"id":"neutral","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"accent-green\""}],"id":"accent-green","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"negative\""}],"id":"negative","depth":4},{"value":"Користувацький колір","id":"korystuvatskyy-kolir","depth":2},{"value":"Індикатор у кнопці","id":"indykator-u-knoptsi","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+13:["$","$L3c",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@3d"}]}]
+1c:true
+3e:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+3f:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+20:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vizualne-oformlennya","children":["$","a",null,{"href":"#vizualne-oformlennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Візуальне оформлення»","children":["Візуальне оформлення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+21:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"kolir","children":["$","a",null,{"href":"#kolir","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Колір»","children":["Колір",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+22:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Задається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"appearance"}],"."]}]
+23:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"accent","children":["$","a",null,{"href":"#accent","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:4:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+24:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Значення задає індикатору акцентний колір, який може змінюватися залежно від світлої або темної схеми."}]
+25:["$","$L1f",null,{"code":"<Counter appearance=\"accent\" mode=\"primary\">\n  4\n</Counter>\n<Counter appearance=\"accent\" mode=\"contrast\">\n  4\n</Counter>\n<Counter appearance=\"accent\" mode=\"tertiary\">\n  4\n</Counter>\n<Counter appearance=\"accent\" mode=\"inherit\">\n  4\n</Counter>","previewId":"3b33a23edcf71de1700c7fa4"}]
+26:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"neutral","children":["$","a",null,{"href":"#neutral","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:5:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+27:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Нейтральний колір можна використовувати як альтернативний акцент."}]
+28:["$","$L1f",null,{"code":"<Counter appearance=\"neutral\" mode=\"primary\">\n  8\n</Counter>\n<Counter appearance=\"neutral\" mode=\"contrast\">\n  8\n</Counter>\n<Counter appearance=\"neutral\" mode=\"tertiary\">\n  8\n</Counter>\n<Counter appearance=\"neutral\" mode=\"inherit\">\n  8\n</Counter>","previewId":"4ee040c02f70b7fcb7119880"}]
+29:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"accent-green","children":["$","a",null,{"href":"#accent-green","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:6:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Колір для позитивних сповіщень, зазвичай зелений."}]
+2b:["$","$L1f",null,{"code":"<Counter appearance=\"accent-green\" mode=\"primary\">\n  7\n</Counter>\n<Counter appearance=\"accent-green\" mode=\"contrast\">\n  7\n</Counter>\n<Counter appearance=\"accent-green\" mode=\"tertiary\">\n  7\n</Counter>\n<Counter appearance=\"accent-green\" mode=\"inherit\">\n  7\n</Counter>","previewId":"e6d9a99323e3e45ce9474d7d"}]
+2c:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"negative","children":["$","a",null,{"href":"#negative","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:7:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Колір для критичних сповіщень, зазвичай червоний."}]
+2e:["$","$L1f",null,{"code":"<Counter appearance=\"accent-red\" mode=\"primary\">\n  3\n</Counter>\n<Counter appearance=\"accent-red\" mode=\"contrast\">\n  3\n</Counter>\n<Counter appearance=\"accent-red\" mode=\"tertiary\">\n  3\n</Counter>\n<Counter appearance=\"accent-red\" mode=\"inherit\">\n  3\n</Counter>","previewId":"4b3c8612f9c7a2c6230a1414"}]
+2f:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"korystuvatskyy-kolir","children":["$","a",null,{"href":"#korystuvatskyy-kolir","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Користувацький колір»","children":["Користувацький колір",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+30:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Укажіть ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"appearance=\"custom\""}]," і передайте колір у властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"color"}],"."]}]
+31:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["У режимі ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"primary\""}]," змінюється колір фону."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["У режимах ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"contrast\""}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"tertiary\""}]," змінюється колір тексту."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["У режимі ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"inherit\""}],", увімкненому типово, налаштування кольору не діє."]}],"\n"]}]
+32:["$","$L1f",null,{"code":"<Counter appearance=\"custom\" mode=\"primary\" color=\"#FFA500\">\n  12\n</Counter>\n<Counter appearance=\"custom\" mode=\"contrast\" color=\"#FFA500\">\n  12\n</Counter>\n<Counter appearance=\"custom\" mode=\"tertiary\" color=\"#FFA500\">\n  12\n</Counter>","previewId":"708a4a88d9b04018d1ef3f77"}]
+33:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"indykator-u-knoptsi","children":["$","a",null,{"href":"#indykator-u-knoptsi","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Індикатор у кнопці»","children":["Індикатор у кнопці",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+34:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"У кнопці індикатор підлаштовується під її оформлення за правилами дизайн-системи."}]
+35:["$","$L1f",null,{"code":"<Button mode=\"secondary\" size=\"m\" after={<Counter>16</Counter>}>\n  Secondary medium\n</Button>\n<Button mode=\"tertiary\" after={<Counter size=\"s\">6</Counter>}>\n  Tertiary small\n</Button>\n<Button mode=\"outline\" size=\"m\" after={<Counter>20</Counter>}>\n  Outline medium\n</Button>\n<Button mode=\"primary\" appearance=\"positive\" size=\"m\" after={<Counter>4</Counter>}>\n  Commerce medium\n</Button>\n<Button size=\"l\" after={<Counter>8</Counter>}>\n  Primary large\n</Button>","previewId":"8834310a981dc1f427e7784f"}]
+36:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+37:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Для скрінрідерів можна додати пояснювальний текст:"}]
+38:["$","$L3e",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Counter"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" mode"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"primary\""}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" size"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"m\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  5<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"VisuallyHidden"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">нових повідомлень</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"VisuallyHidden"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Counter"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]]}],"copy":true,"wrap":false}]
+39:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3a:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L3f",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","Counter"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@40","$@41","$@42","$@43","$@44","$@45"]}]]}]}]
+3d:null
+7:C
+40:["$","tr","appearance",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"appearance"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"custom\" | \"accent\" | \"neutral\" | \"accent-green\" | \"accent-red\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Counter appearance."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+41:["$","tr","color",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"color"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Custom color (works only with appearance=“custom”)"}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"With mode=“primary” - changes the background"}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"With mode=“contrast” - changes the text color"}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"With mode=“tertiary” - changes the text color"}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":"With mode=“inherit” - has no effect."}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+42:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLSpanElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+43:["$","tr","mode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"inherit\" | \"primary\" | \"tertiary\" | \"contrast\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Counter display mode."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"inherit"}]]}]]}]],"className":"Table_tr__kThW0"}]
+44:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLSpanElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+45:["$","tr","size",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"s\" | \"m\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Counter size."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"m"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

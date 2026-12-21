@@ -1,0 +1,205 @@
+﻿---
+description: Контейнер для налаштування відступів, розмірів, позиціонування й
+  поведінки у flex-розкладці.
+title: Box
+canonical_url: https://spaces-ui.github.io/ui/components/box/
+---
+
+# Box \[tag:component]
+
+Контейнер для налаштування відступів, розмірів, позиціонування й поведінки у flex-розкладці. У властивостях відступів можна використовувати токени дизайн-системи Spaces UI.
+
+## Коли використовувати \[#when-to-use]
+
+Використовуйте `Box`, щоб додати відступи, задати ширину й висоту елемента, розмістити його в потрібній позиції або налаштувати його поведінку всередині flex-контейнера.
+
+```jsx
+<Group header={<Header>Заголовок групи</Header>} separator="hide">
+  <Box paddingInline="var(--spaces--size_base_padding_horizontal--regular)" paddingBlock="m">
+    <Text>
+      <strong>Порада:</strong> Використовуйте Box замість звичайних div-елементів, коли вам потрібні
+      layout-властивості. Це забезпечить узгодженість із дизайн-системою Spaces UI та спростить підтримку
+      коду.
+    </Text>
+  </Box>
+</Group>
+```
+
+## Властивості розкладки \[#layout-props]
+
+### Відступи \[#padding-and-margin]
+
+Властивості `padding*` задають внутрішні відступи, а `margin*` — зовнішні. Вони приймають такі значення.
+
+* токени дизайн-системи Spaces UI (`'2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl', '4xl'`);
+* стандартні CSS-значення (`'inherit'`, `'initial'`, `'unset'`);
+* числові значення (буде перетворено на пікселі);
+* будь-яке допустиме рядкове значення (`"2rem", "10%"`, CSS-змінні).
+* `'system'` — лише для `padding*`. Задає системні відступи Spaces UI з `--spaces--size_base_padding_vertical--regular` і `--spaces--size_base_padding_horizontal--regular`.
+
+```jsx
+<Card Component="div">
+  <Box paddingInline="2xl" paddingBlock="2rem">
+    <Text>Є можливість задати відступи з усіх боків</Text>
+  </Box>
+</Card>
+```
+
+### Розміри \[#size]
+
+Властивості `*Size` задають ширину й висоту компонента, а також їхні мінімальні й максимальні значення. Вони приймають такі значення.
+
+* стандартні CSS-значення (`'auto'`, `'max-content'`, `'min-content'`, `'fit-content'`, `'inherit'`, `'initial'`, `'unset'`);
+* числові значення в пікселях;
+* будь-яке допустиме рядкове значення (`"200px", "50%"`, CSS-змінні).
+
+```jsx
+<Card Component="div">
+  <Box padding="m" inlineSize="100px" blockSize="70px">
+    <Icon56GhostOutline />
+  </Box>
+</Card>
+```
+
+### Позиціонування \[#position]
+
+Властивість `position` задає тип позиціонування, а властивості `inset*` — зміщення.
+
+Властивість `position` приймає значення `'static', 'relative', 'absolute', 'fixed'`.
+
+Властивості з префіксом `inset*` приймають:
+
+* токени дизайн-системи Spaces UI (`'2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl', '4xl'`);
+* стандартні CSS-значення (`'auto'`, `'inherit'`, `'initial'`, `'unset'`);
+* числові значення (буде перетворено на пікселі);
+* будь-яке допустиме рядкове значення (`"2rem", "10%"`, CSS-змінні).
+
+```jsx
+<Card Component="div">
+  <Box padding="4xl" maxInlineSize={200}>
+    Демонстрація абсолютно позиціонованого блока з іконкою
+  </Box>
+  <Box position="absolute" insetInlineEnd="m" insetBlockStart="m">
+    <Icon16MoreVertical />
+  </Box>
+</Card>
+```
+
+### Flex-властивості \[#flex-props]
+
+Flex-властивості (`flexGrow`, `flexShrink` і `flexBasis`) дають змогу керувати поведінкою компонента всередині `flex`-контейнера.
+
+Ці властивості приймають стандартні CSS-значення (`'inherit'`, `'initial'`, `'unset'`).
+
+Властивості `flexGrow` і `flexShrink` також приймають числові значення.
+
+`flexBasis` додатково приймає:
+
+* `'auto'`, `'max-content'`, `'min-content'`, `'fit-content'`, `'content'`;
+* числові значення (буде перетворено на пікселі);
+* будь-яке допустиме рядкове значення (`"2rem", "10%"`, CSS-змінні).
+
+```jsx
+<Flex direction="column">
+  <Box>1</Box>
+  <Box flexBasis={50}>2</Box>
+  <Box>3</Box>
+</Flex>
+```
+
+### Переповнення \[#overflow]
+
+Властивості `overflow*` задають, як показувати вміст за межами компонента.
+Вони приймають стандартні CSS-значення переповнення, як-от `'visible'`, `'hidden'`, `'clip'`, `'scroll'`, `'auto'`, `'inherit'`, `'initial'`, `'unset'`.
+
+```jsx
+<Box
+  style={{
+    border: '1px solid var(--spaces--color_separator_primary)',
+    padding: '16px',
+    margin: '16px 0',
+    borderRadius: '8px',
+    backgroundColor: 'var(--spaces--color_background_secondary)',
+  }}
+>
+  <strong>📏 Одиниці вимірювання:</strong> Усі властивості приймають значення дизайн-системи Spaces UI
+  (`'2xs'`, `'xs'`, `'s'`, `'m'`, `'l'`, `'xl'`, `'2xl'`, `'3xl'`, `'4xl'`), CSS-значення (`'auto'`,
+  `'inherit'`, `'initial'`, `'unset'`) або числові значення в пікселях.
+</Box>
+```
+
+## Порівняння з іншими компонентами \[#comparison]
+
+### Box vs Flex
+
+* **Box** — універсальний контейнер із відступами, які можна налаштувати, підходить для створення ізольованих блоків,
+  може бути нащадком компонента `Flex`;
+* **[`Flex`](/components/flex)** — спеціалізований контейнер для створення flex-блоків, підтримує всі flex-властивості.
+
+### Box vs div
+
+* **Box** — надає декларативний API на базі дизайн-токенів Spaces UI;
+* **div** — потребує ручного керування стилями й класами (через властивості `style`/`class`).
+
+```jsx
+<Box padding="m" inlineSize={300} position="relative">
+  Вміст
+</Box>
+
+<div style={{ padding: 'var(--spaces--spacing_m)', width: 300, position: 'relative' }}>Вміст</div>
+```
+
+### Box vs Spacing
+
+* **Box** — для створення контейнерів із будь-якими layout-властивостями;
+* **[`Spacing`](/components/spacing)** — виключно для створення відступів між елементами.
+
+## Властивості й методи \[#api]
+
+| Властивість          | Тип                                                                                                   | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| -------------------- | ----------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alignSelf`          | `AlignSelfProp`                                                                                       | `-`    | Sets an alignment different from the parent's, equivalent to `align-self`.                                                                                                                                                                                                                     |
+| `blockSize`          | `SizeProp`                                                                                            | `-`    | Element size on the block axis (the height with a horizontal writing mode).                                                                                                                                                                                                                    |
+| `Component`          | `ElementType<any, keyof IntrinsicElements>`                                                           | `-`    |                                                                                                                                                                                                                                                                                                |
+| `display`            | `"none" \| "inline" \| "inline-block" \| "block" \| "contents"`                                       | `-`    | Sets the css `display` property.                                                                                                                                                                                                                                                               |
+| `flexBasis`          | `FlexBasisProp`                                                                                       | `-`    | Initial size of the flex item.                                                                                                                                                                                                                                                                 |
+| `flexGrow`           | `FlexGrowProp`                                                                                        | `-`    | How much the element grows relative to other flex items.                                                                                                                                                                                                                                       |
+| `flexShrink`         | `FlexShrinkProp`                                                                                      | `-`    | How much the element shrinks relative to other flex items.                                                                                                                                                                                                                                     |
+| `getRootRef`         | `Ref<HTMLElement>`                                                                                    | `-`    |                                                                                                                                                                                                                                                                                                |
+| `inlineSize`         | `SizeProp`                                                                                            | `-`    | Element size on the inline axis (the width with a horizontal writing mode).                                                                                                                                                                                                                    |
+| `inset`              | `InsetProp`                                                                                           | `-`    | Offset by `top`, `right`, `bottom` and `left` at once.                                                                                                                                                                                                                                         |
+| `insetBlock`         | `InsetProp`                                                                                           | `-`    | Inset on the block axis (the `top`/`bottom` properties with a horizontal writing mode).                                                                                                                                                                                                        |
+| `insetBlockEnd`      | `InsetProp`                                                                                           | `-`    | Block-end inset (the `bottom` property with a horizontal writing mode).                                                                                                                                                                                                                        |
+| `insetBlockStart`    | `InsetProp`                                                                                           | `-`    | Block-start inset (the `top` property with a horizontal writing mode).                                                                                                                                                                                                                         |
+| `insetInline`        | `InsetProp`                                                                                           | `-`    | Inset on the inline axis (the `left`/`right` properties with a horizontal writing mode).                                                                                                                                                                                                       |
+| `insetInlineEnd`     | `InsetProp`                                                                                           | `-`    | Inline-end inset (the `right` property with a horizontal writing mode).                                                                                                                                                                                                                        |
+| `insetInlineStart`   | `InsetProp`                                                                                           | `-`    | Inline-start inset (the `left` property with a horizontal writing mode).                                                                                                                                                                                                                       |
+| `justifySelf`        | `JustifySelfProp`                                                                                     | `-`    | Sets an alignment different from the parent's, equivalent to `justify-self`.                                                                                                                                                                                                                   |
+| `margin`             | `MarginProp`                                                                                          | `-`    | Margins on all sides.                                                                                                                                                                                                                                                                          |
+| `marginBlock`        | `MarginProp`                                                                                          | `-`    | Margins on the block axis.                                                                                                                                                                                                                                                                     |
+| `marginBlockEnd`     | `MarginProp`                                                                                          | `-`    | Block-end margin.                                                                                                                                                                                                                                                                              |
+| `marginBlockStart`   | `MarginProp`                                                                                          | `-`    | Block-start margin.                                                                                                                                                                                                                                                                            |
+| `marginInline`       | `MarginProp`                                                                                          | `-`    | Margins on the inline axis.                                                                                                                                                                                                                                                                    |
+| `marginInlineEnd`    | `MarginProp`                                                                                          | `-`    | Inline-end margin.                                                                                                                                                                                                                                                                             |
+| `marginInlineStart`  | `MarginProp`                                                                                          | `-`    | Inline-start margin.                                                                                                                                                                                                                                                                           |
+| `maxBlockSize`       | `SizeProp`                                                                                            | `-`    | Maximum element size on the block axis (the height with a horizontal writing mode).                                                                                                                                                                                                            |
+| `maxInlineSize`      | `CSSGlobalValue \| ((string \| number) & Nothing) \| "max-content" \| "min-content" \| "fit-content"` | `-`    | Maximum element size on the inline axis (the width with a horizontal writing mode).                                                                                                                                                                                                            |
+| `minBlockSize`       | `SizeProp`                                                                                            | `-`    | Minimum element size on the block axis (the height with a horizontal writing mode).                                                                                                                                                                                                            |
+| `minInlineSize`      | `CSSGlobalValue \| ((string \| number) & Nothing) \| "max-content" \| "min-content" \| "fit-content"` | `-`    | Minimum element size on the inline axis (the width with a horizontal writing mode).                                                                                                                                                                                                            |
+| `overflow`           | `OverflowValue`                                                                                       | `-`    | Controls content overflow.                                                                                                                                                                                                                                                                     |
+| `overflowBlock`      | `OverflowValue`                                                                                       | `-`    | Controls content overflow on the block axis (the `overflow-y` property with a horizontal writing mode).                                                                                                                                                                                        |
+| `overflowInline`     | `OverflowValue`                                                                                       | `-`    | Controls content overflow on the inline axis (the `overflow-x` property with a horizontal writing mode).                                                                                                                                                                                       |
+| `padding`            | `PaddingProp`                                                                                         | `-`    | Paddings on all sides.                                                                                                                                                                                                                                                                         |
+| `paddingBlock`       | `PaddingProp`                                                                                         | `-`    | Paddings on the block axis.                                                                                                                                                                                                                                                                    |
+| `paddingBlockEnd`    | `PaddingProp`                                                                                         | `-`    | Block-end padding.                                                                                                                                                                                                                                                                             |
+| `paddingBlockStart`  | `PaddingProp`                                                                                         | `-`    | Block-start padding.                                                                                                                                                                                                                                                                           |
+| `paddingInline`      | `PaddingProp`                                                                                         | `-`    | Paddings on the inline axis.                                                                                                                                                                                                                                                                   |
+| `paddingInlineEnd`   | `PaddingProp`                                                                                         | `-`    | Inline-end padding.                                                                                                                                                                                                                                                                            |
+| `paddingInlineStart` | `PaddingProp`                                                                                         | `-`    | Inline-start padding.                                                                                                                                                                                                                                                                          |
+| `position`           | `PositionValue`                                                                                       | `-`    | Element positioning.                                                                                                                                                                                                                                                                           |
+| `ref`                | `Ref<HTMLElement>`                                                                                    | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`             | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)`       | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

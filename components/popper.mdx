@@ -1,0 +1,142 @@
+﻿---
+description: Низькорівневий компонент для розміщення випадного блока поруч із якорем.
+tags: overlay
+title: Popper
+canonical_url: https://spaces-ui.github.io/ui/components/popper/
+---
+
+# Popper \[tag:component]
+
+Низькорівневий компонент для розміщення випадного блока поруч із якорем.
+
+```jsx
+const buttonRef = React.useRef(null);
+
+return (
+  <React.Fragment>
+    <Button getRootRef={buttonRef}>
+      Закрити
+    </Button>
+    <Popper usePortal={false} targetRef={buttonRef} disableFlipMiddleware>
+      Привіт
+    </Popper>
+  </React.Fragment>
+);
+```
+
+```jsx
+const [shown, setShown] = React.useState(false);
+const buttonRef = React.useRef(null);
+
+return (
+  <React.Fragment>
+    <Button getRootRef={buttonRef} onClick={() => setShown(!shown)}>
+      {shown ? 'Закрити' : 'Відкрити'}
+    </Button>
+    {shown && (
+      <Popper usePortal={false} targetRef={buttonRef}>
+        Привіт
+      </Popper>
+    )}
+  </React.Fragment>
+);
+```
+
+## Віртуальний елемент
+
+Замість посилання на DOM-елемент `Popper` приймає віртуальний елемент — об’єкт із методом `getBoundingClientRect()`. Щоб створити об’єкт із координатами для цього методу, використовуйте [`DOMRect.fromRect()`](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/fromRect_static).
+
+```jsx
+const [virtualElement, setVirtualElement] = React.useState(() =>
+  DOMRect.fromRect({
+    x: -200,
+    y: -200,
+    width: 10,
+    height: 10,
+  }),
+);
+
+const handleClick = (event) => {
+  setVirtualElement(({ width, height }) =>
+    DOMRect.fromRect({
+      x: event.clientX,
+      y: event.clientY,
+      width,
+      height,
+    }),
+  );
+};
+
+return (
+  <>
+    <Box padding="system" onClick={handleClick}>Натисни в будь-яке місце цього тексту</Box>
+    <Popper
+      arrow
+      arrowProps={{ iconStyle: { color: 'green' } }}
+      placement="bottom"
+      usePortal={false}
+      style={{ padding: '9px 12px', backgroundColor: 'green', color: '#fff' }}
+      targetRef={{
+        getBoundingClientRect() {
+          return virtualElement;
+        },
+      }}
+    >
+      Привіт
+    </Popper>
+  </>
+);
+```
+
+## Властивості й методи \[#api]
+
+| Властивість   | Тип                                           | Типово                                                               | Опис                                                                                |
+| ------------- | --------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `arrow`       | `boolean`                                     | `-`                                                                  | Whether to show an arrow pointing to the anchor element.                            |
+| `arrowHeight` | `number`                                      | `8`                                                                  | Arrow height. Added to `mainAxis` so the arrow does not overlap the anchor element. |
+| `ArrowIcon`   | `ComponentType<SVGAttributes<SVGSVGElement>>` | \`(props: React.SVGAttributes<SVGSVGElement>): React.ReactNode => \{ |                                                                                     |
+| return (      |                                               |                                                                      |                                                                                     |
+
+```
+<svg
+  width={DEFAULT_ARROW_WIDTH}
+  height={ARROW_HEIGHT_WITH_WHITE_SPACE}
+  viewBox={`0 0 ${DEFAULT_ARROW_WIDTH} ${ARROW_HEIGHT_WITH_WHITE_SPACE}`}
+  xmlns="http://www.w3.org/2000/svg"
+  {...props}
+>
+  <path d="M10 0c3 0 6 8 10 8v1H0V8c3.975 0 7-8 10-8Z" fill="currentColor" />
+</svg>
+```
+
+);
+}`| Custom SVG icon.  Requirements:  1. The icon must point up by default (a.k.a`IconUp`). 2. To avoid a gap between the arrow and the content on some screens,    stretch the curve by `1px`in height and increase the SVG`height`and`viewBox`by that amount.    (this avoids a rendering gap at some zoom levels). 3. Pass the icon height in`arrowHeight`. The height value may exclude the `1px`hack from item 2. 4. Make sure the component accepts all valid SVG attributes. 5. Make sure the SVG and its elements inherit the color via`fill="currentColor"`. | | `arrowPadding`|`number`|`10`| Safe area around the arrow so it does not go past the content edges. |
+|`arrowProps`|`FloatingArrowProps`|`-`| Lets you put custom attributes on the arrow. |
+|`arrowRef`|`Element | MutableRefObject\<Element | null> | null`|`-`|  |
+|`autoUpdateOnAnimationFrame`|`boolean`|`false`| Try to update the popup element position every frame. |
+|`autoUpdateOnTargetResize`|`boolean`|`false`| Subscribes to geometry changes of`targetRef`to recalculate its position. |
+|`customMiddlewares`|`\{ name: string; options?: any; fn: (state: \{ x: number; y: number; placement: Placement; platform: \{ detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable\<...>) => Promise\<...>; } & Platform; ... 4 more ...; elements: Elements; }) => Promisable\<...>; }\[] | undefined`|`-`| Sets or overrides **Floating UI** library modifiers (see the [middleware](https://floating-ui.com/docs/middleware) docs). |
+|`defaultShown`|`boolean`|`-`| Initial state of the popup element. |
+|`disableFlipMiddleware`|`boolean`|`false`| The given`placement`is forced even if there is not enough room for the dropdown element. Has no effect with the`placement`values`'auto' | 'auto-start' | 'auto-end'`|
+|`disableShiftMiddleware`|`boolean`|`false`| Disables the main axis shift that keeps the popup element within the viewport. |
+|`flipMiddlewareFallbackAxisSideDirection`|`"start" | "none" | "end"`|`-`| Sets a fallback placement on the cross axis. |
+|`getRootRef`|`Ref<HTMLDivElement>`|`-`|  |
+|`hideWhenReferenceHidden`|`boolean`|`-`| Forcibly hides the component when the target element leaves the viewport. |
+|`hoverDelay`|`number | \[number, number]`|`-`| Number of milliseconds after which the popup element is shown/hidden on hover.  > To set different show and hide times, pass an array`\[<show>, <hide>]`.  > Used only with `trigger="hover"`. | | `offsetByCrossAxis`|`number`|`0`| Cross axis offset. |
+|`offsetByMainAxis`|`number`|`8`| Main axis offset. |
+|`onPlacementChange`|`OnPlacementChange`|`-`| Depending on the viewport, the position may change to a more suitable one so the popup fits in the viewport. |
+|`onReferenceHiddenChange`|`((hidden: boolean) => void)`|`-`| Event fired when the component hides/shows with the`hideWhenReferenceHidden`prop.  > Note that the event is also fired on a new render of the component |
+|`onShownChange`|`OnShownChange`|`-`| Called on every visibility change of the popup element. |
+|`overflowPadding`|`Padding`|`-`| Shift offset. |
+|`placement`|`PlacementWithAuto`|`bottom-start`| By default the component picks the best placement itself, but this prop sets the preferred one. |
+|`ref`|`Ref<HTMLDivElement>`|`-`|  |
+|`sameWidth`|`boolean`|`-`| Make the width equal to the target element. |
+|`shown`|`boolean`|`-`| If passed, the popup element is shown/hidden depending on its value. |
+|`strategy`|`Strategy`|`-`| Positioning strategy of the popup element.  -`"fixed"`- positioned with`position: fixed`. The default - `"absolute"`- positioned with`position: absolute`, relative to the nearest element with `position: relative` >`strategy="absolute"`is recommended with`usePortal=\{false}`. Do not forget to wrap it in an element with `position: relative`|
+|`**targetRef** \*`|`RefObject\<HTMLElement | null> | VirtualElement`|`-`| Ref to the anchor element. |
+|`usePortal`|`boolean | HTMLElement | RefObject\<HTMLElement | null>`|`true`| document.body is used by default. |
+|`zIndex`|`string | number`|`-\` | Overrides the default zIndex. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

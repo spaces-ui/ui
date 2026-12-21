@@ -1,0 +1,66 @@
+﻿---
+description: Базова обгортка для перемикачів Checkbox, Radio і Switch.
+tags: selection
+title: SelectionControl
+canonical_url: https://spaces-ui.github.io/ui/components/selection-control/
+---
+
+# SelectionControl \[tag:component]
+
+Базова обгортка для [`Radio`](/components/radio), [`Checkbox`](/components/checkbox) і [`Switch`](/components/switch).
+
+```jsx
+<SelectionControl>
+  <Checkbox.Input name="selection" />
+  <SelectionControl.Label>Згода</SelectionControl.Label>
+</SelectionControl>
+```
+
+## Застосування компонента
+
+Використовуйте `SelectionControl`, коли треба змінити оформлення або поведінку перемикача. Наприклад, можна задати власну колірну тему або змінити порядок текстових елементів. Для стандартного оформлення й поведінки використовуйте `Radio`, `Checkbox` або `Switch` напряму.
+
+## Структура
+
+Помістіть у `SelectionControl` перемикач (`Checkbox.Input`, `Radio.Input` або `Switch`) і `SelectionControl.Label` із заголовком і підзаголовком. Їх можна розташувати в будь-якому порядку.
+
+```jsx
+<SelectionControl>
+  <Checkbox.Input />
+  <SelectionControl.Label titleAfter={<Icon12Lock />}>Заголовок</SelectionControl.Label>
+</SelectionControl>
+<SelectionControl>
+  <Radio.Input />
+  <SelectionControl.Label description="Опис">Заголовок</SelectionControl.Label>
+</SelectionControl>
+<SelectionControl>
+  <SelectionControl.Label description="Опис">Заголовок</SelectionControl.Label>
+  <Switch />
+</SelectionControl>
+```
+
+## Властивості й методи \[#api]
+
+### SelectionControl \[#selection-control-api]
+
+| Властивість        | Тип                                         | Типово  | Опис                                                                                           |
+| ------------------ | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `activeMode`       | `StateModeLiteral`                          | `-`     | Highlight style of the active state. An arbitrary string is added as a css class while active. |
+| `Component`        | `ElementType<any, keyof IntrinsicElements>` | `-`     |                                                                                                |
+| `focusVisibleMode` | `FocusVisibleMode`                          | `-`     | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible     |
+| `getRootRef`       | `Ref<HTMLLabelElement>`                     | `-`     |                                                                                                |
+| `hasActive`        | `boolean`                                   | `-`     | Whether the component reacts to the `active` state.                                            |
+| `hasHover`         | `boolean`                                   | `-`     | Whether the component reacts to the `hover` state.                                             |
+| `hoverMode`        | `StateModeLiteral`                          | `-`     | Highlight style of the hover state. An arbitrary string is added as a css class while hovered. |
+| `noPadding`        | `boolean`                                   | `false` | Removes the paddings. With this prop, `hoverMode` and `activeMode` default to `"opacity"`.     |
+
+### SelectionControl.Label \[#selection-control-label-api]
+
+| Властивість   | Тип         | Типово | Опис |
+| ------------- | ----------- | ------ | ---- |
+| `description` | `ReactNode` | `-`    |      |
+| `titleAfter`  | `ReactNode` | `-`    |      |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

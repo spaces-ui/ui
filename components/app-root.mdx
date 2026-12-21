@@ -1,0 +1,113 @@
+﻿---
+description: Обов’язковий компонент для налаштування вбудовування застосунку,
+  прокручування, безпечних відступів і порталів.
+tags: provider
+title: AppRoot
+canonical_url: https://spaces-ui.github.io/ui/components/app-root/
+---
+
+# AppRoot \[tag:component]
+
+Огорніть увесь застосунок в [`AppRoot`](/overview/install#step4). Компонент керує режимом вбудовування, прокручуванням, безпечними відступами й порталами.
+
+## Режими вбудовування
+
+Задається властивістю `mode`.
+
+* `"full"` — ваш застосунок повністю реалізовано за допомогою Spaces UI;
+* `"embedded"` — ваш застосунок реалізовано у вигляді блока, вбудованого в основний застосунок
+  (наприклад, віджет усередині іншого застосунку);
+* `"partial"` — ваш застосунок реалізовано за допомогою сторонніх рішень, і він використовує деякі компоненти бібліотеки Spaces UI.
+
+### Full
+
+У режимі `full`, який діє типово, Spaces UI керує всією сторінкою. Розмістіть кореневий елемент застосунку прямо всередині `<body>`. Spaces UI додасть класи до `<html>` і кореневого елемента.
+Радимо використовувати його для `standalone`-проєктів.
+
+### Embedded
+
+У режимі `embedded` Spaces UI керує лише кореневим контейнером і додає до нього класи `.spaces__root` і `.spaces__root--embedded`.
+
+У режимі `embedded` Spaces UI застосовує до контейнера `transform: translate3d(0, 0, 0)`. Елементи з `position: fixed` позиціонуються відносно цього контейнера.
+Цю поведінку можна вимкнути за допомогою властивості `disableParentTransformForPositionFixedElements`.
+
+### Partial
+
+Використовуйте `partial`, щоб вбудувати невеликий блок у наявну сторінку. Цей режим розрахований на компоненти поза розділом `Layout`. Spaces UI не додає класи до `<html>` і кореневого елемента.
+
+## Візуальне оформлення
+
+Властивість `layoutMode` глобально задає тип оформлення макета для компонентів [`Panel`](/components/panel) і [`Group`](/components/group).
+
+* `"card"` — картковий дизайн із тінями й заокругленнями;
+* `"plain"` — плаский дизайн без тіней і заокруглень.
+
+## Керування порталами
+
+Spaces UI використовує [портали](https://react.dev/reference/react-dom/createPortal) для модальних вікон, підказок та інших спливних елементів. Типово вони розміщуються в `document.body`. Щоб вибрати інший контейнер, передайте DOM-елемент або `ref`-об’єкт у `portalRoot`.
+
+Передайте `disablePortal`, щоб розміщувати спливні елементи за місцем оголошення.
+
+## Керування смугою прокручування
+
+Задається властивістю `scroll`.
+
+* `"global"` — застосунок Spaces UI прокручується разом зі сторінкою.
+* `"contain"` — застосунок прокручується всередині `AppRoot` незалежно від сторінки, наприклад усередині модального вікна.
+
+У режимах `full` та `embedded` Spaces UI керує прокручуванням застосунку. Наприклад, блокує його під час відкриття модального вікна або запам’ятовує положення під час переходу між панелями (`Panel`).
+
+З `scroll="global"` Spaces UI відстежує прокручування сторінки через `window` і `document`. З `scroll="contain"` відстежує прокручування кореневого елемента. Це підходить для режиму `embedded`.
+
+## Безпечні відступи (safe-area-inset-\*) \[#safe-area-insets]
+
+Задається властивістю `safeAreaInsets`.
+
+Spaces UI використовує змінні `safe-area-inset-*`, щоб елементи застосунку не перекривали системні елементи й не потрапляли під вирізи екрана. Див. [документацію CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/env#safe-area-inset-top).
+
+Якщо мінізастосунку або вбудованому інтерфейсу потрібні власні відступи, задайте їх у `safeAreaInsets`.
+
+```jsx
+const customSafeAreaInsets = {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
+}
+
+// Перевизначаємо стандартні відступи
+<AppRoot safeAreaInsets={customSafeAreaInsets}>
+  <App />
+</AppRoot>
+```
+
+Можна перевизначити лише потрібні відступи, наприклад `bottom` або `top`. Решта збереже типові значення.
+
+## Виділення тексту
+
+Задається властивістю `userSelectMode`.
+
+Типово Spaces UI вимикає виділення тексту в застосунках, відкритих у WebView. Щоб змінити цю поведінку, задайте `userSelectMode`.
+
+* `"enabled-with-pointer"` – дозволено виділяти текст, якщо пристрій введення типу `pointer` (наприклад, миша), в інших випадках заборонено;
+* `"disabled"` – заборонено виділяти текст;
+* `"enabled"` – дозволено виділяти текст.
+
+## Властивості й методи \[#api]
+
+| Властивість                                      | Тип                                                     | Типово   | Опис                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------ | ------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disableParentTransformForPositionFixedElements` | `boolean`                                               | `-`      | By default, mode="embedded" moves the coordinate system of `position: fixed` elements to its container with `transform: translate3d(0, 0, 0)`.  This parameter turns that off.                                                                                                                                                                                                                                                                                       |
+| `disablePortal`                                  | `boolean`                                               | `false`  | Disables rendering popup components in a separate container.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `disableSettingSpacesUIClassesInRuntime`         | `boolean`                                               | `-`      | By default, in `mode="full"` Spaces UI sets at runtime: - the .spaces class on the html element - the .spaces\_\_root class on the container element Spaces UI is mounted into This option turns that off.  For SSR to work correctly, set these classes yourself and turn this behavior off.                                                                                                                                                                        |
+| `layout`                                         | `AppRootLayout`                                         | `-`      | **Deprecated**: Use `layoutMode`.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `layoutMode`                                     | `AppRootLayout`                                         | `-`      | Globally sets the layout style for the [Panel](https://spaces-ui.github.io/ui/components/panel) and [Group](https://spaces-ui.github.io/ui/components/group) components.                                                                                                                                                                                                                                                                                             |
+| `mode`                                           | `AppRootMode`                                           | `full`   | Embedding mode.                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `portalRoot`                                     | `HTMLElement \| RefObject<HTMLElement \| null> \| null` | `-`      | Custom portal root element.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `safeAreaInsets`                                 | `SafeAreaInsets`                                        | `-`      | See [mdn web docs \| env#values](https://developer.mozilla.org/en-US/docs/Web/CSS/env#values).                                                                                                                                                                                                                                                                                                                                                                       |
+| `scroll`                                         | `AppRootScroll`                                         | `global` | - `global` (default) — the Spaces UI app scrolls together with the page. - `contain` — the Spaces UI app lives in its own area and scrolls independently inside `AppRoot` (for example, in a modal).  Useful with `mode="embedded"`.                                                                                                                                                                                                                                 |
+| `userSelectMode`                                 | `AppRootUserSelectMode`                                 | `-`      | Sets the text selection mode for the whole app. By default, if no mode is set, text selection is disabled in apps running in a webview (based on `isWebView` from [ConfigProvider](https://spaces-ui.github.io/ui/components/config-provider)).  - `enabled-with-pointer` – allows text selection when the input device is a `pointer` (for example, a `mouse`), otherwise disables it; - `disabled` – disables text selection; - `enabled` – allows text selection. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

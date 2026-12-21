@@ -1,0 +1,173 @@
+﻿---
+description: Банер для важливих сповіщень і промоматеріалів.
+tags: notification
+title: Banner
+canonical_url: https://spaces-ui.github.io/ui/components/banner/
+---
+
+# Banner \[tag:component]
+
+Банер для важливих сповіщень і промоматеріалів.
+
+```jsx
+<Banner
+  before={<Avatar size={48} initials="ЄХ" />}
+  title="Нове сповіщення"
+  subtitle="У вас 5 нових повідомлень"
+  actions={<Button mode="primary">Переглянути</Button>}
+/>
+```
+
+## Режими відображення
+
+Типово банер використовує `mode="tint"`. Щоб додати фонове зображення, передайте `mode="image"`.
+
+```jsx
+<Banner
+  mode="image"
+  title="Мої досягнення"
+  subtitle="Розблоковано 9 із 36"
+  background={
+    <div
+      style={{
+        backgroundColor: '#65c063',
+        backgroundImage:
+          'url(https://placehold.co/400x400/png)',
+        backgroundPosition: 'right bottom',
+        backgroundSize: 320,
+        backgroundRepeat: 'no-repeat',
+      }}
+    />
+  }
+  actions={<Button appearance="overlay">Докладніше</Button>}
+/>
+```
+
+## Блоки вмісту
+
+### Права секція (`after`)
+
+Підтримує такі варіанти:
+
+* `dismiss` — кнопка закриття;
+* `chevron` — індикатор переходу;
+* `ReactNode` — користувацький елемент.
+
+```jsx
+<Banner
+  title="Більше цікавих подкастів у каталозі"
+  subtitle="Знайдіть подкасти, цікаві саме вам!"
+  after="chevron"
+/>
+```
+
+### Ліва секція (`before`)
+
+```jsx
+<Banner
+  before={
+    <Image
+      size={96}
+      src="https://placehold.co/400x400/png"
+    />
+  }
+  title="Концерт у Палаці спорту"
+  subtitle="Великий концерт"
+  after="dismiss"
+  actions={<Button>Докладніше</Button>}
+/>
+```
+
+### Текстові елементи
+
+Компонент підтримує такі текстові елементи:
+
+* `title` — основний заголовок;
+* `subtitle` — додатковий текст;
+* `extraSubtitle` — розширений опис.
+
+```jsx
+<Banner
+  title="Телефон очікує підтвердження"
+  subtitle={
+    <React.Fragment>
+      Новий номер +380 •• ••• •• 96 буде збережено через сім днів.
+      <br />
+      <Link href="#">Прискорте процес</Link>, якщо у Вас є
+      <br />
+      доступ до старого номера.
+    </React.Fragment>
+  }
+/>
+```
+
+## Дії
+
+Передайте кнопки дій в `actions`.
+
+```jsx
+<Banner
+  before={
+    <Avatar src="https://placehold.co/400x400/png" />
+  }
+  extraSubtitle="Хочете, щоб вам менше заважали? Увімкніть режим «невидимка»!"
+  actions={
+    <ButtonGroup mode="horizontal" gap="m">
+      <Button>Увімкнути</Button>
+      <Button mode="link">Докладніше</Button>
+    </ButtonGroup>
+  }
+/>
+```
+
+## Стан завантаження
+
+Щоб зберегти розташування елементів `Banner` під час завантаження, передайте заглушки в `before`, `title`, `subtitle` і `actions`.
+
+```jsx
+<Banner
+  before={<Skeleton width={48} height={48} borderRadius="50%" />}
+  title={<Skeleton width={140} />}
+  subtitle={<Skeleton width={200} />}
+  actions={<Skeleton width={96} height={28} />}
+  aria-busy
+/>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість            | Тип                                                                                             | Типово | Опис                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`              | `ReactNode`                                                                                     | `-`    | Action buttons. Takes [`Button`](https://spaces-ui.github.io/ui/components/button).  - In `tint` mode or `image` mode with a light background, use only with:    - `mode="primary"`    - `mode="secondary"` - In `image` mode with a dark background, use with:    - `appearance="overlay"`.  For a set of buttons, use [`ButtonGroup`](https://spaces-ui.github.io/ui/components/button-group) with:  - `gap="m" mode="horizontal" stretched` - `gap="m" mode="vertical" stretched`. |
+| `activated`            | `boolean`                                                                                       | `-`    | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `activeClassName`      | `string`                                                                                        | `-`    | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                                                                                                                                                                                                                |
+| `activeEffectDelay`    | `number`                                                                                        | `-`    | Duration of the `active` state.                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`    | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                                                                                                                                                                                                        |
+| `after`                | `ReactNode`                                                                                     | `-`    | Action type on the right side of the banner.  - `dismiss` – shows a cross icon; clicking it calls `onDismiss`. - `chevron` – shows a chevron icon, implying that clicking the banner navigates somewhere.                                                                                                                                                                                                                                                                             |
+| `background`           | `ReactNode`                                                                                     | `-`    | With `mode="image"`.  Element to style with a color and/or background. It is stretched to 100% of the banner width and height.                                                                                                                                                                                                                                                                                                                                                        |
+| `before`               | `ReactNode`                                                                                     | `-`    | Content shown on the left side of the banner.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`    | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                                                                                                                                                                                                                |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `dismissLabel`         | `string`                                                                                        | `Hide` | Close button text. Makes the button accessible to assistive technologies.                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `extraSubtitle`        | `ReactNode`                                                                                     | `-`    | Additional banner subtitle.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`    | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                                                                                                                                                                                                            |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `hasActive`            | `boolean`                                                                                       | `-`    | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `hasHover`             | `boolean`                                                                                       | `-`    | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`    | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                                                                                                                                                                                                                     |
+| `hoverClassName`       | `string`                                                                                        | `-`    | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `hovered`              | `boolean`                                                                                       | `-`    | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`    | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                                                                                                                                                                                                        |
+| `imageTheme`           | `"auto" \| "dark" \| "light"`                                                                   | `auto` | With `mode="image"`.  - `light` – a light background image is used, the banner text is dark. - `dark` – a dark background image is used, the text is light. - `auto` - the background and text colors depend on the app color scheme.                                                                                                                                                                                                                                                 |
+| `mode`                 | `"image" \| "tint"`                                                                             | `tint` | Banner type.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `onDismiss`            | `MouseEventHandler<HTMLButtonElement>`                                                          | `-`    | Called when the cross icon is clicked with `after="dismiss"`.                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render.                                                                                                                                                                                        |
+| `size`                 | `"s" \| "m"`                                                                                    | `s`    | Banner size.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `subtitle`             | `ReactNode`                                                                                     | `-`    | Subtitle.                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `title`                | `ReactNode`                                                                                     | `-`    | Title.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`    | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                                                                                                                                                                                                              |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

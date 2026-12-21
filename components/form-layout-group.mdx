@@ -1,0 +1,128 @@
+﻿---
+description: Контейнер, який розміщує поля форми в рядок або стовпець.
+tags: forms, layout
+title: FormLayoutGroup
+canonical_url: https://spaces-ui.github.io/ui/components/form-layout-group/
+---
+
+# FormLayoutGroup \[tag:component]
+
+Контейнер для кількох полів форми (`FormItem`). Розміщує їх у рядок або стовпець.
+
+```jsx
+<FormLayoutGroup mode="horizontal">
+  <FormItem htmlFor="name" top="Ім’я">
+    <Input id="name" autoComplete="given-name" />
+  </FormItem>
+  <FormItem htmlFor="lastName" top="Прізвище">
+    <Input id="lastName" autoComplete="family-name" />
+  </FormItem>
+</FormLayoutGroup>
+```
+
+## Варіант групування
+
+Задається властивістю `mode`.
+
+* `"vertical"` — поля розташовуються в стовпець (типово);
+* `"horizontal"` — поля розташовуються в рядок.
+
+На вузькому екрані поля стискаються пропорційно. У режимі `"horizontal"` розміщуйте не більше трьох `FormItem` у рядку.
+
+```jsx
+<FormLayoutGroup mode="vertical" segmented>
+  <FormItem htmlFor="doctype" top="Документ, що посвідчує особу">
+    <Select
+      name="form-layout-group-option-1"
+      id="doctype"
+      options={['Паспорт громадянина України', 'Закордонний паспорт'].map((i) => ({
+        label: i,
+        value: i,
+      }))}
+      defaultValue={'Закордонний паспорт'}
+    />
+  </FormItem>
+  <FormItem htmlFor="docnumber">
+    <Input id="docnumber" placeholder="Номер документа" />
+  </FormItem>
+</FormLayoutGroup>
+```
+
+## Видалення групи
+
+> Підтримується лише для `mode="horizontal"`.
+
+Властивість `removable` додає кнопку видалення групи в стилі поточної платформи. Значення `"indent"` додає відступ, щоб вирівняти групу за сусідніми групами з кнопкою видалення.
+
+З `removable={true}` можна використовувати такі властивості:
+
+* `removePlaceholder` — підпис кнопки видалення (типово `Delete`). Скрінрідер озвучує його, на iOS він відображається під час взаємодії з кнопкою.
+* `onRemove` — обробник натискання на кнопку видалення.
+
+```jsx
+<FormLayoutGroup mode="horizontal" removable onRemove={() => alert('Обробник видалення')}>
+  <FormItem top="Дата початку поїздки" htmlFor="start" topMultiline>
+    <DateInput id="start" disableCalendar />
+  </FormItem>
+  <FormItem top="Дата кінця поїздки" htmlFor="end" topMultiline>
+    <DateInput id="end" disableCalendar />
+  </FormItem>
+</FormLayoutGroup>
+```
+
+## Сегментований вигляд
+
+Властивість `segmented` візуально об’єднує пов’язані поля в режимах `"vertical"` і `"horizontal"`. Якщо `FormItem` не має `htmlFor` або `top`, див. [рекомендації щодо доступності](#a11y).
+
+```jsx
+<FormLayoutGroup mode="horizontal" segmented>
+  <FormItem htmlFor="email" top="E-mail">
+    <Input id="email" autoComplete="username" slotProps={{ input: { 'aria-label': 'Ім’я користувача' } }} />
+  </FormItem>
+  <FormItem>
+    <Select
+      name="form-layout-group-option-2"
+      id="form-layout-group-input-2"
+      slotProps={{ input: { 'aria-label': 'Ім’я домену' } }}
+      options={['@gmail.com', '@outlook.com', '@icloud.com', '@proton.me', '@example.com'].map((i) => ({
+        label: i,
+        value: i,
+      }))}
+      defaultValue="@gmail.com"
+    />
+  </FormItem>
+</FormLayoutGroup>
+```
+
+## Тестування
+
+Для пошуку елементів у тестах задайте ідентифікатори через властивості:
+
+* `removeButtonTestId` — `id` кнопки видалення з `removable={true}`;
+* `toggleButtonTestId` — `id` кнопки підтвердження видалення (**лише для iOS**).
+
+## Доступність (a11y) \[#a11y]
+
+Компонент використовує тег `<fieldset>`, якому відповідає роль [`group`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role). Задайте назву групи через `aria-labelledby` або `aria-label`, опис — через `aria-describedby`.
+
+Якщо в сегментованому режимі [`FormItem`](/components/form-item) не має `htmlFor` і `top`, продублюйте текст із `placeholder` у прихованому підписі. Використовуйте [`VisuallyHidden`](/components/visually-hidden) і зв’яжіть підпис із полем через `htmlFor` і `id`.
+
+## Властивості й методи \[#api]
+
+| Властивість          | Тип                                                                                         | Типово     | Опис                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `disabled`           | `boolean`                                                                                   | `-`        | Disables interaction with the component.                                                                               |
+| `getRootRef`         | `Ref<HTMLDivElement>`                                                                       | `-`        |                                                                                                                        |
+| `mode`               | `"horizontal" \| "vertical"`                                                                | `vertical` | Display direction of the form items.                                                                                   |
+| `noPadding`          | `boolean`                                                                                   | `-`        | Removes the outer margins around the component.                                                                        |
+| `onRemove`           | `((e: MouseEvent<Element, MouseEvent>, rootEl?: HTMLElement \| null) => void) \| undefined` | `-`        | Handler called when the remove control is clicked.                                                                     |
+| `ref`                | `Ref<HTMLDivElement>`                                                                       | `-`        |                                                                                                                        |
+| `removable`          | `boolean \| "indent"`                                                                       | `-`        | Only for horizontal mode. Allows removing the whole `FormItem` group.  The `indent` mode is for visual indentation.    |
+| `removeButtonTestId` | `string`                                                                                    | `-`        | Sets the `data-testid` attribute of the remove button.                                                                 |
+| `removePlaceholder`  | `ReactNode`                                                                                 | `Delete`   | Text of the cell remove button. Visually hidden everywhere except iOS. On iOS it appears in the sliding remove button. |
+| `segmented`          | `boolean`                                                                                   | `-`        | Allows joining several `FormItem`s together.                                                                           |
+| `toggleButtonTestId` | `string`                                                                                    | `-`        | Sets the `data-testid` attribute of the button that reveals the remove button (iOS only).                              |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

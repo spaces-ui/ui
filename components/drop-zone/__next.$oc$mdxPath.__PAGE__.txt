@@ -1,0 +1,150 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+1d:"ViewportBoundary"
+1e:I[31872,[],"$1d"]
+1f:"MetadataBoundary"
+20:I[31872,[],"$1f"]
+21:"$Sreact.suspense"
+22:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Td1b,---
+description: Область для завантаження файлів перетягуванням.
+---
+
+<Overview group="forms">
+
+# DropZone [tag:component]
+
+Область для завантаження файлів перетягуванням.
+
+</Overview>
+
+{/* @example-description: Базова зона перетягування файлів з обробкою `onDrop` і списком імен файлів. */}
+<Playground>
+
+```jsx
+<DropZone.Grid>
+  <DropZone
+    onDragOver={(event) => {
+      event.preventDefault();
+    }}
+    onDrop={(event) => {
+      event.preventDefault();
+
+      const files = event.dataTransfer.files;
+      const fileNames = Array.from(files).map((file) => file.name);
+      alert(`Файли: \n${fileNames.join('\n')}`);
+    }}
+  >
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+</DropZone.Grid>
+```
+
+</Playground>
+
+## Структура
+
+`DropZone.Grid` розміщує кілька зон завантаження в сітці. Властивість `direction` задає напрямок — рядок або стовпець. У стовпці перша зона займає всю доступну ширину.
+
+{/* @example-description: Сітка з кількох `DropZone` у рядок через `DropZone.Grid`. */}
+<Playground>
+
+```jsx
+<DropZone.Grid direction="row">
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+</DropZone.Grid>
+```
+
+</Playground>
+
+## Функція-рендер
+
+Передайте функцію в `children`, щоб змінювати оформлення зони під час перетягування. Параметр `active` показує, чи перебуває файл над зоною.
+
+{/* @example-description: Власний стан зони завантаження через функцію-рендер і прапорець `active`. */}
+<Playground>
+
+```jsx
+<DropZone
+  onDragOver={(event) => {
+    event.preventDefault();
+  }}
+  onDrop={(event) => {
+    event.preventDefault();
+  }}
+>
+  {({ active }) => (
+    <Placeholder
+      icon={<Icon56CameraOutline fill={active ? 'var(--spaces--color_icon_accent)' : undefined} />}
+      title="Завантаження файлів"
+    >
+      {active ? 'Відпустіть файли тут.' : 'Перетягніть файл сюди.'}
+    </Placeholder>
+  )}
+</DropZone>
+```
+
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="DropZone">
+### DropZone [#drop-zone-api]
+
+### DropZone.Grid [#drop-zone-grid-api]
+
+</PropsTable>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Область для завантаження файлів перетягуванням.","title":"DropZone","filePath":"content/components/drop-zone.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"DropZone\",\"description\":\"Область для завантаження файлів перетягуванням.\",\"url\":\"https://spaces-ui.github.io/ui/components/drop-zone/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],["$L10","\n","\n","$L11","\n","$L12","\n","$L13","\n","\n","$L14","\n","$L15","\n","$L16","\n","\n","$L17","\n","$L18","\n","$L19"]]}],"$L1a"],null,"$L1b"]}],"p":"$@1c","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/drop-zone","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"DropZone | Spaces UI"}],["$","meta","1",{"name":"description","content":"Область для завантаження файлів перетягуванням."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/drop-zone/"}],["$","meta","3",{"property":"og:title","content":"DropZone"}],["$","meta","4",{"property":"og:description","content":"Область для завантаження файлів перетягуванням."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/drop-zone/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"DropZone"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"DropZone"}],["$","meta","12",{"name":"twitter:description","content":"Область для завантаження файлів перетягуванням."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"DropZone"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L22","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$7"}},"u":"$@24","b":"BhXiLbwBTF67TF6KInchC"}
+25:"OverviewHeaderLinks"
+26:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$25",1]
+27:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+28:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+2f:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+30:I[31872,[],"OutletBoundary"]
+10:["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L26",null,{"group":"forms"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"DropZone"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Область для завантаження файлів перетягуванням."}]]]}]
+11:["$","$L27",null,{"code":"<DropZone.Grid>\n  <DropZone\n    onDragOver={(event) => {\n      event.preventDefault();\n    }}\n    onDrop={(event) => {\n      event.preventDefault();\n\n      const files = event.dataTransfer.files;\n      const fileNames = Array.from(files).map((file) => file.name);\n      alert(`Файли: \\n${fileNames.join('\\n')}`);\n    }}\n  >\n    <Placeholder title=\"Швидке надсилання\">Перетягніть файл сюди для швидкого надсилання.</Placeholder>\n  </DropZone>\n</DropZone.Grid>","previewId":"667b0cce8e715178e278561f"}]
+12:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"struktura","children":["$","a",null,{"href":"#struktura","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Структура»","children":["Структура",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+13:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"DropZone.Grid"}]," розміщує кілька зон завантаження в сітці. Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"direction"}]," задає напрямок — рядок або стовпець. У стовпці перша зона займає всю доступну ширину."]}]
+14:["$","$L27",null,{"code":"<DropZone.Grid direction=\"row\">\n  <DropZone>\n    <Placeholder title=\"Швидке надсилання\">Перетягніть файл сюди для швидкого надсилання.</Placeholder>\n  </DropZone>\n  <DropZone>\n    <Placeholder title=\"Швидке надсилання\">Перетягніть файл сюди для швидкого надсилання.</Placeholder>\n  </DropZone>\n  <DropZone>\n    <Placeholder title=\"Швидке надсилання\">Перетягніть файл сюди для швидкого надсилання.</Placeholder>\n  </DropZone>\n  <DropZone>\n    <Placeholder title=\"Швидке надсилання\">Перетягніть файл сюди для швидкого надсилання.</Placeholder>\n  </DropZone>\n</DropZone.Grid>","previewId":"be13e97d2e06d31732737236"}]
+15:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"funktsiya-render","children":["$","a",null,{"href":"#funktsiya-render","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Функція-рендер»","children":["Функція-рендер",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+16:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Передайте функцію в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}],", щоб змінювати оформлення зони під час перетягування. Параметр ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"active"}]," показує, чи перебуває файл над зоною."]}]
+17:["$","$L27",null,{"code":"<DropZone\n  onDragOver={(event) => {\n    event.preventDefault();\n  }}\n  onDrop={(event) => {\n    event.preventDefault();\n  }}\n>\n  {({ active }) => (\n    <Placeholder\n      icon={<Icon56CameraOutline fill={active ? 'var(--spaces--color_icon_accent)' : undefined} />}\n      title=\"Завантаження файлів\"\n    >\n      {active ? 'Відпустіть файли тут.' : 'Перетягніть файл сюди.'}\n    </Placeholder>\n  )}\n</DropZone>","previewId":"17405e7e4ed2ba29307bbfa1"}]
+18:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+19:[["$","div","DropZone/.0",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"drop-zone-api","children":["$","a",null,{"href":"#drop-zone-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «DropZone»","children":["DropZone",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L28",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","DropZone"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@29","$@2a","$@2b"]}]]}]}]]}],["$","div","DropZone.Grid/.1",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"drop-zone-grid-api","children":["$","a",null,{"href":"#drop-zone-grid-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «DropZone.Grid»","children":["DropZone.Grid",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L28",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","DropZone.Grid"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@2c","$@2d","$@2e"]}]]}]}]]}]]
+1a:["$","$L2f",null,{"toc":[{"value":"Структура","id":"struktura","depth":2},{"value":"Функція-рендер","id":"funktsiya-render","depth":2},{"value":"Властивості й методи","id":"api","depth":2},{"value":"DropZone","id":"drop-zone-api","depth":3},{"value":"DropZone.Grid","id":"drop-zone-grid-api","depth":3}]}]
+1b:["$","$L30",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@31"}]}]
+24:true
+7:300
+29:["$","tr","children",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode | ((renderProps: DropZonePropsChildrenProps) => ReactNode)"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Component content. You can pass a function that renders the content."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+2a:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+2b:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+2c:["$","tr","direction",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"direction"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"row\" | \"column\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Direction of child components."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"column"}]]}]]}]],"className":"Table_tr__kThW0"}]
+2d:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+2e:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+31:null
+7:C
+5:"$undefined"
+23:"$undefined"
+1c:"$undefined"

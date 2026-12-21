@@ -1,0 +1,91 @@
+﻿---
+description: Картка для візуального виділення вмісту.
+tags: card
+title: Card
+canonical_url: https://spaces-ui.github.io/ui/components/card/
+---
+
+# Card \[tag:component]
+
+Картка для візуального виділення вмісту. Типово використовує тег `<li>` і підтримує різні варіанти оформлення.
+
+Пов’язані компоненти:
+
+* [CardGrid](/components/card-grid)
+* [CardScroll](/components/card-scroll)
+
+```jsx
+<Card Component="div">
+  <Box padding="system">
+    <Text>Вміст картки</Text>
+  </Box>
+</Card>
+```
+
+## Основні можливості
+
+### Семантична розмітка
+
+Для окремої картки поза списком задайте відповідний тег через `Component`.
+
+```jsx
+// Картка в списку
+<Card>
+  <Text>Елемент списку</Text>
+</Card>
+
+// Окрема картка
+<Card Component="div">
+  <Text>Окрема картка</Text>
+</Card>
+```
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+```jsx
+<Card Component="div" mode="tint">
+  <Box padding="system">
+    <Text>mode="tint"</Text>
+  </Box>
+</Card>
+<Card Component="div" mode="shadow">
+  <Box padding="system">
+    <Text>mode="shadow"</Text>
+  </Box>
+</Card>
+<Card Component="div" mode="outline">
+  <Box padding="system">
+    <Text>mode="outline"</Text>
+  </Box>
+</Card>
+<Card Component="div" mode="outline-tint">
+  <Box padding="system">
+    <Text>mode="outline-tint"</Text>
+  </Box>
+</Card>
+<Card Component="div" mode="plain">
+  <Box padding="system">
+    <Text>mode="plain"</Text>
+  </Box>
+</Card>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Вибирайте тег, що відповідає місцю картки в розмітці. За потреби передавайте ARIA-ролі й атрибути.
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                                                                                                   | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Component`  | `ElementType<any, keyof IntrinsicElements>`                                                           | `li`   |                                                                                                                                                                                                                                                                                                |
+| `getRootRef` | `Ref<HTMLDivElement>`                                                                                 | `-`    |                                                                                                                                                                                                                                                                                                |
+| `mode`       | `"plain" \| "shadow" \| "tint" \| "outline" \| "outline-tint"`                                        | `tint` | Card appearance.                                                                                                                                                                                                                                                                               |
+| `ref`        | `Ref<HTMLDivElement>`                                                                                 | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`     | `((props: AllHTMLAttributes<HTMLDivElement> & Omit<HasRootRef<HTMLDivElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

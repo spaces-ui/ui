@@ -1,0 +1,259 @@
+﻿---
+description: Модальне вікно для форм, профілів і налаштувань.
+title: ModalPage
+canonical_url: https://spaces-ui.github.io/ui/components/modal-page/
+---
+
+# ModalPage \[tag:component]
+
+Показує форми, відомості про користувача й налаштування поверх поточної сторінки.
+
+```jsx
+<PlatformProvider value="web">
+  <ModalPage
+    open={open}
+    onClose={() => {}}
+    disableModalOverlay
+    header={
+      <ModalPageHeader
+        before={
+          <PanelHeaderBack label="Назад" />
+        }
+      >
+        Інформація про користувача
+      </ModalPageHeader>
+    }
+  >
+    <Group>
+      <Cell>
+        <InfoRow header="Дата народження">5 листопада 1994</InfoRow>
+      </Cell>
+      <Cell>
+        <InfoRow header="Рідне місто">Львів</InfoRow>
+      </Cell>
+      <Cell>
+        <InfoRow header="Місце роботи">Команда Spaces UI</InfoRow>
+      </Cell>
+    </Group>
+  </ModalPage>
+</PlatformProvider>
+```
+
+```jsx
+const [open, setOpen] = React.useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Відкрити</Button>
+    <ModalPage
+      open={open}
+      onClose={() => setOpen(false)}
+      header={
+        <ModalPageHeader
+          before={
+            <PanelHeaderBack label="Назад" onClick={() => setOpen(false)} />
+          }
+        >
+          Інформація про користувача
+        </ModalPageHeader>
+      }
+    >
+      <Group>
+        <Cell>
+          <InfoRow header="Дата народження">5 листопада 1994</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Рідне місто">Львів</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Місце роботи">Команда Spaces UI</InfoRow>
+        </Cell>
+      </Group>
+    </ModalPage>
+  </>
+);
+```
+
+## Сфера застосування
+
+* Форми редагування.
+* Відомості з профілю користувача.
+* Налаштування, до яких потрібен доступ із поточної сторінки.
+
+## Анатомія
+
+У властивість `header` можна передати [`ModalPageHeader`](/components/modal-page-header). Решту частин вікна створює бібліотека.
+
+* `ModalOutlet` розміщує вікно поверх сторінки за допомогою контейнера з фіксованим позиціонуванням.
+* `ModalOverlay` створює інтерактивну підкладку.
+* `ModalPageInternal` керує поведінкою вікна.
+* `ModalPageContent` огортає вміст `children` у [`CustomScrollView`](/components/custom-scroll-view).
+
+## Поведінка
+
+Властивість `open` відкриває й закриває вікно. Типово воно закрите. З `open={false}` компонент розмонтовується. Щоб зберегти його в DOM, передайте `keepMounted`.
+
+Компонент анімує вікно й підкладку. Він викликає `onOpen` на початку відкриття, `onOpened` після відкриття й `onClosed` після закриття. Коли користувач намагається закрити вікно, компонент викликає `onClose` і передає причину. Щоб закрити вікно, встановіть `open={false}`.
+
+В обох режимах відкрите вікно утримує фокус усередині себе під час навігації за допомогою `Tab` і `Shift` + `Tab`.
+
+> Поки поверх `ModalPage` відкрито інше модальне вікно, вимкніть захоплення фокусу в `ModalPage` за допомогою `disableFocusTrap`. Див. [приклад вимкнення захоплення фокусу у `FocusTrap`](/components/focus-trap#disable-focus-trap).
+
+### Настільний режим
+
+У настільному режимі `ModalPage` виглядає як діалогове вікно. Властивість `size` обмежує його максимальну ширину.
+
+Настільний режим вмикається за ширини від 768 пікселів, якщо пристрій має вказівник або висота області перегляду сягає `ViewHeight.MEDIUM`. На платформі `web` настільний режим увімкнено завжди.
+
+Типово `onClose` отримує один із таких аргументів.
+
+* `click-close-button` після натискання на кнопку закриття.
+* `click-overlay` після натискання на підкладку `ModalOverlay`.
+* `escape-key` після натискання `Esc`.
+
+### Мобільний режим
+
+У мобільному режимі `ModalPage` висувається знизу як панель (bottom sheet).
+
+> Якщо в [`ConfigProvider`](/components/config-provider) передати `hasCustomPanelHeaderAfter`, над панеллю з’явиться відступ заввишки з [`PanelHeader`](/components/panel-header). Відступ захищає кнопку закриття від перекриття плаваючим елементом, наприклад панеллю керування WebView.
+
+Типово `onClose` отримує один із таких аргументів.
+
+* `click-overlay` після натискання на підкладку `ModalOverlay`.
+* `escape-key` після натискання `Esc`.
+* `swipe-down` після змахування або перетягування панелі вниз за правилами нижче.
+
+#### Взаємодія дотиком або вказівником миші
+
+> `<ConfigProvider platform="web" />`
+>
+> Платформа `web` вмикає настільний режим. Висота вікна залежить від вмісту, а перетягування вимкнено.
+
+Властивість `settlingHeight` задає початкову висоту панелі у відсотках від висоти екрана. Допустимі значення — від `25` до `100`. Типово використовується `50`.
+
+* З `settlingHeight <= 90` користувач може розгорнути панель до повної висоти екрана й згорнути її до початкової висоти.
+* З `settlingHeight > 90` панель завжди відкривається на повну висоту екрана.
+
+Щоб висота панелі залежала від вмісту, використовуйте `dynamicContentHeight` замість `settlingHeight`.
+
+Під час перетягування панелі вниз підкладка `ModalOverlay` стає прозорішою. Із заданим `settlingHeight` прозорість обчислюється відносно початкової висоти панелі.
+
+Компонент викликає `onClose('swipe-down')` у трьох випадках.
+
+* Висота панелі сягнула нуля під час перетягування.
+* Користувач відпустив панель нижче половини початкової висоти з `settlingHeight` або нижче половини висоти вмісту з `dynamicContentHeight`. Наприклад, з `settlingHeight={50}` панель закриється за висоти менше 25% висоти екрана.
+* Користувач різко змахнув панель униз. З `settlingHeight` це спрацьовує лише з початкової висоти панелі.
+
+Перетягування блокується, поки користувач взаємодіє:
+
+* із вмістом `ModalPageContent`, якщо `disableContentPanningGesture={false}` і `scrollTop !== 0`;
+* із горизонтальним прокручуванням, текстовим полем або виділеним текстом;
+* з елементом, який викликає `event.stopPropagation()` в `onTouchStart` або `onMouseDown`;
+* з елементом, що має атрибут `data-spaces-block-sheet-behavior`. Цей атрибут використовується, зокрема, з `disableContentPanningGesture={true}`.
+
+## Хук `useModalManager`
+
+Щоб керувати модальними вікнами, скористайтеся хуком [`useModalManager`](/components/use-modal-manager).
+
+## Доступність (a11y)
+
+`ModalPage` з роллю `dialog` повинна мати доступне ім’я. Скрінрідер оголошує його під час відкриття вікна.
+
+Ім’я можна задати через `title`, `aria-label` або `aria-labelledby`. Якщо вкласти [`ModalPageHeader`](/components/modal-page-header), він зв’яже свій заголовок із вікном через `aria-labelledby`.
+
+## FAQ
+
+### Як змінити максимальну ширину вмісту?
+
+Використовуйте параметр `size`.
+
+### Як задати фіксовану висоту вмісту?
+
+Передайте висоту числом у пікселях (`height={300}`) або рядком із відсотками (`height={'80%'}`).
+
+> У мобільній версії на висоту типово також впливає значення `settlingHeight`. Щоб вимкнути його вплив, достатньо задати
+> `settlingHeight={100}`.
+
+### Як правильно застосовувати параметр `autoFocus`?
+
+У React `autoFocus` може перервати CSS-анімацію відкриття. Щоб сфокусувати поле після анімації, викличте `focus()` в обробнику `onOpened`.
+
+```jsx
+const [open, setOpen] = React.useState(false);
+
+const inputRef = React.useRef(null);
+
+const handleOpen = React.useCallback(() => {
+  if (inputRef.current) {
+    inputRef.current.focus();
+  }
+}, []);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Відкрити</Button>
+    <ModalPage
+      id="modal-with-auto-focus"
+      open={open}
+      onOpened={handleOpen}
+      onClose={() => setOpen(false)}
+    >
+      <Box padding="system">
+        <Input getRootRef={inputRef} />
+      </Box>
+    </ModalPage>
+  </>
+);
+```
+
+## Властивості й методи \[#api]
+
+| Властивість                    | Тип                                                                                                              | Типово  | Опис                                                                                                                                                                                                                             |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disableCloseAnimation`        | `boolean`                                                                                                        | `-`     | Disables the modal close animation.                                                                                                                                                                                              |
+| `disableContentPanningGesture` | `boolean`                                                                                                        | `-`     | Disables expanding and closing the panel on mobile.                                                                                                                                                                              |
+| `disableFocusTrap`             | `boolean`                                                                                                        | `-`     | Disables focus trapping.  Use it when one modal opens on top of another, so the two `FocusTrap`s do not conflict.                                                                                                                |
+| `disableModalOverlay`          | `boolean`                                                                                                        | `-`     | Disables showing and interacting with the modal backdrop.                                                                                                                                                                        |
+| `disableOpenAnimation`         | `boolean`                                                                                                        | `-`     | Disables the modal open animation.                                                                                                                                                                                               |
+| `dynamicContentHeight`         | `boolean`                                                                                                        | `-`     | Set this prop if the content height of the modal page may change.                                                                                                                                                                |
+| `footer`                       | `ReactNode`                                                                                                      | `-`     | Modal page footer.                                                                                                                                                                                                               |
+| `getModalContentRef`           | `Ref<HTMLDivElement>`                                                                                            | `-`     | Returns the DOM element of the modal content.                                                                                                                                                                                    |
+| `getRootRef`                   | `Ref<HTMLDivElement>`                                                                                            | `-`     |                                                                                                                                                                                                                                  |
+| `header`                       | `ReactNode`                                                                                                      | `-`     | Modal page header, `<ModalPageHeader />`.                                                                                                                                                                                        |
+| `height`                       | `string \| number`                                                                                               | `-`     | Sets a fixed modal height. Accepts a number in pixels or a string, including percentages like "50%". On mobile, 'settlingHeight' is calculated relative to the given height.                                                     |
+| `hideCloseButton`              | `boolean`                                                                                                        | `-`     | Hides the close button (useful on iOS, where a close button can be drawn inside the modal).                                                                                                                                      |
+| `id`                           | `string`                                                                                                         | `-`     |                                                                                                                                                                                                                                  |
+| `keepMounted`                  | `boolean`                                                                                                        | `false` | Whether to keep the component in the DOM with `open={false}`.                                                                                                                                                                    |
+| `modalContentTestId`           | `string`                                                                                                         | `-`     | `data-testid` for the modal content.                                                                                                                                                                                             |
+| `modalDismissButtonLabel`      | `string`                                                                                                         | `-`     | Text for screen readers.                                                                                                                                                                                                         |
+| `modalDismissButtonTestId`     | `string`                                                                                                         | `-`     | `data-testid` for the close button.                                                                                                                                                                                              |
+| `modalOverlayTestId`           | `string`                                                                                                         | `-`     | `data-testid` for the overlay.                                                                                                                                                                                                   |
+| `nav`                          | `string`                                                                                                         | `-`     | Unique id of a navigation element (instead of id)                                                                                                                                                                                |
+| `noFocusToDialog`              | `boolean`                                                                                                        | `-`     | Disables focusing an interactive element after the modal opens.  > Make sure to set focus somewhere in the modal after it opens with the `onOpened` event, otherwise closing with `Esc` will not work.                           |
+| `onClose`                      | `((reason: ModalPageCloseReason, event?: UIEvent<HTMLElement, UIEvent>) => void) \| undefined`                   | `-`     | Called when the modal starts closing.                                                                                                                                                                                            |
+| `onClosed`                     | `VoidFunction`                                                                                                   | `-`     | Called when the modal has fully closed.                                                                                                                                                                                          |
+| `onOpen`                       | `VoidFunction`                                                                                                   | `-`     | Called when the modal starts opening.                                                                                                                                                                                            |
+| `onOpened`                     | `VoidFunction`                                                                                                   | `-`     | Called when the modal has fully opened.                                                                                                                                                                                          |
+| `open`                         | `boolean`                                                                                                        | `false` | Visibility state.                                                                                                                                                                                                                |
+| `outsideButtons`               | `ReactNode`                                                                                                      | `-`     | Controls below the close button.  Available only in `compact` mode. Size 20 icons wrapped in ModalOutsideButton are recommended.                                                                                                 |
+| `preventClose`                 | `boolean`                                                                                                        | `-`     | Disables closing the modal page (swipe, the `ESC` key, clicking the backdrop).  ⚠️ WARNING: this option hurts the user experience.                                                                                               |
+| `ref`                          | `Ref<HTMLDivElement>`                                                                                            | `-`     |                                                                                                                                                                                                                                  |
+| `restoreFocus`                 | `boolean \| (() => boolean \| HTMLElement)`                                                                      | `true`  | Controls returning focus when the popup closes.                                                                                                                                                                                  |
+| `settlingHeight`               | `number`                                                                                                         | `50`    | Percentage to which the modal page initially opens.  > ⚠️ Use the following values: `25`, `50`, `75`, `100`. > Values `< 25` are clamped to `25`, values `> 75` are clamped to `75`.  Ignored when `dynamicContentHeight` is on. |
+| `size`                         | `LiteralUnion<"s" \| "auto" \| "m" \| "l" \| "max-content" \| "min-content" \| "fit-content", string \| number>` | `s`     | Sets the maximum content width on desktop.                                                                                                                                                                                       |
+| `style`                        | `Omit<CSSProperties, "height" \| "maxHeight" \| "maxWidth">`                                                     | `-`     | Extra styles.                                                                                                                                                                                                                    |
+
+**Приклади для `footer`**
+
+```tsx
+<>
+  <Separator />
+  <Box padding="system">
+    <Button>Button</Button>
+  </Box>
+</>
+```
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

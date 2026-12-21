@@ -1,0 +1,42 @@
+﻿---
+description: Поле введення зі скинутими стилями браузера.
+tags: forms
+title: UnstyledTextField
+canonical_url: https://spaces-ui.github.io/ui/components/unstyled-text-field/
+---
+
+# UnstyledTextField \[tag:component]
+
+`UnstyledTextField` скидає типові стилі браузера для `<input>` і `<textarea>`. [Про стилі браузера](https://www.geeksforgeeks.org/what-is-a-user-agent-stylesheet/).
+
+```jsx
+<FormItem top="Текст" htmlFor="unstyled-text-field-unstyled-text">
+  <UnstyledTextField
+    id="unstyled-text-field-unstyled-text"
+    as="input"
+    name="unstyled-text"
+    placeholder="Стилів немає..."
+  />
+</FormItem>
+```
+
+Використовуйте компонент як основу для поля введення з власними стилями.
+
+## Обов’язкові властивості
+
+### Тег компонента \[#component-tag]
+
+У властивості `as` укажіть тег поля введення, `"textarea"` або `"input"`.
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                                                                                                                                                                                                                                  | Типово  | Опис                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | -------------------------------------------------------------- |
+| `**as** \*`  | `"input" \| "textarea"`                                                                                                                                                                                                              | `-`     | Tag used in the component.                                     |
+| `getRootRef` | `((instance: HTMLInputElement \| null) => void \| (() => VoidOrUndefinedOnly)) \| RefObject<HTMLInputElement \| null> \| ((instance: HTMLTextAreaElement \| null) => void \| (() => VoidOrUndefinedOnly)) \| RefObject<...> \| null` | `-`     |                                                                |
+| `noPadding`  | `boolean`                                                                                                                                                                                                                            | `false` | Off by default to avoid problems with the style loading order. |
+| `ref`        | `((instance: HTMLInputElement \| null) => void \| (() => VoidOrUndefinedOnly)) \| RefObject<HTMLInputElement \| null> \| ((instance: HTMLTextAreaElement \| null) => void \| (() => VoidOrUndefinedOnly)) \| RefObject<...> \| null` | `-`     |                                                                |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

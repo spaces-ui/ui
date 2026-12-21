@@ -1,0 +1,165 @@
+﻿---
+description: Кнопка для виклику інструмента, додавання вкладень або форматування.
+title: ToolButton
+canonical_url: https://spaces-ui.github.io/ui/components/tool-button/
+---
+
+# ToolButton \[tag:component]
+
+`ToolButton` підходить для разової дії та для перемикання режиму. Наприклад, кнопка може додавати вкладення або вмикати форматування.
+
+Компонент успадковує властивості [`Tappable`](/components/tappable), зокрема `onClick` для обробки натискання,
+`disabled` для блокування і `href` для посилання.
+
+```jsx
+<Box>
+  <ToolButton IconCompact={Icon20Add} IconRegular={Icon24Add} aria-label="Додати вкладення" />
+</Box>
+```
+
+```jsx
+<ToolButton IconCompact={Icon20Add} IconRegular={Icon24Add} aria-label="Додати вкладення" />
+```
+
+## Обов’язкові властивості
+
+### Адаптивні іконки
+
+В обов’язкових властивостях `IconCompact` і `IconRegular` передайте іконки для відповідних режимів щільності. [Розміри елементів інтерфейсу](/overview/adaptivity#density).
+
+## Вміст
+
+Текст кнопки передайте в `children`. Властивість `direction` керує розташуванням іконки й тексту.
+
+* `row` — іконка поруч із текстом. Це типове значення.
+* `column` — іконка над текстом.
+
+```jsx
+<ToolButton IconCompact={Icon20Add} IconRegular={Icon24Add} direction="row">
+  row
+</ToolButton>
+<ToolButton IconCompact={Icon20Add} IconRegular={Icon24Add} direction="column">
+  column
+</ToolButton>
+```
+
+## Режими відображення
+
+Оформлення кнопки задає властивість `mode`.
+
+* `primary` — акцентна кнопка для основної дії.
+* `secondary` — кнопка з напівпрозорим фоном для другорядної дії.
+* `tertiary` — кнопка без фону для другорядної дії.
+* `outline` — кнопка з обведенням для другорядної дії поруч із `primary` і для основної дії поруч із посиланням.
+
+## Візуальне оформлення
+
+### Колір
+
+Задається властивістю `appearance`.
+
+#### `"accent"`
+
+Акцентний колір залежить від світлої або темної схеми.
+
+```jsx
+<ToolButton appearance="accent" mode="primary" IconCompact={Icon20Add} IconRegular={Icon24Add}>
+  Primary
+</ToolButton>
+<ToolButton appearance="accent" mode="secondary" IconCompact={Icon20Add} IconRegular={Icon24Add}>
+  Secondary
+</ToolButton>
+<ToolButton appearance="accent" mode="tertiary" IconCompact={Icon20Add} IconRegular={Icon24Add}>
+  Tertiary
+</ToolButton>
+<ToolButton appearance="accent" mode="outline" IconCompact={Icon20Add} IconRegular={Icon24Add}>
+  Outline
+</ToolButton>
+```
+
+#### `"neutral"`
+
+Нейтральний колір можна використовувати замість акцентного.
+
+```jsx
+<ToolButton appearance="neutral" mode="primary" IconCompact={Icon20Add} IconRegular={Icon24Add}>
+  Primary
+</ToolButton>
+<ToolButton appearance="neutral" mode="secondary" IconCompact={Icon20Add} IconRegular={Icon24Add}>
+  Secondary
+</ToolButton>
+<ToolButton appearance="neutral" mode="tertiary" IconCompact={Icon20Add} IconRegular={Icon24Add}>
+  Tertiary
+</ToolButton>
+<ToolButton appearance="neutral" mode="outline" IconCompact={Icon20Add} IconRegular={Icon24Add}>
+  Outline
+</ToolButton>
+```
+
+### Заокруглення
+
+З `rounded={true}` кнопка отримує заокруглення 50 %. Властивість не діє з `direction="column"`, якщо передано `children`.
+
+```jsx
+<ToolButton
+  IconCompact={Icon20Add}
+  IconRegular={Icon24Add}
+  aria-label="Додати вкладення"
+  rounded
+/>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Типово `ToolButton` використовує `button`. Якщо передати `href`, компонент використовує `a`.
+
+Компонент підтримує стандартні ARIA-атрибути.
+
+> Якщо одночасно передано властивості `href` і `disabled`, компонент вимикає `href`,
+> щоб відповідати вимогам доступності. За можливості уникайте такої комбінації.
+
+### Кнопки з іконками
+
+Якщо на кнопці лише іконка, опишіть дію в `aria-label`. Цей підпис прочитає скрінрідер.
+
+```jsx
+<ToolButton
+  IconRegular={Icon24Add}
+  IconCompact={Icon20Add}
+  mode="primary"
+  appearance="accent"
+  aria-label="Додати вкладення"
+/>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість            | Тип                                                                                             | Типово    | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`       | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`       | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`       | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`       | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `appearance`           | `"accent" \| "neutral"`                                                                         | `accent`  | Component appearance.                                                                                                                                                                                                                                                                          |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`       | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`       |                                                                                                                                                                                                                                                                                                |
+| `direction`            | `"row" \| "column"`                                                                             | `row`     | Content direction.                                                                                                                                                                                                                                                                             |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`       | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`       | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`       | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`       | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`       | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`       | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`       | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `**IconCompact** \*`   | `ComponentType<{ className?: string; }>`                                                        | `-`       | Icon component for the compact size.                                                                                                                                                                                                                                                           |
+| `**IconRegular** \*`   | `ComponentType<{ className?: string; }>`                                                        | `-`       | Icon component for the regular size.                                                                                                                                                                                                                                                           |
+| `mode`                 | `"primary" \| "secondary" \| "tertiary" \| "outline"`                                           | `primary` | Display mode of the component.                                                                                                                                                                                                                                                                 |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`       | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `rounded`              | `boolean`                                                                                       | `-`       | Sets a `50%` radius for the container.  > Note: ignored with `direction="column"` if `children` is passed.                                                                                                                                                                                     |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`       | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

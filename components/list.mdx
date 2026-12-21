@@ -1,0 +1,71 @@
+﻿---
+other:
+  hidden: true
+  parent: Cell
+description: Контейнер для списку комірок Cell, зокрема тих, які можна перетягувати.
+title: List
+canonical_url: https://spaces-ui.github.io/ui/components/cell/
+---
+
+# List \[tag:component]
+
+Контейнер для списку [`Cell`](/components/cell) з підтримкою перетягування. Звичайні комірки теж можна об’єднати в семантичний список.
+
+Контейнер для списку з елементами, які можна перетягувати, `<Cell draggable />`. Підходить і для звичайних `Cell`, якщо потрібна семантика списку.
+
+```jsx
+const [draggingList, updateDraggingList] = React.useState([
+  'Say',
+  'Hello',
+  'To',
+  'My',
+  'Little',
+  'Friend',
+]);
+
+const onDragFinish = ({ from, to }) => {
+  const _list = [...draggingList];
+  _list.splice(from, 1);
+  _list.splice(to, 0, draggingList[from]);
+  updateDraggingList(_list);
+};
+
+return (
+  <List gap={5}>
+    {draggingList.map((item) => (
+      <Cell key={item} before={<Avatar />} draggable onDragFinish={onDragFinish}>
+        {item}
+      </Cell>
+    ))}
+  </List>
+);
+```
+
+### Відступи між елементами
+
+Властивість `gap` задає відстань між елементами.
+
+```jsx
+<List gap={16}>
+  <Cell before={<Icon28User />}>Профіль</Cell>
+  <Cell before={<Icon28Settings />}>Налаштування</Cell>
+</List>
+```
+
+### Доступність (a11y) \[#list-a11y]
+
+`List` автоматично додає `role="list"`.
+
+## Властивості й методи \[#api]
+
+### List \[#list-api]
+
+| Властивість  | Тип                   | Типово | Опис                        |
+| ------------ | --------------------- | ------ | --------------------------- |
+| `gap`        | `number`              | `0`    | Sets the gap between items. |
+| `getRootRef` | `Ref<HTMLDivElement>` | `-`    |                             |
+| `ref`        | `Ref<HTMLDivElement>` | `-`    |                             |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

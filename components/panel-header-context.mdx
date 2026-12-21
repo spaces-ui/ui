@@ -1,0 +1,82 @@
+﻿---
+description: Спливне меню для навігації із шапки панелі.
+title: PanelHeaderContext
+canonical_url: https://spaces-ui.github.io/ui/components/panel-header-context/
+---
+
+# PanelHeaderContext \[tag:component]
+
+Спливне меню для переходу між розділами застосунку. Розміщуйте його поруч із [`PanelHeader`](/components/panel-header), щоб відкривати натисканням на шапку.
+
+Пов’язані компоненти:
+
+* [`PanelHeader`](/components/panel-header)
+
+```jsx
+<AdaptivityProvider sizeX="regular">
+  <Panel>
+    <PanelHeader>
+      <PanelHeaderContent>Натисни</PanelHeaderContent>
+    </PanelHeader>
+    <PanelHeaderContext opened onClose={() => {}}>
+      <SimpleCell>Пункт один</SimpleCell>
+      <SimpleCell>Пункт два</SimpleCell>
+    </PanelHeaderContext>
+  </Panel>
+</AdaptivityProvider>
+```
+
+```jsx
+const [contextOpened, setContextOpened] = React.useState(false);
+
+const toggleContext = () => {
+  setContextOpened((prev) => !prev);
+};
+
+return (
+  <Panel>
+    <PanelHeader>
+      <PanelHeaderContent onClick={toggleContext}>Натисни</PanelHeaderContent>
+    </PanelHeader>
+    <PanelHeaderContext opened={contextOpened} onClose={toggleContext}>
+      <SimpleCell onClick={() => setContextOpened(false)}>Пункт один</SimpleCell>
+      <SimpleCell onClick={() => setContextOpened(false)}>Пункт два</SimpleCell>
+    </PanelHeaderContext>
+    <Group>
+      <div style={{ height: 150 }} />
+    </Group>
+  </Panel>
+);
+```
+
+## Вміст
+
+Передайте вміст меню в `children`. Для пунктів меню радимо використовувати `SimpleCell`.
+
+## Стани
+
+### Розкриття
+
+Властивість `opened` керує видимістю меню.
+
+* `false` — компонент приховано (типово);
+* `true` — компонент розкрито.
+
+## Обробники подій
+
+Компонент викликає `onClose` після натискання за межами меню. Передайте обробник, який встановить `opened` у `false`.
+
+Щоб закривати меню після вибору пункту, викличте той самий обробник під час натискання на пункт.
+
+## Властивості й методи \[#api]
+
+| Властивість      | Тип                   | Типово  | Опис                                                                         |
+| ---------------- | --------------------- | ------- | ---------------------------------------------------------------------------- |
+| `getRootRef`     | `Ref<HTMLDivElement>` | `-`     |                                                                              |
+| `**onClose** \*` | `VoidFunction`        | `-`     | Popup element close handler.                                                 |
+| `opened`         | `boolean`             | `false` | Controls the popup element state true - the element is open, false - closed. |
+| `ref`            | `Ref<HTMLDivElement>` | `-`     |                                                                              |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

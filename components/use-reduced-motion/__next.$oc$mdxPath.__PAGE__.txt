@@ -1,0 +1,191 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+1c:"ViewportBoundary"
+1d:I[31872,[],"$1c"]
+1e:"MetadataBoundary"
+1f:I[31872,[],"$1e"]
+20:"$Sreact.suspense"
+21:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:Tc21,---
+description: Системне налаштування зменшення анімації.
+---
+
+<Overview type="hook" forcedPath="lib/animation/useReducedMotion.ts">
+
+# useReducedMotion
+
+`useReducedMotion` визначає, чи ввімкнено в користувача зменшення анімації.
+
+</Overview>
+
+## API
+
+### Значення, що повертається
+
+- `true` — користувач увімкнув зменшення анімації.
+- `false` — користувач не вмикав зменшення анімації.
+- `undefined` — триває серверний або перший клієнтський рендеринг.
+
+## Особливості роботи
+
+### Звідки береться налаштування
+
+Хук читає системне налаштування через медіавираз `prefers-reduced-motion`. Користувач може змінити його в налаштуваннях доступності ОС або браузера.
+
+## Приклад використання
+
+{/* @example-description: Анімація з урахуванням `prefers-reduced-motion`. */}
+<Playground direction="column" align="stretch">
+  ```jsx
+  const reducedMotion = useReducedMotion();
+  const modeLabel =
+    reducedMotion === undefined
+      ? "визначається..."
+      : reducedMotion
+        ? "reduce"
+        : "no-preference";
+
+  return (
+    <Flex direction="column" align="start" gap="m">
+      <Caption level="1">
+        prefers-reduced-motion: {modeLabel}
+      </Caption>
+
+      <svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true">
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          fill="none"
+          stroke="var(--spaces--color_icon_accent)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray="42 14"
+        >
+          {reducedMotion === false && (
+            <animateTransform
+              attributeType="XML"
+              attributeName="transform"
+              type="rotate"
+              from="0 12 12"
+              to="360 12 12"
+              dur="0.7s"
+              repeatCount="indefinite"
+            />
+          )}
+          {reducedMotion === true && (
+            <animate
+              attributeName="opacity"
+              keyTimes="0; 0.5; 1"
+              values="1; 0.2; 1"
+              dur="2s"
+              repeatCount="indefinite"
+            />
+          )}
+        </circle>
+      </svg>
+
+      <Caption level="1">
+        {reducedMotion === false &&
+          "Спінер обертається: користувач не обмежив анімації."}
+        {reducedMotion === true &&
+          "Спінер не обертається, натомість використовується плавна зміна прозорості."}
+        {reducedMotion === undefined &&
+          "Стан стане доступним одразу після першого клієнтського рендеру."}
+      </Caption>
+    </Flex>
+  );
+  ```
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Системне налаштування зменшення анімації.","title":"useReducedMotion","filePath":"content/components/use-reduced-motion.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"useReducedMotion\",\"description\":\"Системне налаштування зменшення анімації.\",\"url\":\"https://spaces-ui.github.io/ui/components/use-reduced-motion/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],["$L10","\n","$L11","\n","$L12","\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","\n","$L18"]]}],"$L19"],null,"$L1a"]}],"p":"$@1b","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/use-reduced-motion","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"useReducedMotion | Spaces UI"}],["$","meta","1",{"name":"description","content":"Системне налаштування зменшення анімації."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/use-reduced-motion/"}],["$","meta","3",{"property":"og:title","content":"useReducedMotion"}],["$","meta","4",{"property":"og:description","content":"Системне налаштування зменшення анімації."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/use-reduced-motion/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"useReducedMotion"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"useReducedMotion"}],["$","meta","12",{"name":"twitter:description","content":"Системне налаштування зменшення анімації."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"useReducedMotion"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L21","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$7"}},"u":"$@23","b":"BhXiLbwBTF67TF6KInchC"}
+24:"OverviewHeaderLinks"
+25:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$24",1]
+26:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+28:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+29:I[31872,[],"OutletBoundary"]
+10:["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L25",null,{"type":"hook","forcedPath":"lib/animation/useReducedMotion.ts"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","children":"useReducedMotion"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useReducedMotion"}]," визначає, чи ввімкнено в користувача зменшення анімації."]}]]]}]
+11:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «API»","children":["API",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+12:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"znachennya-shcho-povertayetsya","children":["$","a",null,{"href":"#znachennya-shcho-povertayetsya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Значення, що повертається»","children":["Значення, що повертається",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+13:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"true"}]," — користувач увімкнув зменшення анімації."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]," — користувач не вмикав зменшення анімації."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"undefined"}]," — триває серверний або перший клієнтський рендеринг."]}],"\n"]}]
+14:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"osoblyvosti-roboty","children":["$","a",null,{"href":"#osoblyvosti-roboty","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Особливості роботи»","children":["Особливості роботи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+15:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"zvidky-beretsya-nalashtuvannya","children":["$","a",null,{"href":"#zvidky-beretsya-nalashtuvannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Звідки береться налаштування»","children":["Звідки береться налаштування",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+16:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Хук читає системне налаштування через медіавираз ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"prefers-reduced-motion"}],". Користувач може змінити його в налаштуваннях доступності ОС або браузера."]}]
+17:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"pryklad-vykorystannya","children":["$","a",null,{"href":"#pryklad-vykorystannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Приклад використання»","children":["Приклад використання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+27:T6c8,const reducedMotion = useReducedMotion();
+const modeLabel =
+  reducedMotion === undefined
+    ? "визначається..."
+    : reducedMotion
+      ? "reduce"
+      : "no-preference";
+
+return (
+  <Flex direction="column" align="start" gap="m">
+    <Caption level="1">
+      prefers-reduced-motion: {modeLabel}
+    </Caption>
+
+    <svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true">
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        fill="none"
+        stroke="var(--spaces--color_icon_accent)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeDasharray="42 14"
+      >
+        {reducedMotion === false && (
+          <animateTransform
+            attributeType="XML"
+            attributeName="transform"
+            type="rotate"
+            from="0 12 12"
+            to="360 12 12"
+            dur="0.7s"
+            repeatCount="indefinite"
+          />
+        )}
+        {reducedMotion === true && (
+          <animate
+            attributeName="opacity"
+            keyTimes="0; 0.5; 1"
+            values="1; 0.2; 1"
+            dur="2s"
+            repeatCount="indefinite"
+          />
+        )}
+      </circle>
+    </svg>
+
+    <Caption level="1">
+      {reducedMotion === false &&
+        "Спінер обертається: користувач не обмежив анімації."}
+      {reducedMotion === true &&
+        "Спінер не обертається, натомість використовується плавна зміна прозорості."}
+      {reducedMotion === undefined &&
+        "Стан стане доступним одразу після першого клієнтського рендеру."}
+    </Caption>
+  </Flex>
+);18:["$","$L26",null,{"direction":"column","align":"stretch","code":"$27","previewId":"33bd21d510d1751402cefa3e"}]
+19:["$","$L28",null,{"toc":[{"value":"API","id":"api","depth":2},{"value":"Значення, що повертається","id":"znachennya-shcho-povertayetsya","depth":3},{"value":"Особливості роботи","id":"osoblyvosti-roboty","depth":2},{"value":"Звідки береться налаштування","id":"zvidky-beretsya-nalashtuvannya","depth":3},{"value":"Приклад використання","id":"pryklad-vykorystannya","depth":2}]}]
+1a:["$","$L29",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+23:true
+7:300
+2a:null
+7:C
+5:"$undefined"
+22:"$undefined"
+1b:"$undefined"

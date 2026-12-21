@@ -1,0 +1,452 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T2def,---
+description: Кнопка для виконання дії або переходу на іншу сторінку.
+---
+
+<Overview group="buttons">
+
+# Button [tag:component]
+
+Кнопка для виконання дії або переходу на іншу сторінку.
+Типово компонент використовує тег `button`. Якщо передати `href`, компонент використовує `a`.
+
+Пов’язані компоненти:
+
+- [`ButtonGroup`](/components/button-group)
+
+</Overview>
+
+{/* @example-description: Кнопка з текстом. */}
+<Playground>
+  ```jsx
+  <Button>Кнопка</Button>
+  ```
+</Playground>
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+- `"primary"` — акцентна кнопка для основних дій (наприклад, «Зберегти», «Надіслати», «Відкрити»);
+- `"secondary"` — другорядна кнопка для важливих, але не основних дій (наприклад, «Скасувати», «Редагувати»). Часто використовується в парі з `primary`;
+- `"outline"` — другорядна кнопка з обведенням і середнім акцентом. Підходить, коли треба зберегти візуальну легкість інтерфейсу або коли фон `secondary` зливається з фоном інтерфейсу чи банера;
+- `"tertiary"` — кнопка без фону з низьким акцентом для дій із мінімальним впливом на інтерфейс (наприклад, «Допомога», «Докладніше», «Довідка»). Застосовується, коли `primary` і `secondary` уже задано;
+- `"link"` — візуально як `tertiary`, але без фону й бічних відступів. Зручна в шапках або в ряду з елементами інтерфейсу, де потрібен невеликий відступ між об’єктами.
+
+## Візуальне оформлення
+
+### Колір
+
+Задається властивістю `appearance`.
+
+#### `"accent"`
+
+Акцентний колір залежить від колірної схеми.
+
+{/* @example-description: Усі mode з appearance="accent". */}
+<Playground>
+  ```jsx
+  <Button appearance="accent" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="accent" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="accent" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="accent" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="accent" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"accent-invariable"`
+
+Однаковий акцентний колір у світлій і темній схемах.
+
+{/* @example-description: mode з accent-invariable. */}
+<Playground>
+  ```jsx
+  <Button appearance="accent-invariable" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="accent-invariable" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="accent-invariable" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="accent-invariable" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="accent-invariable" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"positive"`
+
+Колір для дії підтвердження (найчастіше зелений).
+
+{/* @example-description: appearance="positive" в усіх mode. */}
+<Playground>
+  ```jsx
+  <Button appearance="positive" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="positive" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="positive" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="positive" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="positive" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"negative"`
+
+Колір критичних дій (найчастіше червоний).
+
+{/* @example-description: Приклади критичного стилю `appearance="negative"` для різних `mode`. */}
+<Playground>
+  ```jsx
+  <Button appearance="negative" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="negative" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="negative" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="negative" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="negative" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"neutral"`
+
+Нейтральний колір, який може слугувати альтернативним акцентним.
+
+{/* @example-description: Нейтральна палітра кнопок `appearance="neutral"` в усіх режимах відображення. */}
+<Playground>
+  ```jsx
+  <Button appearance="neutral" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="neutral" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="neutral" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="neutral" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="neutral" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"overlay"`
+
+Колір для кнопок поверх кольорових елементів або фото.
+
+import { OverlayButtonWrapper } from '@/components/wrappers';
+
+{/* @example-description: Кнопки `appearance="overlay"` для розміщення поверх зображень і кольорових фонів. */}
+<Playground Wrapper={OverlayButtonWrapper}>
+  ```jsx
+  <Button appearance="overlay" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="overlay" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="overlay" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="overlay" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="overlay" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+### Заокруглення
+
+Передайте `rounded`, щоб повністю заокруглити кнопку.
+
+{/* @example-description: Заокруглені кнопки: текстова й кнопка-іконка з `rounded`. */}
+<Playground>
+  ```jsx
+  <Button rounded>Rounded</Button>
+  <Button before={<Icon12Add />} rounded aria-label="Додати" />
+  ```
+</Playground>
+
+## Розміри
+
+Задається властивістю `size`.
+
+Розмір залежить від щільності інтерфейсу `density`. З `density="compact"` кнопки кожного розміру менші, ніж з `density="regular"`.
+
+{/* @example-description: Порівняння розмірів `s/m/l` у режимах адаптивності `compact` і `regular`. */}
+<Playground direction="column">
+  ```jsx
+  <AdaptivityProvider density="compact">
+    <Flex gap="m" align="center">
+      <Button size="s">s</Button>
+      <Button size="m">m</Button>
+      <Button size="l">l</Button>
+    </Flex>
+  </AdaptivityProvider>
+  <AdaptivityProvider density="regular">
+    <Flex gap="m" align="center">
+      <Button size="s">s</Button>
+      <Button size="m">m</Button>
+      <Button size="l">l</Button>
+    </Flex>
+  </AdaptivityProvider>
+  ```
+</Playground>
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` робить кнопку недоступною й змінює її вигляд.
+
+{/* @example-description: Кнопка в стані `disabled` без можливості взаємодії. */}
+<Playground>
+  ```jsx
+  <Button disabled>Button</Button>
+  ```
+</Playground>
+
+### `loading`
+
+Властивість `loading` замінює вміст кнопки індикатором завантаження. Використовуйте її для дій, які виконуються із затримкою.
+
+⚠️ **Важливо для доступності**: з `loading={true}` компонент автоматично встановлює для `aria-label` значення `loadingLabel` (типово `Loading...`), щоб скрінрідер оголосив контекст завантаження. Значення можна перевизначити через `loadingLabel`.
+
+{/* @example-description: Стан завантаження кнопки з типовим і власним `loadingLabel`. */}
+<Playground>
+  ```jsx
+<Button loading>Зберегти</Button>
+<Button loading loadingLabel="Збереження даних...">Зберегти</Button>
+  ```
+</Playground>
+
+## Вирівнювання
+
+Задається властивістю `align`.
+
+{/* @example-description: Вирівнювання вмісту кнопки за лівим краєм, центром і правим краєм. */}
+<Playground>
+  ```jsx
+  <Button align="left">Left</Button>
+  <Button align="center">Center</Button>
+  <Button align="right">Right</Button>
+  ```
+</Playground>
+
+## Вміст на початку/в кінці
+
+Передайте іконку або інший вміст у `before`, щоб розмістити його ліворуч від тексту, або в `after`, щоб розмістити праворуч.
+
+Рекомендації щодо розміру іконок:
+
+- `size="s"` — `12px`;
+- `size="m"` — `16px`;
+- `size="l"` — `24px`.
+
+Для `size="l"` у `before`/`after` також підійде компонент `Counter`.
+
+`before`/`after` можна використовувати без `children` — вийде кнопка лише з іконкою. Такі кнопки потребують додаткових дій для доступності — див. розділ [`a11y`](#a11y).
+
+{/* @example-description: Додавання вмісту в `before/after`: іконки й лічильник у кнопках різних розмірів. */}
+<Playground>
+  ```jsx
+  <Button after={<Icon12Like />} size="s" aria-label="Додати до вибраного" />
+  <Button before={<Icon16Add />} size="m">
+    Додати
+  </Button>
+  <Button after={<Counter>16</Counter>} size="l">
+    Відкрити
+  </Button>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Компонент використовує нативний тег `button` для дії й `a` для посилання.
+
+Підтримуються всі стандартні атрибути `aria` на випадок, якщо треба перевизначити стандартну поведінку.
+
+Якщо одночасно передати `href` і `disabled`, Spaces UI не передає `href` тегу `a`, вимикаючи взаємодію. За можливості не передавайте `href` і `disabled` разом — це не відповідає `a11y`.
+
+Для кнопки лише з іконкою (`before`/`after` без `children`) обов’язково додайте `aria-label`. Ще краще — використати `VisuallyHidden` із потрібним текстом: це універсальніше для асистивних технологій.
+
+```jsx
+// добре
+<Button before={<Icon16Search />} size="m" aria-label="Знайти" />
+
+// ще краще
+<Button before={<Icon16Search />} size="m">
+  <VisuallyHidden>Знайти</VisuallyHidden>
+</Button>
+```
+
+### disableSpinnerAnimation
+
+Властивість `disableSpinnerAnimation` вимикає анімацію, коли `loading={true}`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="Button" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Кнопка для виконання дії або переходу на іншу сторінку.","title":"Button","filePath":"content/components/button.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/button","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Button | Spaces UI"}],["$","meta","1",{"name":"description","content":"Кнопка для виконання дії або переходу на іншу сторінку."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/button/"}],["$","meta","3",{"property":"og:title","content":"Button"}],["$","meta","4",{"property":"og:description","content":"Кнопка для виконання дії або переходу на іншу сторінку."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/button/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"Button"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Button"}],["$","meta","12",{"name":"twitter:description","content":"Кнопка для виконання дії або переходу на іншу сторінку."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"Button"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+20:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+5b:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+5c:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Button\",\"description\":\"Кнопка для виконання дії або переходу на іншу сторінку.\",\"url\":\"https://spaces-ui.github.io/ui/components/button/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"buttons"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"Button"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Кнопка для виконання дії або переходу на іншу сторінку.\nТипово компонент використовує тег ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"button"}],". Якщо передати ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"href"}],", компонент використовує ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"a"}],"."]}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Пов’язані компоненти:"}],["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/components/button-group","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ButtonGroup"}]}]}],"\n"]}]]]}],"\n","\n",["$","$L20",null,{"code":"<Button>Кнопка</Button>","previewId":"6d3ab837dc040d40e46e2b85"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rezhymy-vidobrazhennya","children":["$","a",null,{"href":"#rezhymy-vidobrazhennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Режими відображення»","children":["Режими відображення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Задається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}],"."]}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"primary\""}]," — акцентна кнопка для основних дій (наприклад, «Зберегти», «Надіслати», «Відкрити»);"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"secondary\""}]," — другорядна кнопка для важливих, але не основних дій (наприклад, «Скасувати», «Редагувати»). Часто використовується в парі з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"primary"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"outline\""}]," — другорядна кнопка з обведенням і середнім акцентом. Підходить, коли треба зберегти візуальну легкість інтерфейсу або коли фон ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"secondary"}]," зливається з фоном інтерфейсу чи банера;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"tertiary\""}]," — кнопка без фону з низьким акцентом для дій із мінімальним впливом на інтерфейс (наприклад, «Допомога», «Докладніше», «Довідка»). Застосовується, коли ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"primary"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"secondary"}]," уже задано;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$L21"," — візуально як ","$L22",", але без фону й бічних відступів. Зручна в шапках або в ряду з елементами інтерфейсу, де потрібен невеликий відступ між об’єктами."]}],"\n"]}],"\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","\n","$L28","\n","$L29","\n","$L2a","\n","\n","$L2b","\n","$L2c","\n","$L2d","\n","\n","$L2e","\n","$L2f","\n","$L30","\n","\n","$L31","\n","$L32","\n","$L33","\n","\n","$L34","\n","$L35","\n","$L36","\n","\n","\n","$L37","\n","$L38","\n","$L39","\n","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","\n","$L46","\n","$L47","\n","$L48","\n","\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55","\n","$L56","\n","$L57","\n","$L58","\n","$L59","\n","$L5a"]
+12:["$","$L5b",null,{"toc":[{"value":"Режими відображення","id":"rezhymy-vidobrazhennya","depth":2},{"value":"Візуальне оформлення","id":"vizualne-oformlennya","depth":2},{"value":"Колір","id":"kolir","depth":3},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"accent\""}],"id":"accent","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"accent-invariable\""}],"id":"accent-invariable","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"positive\""}],"id":"positive","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"negative\""}],"id":"negative","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"neutral\""}],"id":"neutral","depth":4},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"overlay\""}],"id":"overlay","depth":4},{"value":"Заокруглення","id":"zaokruhlennya","depth":3},{"value":"Розміри","id":"rozmiry","depth":2},{"value":"Стани","id":"stany","depth":2},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}],"id":"disabled","depth":3},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loading"}],"id":"loading","depth":3},{"value":"Вирівнювання","id":"vyrivnyuvannya","depth":2},{"value":"Вміст на початку/в кінці","id":"vmist-na-pochatkuv-kintsi","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"disableSpinnerAnimation","id":"disablespinneranimation","depth":3},{"value":"Властивості й методи","id":"api","depth":2}]}]
+13:["$","$L5c",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@5d"}]}]
+1c:true
+5e:"OverlayButtonWrapper"
+5f:I[79775,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$5e"]
+60:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+61:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+21:["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"link\""}]
+22:["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"tertiary"}]
+23:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vizualne-oformlennya","children":["$","a",null,{"href":"#vizualne-oformlennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Візуальне оформлення»","children":["Візуальне оформлення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+24:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"kolir","children":["$","a",null,{"href":"#kolir","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Колір»","children":["Колір",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+25:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Задається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"appearance"}],"."]}]
+26:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"accent","children":["$","a",null,{"href":"#accent","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:3:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+27:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Акцентний колір залежить від колірної схеми."}]
+28:["$","$L20",null,{"code":"<Button appearance=\"accent\" mode=\"primary\">\n  Primary\n</Button>\n<Button appearance=\"accent\" mode=\"outline\">\n  Outline\n</Button>\n<Button appearance=\"accent\" mode=\"secondary\">\n  Secondary\n</Button>\n<Button appearance=\"accent\" mode=\"tertiary\">\n  Tertiary\n</Button>\n<Button appearance=\"accent\" mode=\"link\">\n  Link\n</Button>","previewId":"eab2fb09aa20218b942c47f8"}]
+29:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"accent-invariable","children":["$","a",null,{"href":"#accent-invariable","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:4:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Однаковий акцентний колір у світлій і темній схемах."}]
+2b:["$","$L20",null,{"code":"<Button appearance=\"accent-invariable\" mode=\"primary\">\n  Primary\n</Button>\n<Button appearance=\"accent-invariable\" mode=\"outline\">\n  Outline\n</Button>\n<Button appearance=\"accent-invariable\" mode=\"secondary\">\n  Secondary\n</Button>\n<Button appearance=\"accent-invariable\" mode=\"tertiary\">\n  Tertiary\n</Button>\n<Button appearance=\"accent-invariable\" mode=\"link\">\n  Link\n</Button>","previewId":"8b1cdb2d1b711bd23a1eabbd"}]
+2c:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"positive","children":["$","a",null,{"href":"#positive","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:5:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Колір для дії підтвердження (найчастіше зелений)."}]
+2e:["$","$L20",null,{"code":"<Button appearance=\"positive\" mode=\"primary\">\n  Primary\n</Button>\n<Button appearance=\"positive\" mode=\"outline\">\n  Outline\n</Button>\n<Button appearance=\"positive\" mode=\"secondary\">\n  Secondary\n</Button>\n<Button appearance=\"positive\" mode=\"tertiary\">\n  Tertiary\n</Button>\n<Button appearance=\"positive\" mode=\"link\">\n  Link\n</Button>","previewId":"d9bf55107537f0a174a0e616"}]
+2f:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"negative","children":["$","a",null,{"href":"#negative","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:6:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+30:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Колір критичних дій (найчастіше червоний)."}]
+31:["$","$L20",null,{"code":"<Button appearance=\"negative\" mode=\"primary\">\n  Primary\n</Button>\n<Button appearance=\"negative\" mode=\"outline\">\n  Outline\n</Button>\n<Button appearance=\"negative\" mode=\"secondary\">\n  Secondary\n</Button>\n<Button appearance=\"negative\" mode=\"tertiary\">\n  Tertiary\n</Button>\n<Button appearance=\"negative\" mode=\"link\">\n  Link\n</Button>","previewId":"10224b456535088701a2f111"}]
+32:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"neutral","children":["$","a",null,{"href":"#neutral","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:7:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+33:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Нейтральний колір, який може слугувати альтернативним акцентним."}]
+34:["$","$L20",null,{"code":"<Button appearance=\"neutral\" mode=\"primary\">\n  Primary\n</Button>\n<Button appearance=\"neutral\" mode=\"outline\">\n  Outline\n</Button>\n<Button appearance=\"neutral\" mode=\"secondary\">\n  Secondary\n</Button>\n<Button appearance=\"neutral\" mode=\"tertiary\">\n  Tertiary\n</Button>\n<Button appearance=\"neutral\" mode=\"link\">\n  Link\n</Button>","previewId":"6fe3b325fc3a29c2f2161048"}]
+35:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"overlay","children":["$","a",null,{"href":"#overlay","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:8:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+36:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Колір для кнопок поверх кольорових елементів або фото."}]
+37:["$","$L20",null,{"Wrapper":"$5f","code":"<Button appearance=\"overlay\" mode=\"primary\">\n  Primary\n</Button>\n<Button appearance=\"overlay\" mode=\"outline\">\n  Outline\n</Button>\n<Button appearance=\"overlay\" mode=\"secondary\">\n  Secondary\n</Button>\n<Button appearance=\"overlay\" mode=\"tertiary\">\n  Tertiary\n</Button>\n<Button appearance=\"overlay\" mode=\"link\">\n  Link\n</Button>","previewId":"10d866e827f90453b7c8a63f"}]
+38:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"zaokruhlennya","children":["$","a",null,{"href":"#zaokruhlennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Заокруглення»","children":["Заокруглення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+39:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"rounded"}],", щоб повністю заокруглити кнопку."]}]
+3a:["$","$L20",null,{"code":"<Button rounded>Rounded</Button>\n<Button before={<Icon12Add />} rounded aria-label=\"Додати\" />","previewId":"518633be873de9b3ed7fa8e6"}]
+3b:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rozmiry","children":["$","a",null,{"href":"#rozmiry","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Розміри»","children":["Розміри",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3c:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Задається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}],"."]}]
+3d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Розмір залежить від щільності інтерфейсу ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"density"}],". З ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"density=\"compact\""}]," кнопки кожного розміру менші, ніж з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"density=\"regular\""}],"."]}]
+3e:["$","$L20",null,{"direction":"column","code":"<AdaptivityProvider density=\"compact\">\n  <Flex gap=\"m\" align=\"center\">\n    <Button size=\"s\">s</Button>\n    <Button size=\"m\">m</Button>\n    <Button size=\"l\">l</Button>\n  </Flex>\n</AdaptivityProvider>\n<AdaptivityProvider density=\"regular\">\n  <Flex gap=\"m\" align=\"center\">\n    <Button size=\"s\">s</Button>\n    <Button size=\"m\">m</Button>\n    <Button size=\"l\">l</Button>\n  </Flex>\n</AdaptivityProvider>","previewId":"279461c5fac5b5453ce9f3e5"}]
+3f:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"stany","children":["$","a",null,{"href":"#stany","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Стани»","children":["Стани",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+40:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"disabled","children":["$","a",null,{"href":"#disabled","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:12:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+41:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]," робить кнопку недоступною й змінює її вигляд."]}]
+42:["$","$L20",null,{"code":"<Button disabled>Button</Button>","previewId":"78097d6b88c521b66cafc4bf"}]
+43:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"loading","children":["$","a",null,{"href":"#loading","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:13:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+44:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loading"}]," замінює вміст кнопки індикатором завантаження. Використовуйте її для дій, які виконуються із затримкою."]}]
+45:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["⚠️ ",["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Важливо для доступності"}],": з ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loading={true}"}]," компонент автоматично встановлює для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-label"}]," значення ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loadingLabel"}]," (типово ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Loading..."}],"), щоб скрінрідер оголосив контекст завантаження. Значення можна перевизначити через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loadingLabel"}],"."]}]
+46:["$","$L20",null,{"code":"<Button loading>Зберегти</Button>\n<Button loading loadingLabel=\"Збереження даних...\">Зберегти</Button>","previewId":"3f9d538823c5737459b934f5"}]
+47:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vyrivnyuvannya","children":["$","a",null,{"href":"#vyrivnyuvannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Вирівнювання»","children":["Вирівнювання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+48:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Задається властивістю ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"align"}],"."]}]
+49:["$","$L20",null,{"code":"<Button align=\"left\">Left</Button>\n<Button align=\"center\">Center</Button>\n<Button align=\"right\">Right</Button>","previewId":"fd20d6326d37f61b0e1fb6f4"}]
+4a:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vmist-na-pochatkuv-kintsi","children":["$","a",null,{"href":"#vmist-na-pochatkuv-kintsi","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Вміст на початку/в кінці»","children":["Вміст на початку/в кінці",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+4b:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Передайте іконку або інший вміст у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}],", щоб розмістити його ліворуч від тексту, або в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}],", щоб розмістити праворуч."]}]
+4c:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Рекомендації щодо розміру іконок:"}]
+4d:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"s\""}]," — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12px"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"m\""}]," — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16px"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"l\""}]," — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"24px"}],"."]}],"\n"]}]
+4e:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size=\"l\""}]," у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}],"/",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]," також підійде компонент ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Counter"}],"."]}]
+4f:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}],"/",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]," можна використовувати без ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}]," — вийде кнопка лише з іконкою. Такі кнопки потребують додаткових дій для доступності — див. розділ ",["$","$L1f",null,{"href":"#a11y","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"a11y"}]}],"."]}]
+50:["$","$L20",null,{"code":"<Button after={<Icon12Like />} size=\"s\" aria-label=\"Додати до вибраного\" />\n<Button before={<Icon16Add />} size=\"m\">\n  Додати\n</Button>\n<Button after={<Counter>16</Counter>} size=\"l\">\n  Відкрити\n</Button>","previewId":"29e2b154ff88c13a7d9c2cff"}]
+51:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+52:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Компонент використовує нативний тег ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"button"}]," для дії й ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"a"}]," для посилання."]}]
+53:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Підтримуються всі стандартні атрибути ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria"}]," на випадок, якщо треба перевизначити стандартну поведінку."]}]
+54:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо одночасно передати ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"href"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}],", Spaces UI не передає ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"href"}]," тегу ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"a"}],", вимикаючи взаємодію. За можливості не передавайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"href"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]," разом — це не відповідає ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"a11y"}],"."]}]
+55:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Для кнопки лише з іконкою (",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}],"/",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]," без ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"children"}],") обов’язково додайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-label"}],". Ще краще — використати ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"VisuallyHidden"}]," із потрібним текстом: це універсальніше для асистивних технологій."]}]
+56:["$","$L60",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// добре"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Button"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" before"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Icon16Search"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" />} "}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"size"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"m\""}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" aria-label"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"Знайти\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" />"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// ще краще"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Button"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" before"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Icon16Search"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" />} "}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"size"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"m\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"VisuallyHidden"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Знайти</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"VisuallyHidden"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Button"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]]}],"copy":true,"wrap":false}]
+57:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"disablespinneranimation","children":["$","a",null,{"href":"#disablespinneranimation","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «disableSpinnerAnimation»","children":["disableSpinnerAnimation",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+58:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disableSpinnerAnimation"}]," вимикає анімацію, коли ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loading={true}"}],"."]}]
+59:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+5a:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L61",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","Button"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@62","$@63","$@64","$@65","$@66","$@67","$@68","$@69","$@6a","$@6b","$@6c","$@6d","$@6e","$@6f","$@70","$@71","$@72","$@73","$@74","$@75","$@76","$@77","$@78","$@79","$@7a","$@7b","$@7c","$@7d","$@7e"]}]]}]}]
+5d:null
+7:C
+62:["$","tr","activated",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activated"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets you control the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activated"}]," state from outside."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+63:["$","tr","activeClassName",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activeClassName"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Will be removed in a future major version."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Use the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activeMode"}]," prop."]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+64:["$","tr","activeEffectDelay",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activeEffectDelay"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"number"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Duration of the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"active"}]," state."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+65:["$","tr","activeMode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"activeMode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"StateModeLiteral"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Highlight style of the active state. An arbitrary string is added as a css class while active."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+66:["$","tr","after",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Content shown after the main button content."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+67:["$","tr","align",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"align"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AlignType"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"center"}]]}]]}]],"className":"Table_tr__kThW0"}]
+68:["$","tr","appearance",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"appearance"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"accent\" | \"positive\" | \"negative\" | \"neutral\" | \"overlay\" | \"accent-invariable\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Button color scheme."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"accent"}]]}]]}]],"className":"Table_tr__kThW0"}]
+69:["$","tr","before",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Content shown before the main button content."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6a:["$","tr","borderRadiusMode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"borderRadiusMode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"auto\" | \"inherit\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Sets the element border-radius\nIn ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"auto"}]," mode ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"border-radius: 0"}]," on small screens, otherwise set by the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"--spaces--size_border_radius--regular"}]," token."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6b:["$","tr","Component",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ElementType<any, keyof IntrinsicElements>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6c:["$","tr","disableSpinnerAnimation",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disableSpinnerAnimation"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Disables the loading spinner animation."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6d:["$","tr","elevation",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"elevation"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Elevation"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Adds a shadow to the button."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6e:["$","tr","focusVisibleMode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"focusVisibleMode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FocusVisibleMode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Focus visible outline style. An arbitrary string is added as a css class on :focus-visible"}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+6f:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+70:["$","tr","hasActive",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hasActive"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Whether the component reacts to the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"active"}]," state."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+71:["$","tr","hasHover",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hasHover"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Whether the component reacts to the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hover"}]," state."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+72:["$","tr","hasHoverWithChildren",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hasHoverWithChildren"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets the parent component\nhave the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hovered"}]," state when hovering\nany child element.\nBy default the parent’s hovered state is reset."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Set on the parent component."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+73:["$","tr","hoverClassName",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hoverClassName"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Will be removed in a future major version."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Use the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hoverMode"}]," prop."]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+74:["$","tr","hovered",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hovered"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets you control the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hovered"}]," state from outside."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+75:["$","tr","hoverMode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hoverMode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"StateModeLiteral"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Highlight style of the hover state. An arbitrary string is added as a css class while hovered."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+76:["$","tr","loading",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loading"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Turns on the loading state (shows a spinner)."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["⚠️ ",["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Important for accessibility"}],": with ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loading={true}"}]," the component automatically\nsets ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-label"}]," to ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loadingLabel"}]," (“Loading…” by default)\nso a screen reader can announce the loading context. You can override this value\nwith the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loadingLabel"}]," prop."]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+77:["$","tr","loadingLabel",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loadingLabel"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-label"}]," text for the loading state.\nReplaces the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-label"}]," passed to the component only when ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"loading={true}"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Loading..."}]]}]]}]],"className":"Table_tr__kThW0"}]
+78:["$","tr","mode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"outline\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Button display mode."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"primary"}]]}]]}]],"className":"Table_tr__kThW0"}]
+79:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7a:["$","tr","render",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"render"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, \"ref\">) => ReactNode)"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Lets you override the component render, receiving the assembled props\n(including the computed ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"className"}]," and ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"style"}],"). Used instead of ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Component"}],"."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Lets you combine several components flexibly without creating\nintermediate DOM nodes and without remounting the subtree on every render."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7b:["$","tr","rounded",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"rounded"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Adds rounded corners to the button."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7c:["$","tr","size",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"size"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"s\" | \"m\" | \"l\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Button size."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"s"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7d:["$","tr","stretched",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"stretched"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Stretches the button to the full container width."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7e:["$","tr","unlockParentHover",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"unlockParentHover"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Lets the parent component show the hovered state when hovering\nthe current child component."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Set on the child component."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

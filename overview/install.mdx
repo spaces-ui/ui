@@ -1,0 +1,233 @@
+﻿---
+description: Встановлення Spaces UI, налаштування React-застосунку й підключення стилів.
+title: Встановлення
+canonical_url: https://spaces-ui.github.io/ui/overview/install/
+---
+
+# Встановлення
+
+Щоб підключити Spaces UI, підготуйте React-застосунок, встановіть пакет і додайте стилі та провайдери. Можна почати з готового шаблону.
+
+## Базове встановлення \[#base-install]
+
+### Підготуйте React-застосунок \[#step1]
+
+Створіть React-застосунок, наприклад з Vite або Next.js. Spaces UI підтримує TypeScript. [Створення React-проєкту](https://react.dev/learn/start-a-new-react-project) · [Vite](https://vite.dev/) · [Next.js](https://nextjs.org/)
+
+### Встановіть залежності \[#step2]
+
+Встановіть `@spaces-ui/ui` через пакетний менеджер проєкту.
+
+```sh
+npm i --save @spaces-ui/ui
+```
+
+```sh
+yarn add @spaces-ui/ui
+```
+
+```sh
+pnpm add @spaces-ui/ui
+```
+
+#### Обов’язкові залежності \[#peer-dependencies]
+
+Spaces UI потребує `react` і `react-dom`. Якщо ви підключаєте Spaces UI вручну, перевірте, що в проєкті встановлено сумісні версії.
+
+```json
+"peerDependencies": {
+  "react": "^18.2.0 || ^19.0.0",
+  "react-dom": "^18.2.0 || ^19.0.0"
+}
+```
+
+### Налаштуйте `meta`-тег \[#step3]
+
+Налаштуйте `viewport`, щоб застосунок коректно відображався на смартфонах із вирізом екрана. Якщо у вас є HTML-шаблон, додайте тег у його `<head>`. [Тег viewport](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag) · [Виріз екрана й CSS](https://css-tricks.com/the-notch-and-css/)
+
+```html
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+/>
+```
+
+* [HTML-шаблон у Vite](https://vite.dev/guide/#index-html-and-project-root)
+* У Next.js з App Router експортуйте об’єкт `viewport` з кореневого `app/layout.tsx`. Для екранів із вирізом задайте `viewportFit: 'cover'`. Щоб під час відкриття екранної клавіатури браузер зменшував висоту сторінки, додайте `interactiveWidget: 'resizes-content'`. [Налаштування viewport у Next.js](https://nextjs.org/docs/app/api-reference/functions/generate-viewport) · [Приклад налаштування Next.js зі Spaces UI](/overview/ssr#nextjs)
+
+### Підключіть Spaces UI \[#step4]
+
+У точці входу застосунку, зазвичай `main.tsx` або `index.tsx`, огорніть `App` у `ConfigProvider` і `AppRoot`. Там само імпортуйте `@spaces-ui/ui/dist/spaces-ui.css`.
+
+Приклад для шаблону [React + TypeScript + Vite](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts).
+
+```tsx showLineNumbers filename="src/main.tsx" {4,9-10,12-13}
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ConfigProvider, AppRoot } from '@spaces-ui/ui';
+import '@spaces-ui/ui/dist/spaces-ui.css';
+import App from './App.tsx';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <ConfigProvider>
+      <AppRoot>
+        <App />
+      </AppRoot>
+    </ConfigProvider>
+  </StrictMode>,
+);
+```
+
+* `ConfigProvider` налаштовує платформу й колірну схему. [`ConfigProvider`](/components/config-provider)
+* `AppRoot` керує режимом вбудовування, смугою прокручування, безпечними відступами й порталами. [`AppRoot`](/components/app-root)
+
+Підключення стилів залежить від збирача. [CSS у Vite](https://vite.dev/guide/features#css) · [Зовнішні стилі в Next.js](https://nextjs.org/docs/app/getting-started/css#external-stylesheets)
+
+## Встановлення збірки ESNext \[#esnext-install]
+
+Збірка ESNext із CSS Modules дає змогу зменшити обсяг JavaScript і CSS у застосунку. Виконайте кроки базового встановлення, потім замініть імпорт стилів і налаштуйте збирач. [CSS Modules](https://github.com/css-modules/css-modules) · [Базове встановлення](#base-install)
+
+### Підключіть стилі \[#esnext-step1]
+
+Замініть імпорт стилів у точці входу. У прикладі базового встановлення це файл `src/main.tsx`. [Базове встановлення](#base-install)
+
+```diff filename="src/main.tsx"
+import { ConfigProvider, AppRoot } from '@spaces-ui/ui';
+- import '@spaces-ui/ui/dist/spaces-ui.css';
++ import '@spaces-ui/ui/dist/cssm/styles/themes.css';
+import { App } from './App.tsx';
+```
+
+### Налаштуйте збирач \[#esnext-step2]
+
+Налаштуйте збирач так, щоб він перенаправляв імпорти Spaces UI на збірку ESNext, транспілював її код і обробляв CSS Modules.
+
+Next.js
+
+```js filename="next.config.js"
+module.exports = {
+  // ...
+
+  // Вмикаємо транспіляцію
+  transpilePackages: ['@spaces-ui/ui'],
+
+  // Трансформуємо імпорти
+  modularizeImports: {
+    '@spaces-ui/ui': {
+      transform: '@spaces-ui/ui/dist/cssm',
+      skipDefaultConversion: true,
+    },
+  },
+};
+```
+
+Налаштування для Next.js:
+
+Vite
+
+```js filename="vite.config.js"
+export default defineConfig({
+  // ...
+  resolve: {
+    alias: [{ find: /^@spaces-ui\/ui$/, replacement: '@spaces-ui/ui/dist/cssm' }],
+  },
+});
+```
+
+Налаштування для Vite:
+
+webpack
+
+```js filename="webpack.config.js"
+module.exports = {
+  //...
+
+  module: {
+    rules: [
+      // Вмикаємо транспіляцію
+      {
+        test: /\.js$/,
+        include: /node_modules\/@spaces-ui\/ui/,
+        use: ['babel-loader'],
+      },
+
+      // Обробляємо css modules
+      {
+        test: /\.css$/,
+        include: /node_modules\/@spaces-ui\/ui/,
+        use: [
+          {
+            loader: 'css-loader',
+            /* Ці опції потрібні, якщо використовується `css-loader >= 7.0.0` (див. https://github.com/webpack-contrib/css-loader/blob/v7.1.0/CHANGELOG.md) */
+            // options: {
+            //   namedExport: false,
+            //   exportLocalsConvention: 'as-is',
+            // }
+          },
+        ],
+      },
+    ],
+  },
+
+  // Трансформуємо імпорти
+  resolve: {
+    alias: {
+      '@spaces-ui/ui$': '@spaces-ui/ui/dist/cssm',
+    },
+  },
+};
+```
+
+## Іконки \[#icons]
+
+Деякі компоненти Spaces UI використовують `@spaces-ui/icons` — пакет SVG-іконок у вигляді React-компонентів. [Пакет на npm](https://www.npmjs.com/package/@spaces-ui/icons) · [Каталог іконок](https://spaces-ui.github.io/icons/)
+
+Якщо ви додали `@spaces-ui/icons` у `package.json` свого застосунку, у проєкті може опинитися кілька копій пакета.
+
+### Дедуплікація `@spaces-ui/icons` \[#dedupe-icons]
+
+Виконайте команду дедуплікації для свого пакетного менеджера.
+
+```sh
+npm dedupe
+```
+
+```sh
+yarn dedupe @spaces-ui/icons
+```
+
+```sh
+pnpm dedupe
+```
+
+## CDN
+
+Для швидкого прототипу підключіть Spaces UI через CDN. У прикладі стилі й JavaScript завантажуються з `esm.sh`. [esm.sh](https://esm.sh/) · [esm.run](https://www.jsdelivr.com/esm)
+
+```html
+<link rel="stylesheet" href="https://esm.sh/@spaces-ui/ui@1/dist/spaces-ui.css" />
+<script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@19/",
+      "react-dom/": "https://esm.sh/react-dom@19/",
+      "@spaces-ui/ui": "https://esm.sh/@spaces-ui/ui@1/"
+    }
+  }
+</script>
+<script type="module">
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+  import { Button } from '@spaces-ui/ui';
+
+  const root = createRoot(document.getElementById('root'));
+  root.render(React.createElement(Button, null, 'Кнопка'));
+</script>
+```
+
+Підключення через CDN підходить лише для швидкого прототипування. Для застосунку використовуйте [встановлення зі збирачем](#base-install).
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

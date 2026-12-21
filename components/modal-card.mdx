@@ -1,0 +1,212 @@
+﻿---
+description: Модальна картка для коротких сповіщень і форм.
+title: ModalCard
+canonical_url: https://spaces-ui.github.io/ui/components/modal-card/
+---
+
+# ModalCard \[tag:component]
+
+Показує короткі сповіщення й форми поверх поточної сторінки.
+
+```jsx
+<PlatformProvider value="web">
+  <ModalCard
+    open
+    onClose={() => {}}
+    icon={<Icon56NotificationOutline />}
+    disableModalOverlay
+    title="Застосунок просить дозволу надсилати Вам сповіщення"
+    actions={
+      <React.Fragment>
+        <Spacing size={16} />
+        <ButtonGroup gap="m" stretched>
+          <Button key="deny" size="l" mode="secondary" stretched>
+            Заборонити
+          </Button>
+          <Button key="allow" size="l" mode="primary" stretched>
+            Дозволити
+          </Button>
+        </ButtonGroup>
+      </React.Fragment>
+    }
+  />
+</PlatformProvider>
+```
+
+```jsx
+const [open, setOpen] = React.useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Відкрити</Button>
+    <ModalCard
+      open={open}
+      onClose={() => setOpen(false)}
+      icon={<Icon56NotificationOutline />}
+      title="Застосунок просить дозволу надсилати Вам сповіщення"
+      actions={
+        <React.Fragment>
+          <Spacing size={16} />
+          <ButtonGroup gap="m" stretched>
+            <Button key="deny" size="l" mode="secondary" stretched onClick={() => setOpen(false)}>
+              Заборонити
+            </Button>
+            <Button key="allow" size="l" mode="primary" stretched onClick={() => setOpen(false)}>
+              Дозволити
+            </Button>
+          </ButtonGroup>
+        </React.Fragment>
+      }
+    />
+  </>
+);
+```
+
+## Сфера застосування
+
+* Сповіщення про нову функцію.
+* Форма для введення коду з SMS.
+
+## Анатомія
+
+`ModalCard` використовує верстку й властивості [`ModalCardBase`](/components/modal-card-base). Внутрішні компоненти відповідають за поведінку картки.
+
+* `ModalOutlet` розміщує картку поверх сторінки за допомогою контейнера з фіксованим позиціонуванням.
+* `ModalOverlay` створює інтерактивну підкладку.
+* `ModalCardInternal` керує поведінкою картки.
+
+## Поведінка
+
+Властивість `open` відкриває й закриває картку. Типово вона закрита. З `open={false}` компонент розмонтовується. Щоб зберегти його в DOM, передайте `keepMounted`.
+
+Компонент анімує картку й підкладку. Він викликає `onOpen` на початку відкриття, `onOpened` після відкриття й `onClosed` після закриття. Коли користувач намагається закрити картку, компонент викликає `onClose` і передає причину. Щоб закрити картку, встановіть `open={false}`.
+
+В обох режимах відкрита картка утримує фокус усередині себе під час навігації за допомогою `Tab` і `Shift` + `Tab`.
+
+> Поки поверх картки відкрито інше модальне вікно, вимкніть захоплення фокусу в картки за допомогою `disableFocusTrap`. Див. [приклад вимкнення захоплення фокусу у `FocusTrap`](/components/focus-trap#disable-focus-trap).
+
+### Настільний режим
+
+У настільному режимі картка виглядає як діалогове вікно. Настільний режим вмикається за ширини від 768 пікселів, якщо пристрій має вказівник або висота області перегляду сягає `ViewHeight.MEDIUM`. На платформі `web` настільний режим увімкнено завжди.
+
+Типово `onClose` отримує один із таких аргументів.
+
+* `click-close-button` після натискання на кнопку закриття.
+* `click-overlay` після натискання на підкладку `ModalOverlay`.
+* `escape-key` після натискання `Esc`.
+
+### Мобільний режим
+
+У мобільному режимі картка висувається знизу як панель (bottom card).
+
+Типово `onClose` отримує один із таких аргументів.
+
+* `click-overlay` після натискання на підкладку `ModalOverlay`.
+* `escape-key` після натискання `Esc`.
+* `swipe-down` після змахування або перетягування панелі вниз за правилами нижче.
+
+#### Взаємодія дотиком або вказівником миші
+
+> `<ConfigProvider platform="web" />`
+>
+> Платформа `web` вмикає настільний режим. Висота картки залежить від вмісту, а перетягування вимкнено.
+
+Під час перетягування панелі вниз підкладка `ModalOverlay` стає прозорішою.
+
+Компонент викликає `onClose('swipe-down')` у трьох випадках.
+
+* Висота панелі сягнула нуля під час перетягування.
+* Користувач відпустив панель, коли її висота була меншою за половину висоти вмісту.
+* Користувач різко змахнув панель униз.
+
+Перетягування блокується під час взаємодії з горизонтальним прокручуванням, текстовим полем або виділеним текстом. Воно також блокується, якщо елемент викликає `event.stopPropagation()` в `onTouchStart` чи `onMouseDown` або має атрибут `data-spaces-block-sheet-behavior`.
+
+## Хук `useModalManager`
+
+Щоб керувати модальними вікнами, скористайтеся хуком [`useModalManager`](/components/use-modal-manager).
+
+## Доступність (a11y)
+
+`ModalCard` з роллю `dialog` повинна мати доступне ім’я. Скрінрідер оголошує його під час відкриття картки.
+
+* Якщо передати заголовок у `title`, картка зв’яже його з діалоговим вікном через `aria-labelledby`.
+* Ім’я також можна передати напряму через `aria-label` або зв’язати з іншим елементом через `aria-labelledby`.
+* Якщо вкласти [`ModalPageHeader`](/components/modal-page-header), він зв’яже свій заголовок із карткою через `aria-labelledby`.
+
+## FAQ
+
+### Як правильно застосовувати параметр `autoFocus`?
+
+У React `autoFocus` може перервати CSS-анімацію відкриття. Щоб сфокусувати поле після анімації, викличте `focus()` в обробнику `onOpened`.
+
+```jsx
+const [open, setOpen] = React.useState(false);
+
+const inputRef = React.useRef(null);
+
+const handleOpen = React.useCallback(() => {
+  if (inputRef.current) {
+    inputRef.current.focus();
+  }
+}, []);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Відкрити</Button>
+    <ModalCard
+      id="modal-with-auto-focus"
+      title="Введіть PIN-код"
+      open={open}
+      onOpened={handleOpen}
+      onClose={() => setOpen(false)}
+    >
+      <Spacing size="xl" />
+      <Flex direction="row" gap={24} noWrap>
+        <Input type="number" min={0} max={9} pattern="[0-9]{2}" getRootRef={inputRef} />
+        <Input type="number" min={0} max={9} pattern="[0-9]{2}" />
+        <Input type="number" min={0} max={9} pattern="[0-9]{2}" />
+        <Input type="number" min={0} max={9} pattern="[0-9]{2}" />
+      </Flex>
+    </ModalCard>
+  </>
+);
+```
+
+## Властивості й методи \[#api]
+
+| Властивість                | Тип                                                                                            | Типово  | Опис                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`                  | `ReactNode`                                                                                    | `-`     | Action buttons. Takes [`Button`](https://spaces-ui.github.io/ui/components/button) with:  - `size="l" mode="primary" stretched` - `size="l" mode="secondary" stretched`.  For a set of buttons, use [`ButtonGroup`](https://spaces-ui.github.io/ui/components/button-group) with:  - `gap="s" mode="horizontal" stretched` - `gap="m" mode="vertical" stretched`. |
+| `description`              | `ReactNode`                                                                                    | `-`     | Description.                                                                                                                                                                                                                                                                                                                                                      |
+| `descriptionComponent`     | `ElementType<any, keyof IntrinsicElements>`                                                    | `-`     | Changes the tag used for the description.                                                                                                                                                                                                                                                                                                                         |
+| `disableCloseAnimation`    | `boolean`                                                                                      | `-`     | Disables the modal close animation.                                                                                                                                                                                                                                                                                                                               |
+| `disableFocusTrap`         | `boolean`                                                                                      | `-`     | Disables focus trapping.  Use it when one modal opens on top of another, so the two `FocusTrap`s do not conflict.                                                                                                                                                                                                                                                 |
+| `disableModalOverlay`      | `boolean`                                                                                      | `-`     | Disables showing and interacting with the modal backdrop.                                                                                                                                                                                                                                                                                                         |
+| `disableOpenAnimation`     | `boolean`                                                                                      | `-`     | Disables the modal open animation.                                                                                                                                                                                                                                                                                                                                |
+| `dismissButtonMode`        | `"none" \| "inside" \| "outside"`                                                              | `-`     | Close button placement (inside or outside the popout).  Available only in `compact` mode.  On `iOS` in `regular` mode `inside` is always on.  ⚠️ WARNING: `none` hides the close cross, which hurts the user experience.                                                                                                                                          |
+| `dismissLabel`             | `string`                                                                                       | `-`     | Close button text. Makes the button accessible to assistive technologies.                                                                                                                                                                                                                                                                                         |
+| `getRootRef`               | `Ref<HTMLDivElement>`                                                                          | `-`     |                                                                                                                                                                                                                                                                                                                                                                   |
+| `icon`                     | `ReactNode`                                                                                    | `-`     | Icon.  Can be an icon component, for example `<Icon56MoneyTransferOutline />`, or `<Avatar size={72} src="" />`.                                                                                                                                                                                                                                                  |
+| `id`                       | `string`                                                                                       | `-`     |                                                                                                                                                                                                                                                                                                                                                                   |
+| `keepMounted`              | `boolean`                                                                                      | `false` | Whether to keep the component in the DOM with `open={false}`.                                                                                                                                                                                                                                                                                                     |
+| `modalDismissButtonTestId` | `string`                                                                                       | `-`     | Sets the `data-testid` attribute of the close button.                                                                                                                                                                                                                                                                                                             |
+| `modalOverlayTestId`       | `string`                                                                                       | `-`     | `data-testid` for the overlay.                                                                                                                                                                                                                                                                                                                                    |
+| `nav`                      | `string`                                                                                       | `-`     | Unique id of a navigation element (instead of id)                                                                                                                                                                                                                                                                                                                 |
+| `noFocusToDialog`          | `boolean`                                                                                      | `-`     | Disables focusing an interactive element after the modal opens.  > Make sure to set focus somewhere in the modal after it opens with the `onOpened` event, otherwise closing with `Esc` will not work.                                                                                                                                                            |
+| `onClose`                  | `((reason: ModalCardCloseReason, event?: UIEvent<HTMLElement, UIEvent>) => void) \| undefined` | `-`     | Called when the modal starts closing.                                                                                                                                                                                                                                                                                                                             |
+| `onClosed`                 | `VoidFunction`                                                                                 | `-`     | Called when the modal has fully closed.                                                                                                                                                                                                                                                                                                                           |
+| `onOpen`                   | `VoidFunction`                                                                                 | `-`     | Called when the modal starts opening.                                                                                                                                                                                                                                                                                                                             |
+| `onOpened`                 | `VoidFunction`                                                                                 | `-`     | Called when the modal has fully opened.                                                                                                                                                                                                                                                                                                                           |
+| `open`                     | `boolean`                                                                                      | `false` | Visibility state.                                                                                                                                                                                                                                                                                                                                                 |
+| `outsideButtons`           | `ReactNode`                                                                                    | `-`     | Controls below the close button.  Available only in `compact` mode. Size 20 icons wrapped in ModalOutsideButton are recommended.                                                                                                                                                                                                                                  |
+| `preventClose`             | `boolean`                                                                                      | `-`     | Disables closing the modal page (swipe, the `ESC` key, clicking the backdrop).  ⚠️ WARNING: this option hurts the user experience.                                                                                                                                                                                                                                |
+| `ref`                      | `Ref<HTMLDivElement>`                                                                          | `-`     |                                                                                                                                                                                                                                                                                                                                                                   |
+| `restoreFocus`             | `boolean \| (() => boolean \| HTMLElement)`                                                    | `true`  | Controls returning focus when the popup closes.                                                                                                                                                                                                                                                                                                                   |
+| `size`                     | `number`                                                                                       | `-`     | Sets the maximum content width for the desktop version.                                                                                                                                                                                                                                                                                                           |
+| `title`                    | `ReactNode`                                                                                    | `-`     | Card title.                                                                                                                                                                                                                                                                                                                                                       |
+| `titleComponent`           | `ElementType<any, keyof IntrinsicElements>`                                                    | `-`     | Changes the tag used for the title.                                                                                                                                                                                                                                                                                                                               |
+| `titleId`                  | `string`                                                                                       | `-`     | Sets an id for the title. Used to link the modal and the title via aria-labelledby, giving the modal its name from the title.                                                                                                                                                                                                                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

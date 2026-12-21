@@ -1,0 +1,1046 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T51ff,---
+description: Компонент для вибору значення з випадного списку.
+tags: selection
+keywords:
+  - CustomSelectOption
+---
+
+<Overview group="forms">
+
+# CustomSelect [tag:component]
+
+Компонент для вибору значення з випадного списку.
+Підтримує пошук за варіантами й дає змогу налаштувати їх відображення.
+
+Пов’язані компоненти:
+
+- [`Select`](/components/select)
+
+</Overview>
+
+> У контрольованому режимі передайте `value={null}`, щоб показати поле без вибраного значення.
+> Значення `undefined` вмикає неконтрольований режим.
+
+{/* @example-description: Базовий `CustomSelect` із набором опцій і кнопкою очищення вибору. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+<FormItem top="Місто" htmlFor="custom-select-input-1">
+  <CustomSelect
+    id="custom-select-input-1"
+    name="city"
+    options={[
+      { value: 0, label: 'Київ' },
+      { value: 1, label: 'Львів' },
+      { value: 2, label: 'Одеса' },
+      { value: 3, label: 'Івано-Франківськ' },
+    ]}
+    placeholder="Виберіть місто"
+    allowClearButton
+  />
+</FormItem>
+```
+
+</Playground>
+
+## Режим роботи
+
+Компонент працює в контрольованому й неконтрольованому режимах. Докладніше про ці режими читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не вказуйте `value`. Щоб задати початкове значення, передайте `defaultValue`.
+У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+```jsx
+const colors = [
+  {
+    value: 'red',
+    label: 'Червоний',
+  },
+  {
+    value: 'green',
+    label: 'Зелений',
+  },
+  {
+    value: 'blue',
+    label: 'Синій',
+  },
+];
+
+// Неконтрольований стан
+<CustomSelect options={colors} defaultValue="red" />;
+
+// Контрольований стан
+const [color, setColor] = React.useState('red');
+
+<CustomSelect options={colors} value={color} onChange={(_, newColor) => setColor(newColor)} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і змінює його вигляд.
+
+{/* @example-description: `CustomSelect` у неактивному стані з попередньо вибраним значенням. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+<FormItem top="Колір" htmlFor="custom-select-input-2" disabled>
+  <CustomSelect
+    name="custom-select-option-2"
+    id="custom-select-input-2"
+    options={[{ value: 'red', label: 'Червоний' }]}
+    defaultValue="red"
+    disabled
+  />
+</FormItem>
+```
+
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Значення `"error"` позначає помилку, `"valid"` — успішну перевірку.
+
+> Якщо ви використовуєте `CustomSelect` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+{/* @example-description: Варіанти валідації `CustomSelect` зі статусами `error` і `valid`. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+<FormItem top="Колір" htmlFor="custom-select-input-3" status="error">
+  <CustomSelect
+    name="custom-select-option-3"
+    id="custom-select-input-3"
+    options={[{ value: 'red', label: 'Червоний' }]}
+    defaultValue="red"
+  />
+</FormItem>
+<FormItem top="Колір" htmlFor="custom-select-input-4" status="valid">
+  <CustomSelect
+    name="custom-select-option-4"
+    id="custom-select-input-4"
+    options={[{ value: 'green', label: 'Зелений' }]}
+    defaultValue="green"
+  />
+</FormItem>
+```
+
+</Playground>
+
+## Кастомізація
+
+### Візуальне оформлення
+
+Налаштуйте відображення варіантів у `renderOption`. Використовуйте [`CustomSelectOption`](#custom-select-option) або власний компонент.
+
+{/* @example-description: Власний рендер опцій `CustomSelect` з додатковим описом міста. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+<FormItem top="Місто" htmlFor="custom-select-input-5">
+  <CustomSelect
+    name="custom-select-option-5"
+    id="custom-select-input-5"
+    options={[
+      { value: 0, label: 'Київ', country: 'Україна' },
+      { value: 1, label: 'Львів', country: 'Україна' },
+      { value: 2, label: 'Одеса', country: 'Україна' },
+      { value: 3, label: 'Івано-Франківськ', country: 'Україна' },
+    ]}
+    placeholder="Виберіть місто"
+    allowClearButton
+    renderOption={({ option, ...restProps }) => (
+      <CustomSelectOption {...restProps} description={option.country} />
+    )}
+  />
+</FormItem>
+```
+
+</Playground>
+
+## Власна поведінка під час пошуку
+
+У прикладі запит зберігається в `query`. Якщо він не порожній і не збігається повністю зі значенням або підписом наявного варіанта, у списку з’являється пункт «Додати користувача …». Після його вибору новий користувач стає вибраним варіантом.
+
+{/* @example-description: Власний пошук із можливістю додати нову опцію прямо з випадного списку. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+const users = [
+  {
+    id: 58690866,
+    first_name: 'Андрій',
+    last_name: 'Мельник',
+    screen_name: 'e.muhamethanov',
+  },
+  {
+    id: 1771114,
+    first_name: 'Олена',
+    last_name: 'Коваленко',
+    screen_name: 'inomdzhon',
+  },
+  {
+    id: 16790455,
+    first_name: 'Вікторія',
+    last_name: 'Шевченко',
+    screen_name: 'BlackySoul',
+  },
+  {
+    id: 117253521,
+    first_name: 'Данило',
+    last_name: 'Бондаренко',
+    screen_name: 'SevereCloud',
+  },
+  {
+    id: 99539515,
+    first_name: 'Микита',
+    last_name: 'Ткаченко',
+    screen_name: 'qurle',
+  },
+  {
+    id: 296221155,
+    first_name: 'Олексій',
+    last_name: 'Кравченко',
+    screen_name: 'Zaycevq',
+  },
+];
+
+const getUsers = (usersArray) =>
+  usersArray.map((user) => ({
+    label: `${user.first_name} ${user.last_name}`,
+    value: `${user.id}`,
+    description: user.screen_name,
+  }));
+
+const [value, setValue] = React.useState('');
+const [query, setQuery] = React.useState('');
+const [newUsers, setNewUsers] = React.useState([...getUsers(users)]);
+
+const customSearchOptions = () => {
+  const options = [...newUsers];
+  if (query.length > 0 && !options.find((user) => user.value === query || user.label === query)) {
+    options.unshift({
+      label: `Додати користувача ${query}`,
+      value: '0',
+    });
+  }
+  return options;
+};
+
+const onCustomSearchChange = (_, newValue) => {
+  if (newValue === '0') {
+    setNewUsers([...newUsers, { label: query, value: query }]);
+    setValue(query);
+  } else {
+    setValue(newValue);
+  }
+  setQuery('');
+};
+
+const onCustomSearchInputChange = (e) => {
+  setQuery(e.target.value);
+};
+
+return (
+  <FormItem top="Користувач" htmlFor="custom-select-input-6">
+    <CustomSelect
+      name="custom-select-option-6"
+      id="custom-select-input-6"
+      value={value}
+      placeholder="Введіть ім’я користувача"
+      searchable
+      options={customSearchOptions()}
+      onInputChange={onCustomSearchInputChange}
+      renderOption={({ option, ...restProps }) => (
+        <CustomSelectOption
+          style={option.value === '0' ? { color: 'var(--spaces--color_text_accent)' } : {}}
+          {...restProps}
+        >
+          {option.label}
+        </CustomSelectOption>
+      )}
+      onChange={onCustomSearchChange}
+    />
+  </FormItem>
+);
+```
+
+</Playground>
+
+## Власний алгоритм пошуку
+
+Увімкніть пошук через `searchable` і передайте в `filterFn` свою функцію фільтрації. У прикладі вона шукає збіги за двома полями варіанта — `label` і `description`.
+
+{/* @example-description: Власний алгоритм фільтрації опцій через `filterFn` за кількома полями. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+const cities = [
+  {
+    label: 'Львів',
+    description: 'Україна',
+    value: '0',
+  },
+  {
+    label: 'Київ',
+    description: 'Україна',
+    value: '1',
+  },
+  {
+    label: 'Одеса',
+    description: 'Україна',
+    disabled: true,
+    value: '2',
+  },
+  {
+    label: 'Нью-Йорк',
+    description: 'США',
+    value: '3',
+  },
+  {
+    label: 'Чикаго',
+    description: 'США',
+    value: '4',
+  },
+];
+
+const customSearchFilter = (value, option) =>
+  option.label.toLowerCase().includes(value.toLowerCase()) ||
+  option.description.toLowerCase().includes(value.toLowerCase());
+
+return (
+  <FormItem top="Місто або країна" htmlFor="custom-search-algo-select-id">
+    <CustomSelect
+      name="custom-select-option-7"
+      id="custom-search-algo-select-id"
+      placeholder="Введіть назву міста або країни"
+      searchable
+      filterFn={customSearchFilter}
+      renderOption={({ option, ...restProps }) => (
+        <CustomSelectOption {...restProps} description={option.description} />
+      )}
+      options={cities}
+    />
+  </FormItem>
+);
+```
+
+</Playground>
+
+## Асинхронне завантаження списку
+
+У прикладі запит надсилається після паузи у введенні. Після зміни запиту попередній таймер скидається. `remoteQuery` зберігає пошуковий запит, а `fetching` позначає завантаження. Якщо в запиті менше трьох символів, замість варіантів у списку з’являється підказка.
+
+Використовуйте `fetching`, якщо список опцій завантажується під час відкриття поля або введення запиту.
+
+{/* @example-description: Асинхронне довантаження опцій `CustomSelect` із пошуком, дебаунсом і станом завантаження. */}
+<Playground style={{ maxWidth: 600 }}>
+
+```jsx
+const users = [
+  {
+    id: 58690866,
+    first_name: 'Андрій',
+    last_name: 'Мельник',
+    screen_name: 'e.muhamethanov',
+  },
+  {
+    id: 1771114,
+    first_name: 'Олена',
+    last_name: 'Коваленко',
+    screen_name: 'inomdzhon',
+  },
+  {
+    id: 16790455,
+    first_name: 'Вікторія',
+    last_name: 'Шевченко',
+    screen_name: 'BlackySoul',
+  },
+  {
+    id: 117253521,
+    first_name: 'Данило',
+    last_name: 'Бондаренко',
+    screen_name: 'SevereCloud',
+  },
+  {
+    id: 99539515,
+    first_name: 'Микита',
+    last_name: 'Ткаченко',
+    screen_name: 'qurle',
+  },
+  {
+    id: 296221155,
+    first_name: 'Олексій',
+    last_name: 'Кравченко',
+    screen_name: 'Zaycevq',
+  },
+];
+
+const getUsers = (usersArray) =>
+  usersArray.map((user) => ({
+    label: `${user.first_name} ${user.last_name}`,
+    value: `${user.id}`,
+    description: user.screen_name,
+  }));
+
+const [searchable, setSearchable] = React.useState(false);
+const [remoteQuery, setRemoteQuery] = React.useState('');
+const [fetching, setFetching] = React.useState(false);
+const [remoteUsers, setRemoteUsers] = React.useState([]);
+
+let timeout;
+
+const cleanFetchingTimeout = () => {
+  if (timeout) {
+    clearTimeout(timeout);
+  }
+};
+
+const fetchRemoteUsers = () => {
+  setFetching(true);
+  timeout = setTimeout(() => {
+    setRemoteUsers([...getUsers(users)]);
+    setFetching(false);
+    cleanFetchingTimeout();
+  }, 1500);
+};
+
+const searchRemoteUsers = (e) => {
+  const _remoteQuery = e.target.value;
+  cleanFetchingTimeout();
+  setRemoteQuery(_remoteQuery);
+
+  if (_remoteQuery.length < 3) {
+    setRemoteUsers([]);
+    setFetching(false);
+  } else {
+    fetchRemoteUsers();
+  }
+};
+
+const clearRemoteUsers = () => {
+  setRemoteUsers([]);
+  setRemoteQuery('');
+  cleanFetchingTimeout();
+};
+
+const renderDropdown = ({ defaultDropdownContent }) => {
+  if (remoteQuery.length < 3) {
+    return (
+      <Text style={{ padding: 12, color: 'var(--spaces--color_text_secondary)' }}>
+        Треба ввести хоча б три символи
+      </Text>
+    );
+  }
+  return defaultDropdownContent;
+};
+
+React.useEffect(() => {
+  return () => cleanFetchingTimeout();
+}, []);
+
+return (
+  <FormLayoutGroup mode="horizontal" style={{ width: '100%' }}>
+    <FormItem top="Користувач" htmlFor="custom-select-input-8" style={{ flexGrow: 1, flexShrink: 1 }}>
+      <CustomSelect
+        name="custom-select-option-8"
+        id="custom-select-input-8"
+        aria-label="Користувач"
+        options={remoteUsers}
+        searchable={searchable}
+        placeholder={searchable ? 'Введіть ім’я користувача' : 'Не вибрано'}
+        disabled={searchable && fetching}
+        onInputChange={searchable ? searchRemoteUsers : undefined}
+        onOpen={searchable ? undefined : remoteUsers.length === 0 && fetchRemoteUsers}
+        onClose={() => {
+          console.log('CLOSED [async CustomSelect]');
+        }}
+        fetching={fetching}
+        renderDropdown={searchable && !fetching && renderDropdown}
+      />
+    </FormItem>
+
+    <FormItem style={{ flexBasis: '200px', flexGrow: 0 }}>
+      <Checkbox
+        onChange={(e) => {
+          setSearchable(e.target.checked);
+          clearRemoteUsers();
+        }}
+      >
+        Використовувати пошук
+      </Checkbox>
+    </FormItem>
+  </FormLayoutGroup>
+);
+```
+
+</Playground>
+
+### Заглушка всього поля
+
+Якщо поле стане доступним лише після завантаження, покажіть на його місці `SelectMimicry` зі `Skeleton`. Так поле збереже вигляд і висоту після зміни щільності інтерфейсу.
+
+{/* @example-description: Заглушка поля `CustomSelect` на основі `SelectMimicry`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <SelectMimicry after={<Skeleton width={16} />} aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+  ```
+</Playground>
+
+## CustomSelectOption [#custom-select-option]
+
+Компонент для показу варіанта у випадному списку. Щоб налаштувати вигляд варіанта, повертайте `CustomSelectOption` із функції `renderOption` у `CustomSelect` або `ChipsSelect`.
+
+{/* @example-description: Базовий приклад `CustomSelectOption` з іконками в `before` і `after`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CustomSelectOption before={<Avatar initials="ІІ" size={20} aria-hidden />} after={<Icon16Pin />}>
+    Іван Іваненко
+  </CustomSelectOption>
+  ```
+</Playground>
+
+Властивість `hierarchy` задає відступ за рівнем вкладеності.
+
+{/* @example-description: Багаторівневі опції з відступами через властивість `hierarchy`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CustomSelectOption>Диск</CustomSelectOption>
+  <CustomSelectOption hierarchy={1}>Папка</CustomSelectOption>
+  <CustomSelectOption hierarchy={2}>Файл 1</CustomSelectOption>
+  <CustomSelectOption hierarchy={2} selected>
+    Файл 2
+  </CustomSelectOption>
+  ```
+</Playground>
+
+## Тестування (e2e) [#e2e]
+
+Типово компонент передає атрибути `data-*`, зокрема `data-testid` і `data-test-id`, у вкладений `<input>`. Через це поле можна перевірити текст пошукового запиту й наявність фокусу, а також відтворити введення з клавіатури.
+
+Решта властивостей задають `data-testid` для окремих елементів.
+
+- `labelTextTestId` — текст вибраного варіанта. Використовуйте цей елемент для перевірки натискань мишею й дотиків.
+- `clearButtonTestId` — кнопка очищення. Вона з’являється з увімкненим `searchable` після вибору варіанта.
+- `nativeSelectTestId` — прихований `<select>`, через який компонент передає значення у форму. Використовуйте його, щоб перевірити `value` вибраного варіанта.
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості вкладеним елементам. Наприклад, CSS-класи, атрибути `data-*` і `aria-*`, обробники подій або `getRootRef` для доступу до елемента.
+
+{/* @example-description: Налаштування внутрішніх слотів `CustomSelect` через `slotProps` і посилання на DOM-елементи. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  const inputRef = React.useRef();
+  const selectRef = React.useRef();
+
+  return (
+    <FormItem top="Місто" htmlFor="custom-select-input-id">
+      <CustomSelect
+        name="custom-select-option-9"
+        options={[
+          { value: 0, label: 'Київ' },
+          { value: 1, label: 'Львів' },
+          { value: 2, label: 'Одеса' },
+          { value: 3, label: 'Івано-Франківськ' },
+        ]}
+        placeholder="Виберіть місто"
+        className="my-root-class"
+        data-testid="select-root"
+        id="custom-select-input-id"
+        slotProps={{
+          root: {
+            id: 'select-root-id',
+          },
+          input: {
+            className: 'my-input-class',
+            getRootRef: inputRef,
+          },
+          select: {
+            className: 'my-select-class',
+            'data-test-id': 'select',
+            getRootRef: selectRef,
+          }
+        }}
+      />
+    </FormItem>
+  )
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Дотримуйтеся рекомендацій щодо [доступності компонента `Select`](/components/select#a11y).
+
+### Індикація асинхронного завантаження
+
+Скрінрідери озвучують початок і завершення завантаження після зміни `fetching`. Щоб змінити текст, використовуйте `fetchingInProgressLabel` і `fetchingCompletedLabel`. Типово це `"Loading options..."` і `"Options loaded: ${options.length}"` відповідно.
+
+### Як скрінрідери озвучують вибраний варіант [#selected-option-problem]
+
+Без `accessible` під час втрати фокусу поле `<input>` очищається, щоб пришвидшити введення нових значень. Через це деякі скрінрідери, наприклад NVDA, не можуть озвучити вибраний варіант.
+
+#### Як увімкнути озвучування [#solution]
+
+Властивість `accessible` вмикає виправлену поведінку. Вона ввімкнена типово.
+
+#### Рекомендація [#recommendation]
+
+Лишайте `accessible` увімкненою. Властивість планується видалити в одній із наступних мажорних версій.
+
+## Властивості й методи [#api]
+
+<PropsTable name={["CustomSelect", "CustomSelectOption"]}>
+### CustomSelect [#custom-select-api]
+
+### CustomSelectOption [#custom-select-option-api]
+
+</PropsTable>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Компонент для вибору значення з випадного списку.","tags":"selection","keywords":["CustomSelectOption"],"title":"CustomSelect","filePath":"content/components/custom-select.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/custom-select","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"CustomSelect | Spaces UI"}],["$","meta","1",{"name":"description","content":"Компонент для вибору значення з випадного списку."}],["$","meta","2",{"name":"keywords","content":"CustomSelectOption"}],["$","link","3",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/custom-select/"}],["$","meta","4",{"property":"og:title","content":"CustomSelect"}],["$","meta","5",{"property":"og:description","content":"Компонент для вибору значення з випадного списку."}],["$","meta","6",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/custom-select/"}],["$","meta","7",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","8",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","9",{"property":"og:image:alt","content":"CustomSelect"}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"CustomSelect"}],["$","meta","13",{"name":"twitter:description","content":"Компонент для вибору значення з випадного списку."}],["$","meta","14",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","15",{"name":"twitter:image:alt","content":"CustomSelect"}],["$","link","16",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","17",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","18",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","19",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+20:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+21:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+6b:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+6c:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"CustomSelect\",\"description\":\"Компонент для вибору значення з випадного списку.\",\"url\":\"https://spaces-ui.github.io/ui/components/custom-select/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"forms"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"CustomSelect"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Компонент для вибору значення з випадного списку.\nПідтримує пошук за варіантами й дає змогу налаштувати їх відображення."}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Пов’язані компоненти:"}],["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/components/select","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Select"}]}]}],"\n"]}]]]}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["У контрольованому режимі передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"value={null}"}],", щоб показати поле без вибраного значення.\nЗначення ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"undefined"}]," вмикає неконтрольований режим."]}],"\n"]}]}],"\n","\n",["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormItem top=\"Місто\" htmlFor=\"custom-select-input-1\">\n  <CustomSelect\n    id=\"custom-select-input-1\"\n    name=\"city\"\n    options={[\n      { value: 0, label: 'Київ' },\n      { value: 1, label: 'Львів' },\n      { value: 2, label: 'Одеса' },\n      { value: 3, label: 'Івано-Франківськ' },\n    ]}\n    placeholder=\"Виберіть місто\"\n    allowClearButton\n  />\n</FormItem>","previewId":"dbfeb1aa9a94dd807f72ec6f"}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rezhym-roboty","children":["$","a",null,{"href":"#rezhym-roboty","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Режим роботи»","children":["Режим роботи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Компонент працює в контрольованому й неконтрольованому режимах. Докладніше про ці режими читайте в ",["$","$L1f",null,{"href":"https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable","children":"документації React"}],"."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["У неконтрольованому режимі не вказуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"value"}],". Щоб задати початкове значення, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"defaultValue"}],".\nУ контрольованому режимі передайте поточне значення в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"value"}]," й оновлюйте його в обробнику ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onChange"}],"."]}],"\n",["$","$L21",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],"$L22","$L23","$L24"]}],"\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39"]}],"copy":true,"wrap":false}],"\n","$L3a","\n","$L3b","\n","$L3c","\n","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","\n","$L45","\n","$L46","\n","$L47","\n","\n","$L48","\n","$L49","\n","$L4a","\n","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","\n","$L4f","\n","$L50","\n","$L51","\n","\n","$L52","\n","$L53","\n","$L54","\n","\n","$L55","\n","$L56","\n","\n","$L57","\n","$L58","\n","$L59","\n","$L5a","\n","$L5b","\n","$L5c","\n","$L5d","\n","\n","$L5e","\n","$L5f","\n","$L60","\n","$L61","\n","$L62","\n","$L63","\n","$L64","\n","$L65","\n","$L66","\n","$L67","\n","$L68","\n","$L69","\n","$L6a"]
+12:["$","$L6b",null,{"toc":[{"value":"Режим роботи","id":"rezhym-roboty","depth":2},{"value":"Стани","id":"stany","depth":2},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}],"id":"disabled","depth":3},{"value":"Валідація","id":"validatsiya","depth":2},{"value":"Кастомізація","id":"kastomizatsiya","depth":2},{"value":"Візуальне оформлення","id":"vizualne-oformlennya","depth":3},{"value":"Власна поведінка під час пошуку","id":"vlasna-povedinka-pid-chas-poshuku","depth":2},{"value":"Власний алгоритм пошуку","id":"vlasnyy-alhorytm-poshuku","depth":2},{"value":"Асинхронне завантаження списку","id":"asynkhronne-zavantazhennya-spysku","depth":2},{"value":"Заглушка всього поля","id":"zahlushka-vsoho-polya","depth":3},{"value":"CustomSelectOption","id":"custom-select-option","depth":2},{"value":"Тестування (e2e)","id":"e2e","depth":2},{"value":"Кастомізація","id":"kastomizatsiya-1","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Індикація асинхронного завантаження","id":"indykatsiya-asynkhronnoho-zavantazhennya","depth":3},{"value":"Як скрінрідери озвучують вибраний варіант","id":"selected-option-problem","depth":3},{"value":"Як увімкнути озвучування","id":"solution","depth":4},{"value":"Рекомендація","id":"recommendation","depth":4},{"value":"Властивості й методи","id":"api","depth":2},{"value":"CustomSelect","id":"custom-select-api","depth":3},{"value":"CustomSelectOption","id":"custom-select-option-api","depth":3}]}]
+13:["$","$L6c",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@6d"}]}]
+1c:true
+71:I[20010,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"RootComponent"]
+7:300
+22:["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" colors"}]
+23:["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}]
+24:["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ["}]
+25:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  {"}]}]
+26:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    value: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'red'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}]
+27:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    label: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'Червоний'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}]
+28:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  },"}]}]
+29:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  {"}]}]
+2a:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    value: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'green'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}]
+2b:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    label: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'Зелений'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}]
+2c:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  },"}]}]
+2d:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  {"}]}]
+2e:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    value: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'blue'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}]
+2f:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"    label: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'Синій'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":","}]]}]
+30:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  },"}]}]
+31:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"];"}]}]
+32:["$","span",null,{"children":" "}]
+33:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Неконтрольований стан"}]}]
+34:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"CustomSelect"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" options"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{colors} "}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"defaultValue"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"red\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" />;"}]]}]
+35:["$","span",null,{"children":" "}]
+36:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Контрольований стан"}]}]
+37:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ["}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"color"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"setColor"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"] "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" React."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"useState"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"("}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'red'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]]}]
+38:["$","span",null,{"children":" "}]
+39:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"CustomSelect"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" options"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{colors} "}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"value"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{color} "}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"onChange"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{("}],["$","span",null,{"style":{"--shiki-light":"#E36209","--shiki-dark":"#FFAB70"},"children":"_"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}],["$","span",null,{"style":{"--shiki-light":"#E36209","--shiki-dark":"#FFAB70"},"children":"newColor"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":") "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"=>"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" setColor"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(newColor)} />;"}]]}]
+3a:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"stany","children":["$","a",null,{"href":"#stany","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Стани»","children":["Стани",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3b:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"disabled","children":["$","a",null,{"href":"#disabled","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:2:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3c:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]," блокує взаємодію з компонентом і змінює його вигляд."]}]
+3d:["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormItem top=\"Колір\" htmlFor=\"custom-select-input-2\" disabled>\n  <CustomSelect\n    name=\"custom-select-option-2\"\n    id=\"custom-select-input-2\"\n    options={[{ value: 'red', label: 'Червоний' }]}\n    defaultValue=\"red\"\n    disabled\n  />\n</FormItem>","previewId":"224e5d36436eb73b29d8260e"}]
+3e:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"validatsiya","children":["$","a",null,{"href":"#validatsiya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Валідація»","children":["Валідація",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+3f:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"status"}]," показує результат перевірки поля. Значення ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"error\""}]," позначає помилку, ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"valid\""}]," — успішну перевірку."]}]
+40:["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо ви використовуєте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomSelect"}]," разом із ",["$","$L1f",null,{"href":"/components/form-item","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]}],", вам достатньо вказати властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"status"}]," лише у\n",["$","$L1f",null,{"href":"/components/form-item","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]}],"."]}],"\n"]}]}]
+41:["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormItem top=\"Колір\" htmlFor=\"custom-select-input-3\" status=\"error\">\n  <CustomSelect\n    name=\"custom-select-option-3\"\n    id=\"custom-select-input-3\"\n    options={[{ value: 'red', label: 'Червоний' }]}\n    defaultValue=\"red\"\n  />\n</FormItem>\n<FormItem top=\"Колір\" htmlFor=\"custom-select-input-4\" status=\"valid\">\n  <CustomSelect\n    name=\"custom-select-option-4\"\n    id=\"custom-select-input-4\"\n    options={[{ value: 'green', label: 'Зелений' }]}\n    defaultValue=\"green\"\n  />\n</FormItem>","previewId":"017d4c2a9ff79112778b86db"}]
+42:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"kastomizatsiya","children":["$","a",null,{"href":"#kastomizatsiya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Кастомізація»","children":["Кастомізація",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+43:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"vizualne-oformlennya","children":["$","a",null,{"href":"#vizualne-oformlennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Візуальне оформлення»","children":["Візуальне оформлення",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+44:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Налаштуйте відображення варіантів у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"renderOption"}],". Використовуйте ",["$","$L1f",null,{"href":"#custom-select-option","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomSelectOption"}]}]," або власний компонент."]}]
+45:["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormItem top=\"Місто\" htmlFor=\"custom-select-input-5\">\n  <CustomSelect\n    name=\"custom-select-option-5\"\n    id=\"custom-select-input-5\"\n    options={[\n      { value: 0, label: 'Київ', country: 'Україна' },\n      { value: 1, label: 'Львів', country: 'Україна' },\n      { value: 2, label: 'Одеса', country: 'Україна' },\n      { value: 3, label: 'Івано-Франківськ', country: 'Україна' },\n    ]}\n    placeholder=\"Виберіть місто\"\n    allowClearButton\n    renderOption={({ option, ...restProps }) => (\n      <CustomSelectOption {...restProps} description={option.country} />\n    )}\n  />\n</FormItem>","previewId":"79261a22dee8457dbbb41433"}]
+46:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vlasna-povedinka-pid-chas-poshuku","children":["$","a",null,{"href":"#vlasna-povedinka-pid-chas-poshuku","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Власна поведінка під час пошуку»","children":["Власна поведінка під час пошуку",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+47:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["У прикладі запит зберігається в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"query"}],". Якщо він не порожній і не збігається повністю зі значенням або підписом наявного варіанта, у списку з’являється пункт «Додати користувача …». Після його вибору новий користувач стає вибраним варіантом."]}]
+6e:T969,const users = [
+  {
+    id: 58690866,
+    first_name: 'Андрій',
+    last_name: 'Мельник',
+    screen_name: 'e.muhamethanov',
+  },
+  {
+    id: 1771114,
+    first_name: 'Олена',
+    last_name: 'Коваленко',
+    screen_name: 'inomdzhon',
+  },
+  {
+    id: 16790455,
+    first_name: 'Вікторія',
+    last_name: 'Шевченко',
+    screen_name: 'BlackySoul',
+  },
+  {
+    id: 117253521,
+    first_name: 'Данило',
+    last_name: 'Бондаренко',
+    screen_name: 'SevereCloud',
+  },
+  {
+    id: 99539515,
+    first_name: 'Микита',
+    last_name: 'Ткаченко',
+    screen_name: 'qurle',
+  },
+  {
+    id: 296221155,
+    first_name: 'Олексій',
+    last_name: 'Кравченко',
+    screen_name: 'Zaycevq',
+  },
+];
+
+const getUsers = (usersArray) =>
+  usersArray.map((user) => ({
+    label: `${user.first_name} ${user.last_name}`,
+    value: `${user.id}`,
+    description: user.screen_name,
+  }));
+
+const [value, setValue] = React.useState('');
+const [query, setQuery] = React.useState('');
+const [newUsers, setNewUsers] = React.useState([...getUsers(users)]);
+
+const customSearchOptions = () => {
+  const options = [...newUsers];
+  if (query.length > 0 && !options.find((user) => user.value === query || user.label === query)) {
+    options.unshift({
+      label: `Додати користувача ${query}`,
+      value: '0',
+    });
+  }
+  return options;
+};
+
+const onCustomSearchChange = (_, newValue) => {
+  if (newValue === '0') {
+    setNewUsers([...newUsers, { label: query, value: query }]);
+    setValue(query);
+  } else {
+    setValue(newValue);
+  }
+  setQuery('');
+};
+
+const onCustomSearchInputChange = (e) => {
+  setQuery(e.target.value);
+};
+
+return (
+  <FormItem top="Користувач" htmlFor="custom-select-input-6">
+    <CustomSelect
+      name="custom-select-option-6"
+      id="custom-select-input-6"
+      value={value}
+      placeholder="Введіть ім’я користувача"
+      searchable
+      options={customSearchOptions()}
+      onInputChange={onCustomSearchInputChange}
+      renderOption={({ option, ...restProps }) => (
+        <CustomSelectOption
+          style={option.value === '0' ? { color: 'var(--spaces--color_text_accent)' } : {}}
+          {...restProps}
+        >
+          {option.label}
+        </CustomSelectOption>
+      )}
+      onChange={onCustomSearchChange}
+    />
+  </FormItem>
+);48:["$","$L20",null,{"style":{"maxWidth":270},"code":"$6e","previewId":"64abdd7acf767404c06e333b"}]
+49:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"vlasnyy-alhorytm-poshuku","children":["$","a",null,{"href":"#vlasnyy-alhorytm-poshuku","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Власний алгоритм пошуку»","children":["Власний алгоритм пошуку",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+4a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Увімкніть пошук через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"searchable"}]," і передайте в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"filterFn"}]," свою функцію фільтрації. У прикладі вона шукає збіги за двома полями варіанта — ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"label"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"description"}],"."]}]
+6f:T472,const cities = [
+  {
+    label: 'Львів',
+    description: 'Україна',
+    value: '0',
+  },
+  {
+    label: 'Київ',
+    description: 'Україна',
+    value: '1',
+  },
+  {
+    label: 'Одеса',
+    description: 'Україна',
+    disabled: true,
+    value: '2',
+  },
+  {
+    label: 'Нью-Йорк',
+    description: 'США',
+    value: '3',
+  },
+  {
+    label: 'Чикаго',
+    description: 'США',
+    value: '4',
+  },
+];
+
+const customSearchFilter = (value, option) =>
+  option.label.toLowerCase().includes(value.toLowerCase()) ||
+  option.description.toLowerCase().includes(value.toLowerCase());
+
+return (
+  <FormItem top="Місто або країна" htmlFor="custom-search-algo-select-id">
+    <CustomSelect
+      name="custom-select-option-7"
+      id="custom-search-algo-select-id"
+      placeholder="Введіть назву міста або країни"
+      searchable
+      filterFn={customSearchFilter}
+      renderOption={({ option, ...restProps }) => (
+        <CustomSelectOption {...restProps} description={option.description} />
+      )}
+      options={cities}
+    />
+  </FormItem>
+);4b:["$","$L20",null,{"style":{"maxWidth":270},"code":"$6f","previewId":"9518499173cb53f37ce9c22e"}]
+4c:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"asynkhronne-zavantazhennya-spysku","children":["$","a",null,{"href":"#asynkhronne-zavantazhennya-spysku","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Асинхронне завантаження списку»","children":["Асинхронне завантаження списку",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+4d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["У прикладі запит надсилається після паузи у введенні. Після зміни запиту попередній таймер скидається. ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"remoteQuery"}]," зберігає пошуковий запит, а ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"fetching"}]," позначає завантаження. Якщо в запиті менше трьох символів, замість варіантів у списку з’являється підказка."]}]
+4e:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"fetching"}],", якщо список опцій завантажується під час відкриття поля або введення запиту."]}]
+70:Td6d,const users = [
+  {
+    id: 58690866,
+    first_name: 'Андрій',
+    last_name: 'Мельник',
+    screen_name: 'e.muhamethanov',
+  },
+  {
+    id: 1771114,
+    first_name: 'Олена',
+    last_name: 'Коваленко',
+    screen_name: 'inomdzhon',
+  },
+  {
+    id: 16790455,
+    first_name: 'Вікторія',
+    last_name: 'Шевченко',
+    screen_name: 'BlackySoul',
+  },
+  {
+    id: 117253521,
+    first_name: 'Данило',
+    last_name: 'Бондаренко',
+    screen_name: 'SevereCloud',
+  },
+  {
+    id: 99539515,
+    first_name: 'Микита',
+    last_name: 'Ткаченко',
+    screen_name: 'qurle',
+  },
+  {
+    id: 296221155,
+    first_name: 'Олексій',
+    last_name: 'Кравченко',
+    screen_name: 'Zaycevq',
+  },
+];
+
+const getUsers = (usersArray) =>
+  usersArray.map((user) => ({
+    label: `${user.first_name} ${user.last_name}`,
+    value: `${user.id}`,
+    description: user.screen_name,
+  }));
+
+const [searchable, setSearchable] = React.useState(false);
+const [remoteQuery, setRemoteQuery] = React.useState('');
+const [fetching, setFetching] = React.useState(false);
+const [remoteUsers, setRemoteUsers] = React.useState([]);
+
+let timeout;
+
+const cleanFetchingTimeout = () => {
+  if (timeout) {
+    clearTimeout(timeout);
+  }
+};
+
+const fetchRemoteUsers = () => {
+  setFetching(true);
+  timeout = setTimeout(() => {
+    setRemoteUsers([...getUsers(users)]);
+    setFetching(false);
+    cleanFetchingTimeout();
+  }, 1500);
+};
+
+const searchRemoteUsers = (e) => {
+  const _remoteQuery = e.target.value;
+  cleanFetchingTimeout();
+  setRemoteQuery(_remoteQuery);
+
+  if (_remoteQuery.length < 3) {
+    setRemoteUsers([]);
+    setFetching(false);
+  } else {
+    fetchRemoteUsers();
+  }
+};
+
+const clearRemoteUsers = () => {
+  setRemoteUsers([]);
+  setRemoteQuery('');
+  cleanFetchingTimeout();
+};
+
+const renderDropdown = ({ defaultDropdownContent }) => {
+  if (remoteQuery.length < 3) {
+    return (
+      <Text style={{ padding: 12, color: 'var(--spaces--color_text_secondary)' }}>
+        Треба ввести хоча б три символи
+      </Text>
+    );
+  }
+  return defaultDropdownContent;
+};
+
+React.useEffect(() => {
+  return () => cleanFetchingTimeout();
+}, []);
+
+return (
+  <FormLayoutGroup mode="horizontal" style={{ width: '100%' }}>
+    <FormItem top="Користувач" htmlFor="custom-select-input-8" style={{ flexGrow: 1, flexShrink: 1 }}>
+      <CustomSelect
+        name="custom-select-option-8"
+        id="custom-select-input-8"
+        aria-label="Користувач"
+        options={remoteUsers}
+        searchable={searchable}
+        placeholder={searchable ? 'Введіть ім’я користувача' : 'Не вибрано'}
+        disabled={searchable && fetching}
+        onInputChange={searchable ? searchRemoteUsers : undefined}
+        onOpen={searchable ? undefined : remoteUsers.length === 0 && fetchRemoteUsers}
+        onClose={() => {
+          console.log('CLOSED [async CustomSelect]');
+        }}
+        fetching={fetching}
+        renderDropdown={searchable && !fetching && renderDropdown}
+      />
+    </FormItem>
+
+    <FormItem style={{ flexBasis: '200px', flexGrow: 0 }}>
+      <Checkbox
+        onChange={(e) => {
+          setSearchable(e.target.checked);
+          clearRemoteUsers();
+        }}
+      >
+        Використовувати пошук
+      </Checkbox>
+    </FormItem>
+  </FormLayoutGroup>
+);4f:["$","$L20",null,{"style":{"maxWidth":600},"code":"$70","previewId":"602bfbdf95de9fa333a7c45a"}]
+50:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"zahlushka-vsoho-polya","children":["$","a",null,{"href":"#zahlushka-vsoho-polya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Заглушка всього поля»","children":["Заглушка всього поля",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+51:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо поле стане доступним лише після завантаження, покажіть на його місці ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SelectMimicry"}]," зі ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Skeleton"}],". Так поле збереже вигляд і висоту після зміни щільності інтерфейсу."]}]
+52:["$","$L20",null,{"style":{"maxWidth":270},"code":"<SelectMimicry after={<Skeleton width={16} />} aria-busy>\n  <Skeleton width={120} />\n</SelectMimicry>","previewId":"ee7b415db32a2f0b0d977d24"}]
+53:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"custom-select-option","children":["$","a",null,{"href":"#custom-select-option","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «CustomSelectOption»","children":["CustomSelectOption",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+54:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Компонент для показу варіанта у випадному списку. Щоб налаштувати вигляд варіанта, повертайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomSelectOption"}]," із функції ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"renderOption"}]," у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomSelect"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ChipsSelect"}],"."]}]
+55:["$","$L20",null,{"style":{"maxWidth":270},"code":"<CustomSelectOption before={<Avatar initials=\"ІІ\" size={20} aria-hidden />} after={<Icon16Pin />}>\n  Іван Іваненко\n</CustomSelectOption>","previewId":"2cfddf7209f27ae67ee2c746"}]
+56:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hierarchy"}]," задає відступ за рівнем вкладеності."]}]
+57:["$","$L20",null,{"style":{"maxWidth":270},"code":"<CustomSelectOption>Диск</CustomSelectOption>\n<CustomSelectOption hierarchy={1}>Папка</CustomSelectOption>\n<CustomSelectOption hierarchy={2}>Файл 1</CustomSelectOption>\n<CustomSelectOption hierarchy={2} selected>\n  Файл 2\n</CustomSelectOption>","previewId":"4aa3a5484b598478086cbe8a"}]
+58:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"e2e","children":["$","a",null,{"href":"#e2e","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Тестування (e2e)»","children":["Тестування (e2e)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+59:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Типово компонент передає атрибути ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-*"}],", зокрема ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-test-id"}],", у вкладений ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<input>"}],". Через це поле можна перевірити текст пошукового запиту й наявність фокусу, а також відтворити введення з клавіатури."]}]
+5a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Решта властивостей задають ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," для окремих елементів."]}]
+5b:["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"labelTextTestId"}]," — текст вибраного варіанта. Використовуйте цей елемент для перевірки натискань мишею й дотиків."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"clearButtonTestId"}]," — кнопка очищення. Вона з’являється з увімкненим ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"searchable"}]," після вибору варіанта."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"nativeSelectTestId"}]," — прихований ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<select>"}],", через який компонент передає значення у форму. Використовуйте його, щоб перевірити ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"value"}]," вибраного варіанта."]}],"\n"]}]
+5c:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"kastomizatsiya-1","children":["$","a",null,{"href":"#kastomizatsiya-1","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Кастомізація»","children":["Кастомізація",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+5d:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"slotProps"}]," передавайте властивості вкладеним елементам. Наприклад, CSS-класи, атрибути ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-*"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-*"}],", обробники подій або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]," для доступу до елемента."]}]
+5e:["$","$L20",null,{"style":{"maxWidth":270},"code":"const inputRef = React.useRef();\nconst selectRef = React.useRef();\n\nreturn (\n  <FormItem top=\"Місто\" htmlFor=\"custom-select-input-id\">\n    <CustomSelect\n      name=\"custom-select-option-9\"\n      options={[\n        { value: 0, label: 'Київ' },\n        { value: 1, label: 'Львів' },\n        { value: 2, label: 'Одеса' },\n        { value: 3, label: 'Івано-Франківськ' },\n      ]}\n      placeholder=\"Виберіть місто\"\n      className=\"my-root-class\"\n      data-testid=\"select-root\"\n      id=\"custom-select-input-id\"\n      slotProps={{\n        root: {\n          id: 'select-root-id',\n        },\n        input: {\n          className: 'my-input-class',\n          getRootRef: inputRef,\n        },\n        select: {\n          className: 'my-select-class',\n          'data-test-id': 'select',\n          getRootRef: selectRef,\n        }\n      }}\n    />\n  </FormItem>\n)","previewId":"43c95965dc2bdc0b7e8fb4ef"}]
+5f:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+60:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Дотримуйтеся рекомендацій щодо ",["$","$L1f",null,{"href":"/components/select#a11y","children":["доступності компонента ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Select"}]]}],"."]}]
+61:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"indykatsiya-asynkhronnoho-zavantazhennya","children":["$","a",null,{"href":"#indykatsiya-asynkhronnoho-zavantazhennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Індикація асинхронного завантаження»","children":["Індикація асинхронного завантаження",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+62:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Скрінрідери озвучують початок і завершення завантаження після зміни ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"fetching"}],". Щоб змінити текст, використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"fetchingInProgressLabel"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"fetchingCompletedLabel"}],". Типово це ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"Loading options...\""}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"Options loaded: ${options.length}\""}]," відповідно."]}]
+63:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"selected-option-problem","children":["$","a",null,{"href":"#selected-option-problem","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Як скрінрідери озвучують вибраний варіант»","children":["Як скрінрідери озвучують вибраний варіант",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+64:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Без ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"accessible"}]," під час втрати фокусу поле ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"<input>"}]," очищається, щоб пришвидшити введення нових значень. Через це деякі скрінрідери, наприклад NVDA, не можуть озвучити вибраний варіант."]}]
+65:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"solution","children":["$","a",null,{"href":"#solution","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Як увімкнути озвучування»","children":["Як увімкнути озвучування",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+66:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"accessible"}]," вмикає виправлену поведінку. Вона ввімкнена типово."]}]
+67:["$","h4",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading4__gK4oL","id":"recommendation","children":["$","a",null,{"href":"#recommendation","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Рекомендація»","children":["Рекомендація",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+68:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Лишайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"accessible"}]," увімкненою. Властивість планується видалити в одній із наступних мажорних версій."]}]
+69:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+6a:[["$","div","CustomSelect/.0",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"custom-select-api","children":["$","a",null,{"href":"#custom-select-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «CustomSelect»","children":["CustomSelect",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L71",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","CustomSelect"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@72","$@73","$@74","$@75","$@76","$@77","$@78","$@79","$@7a","$@7b","$@7c","$@7d","$@7e","$@7f","$@80","$@81","$@82","$@83","$@84","$@85","$@86","$@87","$@88","$@89","$@8a","$@8b","$@8c","$@8d","$@8e","$@8f","$@90","$@91","$@92","$@93","$@94","$@95","$@96","$@97","$@98","$@99","$@9a","$@9b","$@9c","$@9d"]}]]}]}]]}],["$","div","CustomSelectOption/.1",{"children":[["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"custom-select-option-api","children":["$","a",null,{"href":"#custom-select-option-api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «CustomSelectOption»","children":["CustomSelectOption",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"className":"Table_table__bFSl4 PropsTable_root__O959b","children":[["$","caption",null,{"children":["$","$L71",null,{"Component":"span","baseClassName":"VisuallyHidden_host__VrPX2","children":["Властивості ","CustomSelectOption"]}]}],["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":["$@9e","$@9f","$@a0","$@a1","$@a2","$@a3","$@a4","$@a5","$@a6","$@a7","$@a8"]}]]}]}]]}]]
+6d:null
+7:C
+72:["$","tr","accessible",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"accessible"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Will be removed in a future major version."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Enables the mode in which screen readers read the selected ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomSelect"}]," value correctly.\nIn this mode the value typed in the input is not reset on blur."]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+73:["$","tr","after",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Adds an icon on the right."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Recommendations:"}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Use the following icon sizes: ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"20"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"24"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"28"}],"."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Use ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/icon-button","children":"IconButton"}]," if you need an icon that reacts to clicks."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+74:["$","tr","afterAlign",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"afterAlign"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FieldIconsAlign"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Vertical alignment of the right icon."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+75:["$","tr","align",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"align"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"AlignType"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+76:["$","tr","allowClearButton",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"allowClearButton"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["If ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"true"}],", a clear button is shown on the right."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+77:["$","tr","before",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Adds an icon on the left."}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Recommendations:"}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Use the following icon sizes: ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"12"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"16"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"20"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"24"}]," | ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"28"}],"."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["Use ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/icon-button","children":"IconButton"}]," if you need an icon that reacts to clicks."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+78:["$","tr","beforeAlign",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"beforeAlign"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FieldIconsAlign"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Vertical alignment of the left icon."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+79:["$","tr","ClearButton",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ClearButton"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ComponentType<CustomSelectClearButtonProps>"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Custom clear button.\nMust accept the required ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onClick"}]," prop."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7a:["$","tr","clearButtonTestId",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"clearButtonTestId"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Sets the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," attribute of the clear button."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7b:["$","tr","defaultValue",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"defaultValue"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SelectValue"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["See ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"value"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7c:["$","tr","dropdownAutoWidth",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"dropdownAutoWidth"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"The dropdown width depends on its content."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7d:["$","tr","dropdownOffsetDistance",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"dropdownOffsetDistance"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"number"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Dropdown offset."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7e:["$","tr","emptyText",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"emptyText"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Text shown when ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"options"}]," is empty."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+7f:["$","tr","fetching",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"fetching"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["If ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"true"}],", a spinner is drawn in the dropdown instead of the options. With both ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"renderDropdown"}]," and ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"fetching: true"}],",\n",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"renderDropdown"}]," “wins”."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false"}]]}]]}]],"className":"Table_tr__kThW0"}]
+80:["$","tr","fetchingCompletedLabel",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"fetchingCompletedLabel"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string | ((optionsCount: number) => string)"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Text label announcing the end of data loading to screen reader users. Default: ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"Options loaded: ${options.length}\""}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"`Options loaded: ${options.length}`"}]]}]]}]],"className":"Table_tr__kThW0"}]
+81:["$","tr","fetchingInProgressLabel",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"fetchingInProgressLabel"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Text label announcing data loading to screen reader users. Default: ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"Loading options...\""}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Loading options..."}]]}]]}]],"className":"Table_tr__kThW0"}]
+82:["$","tr","filterFn",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"filterFn"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"false | FilterFn<OptionInterfaceT>"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Custom filter function. By default, the search uses ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"option.label"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+83:["$","tr","forceDropdownPortal",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"forceDropdownPortal"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Use a Portal to render the dropdown."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+84:["$","tr","getRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLSelectElement>"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Use ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"slotProps={ select: { getRootRef: ... } }"}]," instead."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+85:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+86:["$","tr","getSelectInputRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getSelectInputRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLInputElement>"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Use ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"slotProps={ input: { getRootRef: ... } }"}]," instead."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Ref to the inner input component."}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+87:["$","tr","icon",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"icon"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Dropdown icon."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+88:["$","tr","labelTextTestId",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"labelTextTestId"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Sets the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," attribute of the element showing the selected ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomSelect"}]," option text or the placeholder."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+89:["$","tr","mode",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"mode"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"default\" | \"plain\""}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Will be removed in a future major version, use ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"selectType"}],"."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Display mode."}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"default"}]," — shows the background, the border and the placeholder text, if any."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"plain"}]," — shows only the placeholder text."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+8a:["$","tr","multiline",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"multiline"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Enables multiline mode."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+8b:["$","tr","nativeSelectTestId",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propDeprecated__upMw_","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"nativeSelectTestId"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","strong",null,{"className":"mdx_strong__UwNMs","children":"Deprecated"}],": Use ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"slotProps={ select: { 'data-testid': ... } }"}]," instead."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Sets the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-testid"}]," attribute of the native ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"select"}]," element."]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+8c:["$","tr","noMaxHeight",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"noMaxHeight"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Disables the default max height."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+8d:["$","tr","onChange",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onChange"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"((e: ChangeEvent<HTMLSelectElement, Element>, newValue: SelectValue) => void)"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Handler called when the selected value changes.\nThe new value is passed as the second argument."}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"⚠️ Prefer using the second argument when working with the component."}],"\n"]}]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+8e:["$","tr","onClose",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onClose"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"VoidFunction"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Dropdown close handler."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+8f:["$","tr","onInputChange",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onInputChange"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"((e: ChangeEvent<HTMLInputElement, Element>) => void)"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Text field change event."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+90:["$","tr","onInputKeyDown",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onInputKeyDown"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"((e: KeyboardEvent<Element>, isOpen: boolean) => void)"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"keyDown"}]," event handler of the input."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+91:["$","tr","onOpen",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onOpen"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"VoidFunction"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Dropdown open handler."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+92:["$","tr","options",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ PropsTable_propRequired__6g8iy","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"options"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"OptionInterfaceT[]"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"List of options."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+93:["$","tr","overscrollBehavior",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"overscrollBehavior"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"none\" | \"auto\" | \"contain\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Overscroll behavior, see the ",["$","$L1f",null,{"href":"https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior","children":"documentation"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+94:["$","tr","placeholder",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"placeholder"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"string"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Placeholder text shown when nothing is selected."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+95:["$","tr","popupDirection",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"popupDirection"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"PopupDirection"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Dropdown opening direction."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+96:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+97:["$","tr","renderDropdown",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"renderDropdown"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"({ defaultDropdownContent, }: { defaultDropdownContent: ReactNode; }) => ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Render prop for custom rendering of the dropdown content.\n",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"defaultDropdownContent"}]," contains the list of options as a scrollable block."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+98:["$","tr","renderOption",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"renderOption"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(props: CustomSelectRenderOption<OptionInterfaceT>) => ReactNode"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Render prop for custom option rendering.\nThe argument object contains the ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/custom-select#custom-select-option-api","children":"option props"}],"."]}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["⚠️  Important: the option ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]," prop must be set only through the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"options"}]," prop.\nDo not set the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]," prop on options bypassing ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"options"}],", otherwise ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomSelect"}]," will not know the current state\nof the option."]}],"\n"]}]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+99:["$","tr","searchable",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"searchable"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["If ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"true"}],", clicking ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomSelect"}]," shows a text field for searching ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"options"}],". By default, the search\nuses ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"option.label"}],"."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+9a:["$","tr","selectType",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"selectType"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SelectType"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Select type that affects its look."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+9b:["$","tr","slotProps",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"slotProps"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"({ root?: (Omit<HTMLAttributes<HTMLDivElement>, \"children\"> & HasDataAttribute & HasRootRef<HTMLDivElement>); select?: (NativeHTMLSelectProps & ... 1 more ... & HasDataAttribute) | undefined; } & { ...; }) | undefined"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Props that can be passed into the component:"}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"root"}],": props passed to the component root;"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"select"}],": props passed to the native ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"select"}],";"]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"input"}],": props passed to the native ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"input"}],"."]}],"\n"]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+9c:["$","tr","status",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"status"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"default\" | \"error\" | \"valid\""}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Field display status in a form."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+9d:["$","tr","value",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"value"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SelectValue"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Selected value."}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["⚠️  Important: when ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"undefined"}]," is passed, the component is treated as ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Uncontrolled"}],"."]}],"\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Do not use ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"undefined"}]," to show the unselected state. Use ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"null"}]," instead."]}],"\n"]}]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+9e:["$","tr","after",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"after"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Inserts an element at the end of the block, after the main content.\nFor example, you can pass an ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Avatar"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Icon<Name>"}]," or other images."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+9f:["$","tr","before",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"before"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Inserts an element at the start of the block, before the main content.\nFor example, you can pass an ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Avatar"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Icon<Name>"}]," or other images."]}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+a0:["$","tr","description",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"description"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ReactNode"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Adds a description below the main block."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+a1:["$","tr","disabled",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],[["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Disables the whole block."}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["⚠️  Important: if CustomSelectOption is used inside ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/select","children":"Select"}],", ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/custom-select","children":"CustomSelect"}]," or ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/chips-select","children":"ChipsSelect"}],", the prop must be set explicitly only through the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"options"}]," structure.\nDo not set the ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]," prop on options bypassing ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"options"}],", otherwise ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/custom-select","children":"CustomSelect"}]," and ",["$","$L1f",null,{"href":"https://spaces-ui.github.io/ui/components/chips-select","children":"ChipsSelect"}]," will not know the current state\nof the option."]}],"\n"]}]}]],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+a2:["$","tr","focused",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"focused"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Turns on the focus state."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+a3:["$","tr","getRootRef",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+a4:["$","tr","hierarchy",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hierarchy"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"number"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Allows nesting."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"0"}]]}]]}]],"className":"Table_tr__kThW0"}]
+a5:["$","tr","hovered",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"hovered"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Turns on the hover state."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+a6:["$","tr","ref",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"ref"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Ref<HTMLDivElement>"}],"$undefined",["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+a7:["$","tr","selected",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"selected"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Turns on the selected state of the list item."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+a8:["$","tr","textNoWrap",{"children":[["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propName__FejNQ","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"textNoWrap"}]}],["$","td",null,{"className":"Table_td__c_uAy PropsTable_td__eXmPt PropsTable_propDescription__DFxVE","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Prevents text wrapping inside the option."}],["$","div",null,{"className":"PropsTable_propDefault__yhdev","children":[["$","b",null,{"children":"Типово:"}]," ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"-"}]]}]]}]],"className":"Table_tr__kThW0"}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

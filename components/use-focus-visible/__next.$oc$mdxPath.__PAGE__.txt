@@ -1,0 +1,102 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+10:"OverviewHeaderLinks"
+11:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$10",1]
+1f:"ViewportBoundary"
+20:I[31872,[],"$1f"]
+21:"MetadataBoundary"
+22:I[31872,[],"$21"]
+23:"$Sreact.suspense"
+24:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T8e4,---
+description: Видимість фокусу під час навігації з клавіатури.
+---
+
+<Overview type="hook">
+
+# useFocusVisible
+
+`useFocusVisible` допомагає виділяти елемент, який отримав фокус під час навігації з клавіатури.
+
+</Overview>
+
+## API
+
+### Значення, що повертається
+
+Хук повертає стан фокусу й два обробники.
+
+| Властивість    | Тип                           | Опис                                                           |
+| -------------- | ----------------------------- | -------------------------------------------------------------- |
+| `focusVisible` | `boolean`                     | Чи видно фокус під час навігації з клавіатури. |
+| `onFocus`      | `(event: FocusEvent) => void` | Обробник отримання фокусу. |
+| `onBlur`       | `(event: FocusEvent) => void` | Обробник втрати фокусу. |
+
+## Особливості роботи
+
+Фокус відображається під час навігації клавішами `Tab`, `Shift+Tab` і стрілками. Під час клацання мишею стилі фокусу не застосовуються.
+
+## Рекомендації
+
+Використовуйте хук для кнопок, посилань, полів введення та інших компонентів із власною логікою фокусу. Плавну появу фокусу можна налаштувати через CSS-переходи.
+
+## Приклад використання
+
+{/* @example-description: Фокус лише з клавіатури. */}
+<Playground>
+  ```jsx
+  const { focusVisible, onFocus, onBlur } = useFocusVisible();
+
+  return (
+    <Box
+      role="button"
+      tabIndex={1}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      padding="system"
+      style={{
+        borderRadius: '8px',
+        outline: focusVisible ? "2px solid #2D81E0" : "none",
+        outlineOffset: 2,
+        transition: "outline 0.15s ease-in",
+      }}
+    >
+      Сфокусуйся на мені через Tab
+    </Box>
+  );
+  ```
+</Playground>8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Видимість фокусу під час навігації з клавіатури.","title":"useFocusVisible","filePath":"content/components/use-focus-visible.mdx","timestamp":1797879403000},"sourceCode":"$f","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"useFocusVisible\",\"description\":\"Видимість фокусу під час навігації з клавіатури.\",\"url\":\"https://spaces-ui.github.io/ui/components/use-focus-visible/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}],[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L11",null,{"type":"hook"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","children":"useFocusVisible"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"useFocusVisible"}]," допомагає виділяти елемент, який отримав фокус під час навігації з клавіатури."]}]]]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «API»","children":["API",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined","$L12"]]}]]}]}],"\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","\n","$L1b"]]}],"$L1c"],null,"$L1d"]}],"p":"$@1e","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/use-focus-visible","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$23",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"useFocusVisible | Spaces UI"}],["$","meta","1",{"name":"description","content":"Видимість фокусу під час навігації з клавіатури."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/use-focus-visible/"}],["$","meta","3",{"property":"og:title","content":"useFocusVisible"}],["$","meta","4",{"property":"og:description","content":"Видимість фокусу під час навігації з клавіатури."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/use-focus-visible/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"useFocusVisible"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"useFocusVisible"}],["$","meta","12",{"name":"twitter:description","content":"Видимість фокусу під час навігації з клавіатури."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"useFocusVisible"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L24","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@25","v":null,"s":"$7"}},"u":"$@26","b":"BhXiLbwBTF67TF6KInchC"}
+27:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+28:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+29:I[31872,[],"OutletBoundary"]
+12:["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]
+13:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"znachennya-shcho-povertayetsya","children":["$","a",null,{"href":"#znachennya-shcho-povertayetsya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Значення, що повертається»","children":["Значення, що повертається",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+14:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Хук повертає стан фокусу й два обробники."}]
+15:["$","div",null,{"className":"Table_root__oikJr","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"scope":"col","children":"Властивість","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Тип","className":"Table_th__HM_X5"}],["$","th",null,{"scope":"col","children":"Опис","className":"Table_th__HM_X5"}]],"className":"Table_tr__kThW0"}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"focusVisible"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"boolean"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Чи видно фокус під час навігації з клавіатури.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onFocus"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(event: FocusEvent) => void"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Обробник отримання фокусу.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onBlur"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"(event: FocusEvent) => void"}],"className":"Table_td__c_uAy"}],["$","td",null,{"children":"Обробник втрати фокусу.","className":"Table_td__c_uAy"}]],"className":"Table_tr__kThW0"}]]}]],"className":"Table_table__bFSl4"}]}]
+16:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"osoblyvosti-roboty","children":["$","a",null,{"href":"#osoblyvosti-roboty","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Особливості роботи»","children":["Особливості роботи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+17:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Фокус відображається під час навігації клавішами ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Tab"}],", ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Shift+Tab"}]," і стрілками. Під час клацання мишею стилі фокусу не застосовуються."]}]
+18:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rekomendatsiyi","children":["$","a",null,{"href":"#rekomendatsiyi","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Рекомендації»","children":["Рекомендації",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+19:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Використовуйте хук для кнопок, посилань, полів введення та інших компонентів із власною логікою фокусу. Плавну появу фокусу можна налаштувати через CSS-переходи."}]
+1a:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"pryklad-vykorystannya","children":["$","a",null,{"href":"#pryklad-vykorystannya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Приклад використання»","children":["Приклад використання",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+1b:["$","$L27",null,{"code":"const { focusVisible, onFocus, onBlur } = useFocusVisible();\n\nreturn (\n  <Box\n    role=\"button\"\n    tabIndex={1}\n    onFocus={onFocus}\n    onBlur={onBlur}\n    padding=\"system\"\n    style={{\n      borderRadius: '8px',\n      outline: focusVisible ? \"2px solid #2D81E0\" : \"none\",\n      outlineOffset: 2,\n      transition: \"outline 0.15s ease-in\",\n    }}\n  >\n    Сфокусуйся на мені через Tab\n  </Box>\n);","previewId":"e4234325616f48aba1d97e66"}]
+1c:["$","$L28",null,{"toc":[{"value":"API","id":"api","depth":2},{"value":"Значення, що повертається","id":"znachennya-shcho-povertayetsya","depth":3},{"value":"Особливості роботи","id":"osoblyvosti-roboty","depth":2},{"value":"Рекомендації","id":"rekomendatsiyi","depth":2},{"value":"Приклад використання","id":"pryklad-vykorystannya","depth":2}]}]
+1d:["$","$L29",null,{"children":["$","$23",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+26:true
+7:300
+2a:null
+7:C
+5:"$undefined"
+25:"$undefined"
+1e:"$undefined"

@@ -1,0 +1,72 @@
+﻿---
+description: Кнопка, яка відкриває системний діалог вибору файлу.
+title: File
+canonical_url: https://spaces-ui.github.io/ui/components/file/
+---
+
+# File \[tag:component]
+
+Кнопка відкриває системний діалог вибору файлу. Компонент приймає властивості [`Button`](/components/button) і стандартні атрибути `<input type="file" />`.
+
+```jsx
+<FormItem top="Вкладення" htmlFor="file-attachment">
+  <File id="file-attachment" name="attachment">Виберіть файл</File>
+</FormItem>
+```
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості вкладеним елементам. Наприклад, CSS-класи, атрибути `data-*` і `aria-*`, обробники подій або `getRootRef` для доступу до елемента.
+
+```jsx
+const inputRef = React.useRef();
+
+return (
+  <File
+    className="my-root-class"
+    data-testid="file-root"
+    id="file-input-id"
+    slotProps={{
+      root: {
+        id: 'file-root-id',
+      },
+      input: {
+        className: 'my-input-class',
+        'aria-label': 'file',
+        getRootRef: inputRef,
+      },
+    }}
+  >
+    Виберіть файл
+  </File>
+)
+```
+
+## Доступність (a11y) \[#a11y]
+
+Компонент використовує стандартний елемент `<input type="file" />`. Щоб описати дію, додайте підпис через `FormItem` або зв’яжіть поле з текстом через `aria-describedby` чи `aria-labelledby`.
+
+## Властивості й методи \[#api]
+
+| Властивість               | Тип                                                                                                                                                                                                          | Типово | Опис                                                                                                                                                                                                                                                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `after`                   | `ReactNode`                                                                                                                                                                                                  | `-`    | Content shown after the main button content.                                                                                                                                                                                                                                                                      |
+| `align`                   | `AlignType`                                                                                                                                                                                                  | `left` |                                                                                                                                                                                                                                                                                                                   |
+| `appearance`              | `"accent" \| "positive" \| "negative" \| "neutral" \| "overlay" \| "accent-invariable"`                                                                                                                      | `-`    | Button color scheme.                                                                                                                                                                                                                                                                                              |
+| `before`                  | `ReactNode`                                                                                                                                                                                                  | `-`    | Content shown before the main button content.                                                                                                                                                                                                                                                                     |
+| `disableSpinnerAnimation` | `boolean`                                                                                                                                                                                                    | `-`    | Disables the loading spinner animation.                                                                                                                                                                                                                                                                           |
+| `elevation`               | `Elevation`                                                                                                                                                                                                  | `-`    | Adds a shadow to the button.                                                                                                                                                                                                                                                                                      |
+| `getRef`                  | `Ref<HTMLInputElement>`                                                                                                                                                                                      | `-`    | **Deprecated**: Use `slotProps={ input: { getRootRef: ... } }` instead.                                                                                                                                                                                                                                           |
+| `getRootRef`              | `Ref<HTMLElement>`                                                                                                                                                                                           | `-`    |                                                                                                                                                                                                                                                                                                                   |
+| `loading`                 | `boolean`                                                                                                                                                                                                    | `-`    | Turns on the loading state (shows a spinner).  ⚠️ **Important for accessibility**: with `loading={true}` the component automatically sets `aria-label` to `loadingLabel` ("Loading..." by default) so a screen reader can announce the loading context. You can override this value with the `loadingLabel` prop. |
+| `loadingLabel`            | `string`                                                                                                                                                                                                     | `-`    | `aria-label` text for the loading state. Replaces the `aria-label` passed to the component only when `loading={true}`.                                                                                                                                                                                            |
+| `mode`                    | `"link" \| "primary" \| "secondary" \| "tertiary" \| "outline"`                                                                                                                                              | `-`    | Button display mode.                                                                                                                                                                                                                                                                                              |
+| `ref`                     | `Ref<HTMLElement>`                                                                                                                                                                                           | `-`    |                                                                                                                                                                                                                                                                                                                   |
+| `rounded`                 | `boolean`                                                                                                                                                                                                    | `-`    | Adds rounded corners to the button.                                                                                                                                                                                                                                                                               |
+| `size`                    | `"s" \| "m" \| "l"`                                                                                                                                                                                          | `-`    | Button size.                                                                                                                                                                                                                                                                                                      |
+| `slotProps`               | `{ root?: (Omit<LabelHTMLAttributes<HTMLLabelElement>, "children"> & HasRootRef<HTMLLabelElement> & HasDataAttribute); input?: (Omit<...> & ... 1 more ... & HasDataAttribute) \| undefined; } \| undefined` | `-`    | Props that can be passed into the component: - `root`: props passed to the component root; - `input`: props passed to the hidden `input`.                                                                                                                                                                         |
+| `stretched`               | `boolean`                                                                                                                                                                                                    | `-`    | Stretches the button to the full container width.                                                                                                                                                                                                                                                                 |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,253 @@
+﻿---
+description: Горизонтальна панель для навігації підрозділами й керування вмістом.
+keywords:
+  - SubnavigationButton
+title: SubnavigationBar
+canonical_url: https://spaces-ui.github.io/ui/components/subnavigation-bar/
+---
+
+# SubnavigationBar \[tag:component]
+
+Горизонтальна панель із кнопками для навігації підрозділами або керування вмістом.
+Стрілки показують, що частину кнопок можна побачити, прокрутивши панель.
+
+```jsx
+<SubnavigationBar>
+  <SubnavigationButton onClick={() => {}}>Мій розмір</SubnavigationButton>
+  <SubnavigationButton onClick={() => {}}>У наявності</SubnavigationButton>
+  <SubnavigationButton onClick={() => {}}>Високий рейтинг</SubnavigationButton>
+  <SubnavigationButton onClick={() => {}}>Вибране</SubnavigationButton>
+</SubnavigationBar>
+```
+
+## Коли використовувати
+
+* Для перемикання між пов’язаними підрозділами.
+* Для ввімкнення фільтрів або вибору сортування.
+* Для відкриття модальних вікон.
+* Для групування дій, коли місця мало.
+
+## Режими роботи
+
+### Фіксована ширина
+
+З `fixed={true}` панель рівномірно розподіляє простір між елементами й вимикає горизонтальне прокручування.
+
+Радимо використовувати 2–5 елементів. Для довгих підписів налаштуйте `textLevel` у `SubnavigationButton`.
+
+### Горизонтальне прокручування
+
+З `fixed={false}` (типово) панель підтримує горизонтальне прокручування.
+Підтримує [властивості з HorizontalScroll](/components/horizontal-scroll):
+
+* `showArrows` — керування видимістю стрілок;
+* `getScrollToLeft` і `getScrollToRight` — налаштування прокручування ліворуч і праворуч;
+* `scrollAnimationDuration` — тривалість анімації прокручування.
+
+## Доступність (a11y) \[#a11y]
+
+Компонент використовує список `ul` і огортає кожен елемент у `li`.
+
+## SubnavigationButton \[#subnavigation-button] \[tag:component]
+
+Кнопка або посилання всередині [`SubnavigationBar`](/components/subnavigation-bar). Використовуйте її, щоб перемикати підрозділи, застосовувати фільтри або відкривати модальні вікна.
+
+```jsx
+<SubnavigationButton onClick={() => {}} before={<Icon24FavoriteOutline />}>
+  Вибране
+</SubnavigationButton>
+```
+
+### Стани
+
+Властивість `selected` виділяє кнопку поточного розділу або застосованого фільтра.
+
+```jsx
+<SubnavigationBar>
+  <SubnavigationButton selected onClick={() => {}}>
+    Вибрано
+  </SubnavigationButton>
+  <SubnavigationButton onClick={() => {}}>Не вибрано</SubnavigationButton>
+</SubnavigationBar>
+```
+
+### Режими відображення
+
+Властивість `mode` задає режим відображення.
+
+* `primary` — акцентна кнопка.
+* `secondary` — кнопка з напівпрозорим фоном.
+* `outline` — кнопка з обведенням.
+* `tertiary` — кнопка без фону.
+
+### Вигляд
+
+Властивість `appearance` задає кольорове оформлення.
+
+#### `accent`
+
+```jsx
+<SubnavigationBar>
+  <SubnavigationButton mode="primary" appearance="accent" selected onClick={() => {}}>
+    primary accent selected
+  </SubnavigationButton>
+  <SubnavigationButton mode="primary" appearance="accent" onClick={() => {}}>
+    primary accent
+  </SubnavigationButton>
+</SubnavigationBar>
+<SubnavigationBar>
+  <SubnavigationButton mode="secondary" appearance="accent" selected onClick={() => {}}>
+    secondary accent selected
+  </SubnavigationButton>
+  <SubnavigationButton mode="secondary" appearance="accent" onClick={() => {}}>
+    secondary accent
+  </SubnavigationButton>
+</SubnavigationBar>
+<SubnavigationBar>
+  <SubnavigationButton mode="outline" appearance="accent" selected onClick={() => {}}>
+    outline accent selected
+  </SubnavigationButton>
+  <SubnavigationButton mode="outline" appearance="accent" onClick={() => {}}>
+    outline accent
+  </SubnavigationButton>
+</SubnavigationBar>
+<SubnavigationBar>
+  <SubnavigationButton mode="tertiary" appearance="accent" selected onClick={() => {}}>
+    tertiary accent selected
+  </SubnavigationButton>
+  <SubnavigationButton mode="tertiary" appearance="accent" onClick={() => {}}>
+    tertiary accent
+  </SubnavigationButton>
+</SubnavigationBar>
+```
+
+#### `neutral`
+
+```jsx
+<SubnavigationBar>
+  <SubnavigationButton mode="primary" appearance="neutral" selected onClick={() => {}}>
+    primary neutral selected
+  </SubnavigationButton>
+  <SubnavigationButton mode="primary" appearance="neutral" onClick={() => {}}>
+    primary neutral
+  </SubnavigationButton>
+</SubnavigationBar>
+<SubnavigationBar>
+  <SubnavigationButton mode="secondary" appearance="neutral" selected onClick={() => {}}>
+    secondary neutral selected
+  </SubnavigationButton>
+  <SubnavigationButton mode="secondary" appearance="neutral" onClick={() => {}}>
+    secondary neutral
+  </SubnavigationButton>
+</SubnavigationBar>
+<SubnavigationBar>
+  <SubnavigationButton mode="outline" appearance="neutral" selected onClick={() => {}}>
+    outline neutral selected
+  </SubnavigationButton>
+  <SubnavigationButton mode="outline" appearance="neutral" onClick={() => {}}>
+    outline neutral
+  </SubnavigationButton>
+</SubnavigationBar>
+<SubnavigationBar>
+  <SubnavigationButton mode="tertiary" appearance="neutral" selected onClick={() => {}}>
+    tertiary neutral selected
+  </SubnavigationButton>
+  <SubnavigationButton mode="tertiary" appearance="neutral" onClick={() => {}}>
+    tertiary neutral
+  </SubnavigationButton>
+</SubnavigationBar>
+```
+
+### Розміри й вміст
+
+Властивість `size` задає розмір кнопки.
+
+* `s` — компактний;
+* `m` — стандартний;
+* `l` — збільшений.
+
+Властивість `textLevel` окремо задає розмір тексту (`1` — великий, `3` — дрібний). Використовуйте її, якщо треба змінити текст у режимі `fixed` у [`SubnavigationBar`](/components/subnavigation-bar).
+
+```jsx
+<SubnavigationButton size="s" onClick={() => {}}>
+  size="s"
+</SubnavigationButton>
+<SubnavigationButton size="m" onClick={() => {}}>
+  size="m"
+</SubnavigationButton>
+<SubnavigationButton size="l" onClick={() => {}}>
+  size="l"
+</SubnavigationButton>
+```
+
+### Додаткові елементи
+
+* `before` — іконка перед текстом (рекомендований розмір `24px`).
+* `after` — лічильник або бейдж (радимо використовувати лише `Counter size="s"` або `Badge`).
+* `chevron` — додає стрілку-індикатор праворуч.
+
+```jsx
+<SubnavigationButton
+  before={<Icon24Filter />}
+  selected
+  chevron
+  after={
+    <Counter size="s">
+      <VisuallyHidden>Застосовано: </VisuallyHidden>3
+    </Counter>
+  }
+  onClick={() => {}}
+>
+  Фільтри
+</SubnavigationButton>
+```
+
+## Властивості й методи \[#api]
+
+### SubnavigationBar \[#subnavigation-bar-api]
+
+| Властивість               | Тип                     | Типово           | Опис                                                                                                                                                                   |
+| ------------------------- | ----------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `arrowSize`               | `"s" \| "m"`            | `s`              | Arrow size.                                                                                                                                                            |
+| `fixed`                   | `boolean`               | `false`          | Disables horizontal scrolling of the component.                                                                                                                        |
+| `getRootRef`              | `Ref<HTMLDivElement>`   | `-`              |                                                                                                                                                                        |
+| `getScrollToLeft`         | `ScrollPositionHandler` | `(x) => x - 240` | Function that calculates the scroll amount when the left arrow is clicked.                                                                                             |
+| `getScrollToRight`        | `ScrollPositionHandler` | `(x) => x + 240` | Function that calculates the scroll amount when the right arrow is clicked.                                                                                            |
+| `noPadding`               | `boolean`               | `false`          | Removes the paddings. Recommended with `mode="outline"` of [`SubnavigationButton`](https://spaces-ui.github.io/ui/components/subnavigation-bar/#subnavigation-button). |
+| `ref`                     | `Ref<HTMLDivElement>`   | `-`              |                                                                                                                                                                        |
+| `scrollAnimationDuration` | `number`                | `-`              | Scroll animation duration.                                                                                                                                             |
+| `showArrows`              | `boolean \| "always"`   | `true`           | Whether to show the arrows.                                                                                                                                            |
+
+### SubnavigationButton \[#subnavigation-button-api]
+
+| Властивість            | Тип                                                                                             | Типово    | Опис                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`            | `boolean`                                                                                       | `-`       | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                           |
+| `activeClassName`      | `string`                                                                                        | `-`       | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                         |
+| `activeEffectDelay`    | `number`                                                                                        | `-`       | Duration of the `active` state.                                                                                                                                                                                                                                                                |
+| `activeMode`           | `StateModeLiteral`                                                                              | `-`       | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                 |
+| `after`                | `ReactNode`                                                                                     | `-`       | Only `<Counter size="s" />` or `<Badge />` are recommended.                                                                                                                                                                                                                                    |
+| `appearance`           | `"accent" \| "neutral"`                                                                         | `accent`  | Button appearance type.                                                                                                                                                                                                                                                                        |
+| `before`               | `ReactNode`                                                                                     | `-`       | Only size 24 icons are recommended.                                                                                                                                                                                                                                                            |
+| `borderRadiusMode`     | `"auto" \| "inherit"`                                                                           | `-`       | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                         |
+| `chevron`              | `boolean`                                                                                       | `-`       | Whether to show the `"chevron"` icon.                                                                                                                                                                                                                                                          |
+| `Component`            | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`       |                                                                                                                                                                                                                                                                                                |
+| `focusVisibleMode`     | `FocusVisibleMode`                                                                              | `-`       | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                     |
+| `getRootRef`           | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `hasActive`            | `boolean`                                                                                       | `-`       | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                            |
+| `hasHover`             | `boolean`                                                                                       | `-`       | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                             |
+| `hasHoverWithChildren` | `boolean`                                                                                       | `-`       | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                              |
+| `hoverClassName`       | `string`                                                                                        | `-`       | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                          |
+| `hovered`              | `boolean`                                                                                       | `-`       | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                             |
+| `hoverMode`            | `StateModeLiteral`                                                                              | `-`       | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                 |
+| `mode`                 | `"primary" \| "secondary" \| "tertiary" \| "outline"`                                           | `primary` | Button style.                                                                                                                                                                                                                                                                                  |
+| `ref`                  | `Ref<HTMLElement>`                                                                              | `-`       |                                                                                                                                                                                                                                                                                                |
+| `render`               | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`       | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `selected`             | `boolean`                                                                                       | `-`       | Selected state.                                                                                                                                                                                                                                                                                |
+| `size`                 | `"s" \| "m" \| "l"`                                                                             | `m`       | Button size.                                                                                                                                                                                                                                                                                   |
+| `textLevel`            | `"1" \| "2" \| "3"`                                                                             | `1`       | Font size. Use this prop to adjust the font size of buttons in `<SubnavigationBar fixed />`.                                                                                                                                                                                                   |
+| `unlockParentHover`    | `boolean`                                                                                       | `-`       | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                       |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

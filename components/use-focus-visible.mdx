@@ -1,0 +1,57 @@
+﻿---
+description: Видимість фокусу під час навігації з клавіатури.
+title: useFocusVisible
+canonical_url: https://spaces-ui.github.io/ui/components/use-focus-visible/
+---
+
+# useFocusVisible
+
+`useFocusVisible` допомагає виділяти елемент, який отримав фокус під час навігації з клавіатури.
+
+## API
+
+### Значення, що повертається
+
+Хук повертає стан фокусу й два обробники.
+
+| Властивість    | Тип                           | Опис                                           |
+| -------------- | ----------------------------- | ---------------------------------------------- |
+| `focusVisible` | `boolean`                     | Чи видно фокус під час навігації з клавіатури. |
+| `onFocus`      | `(event: FocusEvent) => void` | Обробник отримання фокусу.                     |
+| `onBlur`       | `(event: FocusEvent) => void` | Обробник втрати фокусу.                        |
+
+## Особливості роботи
+
+Фокус відображається під час навігації клавішами `Tab`, `Shift+Tab` і стрілками. Під час клацання мишею стилі фокусу не застосовуються.
+
+## Рекомендації
+
+Використовуйте хук для кнопок, посилань, полів введення та інших компонентів із власною логікою фокусу. Плавну появу фокусу можна налаштувати через CSS-переходи.
+
+## Приклад використання
+
+```jsx
+const { focusVisible, onFocus, onBlur } = useFocusVisible();
+
+return (
+  <Box
+    role="button"
+    tabIndex={1}
+    onFocus={onFocus}
+    onBlur={onBlur}
+    padding="system"
+    style={{
+      borderRadius: '8px',
+      outline: focusVisible ? "2px solid #2D81E0" : "none",
+      outlineOffset: 2,
+      transition: "outline 0.15s ease-in",
+    }}
+  >
+    Сфокусуйся на мені через Tab
+  </Box>
+);
+```
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

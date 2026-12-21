@@ -1,0 +1,39 @@
+﻿---
+description: Компонент для дрібних підписів до зображень, часових міток та
+  іншого другорядного тексту.
+tags: caption, secondary
+title: Caption
+canonical_url: https://spaces-ui.github.io/ui/components/caption/
+---
+
+# Caption \[tag:component]
+
+Компонент для дрібних підписів до зображень, часових міток та іншого другорядного тексту.
+
+```jsx
+<Flex direction="column">
+  <Caption level="1">Caption рівень 1</Caption>
+  <Caption level="2">Caption рівень 2</Caption>
+  <Caption level="3">Caption рівень 3</Caption>
+</Flex>
+```
+
+## Властивості й методи \[#api]
+
+| Властивість       | Тип                                                                                             | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `align`           | `"start" \| "center" \| "end"`                                                                  | `-`     | Text alignment. Has no effect with inline=\{true}.                                                                                                                                                                                                                                             |
+| `caps`            | `boolean`                                                                                       | `-`     | Shows the text in uppercase.                                                                                                                                                                                                                                                                   |
+| `Component`       | `ElementType<any, keyof IntrinsicElements>`                                                     | `span`  |                                                                                                                                                                                                                                                                                                |
+| `getRootRef`      | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `inline`          | `boolean`                                                                                       | `false` | Makes the block inline.                                                                                                                                                                                                                                                                        |
+| `level`           | `"1" \| "2" \| "3"`                                                                             | `1`     | Heading level (1 to 3).                                                                                                                                                                                                                                                                        |
+| `normalize`       | `boolean`                                                                                       | `true`  | Removes the outer margins.                                                                                                                                                                                                                                                                     |
+| `ref`             | `Ref<HTMLElement>`                                                                              | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`          | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `useAccentWeight` | `boolean`                                                                                       | `-`     | Enables the accent font weight. The fontWeightAccent\[1, 2, 3] tokens are used Used only together with `weight`.                                                                                                                                                                               |
+| `weight`          | `"1" \| "2" \| "3"`                                                                             | `-`     | Sets a font weight other than the default.                                                                                                                                                                                                                                                     |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

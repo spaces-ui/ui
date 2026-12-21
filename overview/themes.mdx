@@ -1,0 +1,101 @@
+﻿---
+description: Теми Spaces UI для Android, iOS та вебу. Кожна тема має світлу й темну схеми.
+title: Теми
+canonical_url: https://spaces-ui.github.io/ui/overview/themes/
+---
+
+# Теми
+
+У Spaces UI три вбудовані теми. `spacesBase` використовується на платформі `android` і є типовою темою, `spacesIOS` призначена для iOS, а `spacesWeb` — для платформи `web`. Кожна тема має світлу й темну колірні схеми.
+
+Тема задає значення дизайн-токенів через CSS-змінні. У прикладі компонент використовує токени для кольору тексту й фону. [Дизайн-токени](https://foundation.mozilla.org/en/docs/design/websites/design-tokens/) · [CSS-змінні](https://developer.mozilla.org/en-US/docs/Web/CSS/--*)
+
+```css
+.SomeComponent {
+  color: var(--spaces--color_text_primary);
+  background: var(--spaces--color_background_content);
+}
+```
+
+Типово Spaces UI визначає платформу за пристроєм. Щоб задати платформу й відповідну тему явно, передайте властивість `platform` у `ConfigProvider`. [`ConfigProvider`](/components/config-provider)
+
+```jsx
+import { ConfigProvider, AdaptivityProvider, AppRoot, SimpleCell } from '@spaces-ui/ui';
+import '@spaces-ui/ui/dist/spaces-ui.css';
+
+<ConfigProvider platform="ios">
+  <AdaptivityProvider>
+    <AppRoot>
+      <SimpleCell>Темно-темно</SimpleCell>
+    </AppRoot>
+  </AdaptivityProvider>
+</ConfigProvider>;
+```
+
+Файл `@spaces-ui/ui/dist/spaces-ui.css` містить стилі для всіх трьох платформ і обох колірних схем.
+
+| Платформа          | Світла (`light`)                                                                                                 | Темна (`dark`)                                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `android` (типово) | [`spacesBase`](https://spaces-ui.github.io/tokens/themes/spacesBase/cssVars/declarations/onlyVariablesLocal.css) | [`spacesBaseDark`](https://spaces-ui.github.io/tokens/themes/spacesBaseDark/cssVars/declarations/onlyVariablesLocal.css) |
+| `ios`              | [`spacesIOS`](https://spaces-ui.github.io/tokens/themes/spacesIOS/cssVars/declarations/onlyVariablesLocal.css)   | [`spacesIOSDark`](https://spaces-ui.github.io/tokens/themes/spacesIOSDark/cssVars/declarations/onlyVariablesLocal.css)   |
+| `web`              | [`spacesWeb`](https://spaces-ui.github.io/tokens/themes/spacesWeb/cssVars/declarations/onlyVariablesLocal.css)   | [`spacesWebDark`](https://spaces-ui.github.io/tokens/themes/spacesWebDark/cssVars/declarations/onlyVariablesLocal.css)   |
+
+## Колірні схеми \[#modes]
+
+Типово Spaces UI вибирає світлу (`light`) або темну (`dark`) схему за системним налаштуванням. Щоб задати схему для всього застосунку, передайте `colorScheme` у `ConfigProvider`. [Медіавираз `prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)
+
+```jsx {4}
+import { ConfigProvider, AdaptivityProvider, AppRoot, SimpleCell } from '@spaces-ui/ui';
+import '@spaces-ui/ui/dist/spaces-ui.css';
+
+<ConfigProvider colorScheme="dark">
+  <AdaptivityProvider>
+    <AppRoot>
+      <SimpleCell>Темно-темно</SimpleCell>
+    </AppRoot>
+  </AdaptivityProvider>
+</ConfigProvider>;
+```
+
+Щоб задати схему для частини інтерфейсу, огорніть її в `ColorSchemeProvider`. Якщо безпосередній нащадок провайдера — ваш компонент, передайте отриманий `className` на його кореневий DOM-елемент. Через цей клас застосовуються стилі колірної схеми. [`ColorSchemeProvider`](/components/color-scheme-provider)
+
+```jsx
+<ColorSchemeProvider value="dark">
+  <Snackbar action="Поділитися">Поділитися</Snackbar>
+</ColorSchemeProvider>
+```
+
+Хук `useColorScheme` повертає поточну колірну схему. У прикладі текст змінюється залежно від колірної схеми.
+
+```jsx
+const colorScheme = useColorScheme();
+<Box padding="system">{colorScheme === 'light' ? 'Out of the blue' : 'And into the black'}</Box>;
+```
+
+> Фон деяких компонентів, наприклад `Cell` і його похідних, задає батьківський елемент. Щоб `SimpleCell` мав власний фон, задайте його через `className` або `style`, як у прикладі. [`Cell`](/components/cell) · [`SimpleCell`](/components/simple-cell)
+>
+> ```jsx
+> <Group header={<Header>Налаштування тем</Header>}>
+>   <SimpleCell before={<Icon20PalleteOutline />}>Системна тема</SimpleCell>
+>   <ColorSchemeProvider value="dark">
+>     <SimpleCell
+>       before={<Icon20MoonOutline />}
+>       style={{ backgroundColor: 'var(--spaces--color_background_content)' }}
+>     >
+>       Темна тема
+>     </SimpleCell>
+>   </ColorSchemeProvider>
+>   <ColorSchemeProvider value="light">
+>     <SimpleCell
+>       before={<Icon20SunOutline />}
+>       style={{ backgroundColor: 'var(--spaces--color_background_content)' }}
+>     >
+>       Світла тема
+>     </SimpleCell>
+>   </ColorSchemeProvider>
+> </Group>
+> ```
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

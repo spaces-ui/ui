@@ -1,0 +1,84 @@
+﻿---
+description: Параметри адаптивності на основі медіавиразів у JavaScript.
+title: useAdaptivityWithJSMediaQueries
+canonical_url: https://spaces-ui.github.io/ui/components/use-adaptivity-with-js-media-queries/
+---
+
+# useAdaptivityWithJSMediaQueries
+
+Хук визначає [параметри адаптивності](/overview/adaptivity#adaptivity-props) за допомогою [`matchMedia`](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia).
+
+Пов’язані сторінки:
+
+* [Адаптивність](/overview/adaptivity)
+* [Серверний рендер | Примітка щодо адаптивності](/overview/ssr#adaptivity-note)
+
+## Коли використовувати?
+
+Використовуйте хук, щоб показати або приховати елемент за брейкпоінтом. Він підходить, якщо застосунок працює без SSR або елемент з’являється після першого рендерингу.
+
+У Spaces UI хук використовують для спливних вікон, які з’являються після першого рендерингу.
+
+## API
+
+### Значення, що повертається
+
+Об’єкт із параметрами адаптивності:
+
+| Властивість  | Тип                      | Опис                                      |
+| ------------ | ------------------------ | ----------------------------------------- |
+| `isDesktop`  | `boolean`                | Прапорець настільного режиму.             |
+| `viewWidth`  | `number`                 | Поточний брейкпоінт ширини екрана.        |
+| `viewHeight` | `number`                 | Поточний брейкпоінт висоти екрана.        |
+| `sizeX`      | `'compact' \| 'regular'` | Застаріле поле. Використовуйте `density`. |
+| `sizeY`      | `'compact' \| 'regular'` | Застаріле поле. Використовуйте `density`. |
+| `density`    | `'compact' \| 'regular'` | Щільність інтерфейсу.                     |
+| `hasPointer` | `boolean`                | Чи має пристрій точний вказівник.         |
+| `hasHover`   | `boolean`                | Чи підтримує пристрій наведення.          |
+
+## Приклад використання
+
+У прикладі додаткова колонка з’являється лише на настільних екранах. Серверний рендеринг не використовується.
+
+```jsx
+const { isDesktop, viewWidth, density } = useAdaptivityWithJSMediaQueries();
+
+return (
+  <Flex
+    direction={isDesktop ? "row" : "column"}
+    align="stretch"
+    gap="m"
+    inlineSize="100%"
+    padding="xl"
+  >
+    {isDesktop && (
+      <Card style={{ width: 220 }}>
+        <Box padding="system">
+          <Caption level="1">Додаткова колонка (desktop)</Caption>
+        </Box>
+      </Card>
+    )}
+    <Card style={{ flex: 1 }}>
+      <Flex direction="column" gap="xl" padding="system">
+        <Title level="3">
+          Основний вміст
+        </Title>
+        <Caption level="1">isDesktop: {String(isDesktop)}</Caption>
+        <Caption level="1">viewWidth: {viewWidth}</Caption>
+        <Caption level="1">density: {density}</Caption>
+      </Flex>
+    </Card>
+    {!isDesktop && (
+      <Card>
+        <Box padding="system">
+          <Caption level="1">На мобільному додаткову колонку приховано.</Caption>
+        </Box>
+      </Card>
+    )}
+  </Flex>
+);
+```
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

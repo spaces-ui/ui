@@ -1,0 +1,232 @@
+2:"$Sreact.fragment"
+3:I[91133,[],""]
+4:I[4297,[],""]
+9:"static/chunks/9811-b66fdcac794d1808.js"
+a:"static/chunks/2654-ad538cbfead4b4aa.js"
+b:"static/chunks/2926-d6cc501987a197d3.js"
+c:"static/chunks/3711-e004e57d53d20a0c.js"
+d:"static/chunks/app/%5B%5B...mdxPath%5D%5D/page-d8640d0e2b45caa7.js"
+e:I[482,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Main"]
+15:"ViewportBoundary"
+16:I[31872,[],"$15"]
+17:"MetadataBoundary"
+18:I[31872,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[12569,[],"IconMark"]
+6:X
+6:C
+7:X
+f:T1b6c,---
+description: Випадний список на основі HTML-елемента select.
+tags: selection
+---
+
+<Overview group="forms">
+
+# NativeSelect [tag:component]
+
+Дає змогу вибрати одне значення з випадного списку на основі HTML-елемента `select`.
+
+Пов’язані компоненти:
+
+- [`Select`](/components/select)
+
+</Overview>
+
+> Щоб у контрольованому режимі показати поле без вибраного значення, передайте `value={null}`. Значення `undefined` вмикає неконтрольований режим.
+
+{/* @example-description: Базовий `NativeSelect` із набором нативних опцій вибору. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  <FormItem top="Опція" htmlFor="native-select-native-option">
+    <NativeSelect id="native-select-native-option" name="native-option">
+      <option value="1">Опція 1</option>
+      <option value="2">Опція 2</option>
+      <option value="3">Опція 3</option>
+    </NativeSelect>
+  </FormItem>
+  ```
+</Playground>
+
+> Використовуйте `NativeSelect` на мобільних пристроях. Щоб Spaces UI автоматично добирав компонент для пристрою, використовуйте [`Select`](/components/select). Для єдиного оформлення на всіх пристроях використовуйте [`CustomSelect`](/components/custom-select).
+
+## Режим роботи
+
+- У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте `defaultValue`.
+- У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+Докладніше про режими роботи в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+```jsx
+// Неконтрольований стан
+<NativeSelect defaultValue="f">
+  <option value="f">Жіноча</option>
+  <option value="m">Чоловіча</option>
+</NativeSelect>;
+
+// Контрольований стан
+const [gender, setGender] = React.useState('f');
+
+<NativeSelect value={gender} onChange={(_, newGender) => setGender(newGender)}>
+  <option value="f">Жіноча</option>
+  <option value="m">Чоловіча</option>
+</NativeSelect>;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і показує, що він недоступний.
+
+> Щоб також заблокувати кнопку видалення у [`FormItem`](/components/form-item#removable), задайте `disabled` і для `FormItem`.
+
+{/* @example-description: `NativeSelect` у неактивному стані `disabled`. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  <FormItem top="Опція" htmlFor="native-select-native-select-option-2" disabled>
+    <NativeSelect id="native-select-native-select-option-2" name="native-select-option-2" disabled>
+      <option value="1">Опція 1</option>
+    </NativeSelect>
+  </FormItem>
+  ```
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Використовуйте `"error"` для помилки й `"valid"` для успішної перевірки.
+
+> Якщо ви огортаєте `NativeSelect` у [`FormItem`](/components/form-item), достатньо задати `status` у `FormItem`.
+
+{/* @example-description: `NativeSelect` із результатами перевірки `error` і `valid`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormItem top="Опція" htmlFor="native-select-native-select-option-3" status="error">
+    <NativeSelect id="native-select-native-select-option-3" name="native-select-option-3">
+      <option value="1">Опція 1</option>
+    </NativeSelect>
+  </FormItem>
+  <FormItem top="Опція" htmlFor="native-select-native-select-option-4" status="valid">
+    <NativeSelect id="native-select-native-select-option-4" name="native-select-option-4">
+      <option value="1">Опція 1</option>
+    </NativeSelect>
+  </FormItem>
+  ```
+</Playground>
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості внутрішнім елементам, наприклад CSS-класи, атрибути `data-*` і `aria-*` або обробники подій. Для доступу до елемента передайте `getRootRef`.
+
+{/* @example-description: Кастомізація `NativeSelect` через `slotProps` і доступ до внутрішнього `select` за `ref`. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  const selectRef = React.useRef();
+
+  return (
+    <FormItem top="Опція" htmlFor="native-select-id">
+      <NativeSelect
+        name="native-select-option-5"
+        className="my-root-class"
+        data-testid="native-select-root"
+        id="native-select-id"
+        slotProps={{
+          root: {
+            id: 'select-root-id',
+          },
+          select: {
+            className: 'my-select-class',
+            'data-test-id': 'select',
+            getRootRef: selectRef,
+            'aria-label': 'Приклад slotProps'
+          }
+        }}
+      >
+        <option value="1">Опція 1</option>
+        <option value="2">Опція 2</option>
+        <option value="3">Опція 3</option>
+      </NativeSelect>
+    </FormItem>
+  )
+  ```
+</Playground>
+
+## Стан завантаження
+
+Поки варіанти завантажуються, покажіть `SelectMimicry` зі `Skeleton`. Так поле збереже вигляд і висоту після зміни щільності інтерфейсу.
+
+{/* @example-description: Заглушка поля `NativeSelect` на основі `SelectMimicry`. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  <SelectMimicry after={<Skeleton width={16} />} aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+`NativeSelect` використовує HTML-елемент `select`. Зв’яжіть заголовок зі списком через `label`. Якщо видимого заголовка немає, задайте доступне ім’я через `aria-label` або `aria-labelledby`. Якщо поле має додатковий опис, зв’яжіть його зі списком через `aria-describedby`.
+
+Заголовок і опис можна передати через `FormItem`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="NativeSelect" />8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Le",null,{"metadata":{"description":"Випадний список на основі HTML-елемента select.","tags":"selection","title":"NativeSelect","filePath":"content/components/native-select.mdx","timestamp":1797879403000},"sourceCode":"$f","children":["$L10","$L11"]}],"$L12"],null,"$L13"]}],"p":"$@14","v":null,"s":"$7"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"components/native-select","s":["_not-found","_global-error","apple-icon.png","favicon.ico","icon.svg"]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NativeSelect | Spaces UI"}],["$","meta","1",{"name":"description","content":"Випадний список на основі HTML-елемента select."}],["$","link","2",{"rel":"canonical","href":"https://spaces-ui.github.io/ui/components/native-select/"}],["$","meta","3",{"property":"og:title","content":"NativeSelect"}],["$","meta","4",{"property":"og:description","content":"Випадний список на основі HTML-елемента select."}],["$","meta","5",{"property":"og:url","content":"https://spaces-ui.github.io/ui/components/native-select/"}],["$","meta","6",{"property":"og:site_name","content":"Spaces UI"}],["$","meta","7",{"property":"og:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","8",{"property":"og:image:alt","content":"NativeSelect"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"NativeSelect"}],["$","meta","12",{"name":"twitter:description","content":"Випадний список на основі HTML-елемента select."}],["$","meta","13",{"name":"twitter:image","content":"https://spaces-ui.github.io/ui/og-image.png"}],["$","meta","14",{"name":"twitter:image:alt","content":"NativeSelect"}],["$","link","15",{"rel":"icon","href":"/ui/favicon.ico?0d8463b53508fb97","type":"image/x-icon","sizes":"16x16"}],["$","link","16",{"rel":"icon","href":"/ui/icon.svg?d1be3ad7fcb5ef19","type":"image/svg+xml","sizes":"any"}],["$","link","17",{"rel":"apple-touch-icon","href":"/ui/apple-icon.png?83f9e4340ccdcc30","type":"image/png","sizes":"180x180"}],["$","$L1a","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$7"}},"u":"$@1c","b":"BhXiLbwBTF67TF6KInchC"}
+1d:"OverviewHeaderLinks"
+1e:I[97342,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"$1d",1]
+1f:I[68323,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"Anchor"]
+20:I[99926,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PlaygroundLazy"]
+38:I[76275,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"TOC"]
+39:I[31872,[],"OutletBoundary"]
+10:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"NativeSelect\",\"description\":\"Випадний список на основі HTML-елемента select.\",\"url\":\"https://spaces-ui.github.io/ui/components/native-select/\",\"image\":\"https://spaces-ui.github.io/ui/og-image.png\",\"inLanguage\":\"uk\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"Spaces UI\",\"url\":\"https://spaces-ui.github.io/ui\"}}"}}]
+11:[["$","div",null,{"className":"Overview_root__nbCiB","children":[["$","$L1e",null,{"group":"forms"}],[["$","h1",null,{"className":"mdx_h1__JfMoZ","data-pagefind-filter":"tag:component","children":"NativeSelect"}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Дає змогу вибрати одне значення з випадного списку на основі HTML-елемента ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"select"}],"."]}],["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Пов’язані компоненти:"}],["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["$","$L1f",null,{"href":"/components/select","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Select"}]}]}],"\n"]}]]]}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб у контрольованому режимі показати поле без вибраного значення, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"value={null}"}],". Значення ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"undefined"}]," вмикає неконтрольований режим."]}],"\n"]}]}],"\n","\n",["$","$L20",null,{"style":{"maxWidth":280},"code":"<FormItem top=\"Опція\" htmlFor=\"native-select-native-option\">\n  <NativeSelect id=\"native-select-native-option\" name=\"native-option\">\n    <option value=\"1\">Опція 1</option>\n    <option value=\"2\">Опція 2</option>\n    <option value=\"3\">Опція 3</option>\n  </NativeSelect>\n</FormItem>","previewId":"0fbc8442b216c0731aac3628"}],"\n",["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"NativeSelect"}]," на мобільних пристроях. Щоб Spaces UI автоматично добирав компонент для пристрою, використовуйте ",["$","$L1f",null,{"href":"/components/select","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Select"}]}],". Для єдиного оформлення на всіх пристроях використовуйте ",["$","$L1f",null,{"href":"/components/custom-select","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"CustomSelect"}]}],"."]}],"\n"]}]}],"\n",["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"rezhym-roboty","children":["$","a",null,{"href":"#rezhym-roboty","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Режим роботи»","children":["Режим роботи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}],"\n",["$","ul",null,{"className":"mdx_ul__XaIwz","children":["\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"defaultValue"}],"."]}],"\n",["$","li",null,{"className":"mdx_li__2vFVz","children":["У контрольованому режимі передайте поточне значення в ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"value"}]," й оновлюйте його в обробнику ","$L21","."]}],"\n"]}],"\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","\n","$L2c","\n","$L2d","\n","$L2e","\n","\n","$L2f","\n","$L30","\n","$L31","\n","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37"]
+12:["$","$L38",null,{"toc":[{"value":"Режим роботи","id":"rezhym-roboty","depth":2},{"value":"Стани","id":"stany","depth":2},{"value":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}],"id":"disabled","depth":3},{"value":"Валідація","id":"validatsiya","depth":2},{"value":"Кастомізація","id":"kastomizatsiya","depth":2},{"value":"Стан завантаження","id":"stan-zavantazhennya","depth":2},{"value":"Доступність (a11y)","id":"a11y","depth":2},{"value":"Властивості й методи","id":"api","depth":2}]}]
+13:["$","$L39",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@3a"}]}]
+1c:true
+3b:I[17154,["9811","$9","2654","$a","2926","$b","3711","$c","217","$d"],"PreContainer"]
+7:300
+21:["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"onChange"}]
+22:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Докладніше про режими роботи в ",["$","$L1f",null,{"href":"https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable","children":"документації React"}],"."]}]
+23:["$","$L3b",null,{"tabIndex":"0","data-language":"jsx","data-word-wrap":"","data-pagefind-ignore":"all","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162 language-jsx","dir":"ltr","children":[["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Неконтрольований стан"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"NativeSelect"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" defaultValue"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"f\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"option"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" value"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"f\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Жіноча</"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"option"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"option"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" value"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"m\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Чоловіча</"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"option"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"NativeSelect"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">;"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"// Контрольований стан"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ["}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"gender"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"setGender"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"] "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" React."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"useState"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"("}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'f'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"NativeSelect"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" value"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],"$L3c","$L3d","$L3e","$L3f","$L40","$L41","$L42","$L43","$L44","$L45","$L46"]}],"\n","$L47","\n","$L48","\n","$L49"]}],"copy":true,"wrap":false}]
+24:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"stany","children":["$","a",null,{"href":"#stany","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Стани»","children":["Стани",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+25:["$","h3",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading3__1wFv0","id":"disabled","children":["$","a",null,{"href":"#disabled","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «[object Object]»","children":["$12:props:toc:2:value",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+26:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]," блокує взаємодію з компонентом і показує, що він недоступний."]}]
+27:["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Щоб також заблокувати кнопку видалення у ",["$","$L1f",null,{"href":"/components/form-item#removable","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]}],", задайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"disabled"}]," і для ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}],"."]}],"\n"]}]}]
+28:["$","$L20",null,{"style":{"maxWidth":280},"code":"<FormItem top=\"Опція\" htmlFor=\"native-select-native-select-option-2\" disabled>\n  <NativeSelect id=\"native-select-native-select-option-2\" name=\"native-select-option-2\" disabled>\n    <option value=\"1\">Опція 1</option>\n  </NativeSelect>\n</FormItem>","previewId":"ca250daf2db26faadb1d28d4"}]
+29:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"validatsiya","children":["$","a",null,{"href":"#validatsiya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Валідація»","children":["Валідація",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2a:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Властивість ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"status"}]," показує результат перевірки поля. Використовуйте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"error\""}]," для помилки й ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"\"valid\""}]," для успішної перевірки."]}]
+2b:["$","aside",null,{"className":"Callout_root__lOTtP","children":["$","div",null,{"className":"Callout_content__4NfwF","children":["\n",["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Якщо ви огортаєте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"NativeSelect"}]," у ",["$","$L1f",null,{"href":"/components/form-item","children":["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}]}],", достатньо задати ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"status"}]," у ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}],"."]}],"\n"]}]}]
+2c:["$","$L20",null,{"style":{"maxWidth":270},"code":"<FormItem top=\"Опція\" htmlFor=\"native-select-native-select-option-3\" status=\"error\">\n  <NativeSelect id=\"native-select-native-select-option-3\" name=\"native-select-option-3\">\n    <option value=\"1\">Опція 1</option>\n  </NativeSelect>\n</FormItem>\n<FormItem top=\"Опція\" htmlFor=\"native-select-native-select-option-4\" status=\"valid\">\n  <NativeSelect id=\"native-select-native-select-option-4\" name=\"native-select-option-4\">\n    <option value=\"1\">Опція 1</option>\n  </NativeSelect>\n</FormItem>","previewId":"1a7070b24cd05e33810959ae"}]
+2d:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"kastomizatsiya","children":["$","a",null,{"href":"#kastomizatsiya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Кастомізація»","children":["Кастомізація",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+2e:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"slotProps"}]," передавайте властивості внутрішнім елементам, наприклад CSS-класи, атрибути ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"data-*"}]," і ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-*"}]," або обробники подій. Для доступу до елемента передайте ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"getRootRef"}],"."]}]
+2f:["$","$L20",null,{"style":{"maxWidth":280},"code":"const selectRef = React.useRef();\n\nreturn (\n  <FormItem top=\"Опція\" htmlFor=\"native-select-id\">\n    <NativeSelect\n      name=\"native-select-option-5\"\n      className=\"my-root-class\"\n      data-testid=\"native-select-root\"\n      id=\"native-select-id\"\n      slotProps={{\n        root: {\n          id: 'select-root-id',\n        },\n        select: {\n          className: 'my-select-class',\n          'data-test-id': 'select',\n          getRootRef: selectRef,\n          'aria-label': 'Приклад slotProps'\n        }\n      }}\n    >\n      <option value=\"1\">Опція 1</option>\n      <option value=\"2\">Опція 2</option>\n      <option value=\"3\">Опція 3</option>\n    </NativeSelect>\n  </FormItem>\n)","previewId":"3f554a1168987e33ece28d4e"}]
+30:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"stan-zavantazhennya","children":["$","a",null,{"href":"#stan-zavantazhennya","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Стан завантаження»","children":["Стан завантаження",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+31:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Поки варіанти завантажуються, покажіть ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"SelectMimicry"}]," зі ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"Skeleton"}],". Так поле збереже вигляд і висоту після зміни щільності інтерфейсу."]}]
+32:["$","$L20",null,{"style":{"maxWidth":280},"code":"<SelectMimicry after={<Skeleton width={16} />} aria-busy>\n  <Skeleton width={120} />\n</SelectMimicry>","previewId":"ee7b415db32a2f0b0d977d24"}]
+33:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"a11y","children":["$","a",null,{"href":"#a11y","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Доступність (a11y)»","children":["Доступність (a11y)",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+34:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":[["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"NativeSelect"}]," використовує HTML-елемент ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"select"}],". Зв’яжіть заголовок зі списком через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"label"}],". Якщо видимого заголовка немає, задайте доступне ім’я через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-label"}]," або ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-labelledby"}],". Якщо поле має додатковий опис, зв’яжіть його зі списком через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"aria-describedby"}],"."]}]
+35:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":["Заголовок і опис можна передати через ",["$","code",null,{"className":"Code_root__fSBB_ __className_585162","dir":"ltr","children":"FormItem"}],"."]}]
+36:["$","h2",null,{"className":"HeadingLink_heading__fi73w HeadingLink_heading2__7NR4r","id":"api","children":["$","a",null,{"href":"#api","className":"HeadingLink_anchor__ZvSLM","aria-label":"Постійне посилання на розділ «Властивості й методи»","children":["Властивості й методи",["$","svg",null,{"aria-hidden":true,"display":"block","className":"HeadingLink_anchorIcon__DwmbR spacesIcon spacesIcon--16 spacesIcon--w-16 spacesIcon--h-16 spacesIcon--linked_16","width":16,"height":16,"style":{"width":16,"height":16},"viewBox":"0 0 16 16","fill":"currentColor","children":["$undefined",["$undefined",["$","path",null,{"d":"M7.303 7.973a1 1 0 0 1-1.782.909 4 4 0 0 1 .736-4.646l2.121-2.122a4 4 0 1 1 5.657 5.657 1 1 0 1 1-1.414-1.414 2 2 0 1 0-2.829-2.829L7.672 5.65a2 2 0 0 0-.37 2.323Zm1.546.2a1 1 0 0 1 1.782-.908 4 4 0 0 1-.736 4.646l-2.121 2.121a4 4 0 1 1-5.657-5.657A1 1 0 0 1 3.531 9.79a2 2 0 1 0 2.829 2.828l2.121-2.121a2 2 0 0 0 .368-2.323Z"}]]]}]]}]}]
+37:["$","p",null,{"className":"mdx_paragraph__UCjHd","children":"Не приймає властивостей"}]
+3a:null
+7:C
+3c:["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{gender} "}]
+3d:["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"onChange"}]
+3e:["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}]
+3f:["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{("}]
+40:["$","span",null,{"style":{"--shiki-light":"#E36209","--shiki-dark":"#FFAB70"},"children":"_"}]
+41:["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}]
+42:["$","span",null,{"style":{"--shiki-light":"#E36209","--shiki-dark":"#FFAB70"},"children":"newGender"}]
+43:["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":") "}]
+44:["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"=>"}]
+45:["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" setGender"}]
+46:["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(newGender)}>"}]
+47:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"option"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" value"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"f\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Жіноча</"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"option"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]
+48:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"option"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" value"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"m\""}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">Чоловіча</"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"option"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]]}]
+49:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"</"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"NativeSelect"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">;"}]]}]
+5:"$undefined"
+1b:"$undefined"
+14:"$undefined"

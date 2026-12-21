@@ -1,0 +1,144 @@
+﻿---
+description: Випадний список на основі HTML-елемента select.
+tags: selection
+title: NativeSelect
+canonical_url: https://spaces-ui.github.io/ui/components/native-select/
+---
+
+# NativeSelect \[tag:component]
+
+Дає змогу вибрати одне значення з випадного списку на основі HTML-елемента `select`.
+
+Пов’язані компоненти:
+
+* [`Select`](/components/select)
+
+> Щоб у контрольованому режимі показати поле без вибраного значення, передайте `value={null}`. Значення `undefined` вмикає неконтрольований режим.
+
+```jsx
+<FormItem top="Опція" htmlFor="native-select-native-option">
+  <NativeSelect id="native-select-native-option" name="native-option">
+    <option value="1">Опція 1</option>
+    <option value="2">Опція 2</option>
+    <option value="3">Опція 3</option>
+  </NativeSelect>
+</FormItem>
+```
+
+> Використовуйте `NativeSelect` на мобільних пристроях. Щоб Spaces UI автоматично добирав компонент для пристрою, використовуйте [`Select`](/components/select). Для єдиного оформлення на всіх пристроях використовуйте [`CustomSelect`](/components/custom-select).
+
+## Режим роботи
+
+* У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте `defaultValue`.
+* У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+Докладніше про режими роботи в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+```jsx
+// Неконтрольований стан
+<NativeSelect defaultValue="f">
+  <option value="f">Жіноча</option>
+  <option value="m">Чоловіча</option>
+</NativeSelect>;
+
+// Контрольований стан
+const [gender, setGender] = React.useState('f');
+
+<NativeSelect value={gender} onChange={(_, newGender) => setGender(newGender)}>
+  <option value="f">Жіноча</option>
+  <option value="m">Чоловіча</option>
+</NativeSelect>;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і показує, що він недоступний.
+
+> Щоб також заблокувати кнопку видалення у [`FormItem`](/components/form-item#removable), задайте `disabled` і для `FormItem`.
+
+```jsx
+<FormItem top="Опція" htmlFor="native-select-native-select-option-2" disabled>
+  <NativeSelect id="native-select-native-select-option-2" name="native-select-option-2" disabled>
+    <option value="1">Опція 1</option>
+  </NativeSelect>
+</FormItem>
+```
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Використовуйте `"error"` для помилки й `"valid"` для успішної перевірки.
+
+> Якщо ви огортаєте `NativeSelect` у [`FormItem`](/components/form-item), достатньо задати `status` у `FormItem`.
+
+```jsx
+<FormItem top="Опція" htmlFor="native-select-native-select-option-3" status="error">
+  <NativeSelect id="native-select-native-select-option-3" name="native-select-option-3">
+    <option value="1">Опція 1</option>
+  </NativeSelect>
+</FormItem>
+<FormItem top="Опція" htmlFor="native-select-native-select-option-4" status="valid">
+  <NativeSelect id="native-select-native-select-option-4" name="native-select-option-4">
+    <option value="1">Опція 1</option>
+  </NativeSelect>
+</FormItem>
+```
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості внутрішнім елементам, наприклад CSS-класи, атрибути `data-*` і `aria-*` або обробники подій. Для доступу до елемента передайте `getRootRef`.
+
+```jsx
+const selectRef = React.useRef();
+
+return (
+  <FormItem top="Опція" htmlFor="native-select-id">
+    <NativeSelect
+      name="native-select-option-5"
+      className="my-root-class"
+      data-testid="native-select-root"
+      id="native-select-id"
+      slotProps={{
+        root: {
+          id: 'select-root-id',
+        },
+        select: {
+          className: 'my-select-class',
+          'data-test-id': 'select',
+          getRootRef: selectRef,
+          'aria-label': 'Приклад slotProps'
+        }
+      }}
+    >
+      <option value="1">Опція 1</option>
+      <option value="2">Опція 2</option>
+      <option value="3">Опція 3</option>
+    </NativeSelect>
+  </FormItem>
+)
+```
+
+## Стан завантаження
+
+Поки варіанти завантажуються, покажіть `SelectMimicry` зі `Skeleton`. Так поле збереже вигляд і висоту після зміни щільності інтерфейсу.
+
+```jsx
+<SelectMimicry after={<Skeleton width={16} />} aria-busy>
+  <Skeleton width={120} />
+</SelectMimicry>
+```
+
+## Доступність (a11y) \[#a11y]
+
+`NativeSelect` використовує HTML-елемент `select`. Зв’яжіть заголовок зі списком через `label`. Якщо видимого заголовка немає, задайте доступне ім’я через `aria-label` або `aria-labelledby`. Якщо поле має додатковий опис, зв’яжіть його зі списком через `aria-describedby`.
+
+Заголовок і опис можна передати через `FormItem`.
+
+## Властивості й методи \[#api]
+
+*Не приймає властивостей*
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

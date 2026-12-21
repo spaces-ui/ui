@@ -1,0 +1,67 @@
+﻿---
+description: Поточна дата з оновленням під час зміни дня.
+title: useTodayDate
+canonical_url: https://spaces-ui.github.io/ui/components/use-today-date/
+---
+
+# useTodayDate
+
+`useTodayDate` повертає поточну дату й може оновлювати її під час зміни календарного дня.
+
+## API
+
+### Параметри
+
+| Параметр                    | Тип       | Типово  | Опис                                                          |
+| --------------------------- | --------- | ------- | ------------------------------------------------------------- |
+| `listenDayChangesForUpdate` | `boolean` | `false` | Вмикає підписку на зміну календарного дня й перерахунок дати. |
+
+### Значення, що повертається
+
+Об’єкт `Date` з датою на момент першого виклику в системному часовому поясі. Щоб оновлювати дату, увімкніть `listenDayChangesForUpdate`.
+
+## Особливості роботи
+
+* З `listenDayChangesForUpdate=true` дата оновлюється в момент зміни календарного дня.
+* Хук використовує [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API), щоб оновити дату, якщо день змінився на неактивній вкладці.
+* Коли користувач повертається на вкладку, хук звіряє дату із системним часом.
+
+## Практичний приклад
+
+```jsx
+const [listenDayChanges, setListenDayChanges] = React.useState(true);
+const [counter, setCounter] = React.useState(0);
+const today = useTodayDate(listenDayChanges);
+
+React.useEffect(() => {
+  setCounter(0);
+}, [today]);
+
+const formattedToday = new Intl.DateTimeFormat("uk-UA", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+}).format(today);
+
+return (
+  <Flex direction="column" align="start" gap="m">
+    <Checkbox
+      checked={listenDayChanges}
+      onChange={(event) => setListenDayChanges(event.target.checked)}
+    >
+      Оновлювати дату під час зміни календарного дня
+    </Checkbox>
+
+    <Caption level="1">Сьогодні: {formattedToday}</Caption>
+    <Caption level="1">Дій за день: {counter}</Caption>
+
+    <Button size="m" onClick={() => setCounter((value) => value + 1)}>
+      Виконати дію
+    </Button>
+  </Flex>
+);
+```
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,36 @@
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./react-Dl6wxFMh.js";import{c as r,l as i}from"./ConfigProviderSubContexts-DYDwEYKs.js";var a;function o(){return(o=t((()=>{a={android:{light:`spaces--spacesBase--light`,dark:`spaces--spacesBase--dark`},ios:{light:`spaces--spacesIOS--light`,dark:`spaces--spacesIOS--dark`},web:{light:`spaces--spacesWeb--light`,dark:`spaces--spacesWeb--dark`}}})))()}function s(e){let{isWebView:t,hasCustomPanelHeaderAfter:n,customPanelHeaderAfterMinWidth:r,colorScheme:i,transitionMotionEnabled:a,platform:o,tokensClassNames:s,locale:l,direction:u}=e;return c.useMemo(()=>({isWebView:t,hasCustomPanelHeaderAfter:n,customPanelHeaderAfterMinWidth:r,colorScheme:i,transitionMotionEnabled:a,platform:o,tokensClassNames:s,locale:l,direction:u}),[t,n,r,i,a,o,s,l,u])}var c,l,u;function d(){return(d=t((()=>{c=e(n(),1),r(),o(),l=c.createContext({hasCustomPanelHeaderAfter:!1,customPanelHeaderAfterMinWidth:90,isWebView:!1,transitionMotionEnabled:!0,platform:i(),colorScheme:void 0,tokensClassNames:a,locale:`en`,direction:void 0}),u=()=>c.useContext(l);try{s.displayName=`useConfigProviderContextMemo`,s.__docgenInfo={description:``,displayName:`useConfigProviderContextMemo`,filePath:`packages/ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,methods:[],props:{isWebView:{defaultValue:null,declarations:[{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`}],description:`Tells the app wrapped in \`ConfigProvider\` where it is running: inside a webview or in a mobile browser.
+
+When:
+- \`isWebView={true}\`
+- platform="ios".
+
+Swipe navigation is enabled for the \`View\` component.`,name:`isWebView`,parent:{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`},required:!0,tags:{},type:{name:`boolean`}},hasCustomPanelHeaderAfter:{defaultValue:null,declarations:[{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`}],description:'With `true`, the `after` slot of `PanelHeader` is ignored to make room for a custom\n"floating" element (for example, a webview control panel).\n\n> Note: the rule does not apply to `PanelHeader` inside modals provided\n> by the library.',name:`hasCustomPanelHeaderAfter`,parent:{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`},required:!0,tags:{},type:{name:`boolean`}},customPanelHeaderAfterMinWidth:{defaultValue:{value:`90`},declarations:[{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`}],description:'Sets the minimum width of the `after` slot in `PanelHeader` for a custom\n"floating" element (for example, the width of a webview control panel).\n\nApplies only with `hasCustomPanelHeaderAfter={true}` (see the `hasCustomPanelHeaderAfter` docs).',name:`customPanelHeaderAfterMinWidth`,parent:{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`},required:!0,tags:{default:`90`},type:{name:`string | number`}},colorScheme:{defaultValue:null,declarations:[{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`}],description:"Color scheme type – `light` or `dark`.",name:`colorScheme`,parent:{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`},required:!0,tags:{},type:{name:`enum`,raw:`ColorSchemeType | undefined`,value:[{value:`undefined`},{value:`"dark"`},{value:`"light"`}]}},transitionMotionEnabled:{defaultValue:null,declarations:[{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`}],description:"Whether transition animations between screens in `Root` and `View` are enabled.",name:`transitionMotionEnabled`,parent:{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`},required:!0,tags:{},type:{name:`boolean`}},platform:{defaultValue:null,declarations:[{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`}],description:`Platform.`,name:`platform`,parent:{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`},required:!0,tags:{},type:{name:`enum`,raw:`PlatformType`,value:[{value:`"android"`},{value:`"ios"`},{value:`"web"`}]}},tokensClassNames:{defaultValue:{value:`{
+  android: {
+    light: 'spaces--spacesBase--light',
+    dark: 'spaces--spacesBase--dark',
+  },
+  ios: {
+    light: 'spaces--spacesIOS--light',
+    dark: 'spaces--spacesIOS--dark',
+  },
+  web: {
+    light: 'spaces--spacesWeb--light',
+    dark: 'spaces--spacesWeb--dark',
+  }
+}`},declarations:[{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`}],description:"CSS classes that define the token set.\n\n- Use `{ light?: '<css_class>', dark?: '<css_class>' }` to set the same token set for all platforms for the light and/or dark theme.\n- Use `{ [key in 'android' | 'ios' | 'web']?: '<css_class>' }` to set a token set for one or more platforms.",name:`tokensClassNames`,parent:{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`},required:!0,tags:{default:`{
+  android: {
+    light: 'spaces--spacesBase--light',
+    dark: 'spaces--spacesBase--dark',
+  },
+  ios: {
+    light: 'spaces--spacesIOS--light',
+    dark: 'spaces--spacesIOS--dark',
+  },
+  web: {
+    light: 'spaces--spacesWeb--light',
+    dark: 'spaces--spacesWeb--dark',
+  }
+}`},type:{name:`TokensClassNames`}},locale:{defaultValue:null,declarations:[{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`}],description:`A BCP 47 language tag string.`,name:`locale`,parent:{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`},required:!0,tags:{},type:{name:`string`}},direction:{defaultValue:{value:"Determined automatically from the `dir` attribute on the page `body`"},declarations:[{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`}],description:`Content direction.
+
+When using a specific value, set the \`dir\` attribute with the same value either on a child element
+or on the whole page.`,name:`direction`,parent:{fileName:`ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,name:`ConfigProviderContextInterface`},required:!0,tags:{default:"Determined automatically from the `dir` attribute on the page `body`"},type:{name:`enum`,raw:`Direction | undefined`,value:[{value:`undefined`},{value:`"ltr"`},{value:`"rtl"`}]}}},tags:{}}}catch{}try{l.displayName=`ConfigProviderContext`,l.__docgenInfo={description:``,displayName:`ConfigProviderContext`,filePath:`packages/ui/src/components/ConfigProvider/ConfigProviderContext.tsx`,methods:[],props:{},tags:{}}}catch{}})))()}export{a,s as i,d as n,o,u as r,l as t};

@@ -1,0 +1,114 @@
+﻿---
+description: Індикатор завантаження для асинхронних операцій.
+tags: loading
+title: Spinner
+canonical_url: https://spaces-ui.github.io/ui/components/spinner/
+---
+
+# Spinner \[tag:component]
+
+`Spinner` показує, що асинхронна операція ще виконується.
+
+Пов’язані компоненти:
+
+* [`ScreenSpinner`](/components/screen-spinner)
+
+```jsx
+<Spinner />
+```
+
+## Налаштування відображення
+
+### Розміри
+
+Розмір індикатора задає властивість `size`.
+
+```jsx
+<Spinner size="xl" />
+<Spinner size="l" />
+<Spinner size="m" />
+<Spinner size="s" />
+```
+
+### Анімація
+
+Щоб вимкнути анімацію, передайте `disableAnimation`.
+
+```jsx
+<Spinner disableAnimation />
+```
+
+### Колір
+
+Типово індикатор використовує колір `--spaces--color_icon_medium`. Щоб успадкувати `color` батьківського елемента, передайте `noColor`.
+
+```jsx
+<div style={{ color: "#FF0000" }}>
+  <Spinner noColor />
+</div>
+```
+
+## Коли використовувати
+
+* Під час завантаження даних.
+* Під час фонових операцій.
+* У кнопках і формах, поки виконується дія.
+
+## Альтернатива
+
+Для повного блокування інтерфейсу використовуйте [`ScreenSpinner`](/components/screen-spinner):
+
+```jsx
+<ScreenSpinner state="loading" />
+```
+
+## Доступність (a11y) \[#a11y]
+
+### Базові вимоги
+
+Щоб скрінрідер повідомляв про завантаження, додайте атрибути [`aria-busy`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy)
+та [`aria-live`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live) контейнеру, вміст якого оновлюється.
+
+```jsx
+<div aria-busy={true} aria-live="polite">
+  <Spinner />
+</div>
+```
+
+### Користувацький текст для скрінрідерів
+
+Щоб замінити текст, який прочитає скрінрідер, передайте його в `children`.
+Індикатор приховає текст з екрана й лишить доступним для асистивних технологій.
+
+```jsx
+<Spinner>
+  <VisuallyHidden>Триває завантаження профілю...</VisuallyHidden>
+</Spinner>
+```
+
+## unstable\_ExpressiveSpinner
+
+Нестабільний індикатор завантаження в стилі
+[M3 Expressive](https://m3.material.io/components/loading-indicator/overview).
+Приймає ті самі властивості, що й `Spinner`. На платформі `ios` відображається звичайний `Spinner`.
+
+```jsx
+import { unstable_ExpressiveSpinner as ExpressiveSpinner} from "@spaces-ui/ui";
+
+<ExpressiveSpinner size="xl" />
+```
+
+## Властивості й методи \[#api]
+
+| Властивість        | Тип                         | Типово | Опис                                                              |
+| ------------------ | --------------------------- | ------ | ----------------------------------------------------------------- |
+| `disableAnimation` | `boolean`                   | `-`    | Disables the animation.                                           |
+| `getRootRef`       | `Ref<HTMLSpanElement>`      | `-`    |                                                                   |
+| `noColor`          | `boolean`                   | `-`    | The color can be set with the parent's color property.            |
+| `ref`              | `Ref<HTMLSpanElement>`      | `-`    |                                                                   |
+| `size`             | `"s" \| "m" \| "l" \| "xl"` | `-`    | Spinner size.                                                     |
+| `visibilityDelay`  | `number`                    | `-`    | Delays rendering the element by the given number of milliseconds. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

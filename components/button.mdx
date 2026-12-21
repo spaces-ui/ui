@@ -1,0 +1,315 @@
+﻿---
+description: Кнопка для виконання дії або переходу на іншу сторінку.
+title: Button
+canonical_url: https://spaces-ui.github.io/ui/components/button/
+---
+
+# Button \[tag:component]
+
+Кнопка для виконання дії або переходу на іншу сторінку.
+Типово компонент використовує тег `button`. Якщо передати `href`, компонент використовує `a`.
+
+Пов’язані компоненти:
+
+* [`ButtonGroup`](/components/button-group)
+
+```jsx
+<Button>Кнопка</Button>
+```
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+* `"primary"` — акцентна кнопка для основних дій (наприклад, «Зберегти», «Надіслати», «Відкрити»);
+* `"secondary"` — другорядна кнопка для важливих, але не основних дій (наприклад, «Скасувати», «Редагувати»). Часто використовується в парі з `primary`;
+* `"outline"` — другорядна кнопка з обведенням і середнім акцентом. Підходить, коли треба зберегти візуальну легкість інтерфейсу або коли фон `secondary` зливається з фоном інтерфейсу чи банера;
+* `"tertiary"` — кнопка без фону з низьким акцентом для дій із мінімальним впливом на інтерфейс (наприклад, «Допомога», «Докладніше», «Довідка»). Застосовується, коли `primary` і `secondary` уже задано;
+* `"link"` — візуально як `tertiary`, але без фону й бічних відступів. Зручна в шапках або в ряду з елементами інтерфейсу, де потрібен невеликий відступ між об’єктами.
+
+## Візуальне оформлення
+
+### Колір
+
+Задається властивістю `appearance`.
+
+#### `"accent"`
+
+Акцентний колір залежить від колірної схеми.
+
+```jsx
+<Button appearance="accent" mode="primary">
+  Primary
+</Button>
+<Button appearance="accent" mode="outline">
+  Outline
+</Button>
+<Button appearance="accent" mode="secondary">
+  Secondary
+</Button>
+<Button appearance="accent" mode="tertiary">
+  Tertiary
+</Button>
+<Button appearance="accent" mode="link">
+  Link
+</Button>
+```
+
+#### `"accent-invariable"`
+
+Однаковий акцентний колір у світлій і темній схемах.
+
+```jsx
+<Button appearance="accent-invariable" mode="primary">
+  Primary
+</Button>
+<Button appearance="accent-invariable" mode="outline">
+  Outline
+</Button>
+<Button appearance="accent-invariable" mode="secondary">
+  Secondary
+</Button>
+<Button appearance="accent-invariable" mode="tertiary">
+  Tertiary
+</Button>
+<Button appearance="accent-invariable" mode="link">
+  Link
+</Button>
+```
+
+#### `"positive"`
+
+Колір для дії підтвердження (найчастіше зелений).
+
+```jsx
+<Button appearance="positive" mode="primary">
+  Primary
+</Button>
+<Button appearance="positive" mode="outline">
+  Outline
+</Button>
+<Button appearance="positive" mode="secondary">
+  Secondary
+</Button>
+<Button appearance="positive" mode="tertiary">
+  Tertiary
+</Button>
+<Button appearance="positive" mode="link">
+  Link
+</Button>
+```
+
+#### `"negative"`
+
+Колір критичних дій (найчастіше червоний).
+
+```jsx
+<Button appearance="negative" mode="primary">
+  Primary
+</Button>
+<Button appearance="negative" mode="outline">
+  Outline
+</Button>
+<Button appearance="negative" mode="secondary">
+  Secondary
+</Button>
+<Button appearance="negative" mode="tertiary">
+  Tertiary
+</Button>
+<Button appearance="negative" mode="link">
+  Link
+</Button>
+```
+
+#### `"neutral"`
+
+Нейтральний колір, який може слугувати альтернативним акцентним.
+
+```jsx
+<Button appearance="neutral" mode="primary">
+  Primary
+</Button>
+<Button appearance="neutral" mode="outline">
+  Outline
+</Button>
+<Button appearance="neutral" mode="secondary">
+  Secondary
+</Button>
+<Button appearance="neutral" mode="tertiary">
+  Tertiary
+</Button>
+<Button appearance="neutral" mode="link">
+  Link
+</Button>
+```
+
+#### `"overlay"`
+
+Колір для кнопок поверх кольорових елементів або фото.
+
+```jsx
+<Button appearance="overlay" mode="primary">
+  Primary
+</Button>
+<Button appearance="overlay" mode="outline">
+  Outline
+</Button>
+<Button appearance="overlay" mode="secondary">
+  Secondary
+</Button>
+<Button appearance="overlay" mode="tertiary">
+  Tertiary
+</Button>
+<Button appearance="overlay" mode="link">
+  Link
+</Button>
+```
+
+### Заокруглення
+
+Передайте `rounded`, щоб повністю заокруглити кнопку.
+
+```jsx
+<Button rounded>Rounded</Button>
+<Button before={<Icon12Add />} rounded aria-label="Додати" />
+```
+
+## Розміри
+
+Задається властивістю `size`.
+
+Розмір залежить від щільності інтерфейсу `density`. З `density="compact"` кнопки кожного розміру менші, ніж з `density="regular"`.
+
+```jsx
+<AdaptivityProvider density="compact">
+  <Flex gap="m" align="center">
+    <Button size="s">s</Button>
+    <Button size="m">m</Button>
+    <Button size="l">l</Button>
+  </Flex>
+</AdaptivityProvider>
+<AdaptivityProvider density="regular">
+  <Flex gap="m" align="center">
+    <Button size="s">s</Button>
+    <Button size="m">m</Button>
+    <Button size="l">l</Button>
+  </Flex>
+</AdaptivityProvider>
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` робить кнопку недоступною й змінює її вигляд.
+
+```jsx
+<Button disabled>Button</Button>
+```
+
+### `loading`
+
+Властивість `loading` замінює вміст кнопки індикатором завантаження. Використовуйте її для дій, які виконуються із затримкою.
+
+⚠️ **Важливо для доступності**: з `loading={true}` компонент автоматично встановлює для `aria-label` значення `loadingLabel` (типово `Loading...`), щоб скрінрідер оголосив контекст завантаження. Значення можна перевизначити через `loadingLabel`.
+
+```jsx
+<Button loading>Зберегти</Button>
+<Button loading loadingLabel="Збереження даних...">Зберегти</Button>
+```
+
+## Вирівнювання
+
+Задається властивістю `align`.
+
+```jsx
+<Button align="left">Left</Button>
+<Button align="center">Center</Button>
+<Button align="right">Right</Button>
+```
+
+## Вміст на початку/в кінці
+
+Передайте іконку або інший вміст у `before`, щоб розмістити його ліворуч від тексту, або в `after`, щоб розмістити праворуч.
+
+Рекомендації щодо розміру іконок:
+
+* `size="s"` — `12px`;
+* `size="m"` — `16px`;
+* `size="l"` — `24px`.
+
+Для `size="l"` у `before`/`after` також підійде компонент `Counter`.
+
+`before`/`after` можна використовувати без `children` — вийде кнопка лише з іконкою. Такі кнопки потребують додаткових дій для доступності — див. розділ [`a11y`](#a11y).
+
+```jsx
+<Button after={<Icon12Like />} size="s" aria-label="Додати до вибраного" />
+<Button before={<Icon16Add />} size="m">
+  Додати
+</Button>
+<Button after={<Counter>16</Counter>} size="l">
+  Відкрити
+</Button>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Компонент використовує нативний тег `button` для дії й `a` для посилання.
+
+Підтримуються всі стандартні атрибути `aria` на випадок, якщо треба перевизначити стандартну поведінку.
+
+Якщо одночасно передати `href` і `disabled`, Spaces UI не передає `href` тегу `a`, вимикаючи взаємодію. За можливості не передавайте `href` і `disabled` разом — це не відповідає `a11y`.
+
+Для кнопки лише з іконкою (`before`/`after` без `children`) обов’язково додайте `aria-label`. Ще краще — використати `VisuallyHidden` із потрібним текстом: це універсальніше для асистивних технологій.
+
+```jsx
+// добре
+<Button before={<Icon16Search />} size="m" aria-label="Знайти" />
+
+// ще краще
+<Button before={<Icon16Search />} size="m">
+  <VisuallyHidden>Знайти</VisuallyHidden>
+</Button>
+```
+
+### disableSpinnerAnimation
+
+Властивість `disableSpinnerAnimation` вимикає анімацію, коли `loading={true}`.
+
+## Властивості й методи \[#api]
+
+| Властивість               | Тип                                                                                             | Типово       | Опис                                                                                                                                                                                                                                                                                                              |
+| ------------------------- | ----------------------------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated`               | `boolean`                                                                                       | `-`          | Lets you control the `activated` state from outside.                                                                                                                                                                                                                                                              |
+| `activeClassName`         | `string`                                                                                        | `-`          | **Deprecated**: Will be removed in a future major version.  Use the `activeMode` prop.                                                                                                                                                                                                                            |
+| `activeEffectDelay`       | `number`                                                                                        | `-`          | Duration of the `active` state.                                                                                                                                                                                                                                                                                   |
+| `activeMode`              | `StateModeLiteral`                                                                              | `-`          | Highlight style of the active state. An arbitrary string is added as a css class while active.                                                                                                                                                                                                                    |
+| `after`                   | `ReactNode`                                                                                     | `-`          | Content shown after the main button content.                                                                                                                                                                                                                                                                      |
+| `align`                   | `AlignType`                                                                                     | `center`     |                                                                                                                                                                                                                                                                                                                   |
+| `appearance`              | `"accent" \| "positive" \| "negative" \| "neutral" \| "overlay" \| "accent-invariable"`         | `accent`     | Button color scheme.                                                                                                                                                                                                                                                                                              |
+| `before`                  | `ReactNode`                                                                                     | `-`          | Content shown before the main button content.                                                                                                                                                                                                                                                                     |
+| `borderRadiusMode`        | `"auto" \| "inherit"`                                                                           | `-`          | Sets the element border-radius In `auto` mode `border-radius: 0` on small screens, otherwise set by the `--spaces--size_border_radius--regular` token.                                                                                                                                                            |
+| `Component`               | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`          |                                                                                                                                                                                                                                                                                                                   |
+| `disableSpinnerAnimation` | `boolean`                                                                                       | `-`          | Disables the loading spinner animation.                                                                                                                                                                                                                                                                           |
+| `elevation`               | `Elevation`                                                                                     | `-`          | Adds a shadow to the button.                                                                                                                                                                                                                                                                                      |
+| `focusVisibleMode`        | `FocusVisibleMode`                                                                              | `-`          | Focus visible outline style. An arbitrary string is added as a css class on :focus-visible                                                                                                                                                                                                                        |
+| `getRootRef`              | `Ref<HTMLElement>`                                                                              | `-`          |                                                                                                                                                                                                                                                                                                                   |
+| `hasActive`               | `boolean`                                                                                       | `-`          | Whether the component reacts to the `active` state.                                                                                                                                                                                                                                                               |
+| `hasHover`                | `boolean`                                                                                       | `-`          | Whether the component reacts to the `hover` state.                                                                                                                                                                                                                                                                |
+| `hasHoverWithChildren`    | `boolean`                                                                                       | `-`          | Lets the parent component have the `hovered` state when hovering any child element. By default the parent's hovered state is reset.  Set on the parent component.                                                                                                                                                 |
+| `hoverClassName`          | `string`                                                                                        | `-`          | **Deprecated**: Will be removed in a future major version.  Use the `hoverMode` prop.                                                                                                                                                                                                                             |
+| `hovered`                 | `boolean`                                                                                       | `-`          | Lets you control the `hovered` state from outside.                                                                                                                                                                                                                                                                |
+| `hoverMode`               | `StateModeLiteral`                                                                              | `-`          | Highlight style of the hover state. An arbitrary string is added as a css class while hovered.                                                                                                                                                                                                                    |
+| `loading`                 | `boolean`                                                                                       | `-`          | Turns on the loading state (shows a spinner).  ⚠️ **Important for accessibility**: with `loading={true}` the component automatically sets `aria-label` to `loadingLabel` ("Loading..." by default) so a screen reader can announce the loading context. You can override this value with the `loadingLabel` prop. |
+| `loadingLabel`            | `string`                                                                                        | `Loading...` | `aria-label` text for the loading state. Replaces the `aria-label` passed to the component only when `loading={true}`.                                                                                                                                                                                            |
+| `mode`                    | `"link" \| "primary" \| "secondary" \| "tertiary" \| "outline"`                                 | `primary`    | Button display mode.                                                                                                                                                                                                                                                                                              |
+| `ref`                     | `Ref<HTMLElement>`                                                                              | `-`          |                                                                                                                                                                                                                                                                                                                   |
+| `render`                  | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`          | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render.                    |
+| `rounded`                 | `boolean`                                                                                       | `-`          | Adds rounded corners to the button.                                                                                                                                                                                                                                                                               |
+| `size`                    | `"s" \| "m" \| "l"`                                                                             | `s`          | Button size.                                                                                                                                                                                                                                                                                                      |
+| `stretched`               | `boolean`                                                                                       | `false`      | Stretches the button to the full container width.                                                                                                                                                                                                                                                                 |
+| `unlockParentHover`       | `boolean`                                                                                       | `-`          | Lets the parent component show the hovered state when hovering the current child component.  Set on the child component.                                                                                                                                                                                          |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-DclU3Yl9.js";import{i as n,t as r}from"./constants-2RT9JEP0.js";import{n as i,t as a}from"./createStoryParameters-CR1WVSgf.js";import{i as o,t as s}from"./src-CzXxgt7p.js";import{n as c,t as l}from"./ExpressiveSpinner-CAp2y5W5.js";var u,d,f,p;function m(){return(m=e((()=>{s(),n(),i(),c(),u=t(),d={title:`Feedback/Spinner/ExpressiveSpinner`,component:l,parameters:a(`ExpressiveSpinner`,r),decorators:[o]},f=e=>(0,u.jsx)(l,{...e}),p=[`Playground`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`(props: SpinnerProps) => (
+  <ExpressiveSpinner {...props} />
+)`,...f.parameters?.docs?.source}}}})))()}m();export{f as Playground,p as __namedExportsOrder,d as default};

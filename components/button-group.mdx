@@ -1,0 +1,80 @@
+﻿---
+description: Групує кнопки й керує їхнім розташуванням.
+tags: buttons
+title: ButtonGroup
+canonical_url: https://spaces-ui.github.io/ui/components/button-group/
+---
+
+# ButtonGroup \[tag:component]
+
+Розташовує кнопки [`Button`](/components/button) по горизонталі або вертикалі. Дає змогу задавати вирівнювання й відступи між кнопками.
+
+Пов’язані компоненти:
+
+* [`Button`](/components/button)
+
+```jsx
+<ButtonGroup>
+  <Button>Button</Button>
+  <Button>Button</Button>
+  <Button>Button</Button>
+</ButtonGroup>
+```
+
+## Особливості використання
+
+* Розмір, колір і стан задавайте на самих кнопках.
+* `stretched` розтягує групу. Якщо треба розтягнути вкладені кнопки або групи, задайте це окремо.
+
+## Вкладені `ButtonGroup`
+
+Групи можна вкладати одну в одну, наприклад щоб розмістити ряд кнопок усередині вертикальної групи.
+
+```jsx
+<ButtonGroup mode="vertical" gap="m">
+  <Button size="l" appearance="accent" stretched>
+    Дозволити
+  </Button>
+  <Button size="l" appearance="accent" stretched>
+    Завершити
+  </Button>
+  <ButtonGroup mode="horizontal" gap="s" stretched>
+    <Button size="l" appearance="negative" stretched>
+      Не зараз
+    </Button>
+    <Button size="l" appearance="positive" stretched>
+      Продовжити
+    </Button>
+  </ButtonGroup>
+</ButtonGroup>
+```
+
+## Вирівнювання кнопок
+
+Щоб вирівняти кнопки по горизонталі в розтягнутій групі (`stretched`), задайте `align`.
+
+```jsx
+<ButtonGroup gap="s" stretched align="right">
+  <Button before={<Icon12Add />} aria-label="Додати" />
+  <Button before={<Icon12Favorite />} aria-label="До вибраного" />
+</ButtonGroup>
+```
+
+## Доступність (a11y) \[#a11y]
+
+`ButtonGroup` типово використовує `role="group"`. Зважайте на рекомендації з доступності для кожної кнопки в групі.
+
+## Властивості й методи \[#api]
+
+| Властивість  | Тип                               | Типово       | Опис                                                                                                                         |
+| ------------ | --------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `align`      | `AlignType`                       | `left`       | Horizontal alignment of items inside the group.                                                                              |
+| `gap`        | `"s" \| "none" \| "m" \| "space"` | `m`          | Sets the vertical or horizontal gap depending on `mode`.                                                                     |
+| `getRootRef` | `Ref<HTMLDivElement>`             | `-`          |                                                                                                                              |
+| `mode`       | `"horizontal" \| "vertical"`      | `horizontal` | Sets the layout of items inside the group: vertical or horizontal.                                                           |
+| `ref`        | `Ref<HTMLDivElement>`             | `-`          |                                                                                                                              |
+| `stretched`  | `boolean`                         | `false`      | Stretches the component to the full container width.  Note: define the matching behavior for children yourself where needed. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

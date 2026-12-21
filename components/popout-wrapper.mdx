@@ -1,0 +1,166 @@
+﻿---
+description: Контейнер для спливного елемента з підкладкою.
+tags: modals
+title: PopoutWrapper
+canonical_url: https://spaces-ui.github.io/ui/components/popout-wrapper/
+---
+
+# PopoutWrapper \[tag:component]
+
+Контейнер для спливного елемента з підкладкою. Керує положенням спливного елемента на екрані. Використовується в `Alert`, `ActionSheet` і `ScreenSpinner`.
+
+```jsx
+<PopoutWrapper onClick={() => {}} noBackground>
+  <Card>
+    <Box padding="system">
+      <Title>Спливне вікно</Title>
+      <Text>Вміст спливного вікна</Text>
+    </Box>
+  </Card>
+</PopoutWrapper>
+```
+
+```jsx
+const [isOpen, setIsOpen] = React.useState(false);
+
+// Щоб покращити UX, під час відкриття спливного вікна варто блокувати прокручування сторінки.
+// Інакше користувач може мати два прокручування: одне на спливному вікні, друге за ним.
+useScrollLock(isOpen);
+
+return (
+  <>
+    <Button onClick={() => setIsOpen(true)}>Відкрити вікно</Button>
+    {isOpen && (
+      <PopoutWrapper onClick={() => setIsOpen(false)}>
+        <Card>
+          <Box padding="system">
+            <Title>Спливне вікно</Title>
+            <Text>Вміст спливного вікна</Text>
+          </Box>
+        </Card>
+      </PopoutWrapper>
+    )}
+  </>
+);
+```
+
+## Позиціонування
+
+### Стратегія позиціонування
+
+Властивість `strategy` задає CSS-позиціонування контейнера.
+
+* `"fixed"` — контейнеру задається стиль `position: fixed` (типово);
+* `"absolute"` — контейнеру задається стиль `position: absolute`;
+* `"none"` — для контейнера не встановлюється `position`.
+
+### Горизонтальне вирівнювання
+
+Властивість `alignX` визначає вирівнювання вмісту по горизонталі:
+
+* `"center"` — вміст вирівнюється за центром (типово);
+* `"left"` — вміст вирівнюється за лівим краєм;
+* `"right"` — вміст вирівнюється за правим краєм.
+
+### Вертикальне вирівнювання
+
+Властивість `alignY` визначає вирівнювання вмісту по вертикалі:
+
+* `"center"` — вміст вирівнюється за центром (типово);
+* `"top"` — вміст вирівнюється за верхнім краєм;
+* `"bottom"` — вміст вирівнюється за нижнім краєм.
+
+### z-index
+
+Властивість `zIndex` задає порядок накладання елементів. Передайте число або токен у вигляді рядка.
+
+```jsx
+// Встановлення z-index через токен
+<PopoutWrapper zIndex="var(--spaces--z_index_popout)">
+  <div>Вміст</div>
+</PopoutWrapper>
+
+// Встановлення z-index числом
+<PopoutWrapper zIndex={100}>
+  <div>Вміст</div>
+</PopoutWrapper>
+```
+
+## Вигляд
+
+### Підкладка
+
+Типово компонент створює напівпрозору підкладку. Її можна вимкнути за допомогою властивості `noBackground`:
+
+```jsx
+// Підкладку вимкнено
+<PopoutWrapper noBackground>
+  <div>Вміст</div>
+</PopoutWrapper>
+```
+
+Щоб підкладка плавно зникла, передайте `closing`.
+
+```jsx
+// Підкладка зникатиме з анімацією
+<PopoutWrapper closing>
+  <div>Вміст</div>
+</PopoutWrapper>
+```
+
+## Смуга прокручування
+
+Щоб заблокувати прокручування сторінки на час показу спливного вікна, використовуйте хук [`useScrollLock`](/components/use-scroll-lock).
+
+```jsx
+const [isOpen, setIsOpen] = React.useState(false);
+
+// Щоб покращити UX, під час відкриття спливного вікна варто блокувати прокручування сторінки.
+// Інакше користувач може мати два прокручування: одне на спливному вікні, друге за ним.
+useScrollLock(isOpen);
+
+return (
+  <>
+    <Button onClick={() => setIsOpen(true)}>Відкрити вікно</Button>
+    {isOpen && (
+      <PopoutWrapper onClick={() => setIsOpen(false)}>
+        <div>
+          <h2>Спливне вікно</h2>
+          <p>Вміст спливного вікна</p>
+        </div>
+      </PopoutWrapper>
+    )}
+  </>
+);
+```
+
+## Обробники подій
+
+Передайте обробник натискання на підкладку в `onClick`.
+
+```jsx
+const handleClick = () => {
+  // Закрити спливний елемент
+};
+
+<PopoutWrapper onClick={handleClick}>
+  <div>Вміст</div>
+</PopoutWrapper>;
+```
+
+## Властивості й методи \[#api]
+
+| Властивість    | Тип                               | Типово                          | Опис                                                                                                                                                                  |
+| -------------- | --------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alignX`       | `"center" \| "right" \| "left"`   | `center`                        | Aligns the content horizontally.                                                                                                                                      |
+| `alignY`       | `"center" \| "top" \| "bottom"`   | `center`                        | Aligns the content vertically.                                                                                                                                        |
+| `closing`      | `boolean`                         | `false`                         | Hides the component with a fade-out animation.                                                                                                                        |
+| `getRootRef`   | `Ref<HTMLDivElement>`             | `-`                             |                                                                                                                                                                       |
+| `noBackground` | `boolean`                         | `false`                         | Makes the backdrop transparent.                                                                                                                                       |
+| `ref`          | `Ref<HTMLDivElement>`             | `-`                             |                                                                                                                                                                       |
+| `strategy`     | `"none" \| "absolute" \| "fixed"` | `fixed`                         | Positioning strategy:  - `fixed`: the container has `position: fixed` - `absolute`: the container has `position: absolute` - `none`: the container has no `position`. |
+| `zIndex`       | `string \| number`                | `var(--spaces--z_index_popout)` | Sets z-index with a token or a number.                                                                                                                                |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,211 @@
+﻿---
+description: Компонент для показу коротких повідомлень і сповіщень.
+tags: notification
+title: Snackbar
+canonical_url: https://spaces-ui.github.io/ui/components/snackbar/
+---
+
+# Snackbar \[tag:component]
+
+Показує короткі сповіщення про події в застосунку, наприклад «Статтю додано до закладок». Сповіщення можна змахнути.
+
+```jsx
+<Snackbar.Basic
+  before={<Icon28CheckCircleOutline fill="var(--spaces--color_icon_positive)" />}
+  after={
+    <Button mode="link" appearance="accent" size="s">
+      Поділитися
+    </Button>
+  }
+>
+  Посилання скопійовано
+</Snackbar.Basic>
+```
+
+```jsx
+const [snackbar, setSnackbar] = React.useState(null);
+
+const showSnackbar = () => {
+  if (snackbar) return;
+  setSnackbar(
+    <Snackbar
+      onClosed={() => setSnackbar(null)}
+      action="Поділитися"
+      before={
+        <Avatar size={24} style={{ background: 'var(--spaces--color_background_accent)' }}>
+          <Icon16Done fill="#fff" width={14} height={14} />
+        </Avatar>
+      }
+    >
+      Посилання скопійовано
+    </Snackbar>,
+  );
+};
+
+return (
+  <>
+    <Button onClick={showSnackbar}>Показати сповіщення</Button>
+    {snackbar}
+  </>
+);
+```
+
+## Обов’язкові властивості
+
+### `onClosed`
+
+Компонент викликає `onClosed` після анімації закриття. У цьому обробнику видаліть `Snackbar` із DOM, щоб сповіщення можна було відкрити повторно і воно не заважало взаємодії з іншими елементами.
+
+> За допомогою властивості `duration` можна задати час у мілісекундах, через який компонент приховається (типово `4000`).
+
+## Текстові елементи \[#text]
+
+Основний текст повідомлення або сповіщення передається через властивість `children`.
+Додатковий текст під основним можна задати за допомогою властивості `subtitle`.
+
+> Властивість `subtitle` не можна використовувати одночасно з [кнопкою дії](#action).
+
+## Вміст на початку/в кінці
+
+Передайте елементи ліворуч від тексту в `before`, праворуч — в `after`.
+
+У `before` радимо розміщувати такий вміст:
+
+* іконка розміром `24px` або `28px`;
+* аватар `Avatar` розміром `32px`;
+* зображення `Image` розміром `40px`.
+
+В `after` радимо розміщувати такий вміст:
+
+* кнопки `Button` розміром `size="s"`;
+* іконки розміром `24px`.
+
+```jsx
+<Snackbar.Basic
+  before={<Icon28CheckCircleOutline fill="var(--spaces--color_icon_positive)" />}
+  after={
+    <Button mode="link" appearance="accent" size="s">
+      Поділитися
+    </Button>
+  }
+>
+  Посилання скопійовано
+</Snackbar.Basic>
+```
+
+## Стилі відображення
+
+Задається властивістю `mode`.
+
+* `"default"` — стандартний вигляд компонента;
+* `"dark"` — темна тема компонента.
+
+## Позиціонування
+
+### `placement`
+
+Властивість визначає положення сповіщення на екрані.
+
+* `"top-start"` — розташування у верхньому лівому куті;
+* `"top"` — розташування по центру зверху;
+* `"top-end"` — розташування у верхньому правому куті;
+* `"bottom-start"` — розташування в нижньому лівому куті (типово);
+* `"bottom"` — розташування по центру знизу;
+* `"bottom-end"` — розташування в нижньому правому куті.
+
+Напрямок анімації залежить від положення сповіщення. Наприклад, з `"top-start"` воно з’являється з верхнього лівого краю, а з `"bottom"` — знизу. Сповіщення приховується у зворотному напрямку. Його можна змахнути в той самий бік.
+
+> **Обмеження для мобільних пристроїв**
+>
+> Значення `"top-start"`/`"top-end"` рівнозначні `"top"`, щоб зберегти імітацію нативної поведінки.
+>
+> Значення `"bottom"` рівнозначне `"bottom-start"`, щоб уникнути виклику системних функцій,
+> як-от `Pull To Refresh` і режим керування однією рукою.
+>
+> Значення `"bottom-start"`/`"bottom-end"` закриваються змахуванням у будь-якому напрямку горизонтальної осі.
+
+### Відступи
+
+Щоб сповіщення не перекривало інші елементи інтерфейсу, задайте відступ у пікселях через `offsetY`. Для `placement="bottom*"` відступ додається знизу, для `placement="top*"` — зверху.
+
+## Кнопка дії \[#action]
+
+Передайте текст кнопки дії в `action`.
+
+> Властивість `action` не можна використовувати одночасно з властивістю [`subtitle`](#text).
+
+```jsx
+<Snackbar action="Перейти до розділу «Сподобалося»" onActionClick={() => alert('Ти — молодець!')}>
+  Посилання збережено в закладки
+</Snackbar>
+```
+
+Задати варіант розташування кнопки дії можна за допомогою властивості `layout`:
+
+* `"vertical"` — кнопка розташована праворуч від основного тексту;
+* `"horizontal"` — кнопка розташована під основним текстом.
+
+За ширини екрана від `ViewWidth.SMALL_TABLET` або за наявності `after` типово використовується `"vertical"`. В інших випадках — `"horizontal"`.
+
+Передайте обробник натискання в `onActionClick`.
+
+## Snackbar.Basic \[tag:component]
+
+Використовуйте `Snackbar.Basic`, коли розміщенням і закриттям сповіщень керує зовнішній код, наприклад у сторонній системі сповіщень.
+
+```jsx
+<Snackbar.Basic
+  before={<Icon28CheckCircleOutline fill="var(--spaces--color_icon_positive)" />}
+  after={
+    <Button mode="link" appearance="accent" size="s">
+      Поділитися
+    </Button>
+  }
+>
+  Посилання скопійовано
+</Snackbar.Basic>
+```
+
+## Хук `useSnackbarManager`
+
+Для керування сповіщеннями використовуйте хук [`useSnackbarManager`](/components/use-snackbar-manager).
+
+## Властивості й методи \[#api]
+
+### Snackbar \[#snackbar-api]
+
+| Властивість       | Тип                                                                                                                                                                                                            | Типово         | Опис                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`          | `ReactNode`                                                                                                                                                                                                    | `-`            | Name of the action button in the notification Cannot be used together with `subtitle`.                                                                                                                                                                                                                                                                                                                         |
+| `after`           | `ReactNode`                                                                                                                                                                                                    | `-`            | Content on the right; can be a 24x24 icon.                                                                                                                                                                                                                                                                                                                                                                     |
+| `before`          | `ReactNode`                                                                                                                                                                                                    | `-`            | Can be one of the following components:  - a colored 24x24 or 28x28 pixel icon  - `<Avatar size={32} />`  - `<Image size={40} />`.                                                                                                                                                                                                                                                                             |
+| `duration`        | `number \| null`                                                                                                                                                                                               | `4000`         | Time in milliseconds after which the bar hides.                                                                                                                                                                                                                                                                                                                                                                |
+| `getRootRef`      | `Ref<HTMLDivElement>`                                                                                                                                                                                          | `-`            |                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `layout`          | `"horizontal" \| "vertical"`                                                                                                                                                                                   | `-`            | Action button layout options By default on desktops, or when `after` or `subtitle` is present, it is `vertical`, otherwise `horizontal`.                                                                                                                                                                                                                                                                       |
+| `mode`            | `"default" \| "dark"`                                                                                                                                                                                          | `default`      | Sets the snackbar style.                                                                                                                                                                                                                                                                                                                                                                                       |
+| `offsetY`         | `Bottom<string \| number>`                                                                                                                                                                                     | `-`            | Bottom offset. Used to position the element when the Snackbar should not cover important interface elements when it appears.                                                                                                                                                                                                                                                                                   |
+| `onActionClick`   | `((event: MouseEvent<Element, MouseEvent>) => void)`                                                                                                                                                           | `-`            | Called when the action button is clicked.                                                                                                                                                                                                                                                                                                                                                                      |
+| `onClose`         | `((reason: SnackbarCloseReason) => void)`                                                                                                                                                                      | `-`            | Notification close handler.                                                                                                                                                                                                                                                                                                                                                                                    |
+| `**onClosed** \*` | `() => void`                                                                                                                                                                                                   | `-`            | Notification close handler called after the animation ends.                                                                                                                                                                                                                                                                                                                                                    |
+| `open`            | `boolean`                                                                                                                                                                                                      | `-`            | For controlled management of the snackbar open state.                                                                                                                                                                                                                                                                                                                                                          |
+| `placement`       | `SnackbarPlacement`                                                                                                                                                                                            | `bottom-start` | Sets the component placement.  > Note: in mobile mode: > - `"top-start"`/`"top-end"` become `"top"`, so the behavior resembles native >   notifications; > - `"bottom"` becomes `"bottom-start"`, to avoid triggering system >   features such as **Pull To Refresh** and **One-handed mode**. > - `"bottom-start"`/`"bottom-end"` are dismissed by swiping in either direction >   along the horizontal axis. |
+| `ref`             | `Ref<HTMLDivElement>`                                                                                                                                                                                          | `-`            |                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `slotProps`       | `{ root?: (Omit<HTMLAttributes<HTMLDivElement>, "children"> & HasRootRef<HTMLDivElement> & HasDataAttribute); action?: (HTMLAttributes<...> & ... 1 more ... & HasDataAttribute) \| undefined; } \| undefined` | `-`            | Props that can be passed into the component: - `root`: props passed to the component root; - `action`: props passed to the action button.                                                                                                                                                                                                                                                                      |
+| `subtitle`        | `ReactNode`                                                                                                                                                                                                    | `-`            | Extra line of text below `children`. Cannot be used together with `action`.                                                                                                                                                                                                                                                                                                                                    |
+
+### Snackbar.Basic \[#snackbar-basic-api]
+
+| Властивість  | Тип                          | Типово | Опис                                                                                                                                     |
+| ------------ | ---------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`     | `ReactNode`                  | `-`    | Action element. Cannot be used together with `subtitle`.                                                                                 |
+| `after`      | `ReactNode`                  | `-`    | Content on the right; can be a 24x24 icon.                                                                                               |
+| `before`     | `ReactNode`                  | `-`    | Can be one of the following components:  - a colored 24x24 or 28x28 pixel icon  - `<Avatar size={32} />`  - `<Image size={40} />`.       |
+| `getRootRef` | `Ref<HTMLDivElement>`        | `-`    |                                                                                                                                          |
+| `layout`     | `"horizontal" \| "vertical"` | `-`    | Action button layout options By default on desktops, or when `after` or `subtitle` is present, it is `vertical`, otherwise `horizontal`. |
+| `mode`       | `"default" \| "dark"`        | `-`    | Sets the snackbar style.                                                                                                                 |
+| `ref`        | `Ref<HTMLDivElement>`        | `-`    |                                                                                                                                          |
+| `subtitle`   | `ReactNode`                  | `-`    | Extra line of text below `children`. Cannot be used together with `action`.                                                              |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

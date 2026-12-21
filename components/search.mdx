@@ -1,0 +1,159 @@
+﻿---
+description: Поле пошуку з власною іконкою та кнопкою «Знайти».
+tags: search, forms
+title: Search
+canonical_url: https://spaces-ui.github.io/ui/components/search/
+---
+
+# Search \[tag:component]
+
+Поле пошуку з іконкою, яку можна налаштувати, і кнопкою «Знайти». Приймає властивості HTML-елемента `<input type="search">`.
+
+```jsx
+<Box maxInlineSize={400}>
+  <Search />
+</Box>
+```
+
+## Використання
+
+Використовуйте `Search` як окремий рядок пошуку, наприклад у шапці екрана. Щоб прибрати відступи навколо поля, передайте `noPadding`.
+
+Щоб вирівняти поле пошуку за висотою із сусідніми полями або кнопкою [`Button`](/components/button) розміру `l`, використовуйте [`Input`](/components/input) з `type="search"`.
+
+Розміри в темі `spacesBase` залежать від [щільності інтерфейсу](/overview/adaptivity#density).
+
+* `Search` — висота поля `36px` з `density="regular"` і `32px` з `density="compact"`.
+* Висота `Input` і мінімальна висота `Button size="l"` — `44px` з `density="regular"` і `36px` з `density="compact"`.
+
+```jsx
+const [query, setQuery] = React.useState('');
+
+return (
+  <Flex direction="column" gap="s">
+    <Input
+      type="search"
+      placeholder="Пошук за назвою"
+      before={<Icon20Search aria-hidden />}
+      value={query}
+      onChange={(event) => setQuery(event.target.value)}
+      slotProps={{ input: { 'aria-label': 'Пошук за назвою' } }}
+    />
+    <Button size="l" mode="secondary" onClick={() => setQuery('')} disabled={!query}>
+      Скинути
+    </Button>
+  </Flex>
+);
+```
+
+## Режим роботи
+
+* У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте `defaultValue`.
+* У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+Докладніше про режими роботи в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+```jsx
+// Неконтрольований стан
+<Search defaultValue="Пошук" />;
+
+// Контрольований стан
+const [value, setValue] = React.useState('Пошук');
+
+<Search value={value} onChange={(event) => setValue(event.target.value)} />;
+```
+
+## Користувацька іконка пошуку
+
+Щоб замінити іконку пошуку, передайте її в `icon`. Для керування відмальовуванням передайте в `icon` функцію. Вона отримає функцію відмальовування кнопки типу `RenderIconButtonFn`.
+
+```jsx
+<Search
+  defaultValue="value"
+  icon={(renderButton) => (
+    <Popover
+      content={({ onClose }) => (
+        <Box padding="system">
+          <CellButton before={<Icon28TagOutline />} onClick={onClose}>
+            За тегами
+          </CellButton>
+          <CellButton before={<Icon28CalendarOutline />} onClick={onClose}>
+            За датою
+          </CellButton>
+        </Box>
+      )}
+    >
+      {renderButton(<Icon24Filter />, { 'aria-label': 'Фільтри' })}
+    </Popover>
+  )}
+/>
+```
+
+## Кнопка «Знайти»
+
+Передайте обробник в `onFindButtonClick`, щоб показати кнопку «Знайти».
+
+```jsx
+<Search defaultValue="Пошук" onFindButtonClick={() => alert('Хто шукає, той завжди знайде.')} />
+```
+
+## Особливості iOS
+
+Щоб змінити текст кнопки скидання на iOS, передайте його в `after`.
+
+```jsx
+<Search after="Скинути" />
+```
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості внутрішнім елементам, наприклад CSS-класи, атрибути `data-*` і `aria-*` або обробники подій. Для доступу до елемента передайте `getRootRef`.
+
+```jsx
+const inputRef = React.useRef();
+
+return (
+  <Search
+    defaultValue="Приклад зі slotProps"
+    className="my-root-class"
+    data-testid="search-root"
+    id="search-input-id"
+    slotProps={{
+      root: {
+        id: 'search-root-id',
+      },
+      input: {
+        className: 'my-input-class',
+        'aria-label': 'Приклад slotProps',
+        getRootRef: inputRef,
+      },
+    }}
+  />
+)
+```
+
+## Властивості й методи \[#api]
+
+| Властивість         | Тип                                                                                                                                                                                                                                                      | Типово                    | Опис                                                                                                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `after`             | `ReactNode`                                                                                                                                                                                                                                              | `Cancel`                  | Only iOS. Text of the "cancel" button, which clears the text field and removes focus.                                                                                               |
+| `before`            | `ReactNode`                                                                                                                                                                                                                                              | `<Icon16SearchOutline />` | Content shown before the input.                                                                                                                                                     |
+| `clearButtonTestId` | `string`                                                                                                                                                                                                                                                 | `-`                       | **Deprecated**: Will be removed in a future major version. Use `slotProps={ clearButton: { 'data-testid': ... } }` instead.  Sets the `data-testid` attribute of the clear button.  |
+| `clearLabel`        | `string`                                                                                                                                                                                                                                                 | `Clear`                   | Text for screen readers describing the clear button.                                                                                                                                |
+| `defaultValue`      | `string`                                                                                                                                                                                                                                                 | `-`                       | Default input value.                                                                                                                                                                |
+| `findButtonTestId`  | `string`                                                                                                                                                                                                                                                 | `-`                       | Sets the `data-testid` attribute of the search button.                                                                                                                              |
+| `findButtonText`    | `string`                                                                                                                                                                                                                                                 | `Find`                    | Text of the Find button.                                                                                                                                                            |
+| `getRef`            | `Ref<HTMLInputElement>`                                                                                                                                                                                                                                  | `-`                       | **Deprecated**: Use `slotProps={ input: { getRootRef: ... } }` instead.                                                                                                             |
+| `getRootRef`        | `Ref<HTMLDivElement>`                                                                                                                                                                                                                                    | `-`                       |                                                                                                                                                                                     |
+| `hideClearButton`   | `boolean`                                                                                                                                                                                                                                                | `-`                       | Hides the clear button.                                                                                                                                                             |
+| `icon`              | `ReactNode \| ((renderFn: RenderIconButtonFn) => ReactNode)`                                                                                                                                                                                             | `-`                       | Search icon. Can be a React element or a function returning an element.                                                                                                             |
+| `iconLabel`         | `string`                                                                                                                                                                                                                                                 | `-`                       | Text for screen readers describing the search icon.                                                                                                                                 |
+| `noPadding`         | `boolean`                                                                                                                                                                                                                                                | `-`                       | Removes the component paddings.                                                                                                                                                     |
+| `onFindButtonClick` | `MouseEventHandler<HTMLElement>`                                                                                                                                                                                                                         | `-`                       | Handler called when the "Find" button is clicked.                                                                                                                                   |
+| `onIconClick`       | `PointerEventHandler<HTMLElement>`                                                                                                                                                                                                                       | `-`                       | Search icon click handler.                                                                                                                                                          |
+| `ref`               | `Ref<HTMLDivElement>`                                                                                                                                                                                                                                    | `-`                       |                                                                                                                                                                                     |
+| `slotProps`         | `{ root?: (HTMLAttributes<HTMLDivElement> & HasRootRef<HTMLDivElement> & HasDataAttribute); input?: InputHTMLAttributes<...> & ... 1 more ... & HasDataAttribute; clearButton?: HTMLAttributes<...> & ... 1 more ... & HasDataAttribute; } \| undefined` | `-`                       | Props that can be passed into the component: - `root`: props passed to the component root; - `input`: props passed to the input; - `clearButton`: props passed to the clear button. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

@@ -1,0 +1,189 @@
+﻿---
+description: Контейнер для розміщення елементів за допомогою CSS Flexbox.
+title: Flex
+canonical_url: https://spaces-ui.github.io/ui/components/flex/
+---
+
+# Flex \[tag:component]
+
+Контейнер для розміщення елементів за допомогою [CSS Flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox).
+
+```jsx
+<Flex gap="m" justify="center">
+  <Avatar size={48} initials="ДС" gradientColor="orange" />
+  <Avatar size={48} initials="ІМ" gradientColor="yellow" />
+  <Avatar size={48} initials="ВЖ" gradientColor="violet" />
+  <Avatar size={48} initials="ЄМ" gradientColor="green" />
+</Flex>
+```
+
+## Напрямок головної осі
+
+Властивість `direction` задає напрямок головної осі й відповідає CSS-властивості `flex-direction`.
+
+* `"row"` — елементи розташовуються в ряд зліва направо (для мов `ltr`) або справа наліво (для мов `rtl`) (типово);
+* `"column"` — елементи розташовуються в стовпець.
+
+### Інвертований напрямок
+
+Задається властивістю `reverse`.
+
+* `true` — застосовується інвертований порядок, еквівалентно `CSS`-властивостям `flex-direction: row-reverse` і `flex-direction: column-reverse`,
+  залежно від вказаного `direction`;
+* `false` — інвертований порядок не застосовується (типово).
+
+## Відступ між елементами
+
+Задається властивістю `gap`.
+
+Передайте число в пікселях або значення з дизайн-системи (`"2xs" | "xs" | "s" | "m" | "l" | "xl" | "2xl" | "3xl" | "4xl"`).
+
+Одне значення задає однаковий відступ між рядками й стовпцями. Щоб задати різні відступи, передайте масив `[row, column]`.
+
+## Вирівнювання вмісту
+
+### Вирівнювання за головною віссю
+
+Задається властивістю `justify` й еквівалентно `CSS`-властивості `justify-content`.
+
+* `"start"` — елементи розташовуються на початку головної осі;
+* `"end"` — елементи розташовуються в кінці головної осі;
+* `"center"` — елементи розташовуються по центру головної осі;
+* `"space-around"` — елементи розташовуються рівномірно за головною віссю, з відступом по боках;
+* `"space-between"` — елементи розташовуються рівномірно за головною віссю, перший і останній елементи притискаються до країв контейнера;
+* `"space-evenly"` — елементи розташовуються так, що відстань між будь-якими двома сусідніми елементами однакова.
+
+### Вирівнювання за допоміжною віссю
+
+Задається властивістю `align` й еквівалентно `CSS`-властивості `align-items`.
+
+* `"start"` — елементи розташовуються на початку допоміжної осі;
+* `"end"` — елементи розташовуються в кінці допоміжної осі;
+* `"center"` — елементи розташовуються по центру допоміжної осі;
+* `"stretch"` — елементи розтягуються на весь доступний простір за допоміжною віссю;
+* `"baseline"` — елементи розташовуються за базовою лінією.
+
+## Перенесення рядків
+
+Типово дочірні елементи компонента `Flex` переносяться на наступний рядок у разі переповнення контейнера.
+
+Властивість `noWrap` керує перенесенням дочірніх елементів.
+
+* `true` — елементи лишаються в одному рядку й можуть виходити за межі контейнера (`flex-wrap: nowrap`);
+* `false` — елементи переносяться на наступний рядок (`flex-wrap: wrap`, типово).
+
+## Відступи навколо контейнера
+
+Задається властивістю `margin`.
+
+* `"none"` — відступів немає (типово);
+* `"auto"` — увімкнено платформні відступи.
+
+Значення `margin="auto"` потрібне, щоб візуально вирівняти вміст у `Flex` з іншими компонентами Spaces UI (наприклад, [`Header`](/components/group#header) і [`SimpleCell`](/components/simple-cell)). Тому воно зазвичай актуальне лише для верхньорівневих компонентів `Flex`.
+
+```jsx
+<Group layoutMode="card" header={<Header size="s">Друзі</Header>}>
+  <Flex gap="m" justify="center" margin="auto">
+    <Avatar size={48} initials="ДС" gradientColor="orange" />
+    <Avatar size={48} initials="ІМ" gradientColor="yellow" />
+    <Avatar size={48} initials="ВЖ" gradientColor="violet" />
+    <Avatar size={48} initials="ЄМ" gradientColor="green" />
+  </Flex>
+</Group>
+```
+
+## ~~Flex.Item~~ \[tag:component]
+
+> Підкомпонент застарів. Використовуйте [`Box`](/components/box), який тепер приймає всі властивості `Flex.Item`.
+
+`Flex.Item` огортає окремий елемент `Flex`, щоб задати йому власні flex-властивості, наприклад `flex-basis`.
+
+```jsx
+<Flex gap="m" justify="center" margin="auto">
+  <Card Component="div">Колонка</Card>
+  <Flex.Item flexBasis={100}>
+    <Card Component="div">Ширина 100px</Card>
+  </Flex.Item>
+  <Flex flexBasis={100}>
+    <Card Component="div">Я краще ширина 100px</Card>
+  </Flex>
+  <Card Component="div">Колонка</Card>
+</Flex>
+```
+
+## Властивості компонентів розкладки
+
+> Компонент `Flex` має спільні властивості, які дають змогу керувати відступами, розмірами, позиціонуванням,
+> переповненням і flex-властивостями.
+> Докладніше в [документації `Box`](/components/box/#layout-props).
+
+## Властивості й методи \[#api]
+
+### Flex \[#flex-api]
+
+| Властивість          | Тип                                                                                                   | Типово  | Опис                                                                                                                                                                                                                                                                                           |
+| -------------------- | ----------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `align`              | `"start" \| "center" \| "baseline" \| "end" \| "stretch"`                                             | `-`     | Alignment of items on the cross axis, equivalent to `align-items`.                                                                                                                                                                                                                             |
+| `alignSelf`          | `AlignSelfProp`                                                                                       | `-`     | Sets an alignment different from the parent's, equivalent to `align-self`.                                                                                                                                                                                                                     |
+| `blockSize`          | `SizeProp`                                                                                            | `-`     | Element size on the block axis (the height with a horizontal writing mode).                                                                                                                                                                                                                    |
+| `Component`          | `ElementType<any, keyof IntrinsicElements>`                                                           | `-`     |                                                                                                                                                                                                                                                                                                |
+| `direction`          | `"row" \| "column"`                                                                                   | `row`   | Axis direction, equivalent to `flex-direction`.                                                                                                                                                                                                                                                |
+| `display`            | `"none" \| "flex" \| "inline-flex"`                                                                   | `flex`  | Sets the css `display` property.                                                                                                                                                                                                                                                               |
+| `flexBasis`          | `FlexBasisProp`                                                                                       | `-`     | Initial size of the flex item.                                                                                                                                                                                                                                                                 |
+| `flexGrow`           | `FlexGrowProp`                                                                                        | `-`     | How much the element grows relative to other flex items.                                                                                                                                                                                                                                       |
+| `flexShrink`         | `FlexShrinkProp`                                                                                      | `-`     | How much the element shrinks relative to other flex items.                                                                                                                                                                                                                                     |
+| `gap`                | `GapsProp`                                                                                            | `0`     | Gaps between items. A value from the list of predefined presets or a number converted to pixels. An array sets the gaps between columns and rows \[row, column] if they differ.                                                                                                                |
+| `getRootRef`         | `Ref<HTMLElement>`                                                                                    | `-`     |                                                                                                                                                                                                                                                                                                |
+| `inlineSize`         | `SizeProp`                                                                                            | `-`     | Element size on the inline axis (the width with a horizontal writing mode).                                                                                                                                                                                                                    |
+| `inset`              | `InsetProp`                                                                                           | `-`     | Offset by `top`, `right`, `bottom` and `left` at once.                                                                                                                                                                                                                                         |
+| `insetBlock`         | `InsetProp`                                                                                           | `-`     | Inset on the block axis (the `top`/`bottom` properties with a horizontal writing mode).                                                                                                                                                                                                        |
+| `insetBlockEnd`      | `InsetProp`                                                                                           | `-`     | Block-end inset (the `bottom` property with a horizontal writing mode).                                                                                                                                                                                                                        |
+| `insetBlockStart`    | `InsetProp`                                                                                           | `-`     | Block-start inset (the `top` property with a horizontal writing mode).                                                                                                                                                                                                                         |
+| `insetInline`        | `InsetProp`                                                                                           | `-`     | Inset on the inline axis (the `left`/`right` properties with a horizontal writing mode).                                                                                                                                                                                                       |
+| `insetInlineEnd`     | `InsetProp`                                                                                           | `-`     | Inline-end inset (the `right` property with a horizontal writing mode).                                                                                                                                                                                                                        |
+| `insetInlineStart`   | `InsetProp`                                                                                           | `-`     | Inline-start inset (the `left` property with a horizontal writing mode).                                                                                                                                                                                                                       |
+| `justify`            | `FlexContentProps`                                                                                    | `-`     | Alignment of items on the main axis, equivalent to `justify-content`.                                                                                                                                                                                                                          |
+| `justifySelf`        | `JustifySelfProp`                                                                                     | `-`     | Sets an alignment different from the parent's, equivalent to `justify-self`.                                                                                                                                                                                                                   |
+| `margin`             | `"none" \| "auto" \| MarginProp`                                                                      | `none`  | Container margins. Special values are also supported: `none` — disables extra margins; `auto` — enables platform margins around the container.                                                                                                                                                 |
+| `marginBlock`        | `MarginProp`                                                                                          | `-`     | Margins on the block axis.                                                                                                                                                                                                                                                                     |
+| `marginBlockEnd`     | `MarginProp`                                                                                          | `-`     | Block-end margin.                                                                                                                                                                                                                                                                              |
+| `marginBlockStart`   | `MarginProp`                                                                                          | `-`     | Block-start margin.                                                                                                                                                                                                                                                                            |
+| `marginInline`       | `MarginProp`                                                                                          | `-`     | Margins on the inline axis.                                                                                                                                                                                                                                                                    |
+| `marginInlineEnd`    | `MarginProp`                                                                                          | `-`     | Inline-end margin.                                                                                                                                                                                                                                                                             |
+| `marginInlineStart`  | `MarginProp`                                                                                          | `-`     | Inline-start margin.                                                                                                                                                                                                                                                                           |
+| `maxBlockSize`       | `SizeProp`                                                                                            | `-`     | Maximum element size on the block axis (the height with a horizontal writing mode).                                                                                                                                                                                                            |
+| `maxInlineSize`      | `CSSGlobalValue \| ((string \| number) & Nothing) \| "max-content" \| "min-content" \| "fit-content"` | `-`     | Maximum element size on the inline axis (the width with a horizontal writing mode).                                                                                                                                                                                                            |
+| `minBlockSize`       | `SizeProp`                                                                                            | `-`     | Minimum element size on the block axis (the height with a horizontal writing mode).                                                                                                                                                                                                            |
+| `minInlineSize`      | `CSSGlobalValue \| ((string \| number) & Nothing) \| "max-content" \| "min-content" \| "fit-content"` | `-`     | Minimum element size on the inline axis (the width with a horizontal writing mode).                                                                                                                                                                                                            |
+| `noWrap`             | `boolean`                                                                                             | `false` | Disables content wrapping, equivalent to `flex-wrap=nowrap`.                                                                                                                                                                                                                                   |
+| `overflow`           | `OverflowValue`                                                                                       | `-`     | Controls content overflow.                                                                                                                                                                                                                                                                     |
+| `overflowBlock`      | `OverflowValue`                                                                                       | `-`     | Controls content overflow on the block axis (the `overflow-y` property with a horizontal writing mode).                                                                                                                                                                                        |
+| `overflowInline`     | `OverflowValue`                                                                                       | `-`     | Controls content overflow on the inline axis (the `overflow-x` property with a horizontal writing mode).                                                                                                                                                                                       |
+| `padding`            | `PaddingProp`                                                                                         | `-`     | Paddings on all sides.                                                                                                                                                                                                                                                                         |
+| `paddingBlock`       | `PaddingProp`                                                                                         | `-`     | Paddings on the block axis.                                                                                                                                                                                                                                                                    |
+| `paddingBlockEnd`    | `PaddingProp`                                                                                         | `-`     | Block-end padding.                                                                                                                                                                                                                                                                             |
+| `paddingBlockStart`  | `PaddingProp`                                                                                         | `-`     | Block-start padding.                                                                                                                                                                                                                                                                           |
+| `paddingInline`      | `PaddingProp`                                                                                         | `-`     | Paddings on the inline axis.                                                                                                                                                                                                                                                                   |
+| `paddingInlineEnd`   | `PaddingProp`                                                                                         | `-`     | Inline-end padding.                                                                                                                                                                                                                                                                            |
+| `paddingInlineStart` | `PaddingProp`                                                                                         | `-`     | Inline-start padding.                                                                                                                                                                                                                                                                          |
+| `position`           | `PositionValue`                                                                                       | `-`     | Element positioning.                                                                                                                                                                                                                                                                           |
+| `ref`                | `Ref<HTMLElement>`                                                                                    | `-`     |                                                                                                                                                                                                                                                                                                |
+| `render`             | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)`       | `-`     | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+| `reverse`            | `boolean`                                                                                             | `false` | Inverts the direction, equivalent to `row-reverse` `column-reverse`.                                                                                                                                                                                                                           |
+
+### Flex.Item \[#flex-item-api]
+
+| Властивість   | Тип                                                                                             | Типово | Опис                                                                                                                                                                                                                                                                                           |
+| ------------- | ----------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alignSelf`   | `AlignSelfProp`                                                                                 | `-`    | Sets an alignment different from the parent's, equivalent to `align-self`.                                                                                                                                                                                                                     |
+| `Component`   | `ElementType<any, keyof IntrinsicElements>`                                                     | `-`    |                                                                                                                                                                                                                                                                                                |
+| `flex`        | `"content" \| "fixed" \| "grow" \| "shrink"`                                                    | `-`    | Sets predefined values of the `flex` property:  - `grow` equals `1 0 auto` - `shrink` equals `0 1 auto` - `content` equals `1 1 auto` - `fixed` equals `0 0 auto`.                                                                                                                             |
+| `flexBasis`   | `FlexBasisProp`                                                                                 | `-`    | Initial size of the flex item.                                                                                                                                                                                                                                                                 |
+| `getRootRef`  | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `justifySelf` | `JustifySelfProp`                                                                               | `-`    | Sets an alignment different from the parent's, equivalent to `justify-self`.                                                                                                                                                                                                                   |
+| `ref`         | `Ref<HTMLElement>`                                                                              | `-`    |                                                                                                                                                                                                                                                                                                |
+| `render`      | `((props: AllHTMLAttributes<HTMLElement> & Omit<HasRootRef<HTMLElement>, "ref">) => ReactNode)` | `-`    | Lets you override the component render, receiving the assembled props (including the computed `className` and `style`). Used instead of `Component`.  Lets you combine several components flexibly without creating intermediate DOM nodes and without remounting the subtree on every render. |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

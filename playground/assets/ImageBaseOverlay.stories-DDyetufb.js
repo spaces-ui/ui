@@ -1,0 +1,5 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./jsx-runtime-DclU3Yl9.js";import{i as r,n as i,t as a}from"./constants-2RT9JEP0.js";import{i as o,n as s,r as c,t as l}from"./ImageBase-BOkrfYYC.js";import{n as u,o as d}from"./mock-DgMrteHQ.js";var f=t({Playground:()=>h,__namedExportsOrder:()=>g,default:()=>m}),p,m,h,g;function _(){return(_=e((()=>{r(),d(),s(),o(),p=n(),m={title:`Data Display/ImageBase/ImageBaseOverlay`,component:c,parameters:{...a,...i},decorators:[e=>(0,p.jsx)(l,{size:48,src:u(`app_shorm_online`),alt:`Storm Online app`,children:(0,p.jsx)(e,{})})]},h=e=>(0,p.jsx)(l,{size:48,src:u(`app_shorm_online`),alt:`Storm Online app`,children:(0,p.jsx)(l.Overlay,{...e})}),h.args={"aria-label":`Image button`},g=[`Playground`],h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`(props: ImageBaseOverlayProps) => (
+  <ImageBase size={48} src={getAvatarUrl('app_shorm_online')} alt="Storm Online app">
+    <ImageBase.Overlay {...props} />
+  </ImageBase>
+)`,...h.parameters?.docs?.source}}}})))()}export{h as n,_ as r,f as t};

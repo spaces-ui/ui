@@ -1,0 +1,76 @@
+﻿---
+description: Компонент задає напрямок вмісту.
+tags: provider
+title: DirectionProvider
+canonical_url: https://spaces-ui.github.io/ui/components/direction-provider/
+---
+
+# DirectionProvider \[tag:component]
+
+Компонент задає напрямок вмісту.
+
+## Напрямок вмісту
+
+Задається властивістю `value`.
+
+* `"ltr"` — зліва направо, як у більшості мов;
+* `"rtl"` — справа наліво, як в арабській та івриті.
+
+```jsx
+<DirectionProvider value="rtl">
+  {/* частина вашого застосунку, що потребує перевизначення напрямку вмісту */}
+</DirectionProvider>
+```
+
+> **Зверніть увагу**
+>
+> Завжди задавайте атрибут `dir` кореневому елементу всередині `DirectionProvider`. За цим атрибутом браузер визначає напрямок логічних властивостей CSS.
+>
+> ```jsx {2,13,15}
+> function MyContent() {
+>   const direction = useDirection();
+>
+>   return (
+>     <div dir={direction}>
+>       <div style={{ marginInlineStart: '16px' }}>Відступ ліворуч для LTR і праворуч для RTL</div>
+>     </div>
+>   );
+> }
+>
+> function App() {
+>   return (
+>     <DirectionProvider value="rtl">
+>       <MyContent />
+>     </DirectionProvider>
+>   );
+> }
+> ```
+
+## Хук useDirection \[#use-direction]
+
+Хук `useDirection` повертає поточний напрямок вмісту.
+
+```jsx
+import { useDirection } from '@spaces-ui/ui';
+```
+
+```jsx
+const direction = useDirection();
+```
+
+## Властивості й методи \[#api]
+
+### DirectionProvider \[#direction-provider-api]
+
+| Властивість       | Тип         | Типово | Опис               |
+| ----------------- | ----------- | ------ | ------------------ |
+| `**children** \*` | `ReactNode` | `-`    | Content.           |
+| `**value** \*`    | `Direction` | `-`    | Content direction. |
+
+### useDirection \[#use-direction-api]
+
+*Не приймає властивостей*
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)

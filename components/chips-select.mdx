@@ -1,0 +1,312 @@
+﻿---
+description: Поле для вибору кількох значень із випадного списку.
+tags: selection, search
+title: ChipsSelect
+canonical_url: https://spaces-ui.github.io/ui/components/chips-select/
+---
+
+# ChipsSelect \[tag:component]
+
+Поле для вибору кількох значень із випадного списку.
+Користувач вибирає значення зі списку й може додавати свої, якщо задано `creatable`. Компонент показує кожне вибране значення як `Chip`.
+
+Пов’язані компоненти:
+
+* [`Chip`](/components/chip)
+
+```jsx
+<ChipsSelect
+  options={[
+    { value: 'red', label: 'Червоний' },
+    { value: 'blue', label: 'Синій' },
+    { value: 'green', label: 'Зелений' },
+  ]}
+  placeholder="Виберіть значення"
+/>
+```
+
+## Режим роботи
+
+Докладніше про режими роботи читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не передавайте `value`. Щоб задати початкове значення, використовуйте `defaultValue`.
+У контрольованому режимі задавайте значення через `value` і обробляйте його зміни в `onChange`.
+
+```jsx
+// Неконтрольований стан
+<ChipsSelect
+  defaultValue={[
+    {
+      value: 'red',
+      label: 'Червоний',
+    },
+  ]}
+/>;
+
+// Контрольований стан
+const [colors, setColors] = React.useState([]);
+
+<ChipsSelect value={colors} onChange={setColors} />;
+```
+
+## Керування введенням
+
+### Додавання нового значення
+
+Властивість `creatable` дає змогу додавати значення, яких немає в списку.
+
+* `true` — значення додається після натискання `Enter`.
+* Рядок — значення можна додати натисканням `Enter` або кнопкою в списку.
+
+```jsx
+<ChipsSelect
+  options={[
+    { value: 'red', label: 'Червоний' },
+    { value: 'blue', label: 'Синій' },
+    { value: 'green', label: 'Зелений' },
+  ]}
+  placeholder="Виберіть значення"
+  creatable="Додати нову опцію"
+/>
+```
+
+### Роздільник
+
+> Роздільник працює лише з увімкненим `creatable`.
+
+Властивість `delimiter` розбиває введений або вставлений текст на кілька значень. Наприклад, з `delimiter=","` із тексту «Червоний,Синій» вийде два елементи — «Червоний» і «Синій».
+
+У `delimiter` можна передати рядок, масив рядків або регулярний вираз.
+
+```jsx
+<ChipsSelect
+  options={[
+    { value: 'red', label: 'Червоний' },
+    { value: 'blue', label: 'Синій' },
+    { value: 'green', label: 'Зелений' },
+  ]}
+  creatable="Додати нову опцію"
+  placeholder="Використовуйте кому"
+  delimiter=","
+/>
+```
+
+### Втрата фокусу
+
+Типово під час втрати фокусу компонент не додає введене значення. Щоб додавати його, передайте `addOnBlur`.
+
+```jsx
+<ChipsSelect
+  options={[
+    { value: 'red', label: 'Червоний' },
+    { value: 'blue', label: 'Синій' },
+    { value: 'green', label: 'Зелений' },
+  ]}
+  placeholder="Введіть значення"
+  creatable
+  addOnBlur
+/>
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` робить поле недоступним і змінює його вигляд.
+
+```jsx
+<ChipsSelect
+  options={[{ value: 'red', label: 'Червоний' }]}
+  defaultValue={[{ value: 'red', label: 'Червоний' }]}
+  disabled
+/>
+```
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Передайте `"error"` у разі помилки або `"valid"` після успішної перевірки.
+
+> Якщо поле розташоване всередині [`FormItem`](/components/form-item), достатньо задати `status` у `FormItem`.
+
+```jsx
+<ChipsSelect
+  options={[{ value: 'red', label: 'Червоний' }]}
+  defaultValue={[{ value: 'red', label: 'Червоний' }]}
+  status="error"
+/>
+<ChipsSelect
+  options={[{ value: 'green', label: 'Зелений' }]}
+  defaultValue={[{ value: 'green', label: 'Зелений' }]}
+  status="valid"
+/>
+```
+
+## Кастомізація
+
+### Візуальне оформлення
+
+Щоб змінити оформлення вибраного значення, передайте `renderChip`. В обробнику можна налаштувати `Chip` або повернути власний компонент.
+
+Щоб змінити оформлення пункту списку, передайте `renderOption`. В обробнику можна налаштувати [`CustomSelectOption`](/components/custom-select#custom-select-option) або повернути власний компонент.
+
+```jsx
+<ChipsSelect
+  options={[
+    {
+      value: '1',
+      label: 'Олена',
+      src: 'https://avatars.githubusercontent.com/u/5850354?s=50',
+    },
+    { value: '2', label: 'Данило', src: 'https://avatars.githubusercontent.com/u/14944123?s=50' },
+  ]}
+  renderChip={({ value, label, ...rest }, { src }) => (
+    <Chip value={value} before={<Avatar src={src} size={20} aria-hidden />} {...rest}>
+      {label}
+    </Chip>
+  )}
+  renderOption={(props, { src }) => {
+    return <CustomSelectOption before={<Avatar src={src} size={20} aria-hidden />} {...props} />;
+  }}
+  placeholder="Виберіть користувача"
+/>
+```
+
+Перший аргумент `renderChip` і `renderOption` містить властивості, потрібні для доступності. Якщо повертаєте власний компонент, передайте йому ці властивості й обробіть їх. Другий аргумент містить об’єкт зі значенням конкретного пункту.
+
+## slotProps
+
+Через `slotProps` передавайте властивості внутрішнім елементам, наприклад кореневому контейнеру або `input`.
+
+Наприклад, передайте CSS-клас, атрибут `data-*` або `aria-*`, обробник події чи `getRootRef` для доступу до елемента.
+
+```jsx
+const inputRef = React.useRef();
+
+return (
+  <ChipsSelect
+    options={[
+      { value: 'red', label: 'Червоний' },
+      { value: 'blue', label: 'Синій' },
+      { value: 'green', label: 'Зелений' },
+    ]}
+    placeholder="Виберіть значення"
+    className="my-root-class"
+    data-testid="chips-select-root"
+    id="colors-input-id"
+    slotProps={{
+      root: {
+        id: 'chips-select-root-id',
+      },
+      input: {
+        className: 'my-input-class',
+        'aria-label': 'Приклад slotProps',
+        getRootRef: inputRef,
+      },
+    }}
+  />
+)
+```
+
+## Стан завантаження
+
+Поки поле недоступне, покажіть `SelectMimicry` із заглушками вибраних значень і стрілки.
+
+```jsx
+<SelectMimicry after={<Skeleton width={16} />} aria-busy>
+  <Skeleton width={60} /> <Skeleton width={60} />
+</SelectMimicry>
+```
+
+## Доступність (a11y) \[#a11y]
+
+Компонент забезпечує базову доступність через стандартні `HTML`-атрибути й `ARIA`-ролі.
+
+Задайте полю доступне ім’я одним із таких способів.
+
+* Огорніть поле в `<label>`.
+
+  ```jsx
+  <label>
+    Список виконавців
+    <ChipsSelect options={colors} placeholder="Введіть назву" />
+  </label>
+  ```
+
+* Задайте полю `id` і вкажіть цей ідентифікатор у `htmlFor` у `<label>` або [`FormItem`](/components/form-item).
+
+  ```jsx
+  <label htmlFor="chips">Список виконавців</label>
+  <ChipsSelect options={colors} placeholder="Введіть назву" id="chips"/>
+  ```
+
+  ```jsx
+  <FormItem top="Список виконавців" htmlFor="chips">
+    <ChipsSelect options={colors} placeholder="Введіть назву" id="chips" />
+  </FormItem>
+  ```
+
+* Укажіть `aria-label`.
+
+  ```jsx
+  <ChipsSelect options={colors} placeholder="Введіть назву" aria-label="Список виконавців" />
+  ```
+
+Щоб задати ім’я списку вибраних значень, використовуйте `chipsListLabel`.
+
+## Властивості й методи \[#api]
+
+| Властивість                         | Тип                                                                                                                                                                                              | Типово                                                   | Опис                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `addOnBlur`                         | `boolean`                                                                                                                                                                                        | `-`                                                      | Adds the value to the list on the `onBlur` event (use together with `creatable`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `align`                             | `AlignType`                                                                                                                                                                                      | `-`                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `allowClearButton`                  | `boolean`                                                                                                                                                                                        | `-`                                                      | If `true`, a clear button is shown on the right.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `before`                            | `ReactNode`                                                                                                                                                                                      | `-`                                                      | Adds an icon on the left.  Recommendations:  - Use the following icon sizes: `12` \| `16` \| `20` \| `24` \| `28`. - Use [IconButton](https://spaces-ui.github.io/ui/components/icon-button) if you need an icon that reacts to clicks.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `chipsListLabel`                    | `string`                                                                                                                                                                                         | `-`                                                      | `aria-label` for the list of selected options.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `ClearButton`                       | `ComponentType<FormFieldClearButtonProps>`                                                                                                                                                       | `-`                                                      | Custom clear button. Must accept the required `onClick` prop.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `clearButtonShown`                  | `boolean`                                                                                                                                                                                        | `-`                                                      | Whether to show the clear button.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `clearButtonTestId`                 | `string`                                                                                                                                                                                         | `-`                                                      | (e2e) testId of the clear button.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `closeAfterSelect`                  | `boolean`                                                                                                                                                                                        | `true`                                                   | Closes the dropdown after an item is selected.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `creatable`                         | `string \| boolean`                                                                                                                                                                              | `false`                                                  | Allows creating chips that are not in the list: - `true` – added with the Enter key; - `<text>` – besides adding with Enter, a menu item with this text appears. Text of the menu item that creates chips on click; it also controls whether the item is shown (it is shown once no options are left in the list).                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `defaultInputValue`                 | `string`                                                                                                                                                                                         | `-`                                                      | Default input value.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `defaultValue`                      | `Option[]`                                                                                                                                                                                       | `-`                                                      | Default selected options.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `delimiter`                         | `string \| RegExp \| string[]`                                                                                                                                                                   | `-`                                                      | A character or string used as a delimiter to create options automatically from the text typed in the input. Accepts: - `string` - a plain string - `RegExp` - a regular expression - `string[]` - an array of strings to split the input by.  Works in two scenarios: 1. When a delimiter is typed, the text before it is turned into a new option.    For example, with `delimiter=","` typing "option1," creates the option "option1".  2. When pasting from the clipboard, if the pasted text contains delimiters,    it is split into several options automatically.    For example, with `delimiter=","` pasting "option1,option2,option3" creates    three separate options: "option1", "option2" and "option3". |
+| `disabled`                          | `boolean`                                                                                                                                                                                        | `-`                                                      | Disables interaction with the component.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `dropdownAutoWidth`                 | `boolean`                                                                                                                                                                                        | `-`                                                      | The dropdown width depends on its content.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `dropdownOffsetDistance`            | `number`                                                                                                                                                                                         | `0`                                                      | Dropdown offset.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `dropdownTestId`                    | `string`                                                                                                                                                                                         | `-`                                                      | Sets the `data-testid` attribute of the dropdown.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `emptyText`                         | `string`                                                                                                                                                                                         | `Nothing found`                                          | Text shown when the list of options is empty.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `fetching`                          | `boolean`                                                                                                                                                                                        | `false`                                                  | Renders a Spinner instead of the options in the dropdown.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `filterFn`                          | `false \| FilterFn<Option>`                                                                                                                                                                      | `-`                                                      | Function that filters the options in the list.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `forceDropdownPortal`               | `boolean`                                                                                                                                                                                        | `-`                                                      | Forces the use of a portal.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `getNewOptionData`                  | `GetNewOptionData<Option>`                                                                                                                                                                       | `-`                                                      | Function that creates a new option.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `getOptionLabel`                    | `GetOptionLabel<Option>`                                                                                                                                                                         | `-`                                                      | Label selector.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `getOptionValue`                    | `GetOptionValue<Option>`                                                                                                                                                                         | `-`                                                      | Value selector.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `getRef`                            | `Ref<HTMLInputElement>`                                                                                                                                                                          | `-`                                                      | **Deprecated**: Use `slotProps={ input: { getRootRef: ... } }` instead.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `getRootRef`                        | `Ref<HTMLDivElement>`                                                                                                                                                                            | `-`                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `icon`                              | `ReactNode`                                                                                                                                                                                      | `-`                                                      | Dropdown icon.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `inputValue`                        | `string`                                                                                                                                                                                         | `-`                                                      | Input value.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `mode`                              | `"default" \| "plain"`                                                                                                                                                                           | `-`                                                      | Display mode.  - `default` — shows the background, the border and the placeholder text, if any. - `plain` — shows only the placeholder text.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `noMaxHeight`                       | `boolean`                                                                                                                                                                                        | `false`                                                  | Disables the default max height.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `onChange`                          | `OnChange<Option>`                                                                                                                                                                               | `-`                                                      | Selected options change handler.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `onChangeStart`                     | `((event: KeyboardEvent<Element> \| MouseEvent<Element, MouseEvent>, option: Option) => void)`                                                                                                   | `-`                                                      | Event fired before `onChange`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `onClose`                           | `VoidFunction`                                                                                                                                                                                   | `-`                                                      | Called when the dropdown hides.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `onInputChange`                     | `OnInputChange`                                                                                                                                                                                  | `-`                                                      | Input value change handler.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `onOpen`                            | `VoidFunction`                                                                                                                                                                                   | `-`                                                      | Called when the dropdown opens.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `options`                           | `Option[]`                                                                                                                                                                                       | `-`                                                      | List of options in the dropdown.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `overscrollBehavior`                | `"none" \| "auto" \| "contain"`                                                                                                                                                                  | `-`                                                      | Overscroll behavior, see the [documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `placement`                         | `"top" \| "bottom"`                                                                                                                                                                              | `bottom`                                                 | Dropdown placement.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `ref`                               | `Ref<HTMLDivElement>`                                                                                                                                                                            | `-`                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `renderChip`                        | `RenderChip<Option>`                                                                                                                                                                             | `[Chip](#/Chip) is used`                                 | Render prop function that returns your own component.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `renderDropdown`                    | `({ defaultDropdownContent, }: { defaultDropdownContent: ReactNode; }) => ReactNode`                                                                                                             | `-`                                                      | Render prop for custom rendering of the dropdown content. `defaultDropdownContent` contains the list of options.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `renderOption`                      | `((props: CustomSelectOptionProps, option: Option) => ReactNode)`                                                                                                                                | \`(props: CustomSelectOptionProps): React.ReactNode => ( |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| \<CustomSelectOption \{...props} /> |                                                                                                                                                                                                  |                                                          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| )\`                                 | Function that renders a custom option in the dropdown.                                                                                                                                           |                                                          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `selectedBehavior`                  | `"hide" \| "highlight"`                                                                                                                                                                          | `highlight`                                              | Show or hide already selected options.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `slotProps`                         | `{ root?: (HTMLAttributes<HTMLDivElement> & HasRootRef<HTMLDivElement> & HasDataAttribute); input?: (InputHTMLAttributes<...> & ... 1 more ... & HasDataAttribute) \| undefined; } \| undefined` | `-`                                                      | Props that can be passed into the component: - `root`: props passed to the component root; - `input`: props passed to the input.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `sortFn`                            | `false \| SortFn<Option>`                                                                                                                                                                        | `false`                                                  | Function that sorts the options in the list.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `status`                            | `"default" \| "error" \| "valid"`                                                                                                                                                                | `default`                                                | Field display status in a form.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `value`                             | `Option[]`                                                                                                                                                                                       | `-`                                                      | Selected options.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+## Sitemap
+
+[Мапа документації Spaces UI](https://spaces-ui.github.io/ui/sitemap.md)
