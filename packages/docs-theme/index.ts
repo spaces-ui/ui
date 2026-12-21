@@ -3,7 +3,6 @@ export {
   GithubIcon,
   FigmaIcon,
   LogoIcon,
-  LogoIconUwu,
   CodeSandboxIcon,
   StackBlitzIcon,
 } from './src/icons';

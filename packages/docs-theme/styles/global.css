@@ -28,15 +28,3 @@ body {
   line-height: var(--spaces--font_paragraph--line_height--regular);
   background-color: var(--spaces--color_background_content);
 }
-
-.yes-uwu {
-  display: none;
-}
-
-.uwu .no-uwu {
-  display: none;
-}
-
-.uwu .yes-uwu {
-  display: block;
-}

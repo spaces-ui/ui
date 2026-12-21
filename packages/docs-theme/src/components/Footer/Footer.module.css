@@ -1,6 +1,7 @@
 .root {
   max-inline-size: calc(var(--spaces_docs--max-width) - 40px);
-  block-size: var(--spaces_docs--footer-height);
+  min-block-size: var(--spaces_docs--footer-height);
+  padding-block: 16px;
   padding-inline-start: var(--spaces_docs--sidebar-width);
   margin-inline: auto;
   border-block-start: 1px solid var(--spaces_docs--color_stroke_separator_secondary);
@@ -8,6 +9,6 @@
 
 @media (--viewWidth-tabletMinus), (--viewWidth-tablet) {
   .root {
-    padding-inline-start: var(--spaces--spacing_size_4xl);
+    padding-inline: var(--spaces--spacing_size_4xl);
   }
 }

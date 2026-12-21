@@ -1,6 +1,6 @@
 'use client';
 
-import { LogoIcon, LogoIconUwu, Navbar } from '@spaces-ui/docs-theme';
+import { LogoIcon, Navbar } from '@spaces-ui/docs-theme';
 
 const additionalItems = [
   {
@@ -19,12 +19,7 @@ const additionalItems = [
 export function DocsNavbar() {
   return (
     <Navbar
-      logo={
-        <>
-          <LogoIcon />
-          <LogoIconUwu />
-        </>
-      }
+      logo={<LogoIcon />}
       logoHref="/overview/get-started"
       additionalItems={additionalItems}
     />

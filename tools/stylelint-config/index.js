@@ -1,8 +1,8 @@
 export default {
   plugins: [
-    './dist/stylelint-selector-bem-pattern/index.js',
-    './dist/stylelint-logical-shorthands/index.js',
-    './dist/stylelint-css-property-memory/index.js',
+    './plugins/stylelint-selector-bem-pattern/index.js',
+    './plugins/stylelint-logical-shorthands/index.js',
+    './plugins/stylelint-css-property-memory/index.js',
   ],
   rules: {
     'max-nesting-depth': [0, { ignoreAtRules: ['supports'] }],

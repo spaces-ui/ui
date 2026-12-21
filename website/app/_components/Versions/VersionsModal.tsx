@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { Div, ModalPage, ModalPageHeader, PanelSpinner, SimpleCell } from '@spaces-ui/ui';
-import semverGte from 'semver/functions/gte';
 import semverRcompare from 'semver/functions/rcompare';
 import useSWR, { preload } from 'swr';
 
@@ -13,11 +12,6 @@ interface PackageInfoProps {
   versions: Record<string, unknown>;
 }
 
-// Стара документація доступна з цієї версії
-const MINIMUM_OLD_VERSION = '3.12.4';
-// Нова документація доступна з цієї версії
-const MINIMUM_VERSION = '7.5.0';
-
 function filterPrereleaseVersion(version: string) {
   return !version.includes('-');
 }
@@ -26,9 +20,7 @@ function processData(data?: PackageInfoProps) {
   if (!data) {
     return null;
   }
-  const allVersions = Object.keys(data.versions);
-  const fromIndex = allVersions.indexOf(MINIMUM_OLD_VERSION);
-  return allVersions.slice(fromIndex).filter(filterPrereleaseVersion).sort(semverRcompare);
+  return Object.keys(data.versions).filter(filterPrereleaseVersion).sort(semverRcompare);
 }
 
 interface VersionsModalProps extends VersionsProps {
@@ -80,15 +72,10 @@ function VersionsModalInner() {
   return data.map((version) => (
     <SimpleCell
       key={version}
-      href={
-        semverGte(version, MINIMUM_VERSION)
-          ? `https://spaces-ui.github.io/ui/${version}${location.hash}`
-          : `https://spaces-ui.github.io/ui/${version}${location.hash}`
-      }
+      href={`https://spaces-ui.github.io/ui/${version}${location.hash}`}
       target="_blank"
     >
       {version}
-      {semverGte(version, MINIMUM_VERSION) ? '' : ' ↗'}
     </SimpleCell>
   ));
 }

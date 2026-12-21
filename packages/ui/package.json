@@ -1,6 +1,6 @@
 {
   "type": "module",
-  "version": "8.6.0",
+  "version": "1.0.0",
   "name": "@spaces-ui/ui",
   "description": "Spaces UI library",
   "module": "./dist/index.js",

@@ -3,3 +3,4 @@ export { RedirectHandler } from './RedirectHandler';
 export { FooterLinks } from './FooterLinks';
 export { AlternateMdxLink } from './AlternateMdxLink';
 export { DocsNavbar } from './DocsNavbar';
+export { SupportPopup } from './SupportBanner/SupportPopup';

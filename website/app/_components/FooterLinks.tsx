@@ -1,8 +1,8 @@
 import type * as React from 'react';
-import { LogoIcon, LogoIconUwu, NextLink } from '@spaces-ui/docs-theme';
+import { LogoIcon, NextLink } from '@spaces-ui/docs-theme';
 import { Icon16LinkOutline } from '@spaces-ui/icons';
 import { Button } from '@spaces-ui/ui';
-import { UwuModeSwitcher } from './UwuModeSwitcher.tsx';
+import { SupportBanner } from './SupportBanner/SupportBanner';
 
 function FooterLink({ children, href }: React.PropsWithChildren<{ href: string }>) {
   const isExternal = /^https?:\/\//.test(href);
@@ -23,10 +23,9 @@ function FooterLink({ children, href }: React.PropsWithChildren<{ href: string }
 export function FooterLinks() {
   return (
     <>
-      <LogoIcon width={44} height={23} viewBox="0 0 73 36" />
-      <LogoIconUwu />•<FooterLink href="/icons/">Іконки</FooterLink>•
-      <FooterLink href="https://spaces-ui.github.io/tokens/">Токени</FooterLink>•
-      <UwuModeSwitcher />
+      <LogoIcon />•<FooterLink href="/icons/">Іконки</FooterLink>•
+      <FooterLink href="https://spaces-ui.github.io/tokens/">Токени</FooterLink>
+      <SupportBanner />
     </>
   );
 }

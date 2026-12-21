@@ -1,0 +1,88 @@
+.root {
+  position: fixed;
+  inset-block-end: 24px;
+  inset-inline-end: 24px;
+  z-index: 25;
+  inline-size: 360px;
+  padding-block: 26px 20px;
+  padding-inline: 20px;
+  overflow: hidden;
+  color: #fff;
+  background-color: #14171c;
+  border: 1px solid rgb(255, 255, 255, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgb(0, 0, 0, 0.32);
+  animation: animationSupportPopupAppear 0.3s ease-out;
+}
+
+.flag {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 6px;
+  background: linear-gradient(#0057b7 50%, #ffd700 50%);
+}
+
+.close {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 6px;
+  color: #c4c8cc;
+}
+
+.title {
+  padding-inline-end: 36px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.description {
+  margin-block: 8px 16px;
+  font-size: 15px;
+  line-height: 20px;
+  color: #c4c8cc;
+}
+
+.action {
+  display: block;
+  padding-block: 10px;
+  padding-inline: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #14171c;
+  text-align: center;
+  text-decoration: none;
+  background-color: #ffd700;
+  border-radius: 10px;
+}
+
+.action:hover {
+  background-color: #ffe24d;
+}
+
+.action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .root {
+    inset-block-end: calc(12px + env(safe-area-inset-bottom, 0px));
+    inset-inline: 12px;
+    inline-size: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation: none;
+  }
+}
+
+@keyframes animationSupportPopupAppear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

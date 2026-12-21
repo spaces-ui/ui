@@ -5,18 +5,18 @@ import type { PageMapItem } from 'nextra';
 import { getPageMap } from 'nextra/page-map';
 import { PlaygroundStoreProvider } from '@/providers/playgroundStoreProvider';
 import challengeCode from '../inline/challange.js?raw';
-import uwuCode from '../inline/uwu.js?raw';
 import { SITE_DESCRIPTION, SITE_IMAGE, SITE_TITLE, SITE_URL } from '../lib/metadata';
 import {
   AlternateMdxLink,
   DocsNavbar,
   FooterLinks,
   RedirectHandler,
+  SupportPopup,
   Versions,
 } from './_components';
 import '@spaces-ui/docs-theme/styles.css';
 
-const inlineCodeArray = [challengeCode, uwuCode];
+const inlineCodeArray = [challengeCode];
 
 function InlineCode() {
   return (
@@ -109,6 +109,7 @@ const RootLayout: React.FC<{ children: React.ReactNode }> = async ({ children })
         >
           <PlaygroundStoreProvider>{children}</PlaygroundStoreProvider>
         </Layout>
+        <SupportPopup />
       </body>
     </html>
   );
