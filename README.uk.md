@@ -7,8 +7,8 @@
   </a>
 </h1>
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/npm/l/@spaces-ui/ui?maxAge=3600" alt="ліцензія MIT"></a>
-  <a href="https://npmjs.com/package/@spaces-ui/ui"><img src="https://img.shields.io/npm/v/@spaces-ui/ui/latest.svg?maxAge=3600" alt="остання версія"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4f46e5" alt="ліцензія MIT"></a>
+  <a href="https://github.com/spaces-ui/ui/releases/latest"><img src="https://img.shields.io/github/v/release/spaces-ui/ui?color=4f46e5" alt="остання версія"></a>
 </p>
 <p align="center">
 Spaces UI — бібліотека адаптивних React-компонентів для створення вебзастосунків<br>
