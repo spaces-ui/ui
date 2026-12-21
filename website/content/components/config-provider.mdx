@@ -1,0 +1,107 @@
+---
+description: Обов’язковий компонент для налаштування платформи, теми, локалізації та інших параметрів застосунку.
+tags: provider
+---
+
+<Overview group="configuration">
+
+# ConfigProvider [tag:component]
+
+Огорніть увесь застосунок у [`ConfigProvider`](/overview/install#step4), щоб задати платформу, тему, локалізацію та інші глобальні налаштування.
+
+</Overview>
+
+## Платформа
+
+Властивість `platform` впливає на вигляд компонентів, анімації й поведінку інтерфейсу.
+
+- `"android"` — для настільних пристроїв і пристроїв на Android.
+- `"ios"` — для пристроїв на iOS та iPadOS.
+- `"web"` — компактна платформа для настільних вебзастосунків. Вона не розрахована на адаптивний інтерфейс.
+
+Типово Spaces UI визначає платформу за даними браузера.
+
+### Локальне перевизначення
+
+Огорніть потрібну частину застосунку в [`PlatformProvider`](/components/platform-provider).
+
+## Колірна схема
+
+Властивість `colorScheme` задає колірну схему. Типово Spaces UI використовує налаштування операційної системи.
+
+- `"light"` — світла схема;
+- `"dark"` — темна схема.
+
+### Локальне перевизначення
+
+Огорніть потрібну частину застосунку в [`ColorSchemeProvider`](/components/color-scheme-provider).
+
+## Локалізація
+
+Властивість `locale` приймає [мовну мітку BCP 47](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry). Типово використовується `"en"`.
+
+> Для інтернаціоналізації (`i18n`) і локалізації (`l10n`) застосунку використовуйте сторонні рішення. Отримати локаль зі Spaces UI можна через `useLocale`.
+>
+> Компоненти календаря використовують цю локаль для назв місяців і днів тижня.
+
+### Локальне перевизначення
+
+Огорніть потрібну частину застосунку в [`LocaleProvider`](/components/locale-provider).
+
+## Напрямок вмісту
+
+Властивість `direction` задає напрямок тексту. Типово Spaces UI визначає напрямок за атрибутом `dir` у `<body>`.
+
+- `"ltr"` — зліва направо, як у більшості мов.
+- `"rtl"` — справа наліво, як в арабській та івриті.
+
+### Локальне перевизначення
+
+Огорніть потрібну частину застосунку в [`DirectionProvider`](/components/direction-provider).
+
+## Токени тем
+
+Властивість `tokensClassNames` задає CSS-класи для тем і платформ.
+
+```jsx
+<ConfigProvider tokensClassNames={{ light: 'custom-light-theme', dark: 'custom-dark-theme' }}>
+  <App />
+</ConfigProvider>
+```
+
+## Анімації переходів [#animation]
+
+Задається властивістю `transitionMotionEnabled`.
+
+- `true` — увімкнено анімації переходів між екранами в [`Root`](/components/root) і [`View`](/components/view);
+- `false` — анімації вимкнено.
+
+## WebView
+
+Передайте `isWebView={true}`, якщо застосунок працює всередині WebView мобільного застосунку.
+
+<Callout>
+  З `isWebView={true}` і `platform="ios"` у [`View`](/components/view) можна переходити між екранами жестом змахування.
+</Callout>
+
+## Хук useConfigProvider [#use-config-provider]
+
+Хук `useConfigProvider` повертає поточні налаштування застосунку.
+
+```jsx
+import { useConfigProvider } from '@spaces-ui/ui';
+```
+
+```jsx
+const { colorScheme, platform, locale, direction, ...restProps } = useConfigProvider();
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="ConfigProvider">
+
+### ConfigProvider [#config-provider-api]
+
+### useConfigProvider [#use-config-provider-api]
+
+</PropsTable>

@@ -1,0 +1,112 @@
+.host {
+  position: relative;
+  display: block;
+  inline-size: fit-content;
+  block-size: 48px;
+  padding: 0;
+  margin: 0;
+  color: currentColor;
+  appearance: none;
+  background: none;
+  border: 0;
+
+  /**
+   * So the radius equals half the height.
+   * see https://stackoverflow.com/questions/27233295/possible-to-make-border-radius-equal-to-half-the-total-height-without-javascript
+   */
+  border-radius: 9999px;
+  box-shadow: none;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.host :global(.spacesIcon) {
+  box-sizing: content-box;
+}
+
+.densityCompact {
+  block-size: 44px;
+}
+
+.host[disabled] {
+  opacity: var(--spaces--opacity_disable);
+}
+
+.ios {
+  border-radius: var(--spaces--size_border_radius--regular);
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.host :global(.spacesIcon--16) {
+  padding: 16px;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.host :global(.spacesIcon--16.spacesIcon--w-8) {
+  padding-block: 16px;
+  padding-inline: 14px;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.densityCompact :global(.spacesIcon--16),
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.densityCompact :global(.spacesIcon--16.spacesIcon--w-8) {
+  padding: 14px;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.host :global(.spacesIcon--20) {
+  padding: 14px;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.densityCompact :global(.spacesIcon--20) {
+  padding: 12px;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.host :global(.spacesIcon--24) {
+  padding: 12px;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.densityCompact :global(.spacesIcon--24) {
+  padding: 10px;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.host :global(.spacesIcon--28) {
+  padding: 10px;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.densityCompact :global(.spacesIcon--28) {
+  padding: 8px;
+}
+
+@media (--density-compact) {
+  .densityNone {
+    block-size: 44px;
+  }
+
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+  .densityNone :global(.spacesIcon--16),
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+  .densityNone :global(.spacesIcon--16.spacesIcon--w-8) {
+    padding: 14px;
+  }
+
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+  .densityNone :global(.spacesIcon--20) {
+    padding: 12px;
+  }
+
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+  .densityNone :global(.spacesIcon--24) {
+    padding: 10px;
+  }
+
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+  .densityNone :global(.spacesIcon--28) {
+    padding: 8px;
+  }
+}

@@ -1,0 +1,14 @@
+.spacesInternalFixedLayoutIos.spacesInternalFixedLayoutVerticalBottom .tabsHost::after {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  content: '';
+  background: var(--spaces--color_background_content);
+}
+
+.spacesInternalFixedLayoutIos.spacesInternalFixedLayoutVerticalBottom .tabsIn {
+  position: relative;
+  z-index: var(--spaces_internal--z_index_tabs);
+}

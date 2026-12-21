@@ -1,0 +1,42 @@
+---
+description: Вертикальний відступ між елементами інтерфейсу.
+---
+
+<Overview group="layout">
+
+# Spacing [tag:component]
+
+Вертикальний відступ між елементами інтерфейсу.
+
+</Overview>
+
+## Основне використання
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базовий вертикальний відступ `Spacing` між двома текстовими блоками. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Text>Текст над відступом</Text>
+  <Spacing size="4xl" />
+  <Text>Текст під відступом</Text>
+  ```
+</Playground>
+
+## Розміри відступу
+
+Передайте висоту відступу в `size`. Властивість приймає число, CSS-змінну або значення з дизайн-системи, наприклад `"s"`, `"m"` або `"l"`.
+
+```jsx
+<Spacing size="xs" /> // 4px
+<Spacing size={32} /> // 32px
+<Spacing size="var(--custom-spacing)" /> // Власна CSS-змінна
+```
+
+## Особливості
+
+`Spacing` додає порожній прозорий блок заданої висоти. Властивість `children` застаріла. Щоб додати розділову лінію, використовуйте [`Separator`](/components/separator).
+
+## Властивості й методи [#api]
+
+<PropsTable name="Spacing" />

@@ -1,0 +1,40 @@
+---
+description: Основний текст для абзаців і довгих описів.
+tags: body
+---
+
+<Overview group="typography" forcedPath="components/Typography/Paragraph/Paragraph.tsx">
+
+# Paragraph [tag:component]
+
+Використовуйте `Paragraph` для абзаців і довгих описів. Для коротших текстових блоків підходить [`Text`](/components/text).
+
+</Overview>
+
+{/* @example-description: Базове використання компонента `Paragraph`. */}
+<Playground>
+  ```jsx
+  <Paragraph>
+    Основний текст абзацу. Використовуйте цей компонент для довгих описів і багаторядкового вмісту.
+  </Paragraph>
+  ```
+</Playground>
+
+## Особливості
+
+### normalize типово false
+
+Типово `normalize` вимкнено, тому з `Component="p"` зберігаються стандартні відступи браузера. Щоб скинути відступи, передайте `normalize`.
+
+{/* @example-description: Явне використання `normalize` у `Paragraph` для скидання браузерних відступів тега `p`. */}
+<Playground>
+  ```jsx
+  <Paragraph Component="p" normalize>
+    Текст без браузерних відступів тега &lt;p&gt;
+  </Paragraph>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Typography/Paragraph/Paragraph" />

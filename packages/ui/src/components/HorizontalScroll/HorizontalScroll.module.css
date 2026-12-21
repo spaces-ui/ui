@@ -1,0 +1,90 @@
+.host {
+  position: relative;
+
+  /**
+   * ⚠️ WARNING ⚠️
+   * We do not touch `overflow-y`, because `hidden` may clip the shadows of children.
+   */
+  overflow-x: hidden;
+  isolation: isolate;
+
+  --spaces_internal--HorizontalScroll_shift_direction: 1;
+}
+
+.rtl {
+  --spaces_internal--HorizontalScroll_shift_direction: -1;
+}
+
+.in {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  /**
+   * Removes the scrollbar in Firefox.
+   * Below version 64 the scrollbar is visible, but this does not break functionality.
+   */
+  scrollbar-width: none;
+}
+
+.in::-webkit-scrollbar {
+  display: none;
+}
+
+.inWrapper {
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.2s;
+}
+
+.arrow {
+  position: absolute;
+  inset-block-start: 0;
+  z-index: var(--spaces_internal--z_index_horizontal_scroll_arrow);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.showArrows .arrow {
+  pointer-events: auto;
+  opacity: var(--spaces--opacity_disable);
+}
+
+.host .arrow:hover {
+  opacity: 1;
+}
+
+.arrowLeft:hover ~ .in .inWrapper {
+  transform: translateX(calc(8px * var(--spaces_internal--HorizontalScroll_shift_direction)));
+}
+
+.arrowRight:hover ~ .in .inWrapper {
+  transform: translateX(calc(-8px * var(--spaces_internal--HorizontalScroll_shift_direction)));
+}
+
+@media (--reduce-motion) {
+  .inWrapper {
+    transition: none;
+  }
+
+  .arrowLeft:hover ~ .in .inWrapper,
+  .arrowRight:hover ~ .in .inWrapper {
+    transform: none;
+  }
+}
+
+/**
+ * CMP:
+ * Tabs
+ */
+.withPadding {
+  min-inline-size: 100%;
+}
+
+.withPadding .inWrapper::before,
+.withPadding .inWrapper::after {
+  display: block;
+  flex-shrink: 0;
+  inline-size: var(--spaces--size_base_padding_horizontal--regular);
+  block-size: 1px;
+  content: '';
+}

@@ -1,0 +1,100 @@
+---
+description: Список карток Card з горизонтальним прокручуванням.
+tags: card
+---
+
+<Overview group="layout">
+
+# CardScroll [tag:component]
+
+Список карток [`Card`](/components/card) з горизонтальним прокручуванням. Компонент задає ширину карток і дає змогу вибрати тег списку.
+
+Пов’язані компоненти:
+
+- [Card](/components/card)
+- [ContentCard](/components/content-card)
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Горизонтальне прокручування карток розміру `s` з єдиним співвідношенням сторін. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <CardScroll size="s">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 66}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 66}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 66}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 66}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardScroll>
+  ```
+</Playground>
+
+## Розмір карток
+
+Властивість `size` задає ширину карток. Рекомендовані пропорції залежать від розміру.
+Щоб задати пропорції карток, використовуйте [`AspectRatio`](/components/aspect-ratio), як у прикладі вище.
+
+| Розмір  | Пропорції                       | Особливості                  |
+| ------- | ------------------------------ | ----------------------------- |
+| `s`     | висота 66% (≈1:1.5) від ширини  | Компактні елементи           |
+| `m`     | висота 42% (≈1:2.38) від ширини | Універсальний розмір         |
+| `l`     | висота 29% (≈1:3.45) від ширини | Широкі елементи              |
+| `false` | Авто                            | Ширина визначається вмістом  |
+
+## Керування видимістю стрілок
+
+Властивість `showArrows` задає, коли показувати стрілки прокручування. Значення ті самі, що й у [`HorizontalScroll`](/components/horizontal-scroll).
+
+{/* @example-description: `CardScroll` з постійно видимими стрілками навігації через `showArrows="always"`. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <CardScroll size="m" showArrows="always">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 42}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 42}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 42}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 42}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardScroll>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+- Типово використовується семантичний список (`<ul>`).
+- Для структур, що не є списками, змінюйте тег через властивість `CardsListComponent`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="CardScroll" />

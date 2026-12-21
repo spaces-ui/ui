@@ -1,0 +1,602 @@
+---
+description: Компонент для вибору значення з випадного списку.
+tags: selection
+keywords:
+  - CustomSelectOption
+---
+
+<Overview group="forms">
+
+# CustomSelect [tag:component]
+
+Компонент для вибору значення з випадного списку.
+Підтримує пошук за варіантами й дає змогу налаштувати їх відображення.
+
+Пов’язані компоненти:
+
+- [`Select`](/components/select)
+
+</Overview>
+
+> У контрольованому режимі передайте `value={null}`, щоб показати поле без вибраного значення.
+> Значення `undefined` вмикає неконтрольований режим.
+
+{/* @example-description: Базовий `CustomSelect` із набором опцій і кнопкою очищення вибору. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+<FormItem top="Місто" htmlFor="custom-select-input-1">
+  <CustomSelect
+    id="custom-select-input-1"
+    name="city"
+    options={[
+      { value: 0, label: 'Київ' },
+      { value: 1, label: 'Львів' },
+      { value: 2, label: 'Одеса' },
+      { value: 3, label: 'Івано-Франківськ' },
+    ]}
+    placeholder="Виберіть місто"
+    allowClearButton
+  />
+</FormItem>
+```
+
+</Playground>
+
+## Режим роботи
+
+Компонент працює в контрольованому й неконтрольованому режимах. Докладніше про ці режими читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не вказуйте `value`. Щоб задати початкове значення, передайте `defaultValue`.
+У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+```jsx
+const colors = [
+  {
+    value: 'red',
+    label: 'Червоний',
+  },
+  {
+    value: 'green',
+    label: 'Зелений',
+  },
+  {
+    value: 'blue',
+    label: 'Синій',
+  },
+];
+
+// Неконтрольований стан
+<CustomSelect options={colors} defaultValue="red" />;
+
+// Контрольований стан
+const [color, setColor] = React.useState('red');
+
+<CustomSelect options={colors} value={color} onChange={(_, newColor) => setColor(newColor)} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і змінює його вигляд.
+
+{/* @example-description: `CustomSelect` у неактивному стані з попередньо вибраним значенням. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+<FormItem top="Колір" htmlFor="custom-select-input-2" disabled>
+  <CustomSelect
+    name="custom-select-option-2"
+    id="custom-select-input-2"
+    options={[{ value: 'red', label: 'Червоний' }]}
+    defaultValue="red"
+    disabled
+  />
+</FormItem>
+```
+
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Значення `"error"` позначає помилку, `"valid"` — успішну перевірку.
+
+> Якщо ви використовуєте `CustomSelect` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+{/* @example-description: Варіанти валідації `CustomSelect` зі статусами `error` і `valid`. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+<FormItem top="Колір" htmlFor="custom-select-input-3" status="error">
+  <CustomSelect
+    name="custom-select-option-3"
+    id="custom-select-input-3"
+    options={[{ value: 'red', label: 'Червоний' }]}
+    defaultValue="red"
+  />
+</FormItem>
+<FormItem top="Колір" htmlFor="custom-select-input-4" status="valid">
+  <CustomSelect
+    name="custom-select-option-4"
+    id="custom-select-input-4"
+    options={[{ value: 'green', label: 'Зелений' }]}
+    defaultValue="green"
+  />
+</FormItem>
+```
+
+</Playground>
+
+## Кастомізація
+
+### Візуальне оформлення
+
+Налаштуйте відображення варіантів у `renderOption`. Використовуйте [`CustomSelectOption`](#custom-select-option) або власний компонент.
+
+{/* @example-description: Власний рендер опцій `CustomSelect` з додатковим описом міста. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+<FormItem top="Місто" htmlFor="custom-select-input-5">
+  <CustomSelect
+    name="custom-select-option-5"
+    id="custom-select-input-5"
+    options={[
+      { value: 0, label: 'Київ', country: 'Україна' },
+      { value: 1, label: 'Львів', country: 'Україна' },
+      { value: 2, label: 'Одеса', country: 'Україна' },
+      { value: 3, label: 'Івано-Франківськ', country: 'Україна' },
+    ]}
+    placeholder="Виберіть місто"
+    allowClearButton
+    renderOption={({ option, ...restProps }) => (
+      <CustomSelectOption {...restProps} description={option.country} />
+    )}
+  />
+</FormItem>
+```
+
+</Playground>
+
+## Власна поведінка під час пошуку
+
+У прикладі запит зберігається в `query`. Якщо він не порожній і не збігається повністю зі значенням або підписом наявного варіанта, у списку з’являється пункт «Додати користувача …». Після його вибору новий користувач стає вибраним варіантом.
+
+{/* @example-description: Власний пошук із можливістю додати нову опцію прямо з випадного списку. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+const users = [
+  {
+    id: 58690866,
+    first_name: 'Андрій',
+    last_name: 'Мельник',
+    screen_name: 'e.muhamethanov',
+  },
+  {
+    id: 1771114,
+    first_name: 'Олена',
+    last_name: 'Коваленко',
+    screen_name: 'inomdzhon',
+  },
+  {
+    id: 16790455,
+    first_name: 'Вікторія',
+    last_name: 'Шевченко',
+    screen_name: 'BlackySoul',
+  },
+  {
+    id: 117253521,
+    first_name: 'Данило',
+    last_name: 'Бондаренко',
+    screen_name: 'SevereCloud',
+  },
+  {
+    id: 99539515,
+    first_name: 'Микита',
+    last_name: 'Ткаченко',
+    screen_name: 'qurle',
+  },
+  {
+    id: 296221155,
+    first_name: 'Олексій',
+    last_name: 'Кравченко',
+    screen_name: 'Zaycevq',
+  },
+];
+
+const getUsers = (usersArray) =>
+  usersArray.map((user) => ({
+    label: `${user.first_name} ${user.last_name}`,
+    value: `${user.id}`,
+    description: user.screen_name,
+  }));
+
+const [value, setValue] = React.useState('');
+const [query, setQuery] = React.useState('');
+const [newUsers, setNewUsers] = React.useState([...getUsers(users)]);
+
+const customSearchOptions = () => {
+  const options = [...newUsers];
+  if (query.length > 0 && !options.find((user) => user.value === query || user.label === query)) {
+    options.unshift({
+      label: `Додати користувача ${query}`,
+      value: '0',
+    });
+  }
+  return options;
+};
+
+const onCustomSearchChange = (_, newValue) => {
+  if (newValue === '0') {
+    setNewUsers([...newUsers, { label: query, value: query }]);
+    setValue(query);
+  } else {
+    setValue(newValue);
+  }
+  setQuery('');
+};
+
+const onCustomSearchInputChange = (e) => {
+  setQuery(e.target.value);
+};
+
+return (
+  <FormItem top="Користувач" htmlFor="custom-select-input-6">
+    <CustomSelect
+      name="custom-select-option-6"
+      id="custom-select-input-6"
+      value={value}
+      placeholder="Введіть ім’я користувача"
+      searchable
+      options={customSearchOptions()}
+      onInputChange={onCustomSearchInputChange}
+      renderOption={({ option, ...restProps }) => (
+        <CustomSelectOption
+          style={option.value === '0' ? { color: 'var(--spaces--color_text_accent)' } : {}}
+          {...restProps}
+        >
+          {option.label}
+        </CustomSelectOption>
+      )}
+      onChange={onCustomSearchChange}
+    />
+  </FormItem>
+);
+```
+
+</Playground>
+
+## Власний алгоритм пошуку
+
+Увімкніть пошук через `searchable` і передайте в `filterFn` свою функцію фільтрації. У прикладі вона шукає збіги за двома полями варіанта — `label` і `description`.
+
+{/* @example-description: Власний алгоритм фільтрації опцій через `filterFn` за кількома полями. */}
+<Playground style={{ maxWidth: 270 }}>
+
+```jsx
+const cities = [
+  {
+    label: 'Львів',
+    description: 'Україна',
+    value: '0',
+  },
+  {
+    label: 'Київ',
+    description: 'Україна',
+    value: '1',
+  },
+  {
+    label: 'Одеса',
+    description: 'Україна',
+    disabled: true,
+    value: '2',
+  },
+  {
+    label: 'Нью-Йорк',
+    description: 'США',
+    value: '3',
+  },
+  {
+    label: 'Чикаго',
+    description: 'США',
+    value: '4',
+  },
+];
+
+const customSearchFilter = (value, option) =>
+  option.label.toLowerCase().includes(value.toLowerCase()) ||
+  option.description.toLowerCase().includes(value.toLowerCase());
+
+return (
+  <FormItem top="Місто або країна" htmlFor="custom-search-algo-select-id">
+    <CustomSelect
+      name="custom-select-option-7"
+      id="custom-search-algo-select-id"
+      placeholder="Введіть назву міста або країни"
+      searchable
+      filterFn={customSearchFilter}
+      renderOption={({ option, ...restProps }) => (
+        <CustomSelectOption {...restProps} description={option.description} />
+      )}
+      options={cities}
+    />
+  </FormItem>
+);
+```
+
+</Playground>
+
+## Асинхронне завантаження списку
+
+У прикладі запит надсилається після паузи у введенні. Після зміни запиту попередній таймер скидається. `remoteQuery` зберігає пошуковий запит, а `fetching` позначає завантаження. Якщо в запиті менше трьох символів, замість варіантів у списку з’являється підказка.
+
+Використовуйте `fetching`, якщо список опцій завантажується під час відкриття поля або введення запиту.
+
+{/* @example-description: Асинхронне довантаження опцій `CustomSelect` із пошуком, дебаунсом і станом завантаження. */}
+<Playground style={{ maxWidth: 600 }}>
+
+```jsx
+const users = [
+  {
+    id: 58690866,
+    first_name: 'Андрій',
+    last_name: 'Мельник',
+    screen_name: 'e.muhamethanov',
+  },
+  {
+    id: 1771114,
+    first_name: 'Олена',
+    last_name: 'Коваленко',
+    screen_name: 'inomdzhon',
+  },
+  {
+    id: 16790455,
+    first_name: 'Вікторія',
+    last_name: 'Шевченко',
+    screen_name: 'BlackySoul',
+  },
+  {
+    id: 117253521,
+    first_name: 'Данило',
+    last_name: 'Бондаренко',
+    screen_name: 'SevereCloud',
+  },
+  {
+    id: 99539515,
+    first_name: 'Микита',
+    last_name: 'Ткаченко',
+    screen_name: 'qurle',
+  },
+  {
+    id: 296221155,
+    first_name: 'Олексій',
+    last_name: 'Кравченко',
+    screen_name: 'Zaycevq',
+  },
+];
+
+const getUsers = (usersArray) =>
+  usersArray.map((user) => ({
+    label: `${user.first_name} ${user.last_name}`,
+    value: `${user.id}`,
+    description: user.screen_name,
+  }));
+
+const [searchable, setSearchable] = React.useState(false);
+const [remoteQuery, setRemoteQuery] = React.useState('');
+const [fetching, setFetching] = React.useState(false);
+const [remoteUsers, setRemoteUsers] = React.useState([]);
+
+let timeout;
+
+const cleanFetchingTimeout = () => {
+  if (timeout) {
+    clearTimeout(timeout);
+  }
+};
+
+const fetchRemoteUsers = () => {
+  setFetching(true);
+  timeout = setTimeout(() => {
+    setRemoteUsers([...getUsers(users)]);
+    setFetching(false);
+    cleanFetchingTimeout();
+  }, 1500);
+};
+
+const searchRemoteUsers = (e) => {
+  const _remoteQuery = e.target.value;
+  cleanFetchingTimeout();
+  setRemoteQuery(_remoteQuery);
+
+  if (_remoteQuery.length < 3) {
+    setRemoteUsers([]);
+    setFetching(false);
+  } else {
+    fetchRemoteUsers();
+  }
+};
+
+const clearRemoteUsers = () => {
+  setRemoteUsers([]);
+  setRemoteQuery('');
+  cleanFetchingTimeout();
+};
+
+const renderDropdown = ({ defaultDropdownContent }) => {
+  if (remoteQuery.length < 3) {
+    return (
+      <Text style={{ padding: 12, color: 'var(--spaces--color_text_secondary)' }}>
+        Треба ввести хоча б три символи
+      </Text>
+    );
+  }
+  return defaultDropdownContent;
+};
+
+React.useEffect(() => {
+  return () => cleanFetchingTimeout();
+}, []);
+
+return (
+  <FormLayoutGroup mode="horizontal" style={{ width: '100%' }}>
+    <FormItem top="Користувач" htmlFor="custom-select-input-8" style={{ flexGrow: 1, flexShrink: 1 }}>
+      <CustomSelect
+        name="custom-select-option-8"
+        id="custom-select-input-8"
+        aria-label="Користувач"
+        options={remoteUsers}
+        searchable={searchable}
+        placeholder={searchable ? 'Введіть ім’я користувача' : 'Не вибрано'}
+        disabled={searchable && fetching}
+        onInputChange={searchable ? searchRemoteUsers : undefined}
+        onOpen={searchable ? undefined : remoteUsers.length === 0 && fetchRemoteUsers}
+        onClose={() => {
+          console.log('CLOSED [async CustomSelect]');
+        }}
+        fetching={fetching}
+        renderDropdown={searchable && !fetching && renderDropdown}
+      />
+    </FormItem>
+
+    <FormItem style={{ flexBasis: '200px', flexGrow: 0 }}>
+      <Checkbox
+        onChange={(e) => {
+          setSearchable(e.target.checked);
+          clearRemoteUsers();
+        }}
+      >
+        Використовувати пошук
+      </Checkbox>
+    </FormItem>
+  </FormLayoutGroup>
+);
+```
+
+</Playground>
+
+### Заглушка всього поля
+
+Якщо поле стане доступним лише після завантаження, покажіть на його місці `SelectMimicry` зі `Skeleton`. Так поле збереже вигляд і висоту після зміни щільності інтерфейсу.
+
+{/* @example-description: Заглушка поля `CustomSelect` на основі `SelectMimicry`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <SelectMimicry after={<Skeleton width={16} />} aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+  ```
+</Playground>
+
+## CustomSelectOption [#custom-select-option]
+
+Компонент для показу варіанта у випадному списку. Щоб налаштувати вигляд варіанта, повертайте `CustomSelectOption` із функції `renderOption` у `CustomSelect` або `ChipsSelect`.
+
+{/* @example-description: Базовий приклад `CustomSelectOption` з іконками в `before` і `after`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CustomSelectOption before={<Avatar initials="ІІ" size={20} aria-hidden />} after={<Icon16Pin />}>
+    Іван Іваненко
+  </CustomSelectOption>
+  ```
+</Playground>
+
+Властивість `hierarchy` задає відступ за рівнем вкладеності.
+
+{/* @example-description: Багаторівневі опції з відступами через властивість `hierarchy`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CustomSelectOption>Диск</CustomSelectOption>
+  <CustomSelectOption hierarchy={1}>Папка</CustomSelectOption>
+  <CustomSelectOption hierarchy={2}>Файл 1</CustomSelectOption>
+  <CustomSelectOption hierarchy={2} selected>
+    Файл 2
+  </CustomSelectOption>
+  ```
+</Playground>
+
+## Тестування (e2e) [#e2e]
+
+Типово компонент передає атрибути `data-*`, зокрема `data-testid` і `data-test-id`, у вкладений `<input>`. Через це поле можна перевірити текст пошукового запиту й наявність фокусу, а також відтворити введення з клавіатури.
+
+Решта властивостей задають `data-testid` для окремих елементів.
+
+- `labelTextTestId` — текст вибраного варіанта. Використовуйте цей елемент для перевірки натискань мишею й дотиків.
+- `clearButtonTestId` — кнопка очищення. Вона з’являється з увімкненим `searchable` після вибору варіанта.
+- `nativeSelectTestId` — прихований `<select>`, через який компонент передає значення у форму. Використовуйте його, щоб перевірити `value` вибраного варіанта.
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості вкладеним елементам. Наприклад, CSS-класи, атрибути `data-*` і `aria-*`, обробники подій або `getRootRef` для доступу до елемента.
+
+{/* @example-description: Налаштування внутрішніх слотів `CustomSelect` через `slotProps` і посилання на DOM-елементи. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  const inputRef = React.useRef();
+  const selectRef = React.useRef();
+
+  return (
+    <FormItem top="Місто" htmlFor="custom-select-input-id">
+      <CustomSelect
+        name="custom-select-option-9"
+        options={[
+          { value: 0, label: 'Київ' },
+          { value: 1, label: 'Львів' },
+          { value: 2, label: 'Одеса' },
+          { value: 3, label: 'Івано-Франківськ' },
+        ]}
+        placeholder="Виберіть місто"
+        className="my-root-class"
+        data-testid="select-root"
+        id="custom-select-input-id"
+        slotProps={{
+          root: {
+            id: 'select-root-id',
+          },
+          input: {
+            className: 'my-input-class',
+            getRootRef: inputRef,
+          },
+          select: {
+            className: 'my-select-class',
+            'data-test-id': 'select',
+            getRootRef: selectRef,
+          }
+        }}
+      />
+    </FormItem>
+  )
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Дотримуйтеся рекомендацій щодо [доступності компонента `Select`](/components/select#a11y).
+
+### Індикація асинхронного завантаження
+
+Скрінрідери озвучують початок і завершення завантаження після зміни `fetching`. Щоб змінити текст, використовуйте `fetchingInProgressLabel` і `fetchingCompletedLabel`. Типово це `"Loading options..."` і `"Options loaded: ${options.length}"` відповідно.
+
+### Як скрінрідери озвучують вибраний варіант [#selected-option-problem]
+
+У `v7` під час втрати фокусу поле `<input>` очищалося, щоб пришвидшити введення нових значень. Через це деякі скрінрідери, наприклад NVDA, не могли озвучити вибраний варіант.
+
+#### Як увімкнути озвучування [#solution]
+
+Властивість `accessible` вмикає виправлену поведінку. Починаючи з `v8` вона ввімкнена типово.
+
+#### Перехід на `v9` [#recommendation]
+
+Лишайте `accessible` увімкненою. У `v9` властивість планується видалити.
+
+## Властивості й методи [#api]
+
+<PropsTable name={["CustomSelect", "CustomSelectOption"]}>
+### CustomSelect [#custom-select-api]
+
+### CustomSelectOption [#custom-select-option-api]
+
+</PropsTable>

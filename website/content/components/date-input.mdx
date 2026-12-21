@@ -1,0 +1,164 @@
+---
+description: Поле для введення дати й часу зі спливним календарем.
+tags: forms
+---
+
+<Overview group="dates">
+
+# DateInput [tag:component]
+
+Поле для введення дати й часу. Дату можна ввести вручну або вибрати в календарі.
+
+</Overview>
+
+{/* @example-description: Базове поле `DateInput` для введення й вибору дати. */}
+<Playground style={{ width: 'fit-content' }}>
+  ```jsx
+  <FormItem top="Дата" htmlFor="date-input-date">
+    <DateInput id="date-input-date" aria-label="Дата" name="date" />
+  </FormItem>
+  ```
+</Playground>
+
+## Застосування компонента
+
+> Компонент розрахований на планшети й настільні комп’ютери. На інших мобільних пристроях його робота не гарантується.
+
+Для введення діапазону дат зі спливним календарем використовуйте [`DateRangeInput`](/components/date-range-input).
+
+Якщо поле введення не потрібне, використовуйте [`Calendar`](/components/calendar) для вибору дати й часу.
+
+## Режим роботи
+
+Компонент працює в контрольованому й неконтрольованому режимах. Докладніше про ці режими читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не вказуйте `value`. Щоб задати початкове значення, передайте `defaultValue`.
+У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+```jsx
+// Неконтрольований стан
+<DateInput defaultValue={new Date()} />;
+
+// Контрольований стан
+const [date, setDate] = React.useState(new Date());
+
+<DateInput value={date} onChange={setDate} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і змінює його вигляд.
+
+{/* @example-description: `DateInput` у неактивному стані з попередньо встановленою датою. */}
+<Playground style={{ width: 'fit-content' }}>
+  ```jsx
+  <FormItem top="Дата" htmlFor="date-input-disabled-date" disabled>
+    <DateInput
+      id="date-input-disabled-date"
+      aria-label="Дата"
+      name="disabled-date"
+      defaultValue={new Date()}
+      disabled
+    />
+  </FormItem>
+  ```
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Значення `"error"` позначає помилку, `"valid"` — успішну перевірку.
+
+> Якщо ви використовуєте `DateInput` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+{/* @example-description: Валідаційні стани `DateInput`: помилка й успішне заповнення. */}
+<Playground style={{ width: 'fit-content' }}>
+  ```jsx
+  <Flex direction="column" gap="m">
+    <FormItem top="Дата" htmlFor="date-input-invalid-date" status="error">
+      <DateInput
+        id="date-input-invalid-date"
+        aria-label="Дата"
+        name="invalid-date"
+        defaultValue={new Date()}
+      />
+    </FormItem>
+    <FormItem top="Дата" htmlFor="date-input-valid-date" status="valid">
+      <DateInput
+        id="date-input-valid-date"
+        aria-label="Дата"
+        name="valid-date"
+        defaultValue={new Date()}
+      />
+    </FormItem>
+  </Flex>
+  ```
+</Playground>
+
+## Тестування (e2e) [#e2e]
+
+У тестах використовуйте такі властивості, щоб задати атрибути `data-testid` полів:
+
+- `dayFieldTestId` — поле введення дня;
+- `monthFieldTestId` — поле введення місяця;
+- `yearFieldTestId` — поле введення року;
+- `hourFieldTestId` — поле введення години;
+- `minuteFieldTestId` — поле введення хвилин.
+
+Подробиці в розділі [«Властивості й методи»](#api).
+
+## Доступність (a11y) [#a11y]
+
+Властивість `accessible` змінює вигляд календаря й керування ним для користувачів асистивних технологій. Починаючи з `v8` вона ввімкнена типово. Лишайте її ввімкненою. У `v9` властивість планується видалити.
+
+З увімкненою `accessible`:
+
+- Кнопку календаря видно і в порожньому, і в заповненому полі.
+- Календар відкривається після натискання на кнопку календаря або на поле. Якщо поле у фокусі, календар можна відкрити клавішею `Space`.
+- Під час відкриття фокус переходить у календар, під час закриття повертається на `DateInput`. Щоб вимкнути захоплення фокусу, передайте `disableFocusTrap`. Щоб вибрати, куди повертати фокус, використовуйте `restoreFocus`.
+
+Натискання на пов’язаний із полем `<label>` переводить фокус на `DateInput`, але скрінрідер не озвучує підпис. Щоб скрінрідер міг озвучити його, продублюйте текст в `aria-label`.
+
+```jsx
+<label>
+  День народження
+  <DateInput aria-label="День народження" />
+</label>
+```
+
+```jsx
+<label htmlFor="date"> День народження</label>
+<DateInput id="date" aria-label="День народження" />
+```
+
+```jsx
+<FormItem top="День народження" htmlFor="date">
+  <DateInput id="date" aria-label="День народження" />
+</FormItem>
+```
+
+## Інтернаціоналізація (i18n) [#i18n]
+
+> Назви місяців і днів тижня залежать від `locale` у [`ConfigProvider`](/components/config-provider).
+
+Компонент форматує дати через [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
+Підписи інтерактивних елементів, зокрема календаря, перекладіть окремо. Скрінрідери озвучують ці підписи, навіть якщо їх немає на екрані.
+
+Нижче перелічено основні властивості для перекладу. Повний список є в [таблиці властивостей](#api).
+
+- `changeHoursLabel`;
+- `changeMinutsLabel`;
+- `changeDayLabel`;
+- `changeMonthLabel`;
+- `changeYearLabel`;
+- `prevMonthLabel`;
+- `nextMonthLabel`;
+- `clearFieldLabel`;
+- `showCalendarLabel`;
+- `calendarLabel`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="DateInput" />

@@ -1,0 +1,46 @@
+---
+description: Текстове посилання або кнопка в стилі посилання.
+tags: buttons, typography
+---
+
+<Overview group="typography">
+
+# Link [tag:component]
+
+Текстове посилання або кнопка в стилі посилання.
+Успадковує стилі шрифту від батьківського елемента й підтримує всі властивості [`Tappable`](/components/tappable).
+
+</Overview>
+
+{/* @example-description: Базове текстове посилання `Link` з переходом за `href`. */}
+<Playground>
+  ```jsx
+  <Link href="https://example.com">Я — посилання</Link>
+  ```
+</Playground>
+
+## Використання іконок
+
+Для іконки перед текстом використовуйте `before`, після тексту — `after`. Рекомендований розмір — 16 пікселів.
+
+{/* @example-description: Посилання з іконками в `before` і `after` для додаткового контексту. */}
+<Playground>
+  ```jsx
+  <Link
+    href="https://spaces-ui.github.io/ui"
+    target="_blank"
+    before={<Icon16ChainOutline />}
+    after={<Icon16LinkOutline />}
+  >
+    Головна в новому вікні
+  </Link>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Якщо передано `href`, компонент використовує тег `<a>`. Типово використовується `<button>`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="Link" />

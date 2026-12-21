@@ -1,0 +1,44 @@
+---
+description: Кнопка у правому верхньому куті ModalPage і ModalCard у режимі compact.
+tags: buttons
+---
+
+<Overview group="modals">
+
+# ModalOutsideButton [tag:component]
+
+Кнопка для правого верхнього кута `ModalPage` і `ModalCard` у режимі `compact`. У кнопку радимо передавати іконку розміром `20px`.
+
+Передайте кнопку в `outsideButtons`. Якщо кнопок кілька, об’єднайте їх у `React.Fragment`.
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Набір зовнішніх кнопок `ModalOutsideButton` для правого верхнього кута модального вікна. */}
+<Playground>
+  ```jsx
+  <Flex direction="column" gap="m">
+    <ModalOutsideButton aria-label="Більше" onClick={() => {}}>
+      <Icon20More />
+    </ModalOutsideButton>
+    <ModalOutsideButton aria-label="Подобається" onClick={() => {}}>
+      <Icon20Like />
+    </ModalOutsideButton>
+  </Flex>
+  ```
+</Playground>
+
+## Доступність (a11y)
+
+Передайте ім’я кнопки через `aria-label`, щоб скрінрідер оголошував її призначення.
+
+```jsx
+<ModalOutsideButton aria-label="Більше" onClick={() => {}}>
+  <Icon20More />
+</ModalOutsideButton>
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="ModalOutsideButton" />

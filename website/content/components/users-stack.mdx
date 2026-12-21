@@ -1,0 +1,99 @@
+---
+description: Група аватарів користувачів із підписом.
+tags: list, media
+---
+
+<Overview group="data-display">
+
+# UsersStack [tag:component]
+
+`UsersStack` показує аватари й може виводити підпис. Використовуйте його, наприклад, для списку учасників чату або підписників.
+
+</Overview>
+
+{/* @example-description: Базовий `UsersStack` з аватарами користувачів і супровідним текстом. */}
+<Playground>
+  ```jsx
+  <UsersStack
+    photos={[
+      'https://avatars.githubusercontent.com/u/14944123?s=50',
+      'https://avatars.githubusercontent.com/u/5850354?s=50',
+    ]}
+  >
+    Данило та Іван підписані
+  </UsersStack>
+  ```
+</Playground>
+
+## Використання
+
+Передайте в `photos` масив посилань на зображення або масив об’єктів. Кожен об’єкт містить посилання і власний [компонент-обгортку](#wrappers) для аватара.
+
+## Розташування аватарів [#avatar-position]
+
+Щоб розташувати аватари перед текстом, задайте `avatarsPosition="inline-start"`, а після тексту — `avatarsPosition="inline-end"`.
+Для аватарів над текстом використовуйте `avatarsPosition="block-start"`, бажано разом із `size="m"`.
+
+{/* @example-description: Приклад `UsersStack` з `avatarsPosition="block-start"` і лічильником учасників. */}
+<Playground>
+  ```jsx
+  <UsersStack
+    avatarsPosition="block-start"
+    size="m"
+    visibleCount={2}
+    count={3}
+    photos={[
+      'https://avatars.githubusercontent.com/u/7431217?s=50',
+      'https://avatars.githubusercontent.com/u/61377022?s=50',
+    ]}
+  >
+    Вікторія, Олексій і ще 3 людини підуть на цей захід
+  </UsersStack>
+  ```
+</Playground>
+
+## Лічильник
+
+Якщо елементів у `photos` більше, ніж вказано у `visibleCount`, поруч з аватарами з’являється лічильник. Типово він показує кількість прихованих елементів.
+Щоб задати інше число, використовуйте `count`. Якщо число більше за 99, компонент приховує лічильник. [Приклад розташування аватарів](#avatar-position).
+
+## Кастомізація аватарів [#wrappers]
+
+Передайте `renderWrapper` в елементі масиву `photos`, щоб огорнути аватар у власний компонент. У прикладі під час наведення на аватар з’являється підказка з ім’ям користувача.
+
+{/* @example-description: Власні обгортки аватарів у `UsersStack` з `Tooltip` та інтерактивним елементом. */}
+<Playground>
+  ```jsx
+  <UsersStack
+    size="l"
+    photos={[
+      {
+        src: 'https://avatars.githubusercontent.com/u/14944123?s=50',
+        renderWrapper: (props) => (
+          <Tooltip description="Данило Савченко">
+            <Tappable onClick={() => {}}>{props.children}</Tappable>
+          </Tooltip>
+        ),
+      },
+      {
+        src: 'https://avatars.githubusercontent.com/u/5850354?s=50',
+        renderWrapper: (props) => (
+          <Tooltip description="Іван Мельник">
+            <Tappable onClick={() => {}}>{props.children}</Tappable>
+          </Tooltip>
+        ),
+      },
+    ]}
+  />
+  ```
+</Playground>
+
+## Обмеження
+
+- Якщо значення лічильника більше за 99, компонент його приховує.
+- З `size="s"` лічильник не відображається.
+- Радимо використовувати `avatarsPosition="block-start"` разом із `size="m"`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="UsersStack" />

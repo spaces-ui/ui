@@ -1,0 +1,62 @@
+.appearancePrimary {
+  color: var(--spaces--color_separator_primary);
+}
+
+.appearanceSecondary {
+  color: var(--spaces--color_separator_secondary);
+}
+
+.appearancePrimaryAlpha {
+  color: var(--spaces--color_separator_primary_alpha);
+}
+
+.alignStart {
+  --spaces_internal--separator_align: start;
+}
+
+.alignEnd {
+  --spaces_internal--separator_align: end;
+}
+
+.directionVertical {
+  display: inline-flex;
+  align-self: stretch;
+}
+
+.sized.directionHorizontal {
+  display: flex;
+  align-items: var(--spaces_internal--separator_align, center);
+  block-size: var(--spaces_internal--spacing_size);
+}
+
+.sized.directionVertical {
+  justify-content: var(--spaces_internal--separator_align, center);
+  inline-size: var(--spaces_internal--spacing_size);
+}
+
+.in {
+  margin: 0;
+  color: inherit;
+  background: currentColor;
+  border: 0;
+}
+
+.directionHorizontal .in {
+  block-size: var(--spaces--size_border--regular);
+}
+
+.directionVertical .in {
+  inline-size: var(--spaces--size_border--regular);
+}
+
+.sized.directionHorizontal .in {
+  flex: 1 0 auto;
+}
+
+.directionHorizontal.padded .in {
+  margin-inline: var(--spaces--size_base_padding_horizontal--regular);
+}
+
+.directionVertical.padded .in {
+  margin-block: var(--spaces--size_base_padding_horizontal--regular);
+}

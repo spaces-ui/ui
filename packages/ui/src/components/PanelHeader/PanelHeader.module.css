@@ -1,0 +1,276 @@
+.host {
+  position: relative;
+}
+
+.static.hasFixed::before {
+  display: block;
+  content: '';
+}
+
+.host:not(.static):not(.hasFixed) {
+  /* fixes a layout glitch */
+  z-index: var(--spaces_internal--z_index_panel_header);
+  block-size: 0;
+}
+
+.fixed {
+  z-index: var(--spaces_internal--z_index_panel_header);
+}
+
+.in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  background: var(--spaces--color_background_content);
+}
+
+.trnsp .in {
+  background: transparent;
+}
+
+.viewWidthSmallTabletPlus.shadow .in {
+  box-shadow: 0 0 4px rgb(0, 0, 0, 0.08);
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .viewWidthNone.shadow .in {
+    box-shadow: 0 0 4px rgb(0, 0, 0, 0.08);
+  }
+}
+
+.before {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  color: var(--spaces--color_icon_accent_themed);
+}
+
+.content {
+  overflow: hidden;
+}
+
+/* stylelint-disable-next-line selector-max-universal */
+.content > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contentIn {
+  font-family: var(--spaces--font_family_accent);
+  font-weight: 500;
+  color: var(--spaces--color_text_primary);
+}
+
+.host::before,
+.in {
+  block-size: var(--spaces_internal--panel_header_height);
+  padding-block-start: var(--spaces_internal--safe_area_inset_top);
+}
+
+.after {
+  box-sizing: border-box;
+  display: flex;
+  column-gap: 4px;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--spaces--color_icon_accent_themed);
+}
+
+/**
+ * iOS
+ */
+.ios .before {
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: 0;
+  padding-block: 4px;
+  padding-inline: 4px 0;
+  opacity: 1;
+  transition: opacity 0.3s var(--spaces--animation_easing_platform);
+}
+
+.ios .content {
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.3s var(--spaces--animation_easing_platform);
+}
+
+.ios .contentIn {
+  font-size: 21px;
+}
+
+/* stylelint-disable-next-line selector-max-universal */
+.ios .content > * {
+  padding-block: 0;
+  padding-inline: 4px;
+}
+
+.ios.noBefore .content {
+  padding-inline-start: 8px;
+}
+
+/* stylelint-disable-next-line selector-max-universal */
+.ios.noAfter .content > * {
+  padding-inline-end: 0;
+}
+
+.ios.noAfter .content {
+  padding-inline-end: 8px;
+}
+
+.ios .after {
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: 0;
+  padding-block: 4px;
+  padding-inline: 0 4px;
+  opacity: 1;
+  transition: opacity 0.3s var(--spaces--animation_easing_platform);
+}
+
+/**
+ * Android
+ */
+.android .before:not(:empty) {
+  padding-block: 4px;
+  padding-inline: 4px 0;
+  margin-inline-end: -8px;
+}
+
+.android .content {
+  flex-grow: 1;
+  align-items: center;
+  max-inline-size: 100%;
+}
+
+.android .contentIn {
+  font-size: 23px;
+}
+
+/* stylelint-disable-next-line selector-max-universal */
+.android .content > * {
+  padding-block: 0;
+  padding-inline: 12px;
+}
+
+/**
+ * Common
+ */
+.densityCompact:not(.web) .contentIn {
+  font-size: 20px;
+}
+
+@media (--density-compact) {
+  .densityNone:not(.web) .contentIn {
+    font-size: 20px;
+  }
+}
+
+/* stylelint-disable selector-max-universal */
+.android.noAfter .content > *,
+.web.noAfter .content > * {
+  padding-inline-end: 0;
+}
+/* stylelint-enable selector-max-universal */
+
+.android.noAfter .content {
+  padding-inline-end: 16px;
+}
+
+.android.noBefore .content {
+  padding-inline-start: 16px;
+}
+
+.android .after:not(:empty),
+.web .after:not(:empty) {
+  padding-block: 4px;
+  padding-inline: 0 4px;
+}
+
+/**
+ * WEB
+ */
+.web {
+  position: relative;
+  z-index: var(--spaces_internal--z_index_panel_header);
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.web.viewWidthSmallTabletPlus:not(.modalPageHeaderIn):not(.sep):not(.trnsp) .in::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: var(--spaces--size_border--regular);
+  block-size: var(--spaces--size_border--regular);
+  content: '';
+  background-color: var(--spaces--color_background_content);
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+  .web.viewWidthNone:not(.modalPageHeaderIn):not(.sep):not(.trnsp) .in::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: var(--spaces--size_border--regular);
+    block-size: var(--spaces--size_border--regular);
+    content: '';
+    background-color: var(--spaces--color_background_content);
+  }
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.web.viewWidthSmallTabletPlus:not(.modalPageHeaderIn):not(.trnsp) .in {
+  border-block-end: 0;
+  border-start-start-radius: var(--spaces--size_border_radius_paper--regular);
+  border-start-end-radius: var(--spaces--size_border_radius_paper--regular);
+  box-shadow: 0 0 0 var(--spaces--size_border--regular) var(--spaces--color_field_border_alpha)
+    inset;
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+  .web.viewWidthNone:not(.modalPageHeaderIn):not(.trnsp) .in {
+    border-block-end: 0;
+    border-start-start-radius: var(--spaces--size_border_radius_paper--regular);
+    border-start-end-radius: var(--spaces--size_border_radius_paper--regular);
+    box-shadow: 0 0 0 var(--spaces--size_border--regular) var(--spaces--color_field_border_alpha)
+      inset;
+  }
+}
+
+.web .content {
+  text-align: center;
+}
+
+.web .before:not(:empty) {
+  padding-block: 0;
+  padding-inline: 4px 0;
+}
+
+.web .before,
+.web .after {
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: 0;
+}
+
+.viewWidthSmallTabletPlus.hasSpacingDelimiter {
+  margin-block-end: var(--spaces--spacing_size_2xl);
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .viewWidthNone.hasSpacingDelimiter {
+    margin-block-end: var(--spaces--spacing_size_2xl);
+  }
+}
+
+.separator {
+  margin-block-start: calc(-1 * var(--spaces--size_border--regular));
+}
+
+/* stylelint-disable-next-line selector-max-universal */
+.noBefore .content > * {
+  padding-inline-start: 0;
+}

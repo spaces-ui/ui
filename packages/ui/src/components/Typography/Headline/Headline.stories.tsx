@@ -1,0 +1,26 @@
+import { withCartesian } from '@project-tools/storybook-addon-cartesian';
+import type { Meta, StoryFn } from '@storybook/react';
+import { CanvasFullLayout } from '../../../storybook/constants';
+import { createStoryParameters } from '../../../testing/storybook/createStoryParameters';
+import { Headline, type HeadlineProps } from './Headline';
+
+const story: Meta<HeadlineProps> = {
+  title: 'Typography/Headline',
+  component: Headline,
+  parameters: createStoryParameters('Headline', CanvasFullLayout),
+  decorators: [withCartesian],
+  tags: ['Typography'],
+};
+
+export default story;
+
+export const Playground: StoryFn<HeadlineProps> = (args: HeadlineProps) => (
+  <div>
+    <Headline level="1" {...args}>
+      Headline 1
+    </Headline>
+    <Headline level="2" {...args}>
+      Headline 2
+    </Headline>
+  </div>
+);

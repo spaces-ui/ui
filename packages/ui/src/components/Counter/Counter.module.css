@@ -1,0 +1,116 @@
+.host {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 5px;
+  color: var(--spaces_internal--counter_foreground);
+  text-align: center;
+  background: var(--spaces_internal--counter_background);
+
+  --spaces_internal--counter_background: transparent;
+  --spaces_internal--counter_foreground: var(--spaces--color_text_contrast);
+}
+
+/* -------- Mode Primary --------- */
+.modePrimary {
+  --spaces_internal--counter_foreground: var(--spaces--color_text_contrast);
+}
+
+.modePrimary.appearanceAccent {
+  --spaces_internal--counter_background: var(--spaces--color_background_accent_themed);
+  --spaces_internal--counter_foreground: var(--spaces--color_text_contrast_themed);
+}
+
+.modePrimary.appearanceNeutral {
+  --spaces_internal--counter_background: var(--spaces--color_icon_secondary);
+}
+
+.modePrimary.appearanceAccentGreen {
+  --spaces_internal--counter_background: var(--spaces--color_accent_green);
+}
+
+.modePrimary.appearanceAccentRed {
+  --spaces_internal--counter_background: var(--spaces--color_accent_red);
+}
+
+.modePrimary.appearanceCustom {
+  --spaces_internal--counter_background: transparent;
+}
+
+/* -------- Mode Contrast --------- */
+
+.modeContrast {
+  --spaces_internal--counter_background: var(--spaces--color_background_contrast);
+}
+
+.modeContrast.appearanceAccent {
+  --spaces_internal--counter_foreground: var(--spaces--color_text_accent);
+}
+
+.modeContrast.appearanceNeutral {
+  --spaces_internal--counter_foreground: var(--spaces--color_text_tertiary);
+}
+
+.modeContrast.appearanceAccentGreen {
+  --spaces_internal--counter_foreground: var(--spaces--color_accent_green);
+}
+
+.modeContrast.appearanceAccentRed {
+  --spaces_internal--counter_foreground: var(--spaces--color_accent_red);
+}
+
+.modeContrast.appearanceCustom {
+  --spaces_internal--counter_foreground: var(--spaces--color_text_primary_invariably);
+}
+
+/* -------- Mode Tertiary --------- */
+
+.modeTertiary {
+  --spaces_internal--counter_background: transparent;
+}
+
+.modeTertiary.appearanceAccent {
+  --spaces_internal--counter_foreground: var(--spaces--color_text_accent);
+}
+
+.modeTertiary.appearanceNeutral {
+  --spaces_internal--counter_foreground: var(--spaces--color_text_subhead);
+}
+
+.modeTertiary.appearanceAccentGreen {
+  --spaces_internal--counter_foreground: var(--spaces--color_accent_green);
+}
+
+.modeTertiary.appearanceAccentRed {
+  --spaces_internal--counter_foreground: var(--spaces--color_accent_red);
+}
+
+.modeTertiary.appearanceCustom {
+  --spaces_internal--counter_foreground: var(--spaces--color_text_contrast);
+}
+
+/*----------------------------------*/
+
+.sizeM {
+  min-inline-size: 24px;
+  block-size: 24px;
+  border-radius: 12px;
+}
+
+.sizeS {
+  min-inline-size: 18px;
+  block-size: 18px;
+  border-radius: 9px;
+}
+
+.modeInherit {
+  --spaces_internal--counter_background: var(
+    --spaces_internal--counter_inherit_background,
+    var(--spaces--color_icon_secondary)
+  );
+  --spaces_internal--counter_foreground: var(
+    --spaces_internal--counter_inherit_color,
+    var(--spaces--color_text_contrast_themed)
+  );
+}

@@ -1,0 +1,4 @@
+.host {
+  /* see `.children {}` in `ModalPage` */
+  flex: 1 1 100%;
+}

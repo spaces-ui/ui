@@ -1,0 +1,322 @@
+---
+description: Компонент утримує фокус усередині області під час навігації з клавіатури.
+tags: accessibility
+---
+import { BlockWrapper } from '@/components/wrappers';
+
+<Overview group="utils">
+
+# FocusTrap [tag:component]
+
+Компонент утримує фокус усередині області під час навігації клавішами `Tab` і `Shift` + `Tab`. Використовується в модальних вікнах, діалогах і спливних меню.
+
+</Overview>
+
+{/* @example-description: Базовий сценарій `FocusTrap` у модальному блоці з автофокусом і відновленням фокусу. */}
+<Playground>
+
+```jsx
+const [open, setOpen] = React.useState(false);
+const focusTrapRef = React.useRef(null);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Відкрити область із захопленням фокусу</Button>
+    {open && (
+      <FocusTrap rootRef={focusTrapRef} autoFocus restoreFocus>
+        <div
+          ref={focusTrapRef}
+          tabIndex={-1}
+          style={{
+            marginTop: 16,
+            padding: 16,
+            border: '2px solid var(--spaces--color_accent_blue)',
+            borderRadius: 8,
+          }}
+        >
+          <Flex direction="column" gap="m">
+            <FormItem top="Перше поле введення" htmlFor="focus-trap-focus-trap-1">
+              <Input id="focus-trap-focus-trap-1" name="focus-trap-1" placeholder="Перше поле введення" />
+            </FormItem>
+            <FormItem top="Друге поле введення" htmlFor="focus-trap-focus-trap-2">
+              <Input id="focus-trap-focus-trap-2" name="focus-trap-2" placeholder="Друге поле введення" />
+            </FormItem>
+            <ButtonGroup>
+              <Button>Дія</Button>
+              <Button mode="secondary" onClick={() => setOpen(false)}>
+                Закрити
+              </Button>
+            </ButtonGroup>
+          </Flex>
+        </div>
+      </FocusTrap>
+    )}
+  </>
+);
+```
+
+</Playground>
+
+## Концепція
+
+`FocusTrap` — це допоміжний компонент, який:
+
+- **Зациклює фокус** — після натискання `Tab` на останньому інтерактивному елементі фокус переходить на перший,
+  а після `Shift` + `Tab` на першому — на останній;
+- **Встановлює початковий фокус** — після появи області може перевести фокус на перший інтерактивний елемент або на кореневий елемент;
+- **Відновлює фокус** — після закриття області повертає фокус на елемент, який був у фокусі до відкриття.
+
+## Використання
+
+У Spaces UI `FocusTrap` використовують модальні вікна та інші спливні компоненти:
+
+- [`ModalCard`](/components/modal-card)
+- [`ModalPage`](/components/modal-page)
+- [`Alert`](/components/alert)
+- [`ActionSheet`](/components/action-sheet)
+- [`Popover`](/components/popover)
+- [`OnboardingTooltip`](/components/onboarding-tooltip)
+- [`DateInput`](/components/date-input)
+
+### Базовий приклад
+
+Щоб використовувати `FocusTrap`, треба:
+
+1. Створити `ref` для кореневого елемента області;
+2. Передати цей `ref` у властивість `rootRef` компонента `FocusTrap`;
+3. Передати цей самий `ref` на кореневий елемент вмісту;
+4. Додати `tabIndex={-1}` на кореневий елемент для можливості програмного фокусування.
+
+{/* @example-description: Мінімальне налаштування `FocusTrap` з передаванням `rootRef` на кореневий елемент області. */}
+<Playground>
+
+```jsx
+const focusTrapRef = React.useRef(null);
+
+return (
+  <FocusTrap rootRef={focusTrapRef} autoFocus restoreFocus>
+    <div ref={focusTrapRef} tabIndex={-1} style={{ padding: 16 }}>
+      <Flex direction="column" gap="m">
+        <FormItem top="Введення тексту" htmlFor="focus-trap-focus-trap-3">
+          <Input id="focus-trap-focus-trap-3" name="focus-trap-3" placeholder="Введення тексту" />
+        </FormItem>
+        <Button>Надіслати</Button>
+      </Flex>
+    </div>
+  </FocusTrap>
+);
+```
+
+</Playground>
+
+## Автофокус
+
+Властивість `autoFocus` керує автоматичним встановленням фокусу після появи області.
+
+### `autoFocus={true}` (типово)
+
+Фокус автоматично встановлюється на перший інтерактивний елемент усередині області.
+
+### `autoFocus="root"`
+
+Компонент переводить фокус на кореневий елемент. Це дає скрінрідеру змогу озвучити вміст області без переходу до окремого елемента.
+
+{/* @example-description: Перемикання режимів `autoFocus`: `true`, `root` і `false` в інтерактивному прикладі. */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const [mode, setMode] = React.useState('true');
+const [show, setShow] = React.useState(false);
+const focusTrapRef = React.useRef(null);
+
+return (
+  <Flex direction="column" gap="l">
+      <SegmentedControl
+        value={mode}
+        onChange={setMode}
+        options={[
+          { label: 'true', value: 'true' },
+          { label: 'root', value: 'root' },
+          { label: 'false', value: 'false' },
+        ]}
+      />
+      <Button mode="secondary" onClick={() => setShow((prev) => !prev)}>
+        {show ? 'Приховати' : 'Показати'}
+      </Button>
+    {show && (
+      <FocusTrap
+        key={mode}
+        rootRef={focusTrapRef}
+        autoFocus={mode === 'true' ? true : mode === 'root' ? 'root' : false}
+      >
+        <div
+          ref={focusTrapRef}
+          tabIndex={-1}
+          style={{
+            padding: 16,
+            border: '2px solid var(--spaces--color_accent_blue)',
+            borderRadius: 8,
+          }}
+        >
+          <Flex direction="column" gap="m">
+            <FormItem top="Поле введення" htmlFor="focus-trap-focus-trap-4">
+              <Input id="focus-trap-focus-trap-4" name="focus-trap-4" placeholder="Поле введення" />
+            </FormItem>
+            <Button>Кнопка</Button>
+          </Flex>
+        </div>
+      </FocusTrap>
+    )}
+  </Flex>
+);
+```
+
+</Playground>
+
+### `autoFocus={false}`
+
+Автофокус вимкнено. Використовуйте, коли фокус уже перебуває всередині області або керується вручну.
+
+## Відновлення фокусу
+
+Властивість `restoreFocus` керує поверненням фокусу на попередній елемент після закриття області.
+
+- `true` (типово) — фокус повертається на елемент, який був у фокусі до відкриття області;
+- `false` — фокус не повертається;
+- `() => boolean | HTMLElement` — функція, яка повертає `boolean` або конкретний елемент для фокусу.
+
+{/* @example-description: Власне відновлення фокусу на альтернативний елемент після закриття `FocusTrap`. */}
+<Playground>
+
+```jsx
+const [open, setOpen] = React.useState(false);
+const focusTrapRef = React.useRef(null);
+const alternativeRef = React.useRef(null);
+
+return (
+  <Flex direction="column" gap="m">
+    <Flex gap="m">
+      <Button onClick={() => setOpen(true)}>Відкрити</Button>
+      <Button mode="secondary" getRootRef={alternativeRef}>
+        Альтернативний фокус
+      </Button>
+    </Flex>
+    {open && (
+      <FocusTrap rootRef={focusTrapRef} restoreFocus={() => alternativeRef.current}>
+        <div
+          ref={focusTrapRef}
+          tabIndex={-1}
+          style={{
+            padding: 16,
+            border: '2px solid var(--spaces--color_accent_blue)',
+            borderRadius: 8,
+          }}
+        >
+          <Flex direction="column" gap="m">
+            <Text>Після закриття фокус повернеться на кнопку «Альтернативний фокус»</Text>
+            <Button onClick={() => setOpen(false)}>Закрити</Button>
+          </Flex>
+        </div>
+      </FocusTrap>
+    )}
+  </Flex>
+);
+```
+
+</Playground>
+
+## Вимкнення захоплення фокусу [#disable-focus-trap]
+
+Властивість `disabled` дає змогу тимчасово вимкнути захоплення фокусу.
+
+> Якщо одне модальне вікно відкрито поверх іншого, обидва намагаються утримувати фокус. Передайте `disabled={true}` у `FocusTrap` нижнього вікна, щоб фокус лишався у верхньому.
+
+{/* @example-description: Тимчасове вимкнення захоплення фокусу через `disabled` з візуальною індикацією стану. */}
+<Playground>
+
+```jsx
+const [disabled, setDisabled] = React.useState(false);
+const focusTrapRef = React.useRef(null);
+
+return (
+  <Flex direction="column" gap="m">
+    <Checkbox checked={disabled} onChange={(e) => setDisabled(e.target.checked)}>
+      Вимкнути захоплення фокусу
+    </Checkbox>
+    <FocusTrap rootRef={focusTrapRef} disabled={disabled}>
+      <div
+        ref={focusTrapRef}
+        tabIndex={-1}
+        style={{
+          padding: 16,
+          border: disabled
+            ? '2px solid var(--spaces--color_icon_secondary)'
+            : '2px solid var(--spaces--color_accent_blue)',
+          borderRadius: 8,
+        }}
+      >
+        <Flex direction="column" gap="m">
+          <FormItem top="Поле введення" htmlFor="focus-trap-focus-trap-5">
+            <Input id="focus-trap-focus-trap-5" name="focus-trap-5" placeholder="Поле введення" />
+          </FormItem>
+          <Button>Кнопка</Button>
+        </Flex>
+      </div>
+    </FocusTrap>
+    <Button>Кнопка поза FocusTrap</Button>
+  </Flex>
+);
+```
+
+</Playground>
+
+## Затримка автофокусу
+
+Властивість `autoFocusDelay` задає затримку автофокусу в мілісекундах. Використовуйте її, щоб дочекатися завершення анімації появи.
+
+```jsx
+<FocusTrap rootRef={focusTrapRef} autoFocusDelay={300}>
+  {/* ... */}
+</FocusTrap>
+```
+
+## Рекомендації щодо використання
+
+### Коли використовувати FocusTrap
+
+- **Модальні вікна й діалоги** — фокус має лишатися всередині модального вікна,
+  поки воно відкрите;
+- **Спливні меню** — користувач повинен мати змогу перемикатися між пунктами меню з клавіатури;
+- **Форми у випадних панелях** — наприклад, календар у `DateInput`.
+
+### Коли обійтися без захоплення фокусу [#when-not-to-use-focus-trap]
+
+- **Для звичайних секцій сторінки** — захоплення фокусу не потрібне для стандартної навігації;
+- **Для текстових підказок** — підказки без інтерактивних елементів не потребують захоплення фокусу.
+
+### Доступність (a11y)
+
+Під час використання `FocusTrap` у модальному вікні треба:
+
+1. Додавати `role="dialog"` і `aria-modal="true"` на кореневий елемент;
+2. Указувати `aria-label` або `aria-labelledby` для опису вмісту;
+3. Забезпечувати закриття клавішею `Escape`.
+
+```jsx
+<FocusTrap rootRef={focusTrapRef}>
+  <div
+    ref={focusTrapRef}
+    tabIndex={-1}
+    role="dialog"
+    aria-modal="true"
+    aria-label="Назва діалогу"
+  >
+    {/* Вміст */}
+  </div>
+</FocusTrap>
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="FocusTrap" />
+

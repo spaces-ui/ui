@@ -1,0 +1,135 @@
+/* stylelint-disable plugin/css-property-memory */
+/* stylelint-disable color-named */
+/* stylelint-disable declaration-property-value-disallowed-list */
+/* stylelint-disable declaration-no-important */
+/* stylelint-disable selector-max-id, selector-max-universal */
+
+/* Global styles that the components do not import themselves. */
+@import '../src/styles/themes.css';
+@import '../src/styles/constants.css';
+@import '../src/styles/dynamicTokens.css';
+@import '../src/styles/adaptivity.module.css';
+@import '../src/styles/common.css';
+
+@font-face {
+  font-family: Roboto;
+  font-style: italic;
+  font-weight: 400;
+  src: url('./font/Roboto-Italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 400;
+  src: url('./font/Roboto-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 500;
+  src: url('./font/Roboto-Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 600;
+  src: url('./font/Roboto-Bold.ttf') format('truetype');
+}
+
+/* Pin a specific font so it does not differ much between platforms. */
+.spacesTestAppRoot {
+  --spaces--font_family_base: 'Roboto' !important;
+  --spaces--font_family_accent: 'Roboto' !important;
+
+  /* DisplayTitle */
+  --spaces--font_display_title1--font_family--regular: 'Roboto' !important;
+  --spaces--font_display_title2--font_family--regular: 'Roboto' !important;
+  --spaces--font_display_title3--font_family--regular: 'Roboto' !important;
+  --spaces--font_display_title4--font_family--regular: 'Roboto' !important;
+
+  /* Caption */
+  --spaces--font_caption1--font_family--regular: 'Roboto' !important;
+  --spaces--font_caption1_caps--font_family--regular: 'Roboto' !important;
+  --spaces--font_caption2--font_family--regular: 'Roboto' !important;
+  --spaces--font_caption2_caps--font_family--regular: 'Roboto' !important;
+  --spaces--font_caption3--font_family--regular: 'Roboto' !important;
+  --spaces--font_caption3_caps--font_family--regular: 'Roboto' !important;
+
+  /* Footnote */
+  --spaces--font_footnote--font_family--regular: 'Roboto' !important;
+  --spaces--font_footnote_caps--font_family--regular: 'Roboto' !important;
+
+  /* Headline */
+  --spaces--font_headline1--font_family--regular: 'Roboto' !important;
+  --spaces--font_headline2--font_family--regular: 'Roboto' !important;
+
+  /* Paragraph */
+  --spaces--font_paragraph--font_family--regular: 'Roboto' !important;
+
+  /* Subhead */
+  --spaces--font_subhead--font_family--regular: 'Roboto' !important;
+
+  /* Text */
+  --spaces--font_text--font_family--regular: 'Roboto' !important;
+  --spaces--font_title1--font_family--regular: 'Roboto' !important;
+  --spaces--font_title2--font_family--regular: 'Roboto' !important;
+  --spaces--font_title3--font_family--regular: 'Roboto' !important;
+
+  /* stylelint-disable-next-line font-family-no-missing-generic-family-keyword */
+  font-family: Roboto !important;
+}
+
+:where(.spacesTestAppRoot) * {
+  box-sizing: border-box;
+}
+
+/* see packages/ui/testing/e2e/constants.ts */
+.spacesTestContent {
+  color: var(--playwright-text);
+}
+
+.spacesTestTextEllipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#root {
+  position: relative;
+}
+
+/* Disable properties that may affect the screenshot. */
+*,
+*::before,
+*::after {
+  /* stylelint-disable-next-line font-family-no-missing-generic-family-keyword */
+  font-family: Roboto !important;
+  caret-color: transparent !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+/* Animation tests may turn this override off. */
+:where(:root:not([data-playwright-enable-motion]), :root:not([data-playwright-enable-motion]) *),
+:where(
+  :root:not([data-playwright-enable-motion]),
+  :root:not([data-playwright-enable-motion]) *
+)::before,
+:where(
+  :root:not([data-playwright-enable-motion]),
+  :root:not([data-playwright-enable-motion]) *
+)::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+[class*='--light'] {
+  --playwright-background: white;
+  --playwright-border: gray;
+  --playwright-text: black;
+}
+
+[class*='--dark'] {
+  --playwright-background: black;
+  --playwright-border: gray;
+  --playwright-text: white;
+}

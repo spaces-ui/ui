@@ -1,0 +1,69 @@
+import { test } from '@spaces-ui-e2e/test';
+import { ViewWidth } from '../../lib/adaptivity';
+test.describe('ModalPageHeader', () => {
+  test.use({
+    adaptivityProviderProps: {
+      viewWidth: ViewWidth.MOBILE,
+    },
+    onlyForPlatforms: ['android', 'web'],
+  });
+  test('ViewWidth.MOBILE', async ({
+    mount,
+    expectScreenshotClippedToContent,
+    componentPlaygroundProps,
+  }) => {
+    await mount('ModalPageHeaderPlayground', componentPlaygroundProps);
+    await expectScreenshotClippedToContent();
+  });
+});
+
+test.describe('ModalPageHeader', () => {
+  test.use({
+    adaptivityProviderProps: {
+      viewWidth: ViewWidth.DESKTOP,
+    },
+    onlyForPlatforms: ['android', 'web'],
+  });
+  test('ViewWidth.DESKTOP', async ({
+    mount,
+    expectScreenshotClippedToContent,
+    componentPlaygroundProps,
+  }) => {
+    await mount('ModalPageHeaderPlayground', componentPlaygroundProps);
+    await expectScreenshotClippedToContent();
+  });
+});
+
+test.describe('ModalPageHeader', () => {
+  test.use({
+    adaptivityProviderProps: {
+      viewWidth: ViewWidth.MOBILE,
+    },
+    onlyForPlatforms: ['ios'],
+  });
+  test('ViewWidth.MOBILE ios only', async ({
+    mount,
+    expectScreenshotClippedToContent,
+    componentPlaygroundProps,
+  }) => {
+    await mount('ModalPageHeaderIOSPlayground', componentPlaygroundProps);
+    await expectScreenshotClippedToContent();
+  });
+});
+
+test.describe('ModalPageHeader', () => {
+  test.use({
+    adaptivityProviderProps: {
+      viewWidth: ViewWidth.DESKTOP,
+    },
+    onlyForPlatforms: ['ios'],
+  });
+  test('ViewWidth.DESKTOP ios only', async ({
+    mount,
+    expectScreenshotClippedToContent,
+    componentPlaygroundProps,
+  }) => {
+    await mount('ModalPageHeaderIOSPlayground', componentPlaygroundProps);
+    await expectScreenshotClippedToContent();
+  });
+});

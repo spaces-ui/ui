@@ -1,0 +1,164 @@
+---
+description: Контейнер для спливного елемента з підкладкою.
+tags: modals
+---
+
+<Overview group="utils">
+
+# PopoutWrapper [tag:component]
+
+Контейнер для спливного елемента з підкладкою. Керує положенням спливного елемента на екрані. Використовується в `Alert`, `ActionSheet` і `ScreenSpinner`.
+
+</Overview>
+
+<Playground hide>
+
+```jsx
+<PopoutWrapper onClick={() => {}} noBackground>
+  <Card>
+    <Box padding="system">
+      <Title>Спливне вікно</Title>
+      <Text>Вміст спливного вікна</Text>
+    </Box>
+  </Card>
+</PopoutWrapper>
+```
+
+</Playground>
+
+{/* @example-description: Базовий сценарій `PopoutWrapper` з відкриттям/закриттям і блокуванням прокручування сторінки. */}
+<Playground>
+
+```jsx
+const [isOpen, setIsOpen] = React.useState(false);
+
+// Щоб покращити UX, під час відкриття спливного вікна варто блокувати прокручування сторінки.
+// Інакше користувач може мати два прокручування: одне на спливному вікні, друге за ним.
+useScrollLock(isOpen);
+
+return (
+  <>
+    <Button onClick={() => setIsOpen(true)}>Відкрити вікно</Button>
+    {isOpen && (
+      <PopoutWrapper onClick={() => setIsOpen(false)}>
+        <Card>
+          <Box padding="system">
+            <Title>Спливне вікно</Title>
+            <Text>Вміст спливного вікна</Text>
+          </Box>
+        </Card>
+      </PopoutWrapper>
+    )}
+  </>
+);
+```
+
+</Playground>
+
+## Позиціонування
+
+### Стратегія позиціонування
+
+Властивість `strategy` задає CSS-позиціонування контейнера.
+
+- `"fixed"` — контейнеру задається стиль `position: fixed` (типово);
+- `"absolute"` — контейнеру задається стиль `position: absolute`;
+- `"none"` — для контейнера не встановлюється `position`.
+
+### Горизонтальне вирівнювання
+
+Властивість `alignX` визначає вирівнювання вмісту по горизонталі:
+
+- `"center"` — вміст вирівнюється за центром (типово);
+- `"left"` — вміст вирівнюється за лівим краєм;
+- `"right"` — вміст вирівнюється за правим краєм.
+
+### Вертикальне вирівнювання
+
+Властивість `alignY` визначає вирівнювання вмісту по вертикалі:
+
+- `"center"` — вміст вирівнюється за центром (типово);
+- `"top"` — вміст вирівнюється за верхнім краєм;
+- `"bottom"` — вміст вирівнюється за нижнім краєм.
+
+### z-index
+
+Властивість `zIndex` задає порядок накладання елементів. Передайте число або токен у вигляді рядка.
+
+```jsx
+// Встановлення z-index через токен
+<PopoutWrapper zIndex="var(--spaces--z_index_popout)">
+  <div>Вміст</div>
+</PopoutWrapper>
+
+// Встановлення z-index числом
+<PopoutWrapper zIndex={100}>
+  <div>Вміст</div>
+</PopoutWrapper>
+```
+
+## Вигляд
+
+### Підкладка
+
+Типово компонент створює напівпрозору підкладку. Її можна вимкнути за допомогою властивості `noBackground`:
+
+```jsx
+// Підкладку вимкнено
+<PopoutWrapper noBackground>
+  <div>Вміст</div>
+</PopoutWrapper>
+```
+
+Щоб підкладка плавно зникла, передайте `closing`.
+
+```jsx
+// Підкладка зникатиме з анімацією
+<PopoutWrapper closing>
+  <div>Вміст</div>
+</PopoutWrapper>
+```
+
+## Смуга прокручування
+
+Щоб заблокувати прокручування сторінки на час показу спливного вікна, використовуйте хук [`useScrollLock`](/components/use-scroll-lock).
+
+```jsx
+const [isOpen, setIsOpen] = React.useState(false);
+
+// Щоб покращити UX, під час відкриття спливного вікна варто блокувати прокручування сторінки.
+// Інакше користувач може мати два прокручування: одне на спливному вікні, друге за ним.
+useScrollLock(isOpen);
+
+return (
+  <>
+    <Button onClick={() => setIsOpen(true)}>Відкрити вікно</Button>
+    {isOpen && (
+      <PopoutWrapper onClick={() => setIsOpen(false)}>
+        <div>
+          <h2>Спливне вікно</h2>
+          <p>Вміст спливного вікна</p>
+        </div>
+      </PopoutWrapper>
+    )}
+  </>
+);
+```
+
+## Обробники подій
+
+Передайте обробник натискання на підкладку в `onClick`.
+
+```jsx
+const handleClick = () => {
+  // Закрити спливний елемент
+};
+
+<PopoutWrapper onClick={handleClick}>
+  <div>Вміст</div>
+</PopoutWrapper>;
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="PopoutWrapper" />

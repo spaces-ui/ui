@@ -1,0 +1,29 @@
+.spacesInternalEpicHasTabbar .fixedLayoutVerticalBottom {
+  padding-block-end: calc(
+    var(--spaces_internal--tabbar_height) +
+    var(--spaces_internal--safe_area_inset_bottom)
+  );
+}
+
+.spacesInternalEpicHasTabbar .snackbarHost {
+  --spaces_internal--snackbar_safe_area_inset_bottom: calc(
+    var(--spaces_internal--tabbar_height) +
+    var(--spaces_internal--safe_area_inset_bottom)
+  );
+}
+
+.spacesInternalEpicHasTabbar .snackbarsContainerHost {
+  --spaces_internal--snackbars_container_offset_y_end: var(--spaces_internal--tabbar_height);
+}
+
+.spacesInternalEpicHasTabbar .panelHost .panelIn {
+  padding-block-end: var(--spaces_internal--tabbar_height);
+  padding-block-end: calc(
+    var(--spaces_internal--safe_area_inset_bottom) +
+    var(--spaces_internal--tabbar_height)
+  );
+}
+
+.panelIn {
+  /* Panel target marker. */
+}

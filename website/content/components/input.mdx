@@ -1,0 +1,103 @@
+---
+description: Однорядкове поле для введення й редагування тексту.
+---
+
+<Overview group="forms">
+
+# Input [tag:component]
+
+Однорядкове поле для введення й редагування тексту.
+
+</Overview>
+
+{/* @example-description: Базове текстове поле `Input` із плейсхолдером. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  <Input name="input" placeholder="Введіть текст" />
+  ```
+</Playground>
+
+## Режим роботи
+
+Компонент працює в контрольованому й неконтрольованому режимах. Докладніше про ці режими читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не вказуйте `value`. Щоб задати початкове значення, передайте `defaultValue`.
+У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+```jsx
+// Неконтрольований стан
+<Input name="name" defaultValue="Текст" />;
+
+// Контрольований стан
+const [text, setText] = React.useState('Текст');
+
+<Input name="input" value={text} onChange={(event) => setText(event.target.value)} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і змінює його вигляд.
+
+> Щоб також заблокувати кнопку видалення у [`FormItem`](/components/form-item#removable), задайте `disabled` і для `FormItem`.
+
+{/* @example-description: Поле `Input` у неактивному стані `disabled`. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  <Input name="input" defaultValue="Недоступно" disabled />
+  ```
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Значення `"error"` позначає помилку, `"valid"` — успішну перевірку.
+
+> Якщо ви використовуєте `Input` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+{/* @example-description: Валідаційні стани `Input` зі статусами `valid` і `error`. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  <Input status="valid" name="valid" placeholder="Введіть текст" />
+  <Input status="error" name="error" placeholder="Введіть текст" />
+  ```
+</Playground>
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості вкладеним елементам. Наприклад, CSS-класи, атрибути `data-*` і `aria-*`, обробники подій або `getRootRef` для доступу до елемента.
+
+{/* @example-description: Кастомізація внутрішніх елементів `Input` через `slotProps` і `getRootRef`. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  const inputRef = React.useRef();
+
+  return (
+    <Input
+      defaultValue="Приклад зі slotProps"
+      className="my-root-class"
+      data-testid="input-root"
+      id="input-id"
+      slotProps={{
+        root: {
+          id: 'input-root-id',
+        },
+        input: {
+          className: 'my-input-class',
+          'aria-label': 'Приклад slotProps',
+          getRootRef: inputRef,
+        },
+      }}
+    />
+  )
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Компонент підтримує стандартні HTML-атрибути поля введення. Щоб додати заголовок і опис, використовуйте [`FormItem`](/components/form-item).
+
+## Властивості й методи [#api]
+
+<PropsTable name="Input" />

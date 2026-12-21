@@ -1,0 +1,54 @@
+import type { Meta, StoryFn } from '@storybook/react';
+import { withSinglePanel, withSpacesUILayout } from '../../storybook/SpacesUIDecorators';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import { getFormFieldIconsPresets } from '../../testing/presets/getFormFieldIconsPresets';
+import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Group } from '../Group/Group';
+import { FormField, type FormFieldProps } from './FormField';
+
+const iconsPresets = getFormFieldIconsPresets();
+
+const story: Meta<FormFieldProps> = {
+  title: 'Forms/FormField',
+  component: FormField,
+  parameters: createStoryParameters('FormField', CanvasFullLayout, DisableCartesianParam),
+  argTypes: {
+    before: iconsPresets,
+    after: iconsPresets,
+  },
+  tags: ['Forms and inputs'],
+};
+
+export default story;
+
+type Story = StoryFn<FormFieldProps>;
+export const Playground: Story = (args: FormFieldProps) => (
+  <Group>
+    <FormField {...args}>
+      <input
+        aria-label="Write a message..."
+        style={{
+          position: 'relative',
+          display: 'block',
+          width: '100%',
+          margin: 0,
+          paddingRight: 12,
+          paddingLeft: 12,
+          fontSize: 16,
+          lineHeight: '20px',
+          textOverflow: 'ellipsis',
+          color: '#000',
+          border: 'none',
+          background: 'transparent',
+        }}
+      />
+    </FormField>
+  </Group>
+);
+
+Playground.args = {
+  before: 'MessageButton',
+  after: 'DeleteIconButton',
+};
+
+Playground.decorators = [withSinglePanel, withSpacesUILayout];

@@ -1,0 +1,674 @@
+---
+description: Керування модальними вікнами ModalPage і ModalCard.
+---
+
+<Overview group="utils" type="hook" forcedPath="hooks/useModalManager/useModalManager.tsx">
+
+# useModalManager
+
+`useModalManager` відкриває, оновлює й закриває вікна [`ModalPage`](/components/modal-page) і [`ModalCard`](/components/modal-card).
+
+Пов’язані компоненти:
+
+- [ModalPage](/components/modal-page)
+- [ModalCard](/components/modal-card)
+
+</Overview>
+
+## Швидкий старт
+
+Викличте хук, щоб отримати методи керування вікнами, і додайте повернутий React-елемент у розмітку.
+
+```jsx
+const [api, contextHolder] = useModalManager();
+
+// Відкрити модальне вікно
+api.openModalCard({
+  title: "Привіт, світе!",
+  children: "Вміст модалки",
+});
+
+// Не забудьте додати holder у JSX
+return (
+  <>
+    {/* Ваш вміст */}
+    {contextHolder}
+  </>
+);
+```
+
+## API
+
+### Параметри
+
+Усі параметри необов’язкові. Хук можна викликати без аргументів — `useModalManager()`.
+
+| Параметр                | Тип                    | Опис |
+| ----------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `saveHistory` | `boolean` | З `true` (типово) кнопка «Назад» повертає до попереднього вікна. З `false` відкриття нового вікна закриває попереднє. |
+| `modalOverlayTestId`    | `string`               | `data-testid` для маски модального вікна. |
+| `noFocusToDialog` | `boolean` | Вимикає переведення фокусу на контейнер діалогу під час відкриття. |
+| `disableModalOverlay` | `boolean` | Вимикає показ підкладки та взаємодію з нею. |
+| `disableOpenAnimation`  | `boolean`              | Вимикає анімацію появи. |
+| `disableCloseAnimation` | `boolean`              | Вимикає анімацію закриття. |
+| `usePortal` | `boolean` | Визначає, чи виводити вікно через портал. |
+| `onOpen` | `(id: string) => void` | Обробник початку відкриття вікна. |
+| `onOpened` | `(id: string) => void` | Обробник завершення відкриття вікна. |
+| `onClose` | `(id: string) => void` | Обробник початку закриття вікна. |
+| `onClosed` | `(id: string) => void` | Обробник завершення закриття вікна. |
+
+### Значення, що повертається
+
+Хук повертає масив із двох елементів:
+
+1. **`api`** — методи керування модальними вікнами.
+2. **`contextHolder`** — React-елемент, який треба додати в JSX компонента.
+
+### Методи
+
+#### `openModalCard(props)` — відкрити ModalCard
+
+Показує модальну картку. Приймає ті самі властивості, що й компонент `ModalCard` (крім `open` і `keepMounted`).
+
+Метод повертає об’єкт [OpenModalReturn](#open-modal-return) для керування відкритим вікном.
+
+```jsx
+const result = api.openModalCard({
+  title: "Заголовок",
+  children: "Вміст",
+  actions: <Button onClick={() => result.close()}>Закрити</Button>,
+});
+```
+
+#### `openModalPage(props)` — відкрити ModalPage
+
+Показує модальну сторінку. Приймає ті самі властивості, що й компонент `ModalPage` (крім `open` і `keepMounted`).
+
+Метод повертає об’єкт [OpenModalReturn](#open-modal-return) для керування відкритим вікном.
+
+```jsx
+const result = api.openModalPage({
+  header: <ModalPageHeader>Заголовок</ModalPageHeader>,
+  children: <Group>Вміст</Group>,
+});
+```
+
+#### `openCustomModalCard(payload)` і `openCustomModalPage(payload)` — відкрити власну модалку
+
+Використовуйте ці методи, щоб відкрити вікно зі своєю розміткою. [Користувацькі модальні вікна](#custom-modals).
+
+#### `getState()` — отримати стан модальних вікон
+
+Метод повертає знімок стану на момент виклику. Щоб дізнатися актуальний стан, викличте `api.getState()` ще раз.
+
+- `activeModal` — ідентифікатор активного вікна. Його можна порівняти з `id`, який повернув будь-який метод відкриття вікна, навіть якщо ідентифікатор створено автоматично.
+- `history` — масив ідентифікаторів відкритих вікон у порядку відкриття, включно з активним. Вікно зникає з історії на початку закриття, ще до завершення анімації.
+
+Якщо відкритих вікон немає, метод повертає `{ activeModal: null, history: [] }`.
+
+```jsx
+const handleBackClick = () => {
+  const { activeModal, history } = api.getState();
+  if (activeModal !== null && history.length > 1) {
+    api.close(activeModal);
+  }
+};
+```
+
+#### `close(id)` — закрити модалку
+
+Закриває модальне вікно за його ідентифікатором.
+
+```jsx
+const result = api.openModalCard({ title: "Модалка" });
+api.close(result.id);
+```
+
+#### `closeAll()` — закрити всі модалки
+
+Закриває всі відкриті модальні вікна одночасно.
+
+```jsx
+api.closeAll();
+```
+
+#### `update(id, type, props)` — оновити властивості модалки
+
+Оновлює властивості відкритого вікна. Властивість `id` змінити не можна.
+
+```jsx
+const result = api.openModalCard({ title: "Старий заголовок" });
+
+// Пізніше оновлюємо
+api.update(result.id, "card", {
+  title: "Новий заголовок",
+});
+```
+
+#### `setSaveHistory(value)` — змінити збереження історії
+
+Вмикає або вимикає збереження історії вікон.
+
+```jsx
+api.setSaveHistory(false); // Попередні модалки закриватимуться
+```
+
+### OpenModalReturn [#open-modal-return]
+
+Методи `openModalCard`, `openModalPage`, `openCustomModalCard` і `openCustomModalPage` повертають цей об’єкт для керування відкритим вікном.
+
+| Властивість         | Тип                     | Опис                                                                                           |
+| ------------------- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| `id`                | `string`                | Ідентифікатор вікна. Якщо під час відкриття його не задали, хук створює його автоматично. |
+| `close()`           | `() => void`            | Закриває вікно. |
+| `update(props)`     | `(props) => void`       | Оновлює властивості вікна. Тип `props` залежить від типу вікна (`ModalCard` або `ModalPage`). |
+| `onClose(resolve?)` | `(resolve?) => Promise` | Повертає проміс, який вирішується після закриття вікна. |
+
+**Приклад використання `onClose`:**
+
+```jsx
+const result = api.openModalCard({ title: "Модалка" });
+
+// Виконати дію після закриття
+result.onClose().then(() => {
+  console.log("Модалку закрито!");
+});
+```
+
+## Приклади використання
+
+### Базовий приклад
+
+{/* @example-description: Базове використання `useModalManager` для відкриття `ModalPage` і `ModalCard` через API. */}
+<Playground>
+
+```jsx
+const [api, contextHolder] = useModalManager();
+
+const openModalCard = () => {
+  const { close } = api.openModalCard({
+    icon: <Icon56NotificationOutline />,
+    title: "Застосунок просить дозволу надсилати Вам сповіщення",
+    actions: (
+      <React.Fragment>
+        <Spacing size={16} />
+        <ButtonGroup gap="m" stretched>
+          <Button
+            key="deny"
+            size="l"
+            mode="secondary"
+            stretched
+            onClick={() => close()}
+          >
+            Заборонити
+          </Button>
+          <Button
+            key="allow"
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => close()}
+          >
+            Дозволити
+          </Button>
+        </ButtonGroup>
+      </React.Fragment>
+    ),
+  });
+};
+
+const openModalPage = () => {
+  const { close } = api.openModalPage({
+    dynamicContentHeight: true,
+    header: (
+      <ModalPageHeader
+        before={<PanelHeaderBack label="Назад" onClick={() => close()} />}
+      >
+        Інформація про користувача
+      </ModalPageHeader>
+    ),
+    children: (
+      <Group>
+        <Cell>
+          <InfoRow header="Дата народження">5 листопада 1994</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Рідне місто">Львів</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Місце роботи">Команда Spaces UI</InfoRow>
+        </Cell>
+      </Group>
+    ),
+  });
+};
+
+return (
+  <>
+    <Flex gap="2xl">
+      <Button mode="primary" appearance="overlay" onClick={openModalPage}>
+        Відкрити ModalPage
+      </Button>
+      <Button mode="secondary" onClick={openModalCard}>
+        Відкрити ModalCard
+      </Button>
+    </Flex>
+    {contextHolder}
+  </>
+);
+```
+
+</Playground>
+
+## Історія відкриття модальних вікон
+
+Типово хук зберігає історію відкритих вікон. Кнопка «Назад» повертає до попереднього вікна.
+
+Щоб відкриття нового вікна закривало попереднє, викличте `useModalManager({ saveHistory: false })` або `setSaveHistory(false)`.
+
+{/* @example-description: Увімкнення й вимкнення історії модальних вікон через `saveHistory`. */}
+<Playground>
+
+```jsx
+import { useRef } from "react";
+
+const [api, contextHolder] = useModalManager();
+const modalCount = useRef(0);
+
+const openModal = (type: "card" | "page") => {
+  modalCount.current += 1;
+  const count = modalCount.current;
+
+  if (type === "card") {
+    const { close } = api.openModalCard({
+      icon: <Icon56NotificationOutline />,
+      title: `#${count} Modal Card Title`,
+      actions: (
+        <ButtonGroup stretched mode="vertical">
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openModal("page")}
+          >
+            Відкрити ModalPage
+          </Button>
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openModal("card")}
+          >
+            Відкрити ModalCard
+          </Button>
+          <Button size="l" mode="secondary" stretched onClick={() => close()}>
+            Закрити
+          </Button>
+        </ButtonGroup>
+      ),
+    });
+  } else {
+    const { close } = api.openModalPage({
+      header: (
+        <ModalPageHeader
+          before={<PanelHeaderBack label="Назад" onClick={() => close()} />}
+        >
+          {`#${count} Вкладена модальна сторінка`}
+        </ModalPageHeader>
+      ),
+      children: (
+        <Group>
+          <CellButton onClick={() => openModal("page")}>
+            Open ModalPage
+          </CellButton>
+          <CellButton onClick={() => openModal("card")}>
+            Open ModalCard
+          </CellButton>
+        </Group>
+      ),
+    });
+  }
+};
+
+return (
+  <>
+    <Flex direction="column" gap="m">
+      <Checkbox
+        defaultChecked
+        onChange={(e) => api.setSaveHistory(e.target.checked)}
+      >
+        Зберігати історію відкриття
+      </Checkbox>
+      <Button appearance="overlay" onClick={() => openModal("page")}>
+        Відкрити ModalPage
+      </Button>
+      <Button appearance="overlay" onClick={() => openModal("card")}>
+        Відкрити ModalCard
+      </Button>
+    </Flex>
+    {contextHolder}
+  </>
+);
+```
+
+</Playground>
+
+## Користувацькі модальні вікна [#custom-modals]
+
+Методи `openCustomModalCard` і `openCustomModalPage` відкривають вікна зі своєю розміткою. Використовуйте їх, щоб передати додаткові дані, задати вміст, який не можна описати властивостями `openModalCard` або `openModalPage`, чи відокремити виклик вікна від його розмітки.
+
+### Як це працює
+
+Передайте React-компонент, який виводить вміст вікна. Він отримає:
+
+- `modalProps` — властивості для `ModalCard` або `ModalPage`;
+- `id` — ідентифікатор вікна;
+- `close()` — функцію закриття вікна;
+- `update(props)` — функцію оновлення властивостей;
+- додаткові властивості, якщо їх передали.
+
+### Два способи використання
+
+Щоб передати додаткові властивості, використовуйте об’єкт налаштувань.
+
+```jsx
+api.openCustomModalCard({
+  component: MyModalComponent,
+  additionalProps: {
+    userName: "Іван",
+  },
+  baseProps: {
+    // Властивості для ModalCard
+    title: "Заголовок",
+  },
+});
+```
+
+Якщо додаткових властивостей немає, передайте компонент напряму.
+
+```jsx
+api.openCustomModalCard(MyModalComponent);
+```
+
+### Типи
+
+**`CustomModalPayload<BaseProps, AdditionalProps>`** — об’єкт із налаштуваннями:
+
+- `component` — React-компонент, який виводить вміст вікна;
+- `additionalProps?` — додаткові властивості для компонента
+- `baseProps?` — базові властивості для `ModalCard` або `ModalPage`
+- `id?` — ідентифікатор (генерується автоматично, якщо не вказано)
+
+**`CustomModalProps<BaseProps, AdditionalProps>`** — властивості, які отримує ваш компонент:
+
+- додаткові властивості з `AdditionalProps`;
+- `modalProps` — властивості для `ModalCard` або `ModalPage`
+- `id` — ідентифікатор вікна;
+- `close()` — функція закриття вікна;
+- `update(props)` — функція оновлення властивостей.
+
+> Ключі `update`, `close`, `id` і `modalProps` зарезервовано. Не додавайте їх в `AdditionalProps`. Типи експортуються разом із хуком.
+
+### Приклад із додатковими властивостями
+
+У прикладі додаткова властивість передає функцію, яка відкриває наступне вікно.
+
+{/* @example-description: Модальні вікна зі своєю розміткою й додатковими властивостями. */}
+<Playground>
+
+```jsx
+import { useRef } from "react";
+
+const ModalCardComponent = ({
+  close,
+  update,
+  openNextModal,
+  modalProps,
+  modalNumber,
+}: CustomModalProps<
+  OpenModalCardProps,
+  { openNextModal: (type: "card" | "page") => void, modalNumber: number }
+>) => {
+  return (
+    <ModalCard
+      icon={<Icon56NotificationOutline />}
+      title={`#${modalNumber} Modal Card Title`}
+      actions={
+        <ButtonGroup stretched mode="vertical">
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openNextModal("page")}
+          >
+            Відкрити ModalPage
+          </Button>
+          <Button
+            size="l"
+            mode="primary"
+            stretched
+            onClick={() => openNextModal("card")}
+          >
+            Відкрити ModalCard
+          </Button>
+          <Button size="l" mode="secondary" stretched onClick={() => close()}>
+            Закрити
+          </Button>
+        </ButtonGroup>
+      }
+      {...modalProps}
+    >
+      <FormItem top="Заголовок модалки">
+        <Input
+          defaultValue={`#${modalNumber} Modal Card Title`}
+          onChange={(e) => update({ title: e.target.value })}
+        />
+      </FormItem>
+    </ModalCard>
+  );
+};
+
+const ModalPageComponent = ({
+  openNextModal,
+  close,
+  modalProps,
+  modalNumber,
+}: CustomModalProps<
+  OpenModalPageProps,
+  { openNextModal: (type: "card" | "page") => void, modalNumber: number }
+>) => {
+  const platform = usePlatform();
+  const { viewWidth } = useAdaptivityConditionalRender();
+
+  return (
+    <ModalPage
+      header={
+        <ModalPageHeader
+          before={
+            viewWidth.smallTabletMinus &&
+            platform === "android" && (
+              <PanelHeaderClose
+                className={viewWidth.smallTabletMinus.className}
+                onClick={() => close()}
+              />
+            )
+          }
+          after={
+            viewWidth.smallTabletMinus &&
+            platform === "ios" && (
+              <PanelHeaderButton
+                onClick={() => close()}
+                className={viewWidth.smallTabletMinus.className}
+              >
+                <Icon24Dismiss />
+              </PanelHeaderButton>
+            )
+          }
+        >
+          {`#${modalNumber} Dynamic modal`}
+        </ModalPageHeader>
+      }
+      {...modalProps}
+    >
+      <Group>
+        <CellButton onClick={() => openNextModal("page")}>
+          Open ModalPage
+        </CellButton>
+        <CellButton onClick={() => openNextModal("card")}>
+          Open ModalCard
+        </CellButton>
+      </Group>
+    </ModalPage>
+  );
+};
+
+const [api, contextHolder] = useModalManager();
+const modalCount = useRef(0);
+
+const openCustomModal = (type: "card" | "page") => {
+  modalCount.current += 1;
+  const count = modalCount.current;
+
+  if (type === "card") {
+    api.openCustomModalCard({
+      component: ModalCardComponent,
+      additionalProps: {
+        openNextModal: openCustomModal,
+        modalNumber: count,
+      },
+    });
+  } else {
+    api.openCustomModalPage({
+      component: ModalPageComponent,
+      additionalProps: {
+        openNextModal: openCustomModal,
+        modalNumber: count,
+      },
+    });
+  }
+};
+
+return (
+  <>
+    <Flex direction="column" gap="m">
+      <Checkbox
+        defaultChecked
+        onChange={(e) => api.setSaveHistory(e.target.checked)}
+      >
+        Зберігати історію відкриття
+      </Checkbox>
+      <Button appearance="overlay" onClick={() => openCustomModal("page")}>
+        Відкрити ModalPage
+      </Button>
+      <Button appearance="overlay" onClick={() => openCustomModal("card")}>
+        Відкрити ModalCard
+      </Button>
+    </Flex>
+    {contextHolder}
+  </>
+);
+```
+
+</Playground>
+
+### Приклад без додаткових властивостей
+
+Передайте компонент напряму, якщо додаткових властивостей немає.
+
+{/* @example-description: Передавання компонента модального вікна напряму. */}
+<Playground>
+
+```jsx
+const ModalCardComponent = ({
+  close,
+  modalProps,
+}: CustomModalProps<OpenModalCardProps>) => {
+  return (
+    <ModalCard
+      icon={<Icon56NotificationOutline />}
+      title="Застосунок просить дозволу надсилати Вам сповіщення"
+      actions={
+        <React.Fragment>
+          <Spacing size={16} />
+          <ButtonGroup gap="m" stretched>
+            <Button
+              key="deny"
+              size="l"
+              mode="secondary"
+              stretched
+              onClick={() => close()}
+            >
+              Заборонити
+            </Button>
+            <Button
+              key="allow"
+              size="l"
+              mode="primary"
+              stretched
+              onClick={() => close()}
+            >
+              Дозволити
+            </Button>
+          </ButtonGroup>
+        </React.Fragment>
+      }
+      {...modalProps}
+    />
+  );
+};
+
+const ModalPageComponent = ({
+  close,
+  modalProps,
+}: CustomModalProps<OpenModalPageProps>) => {
+  return (
+    <ModalPage
+      dynamicContentHeight
+      header={
+        <ModalPageHeader
+          before={<PanelHeaderBack label="Назад" onClick={() => close()} />}
+        >
+          Інформація про користувача
+        </ModalPageHeader>
+      }
+      {...modalProps}
+    >
+      <Group>
+        <Cell>
+          <InfoRow header="Дата народження">5 листопада 1994</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Рідне місто">Львів</InfoRow>
+        </Cell>
+        <Cell>
+          <InfoRow header="Місце роботи">Команда Spaces UI</InfoRow>
+        </Cell>
+      </Group>
+    </ModalPage>
+  );
+};
+
+const [api, contextHolder] = useModalManager();
+
+const openModalCard = () => {
+  api.openCustomModalCard(ModalCardComponent);
+};
+
+const openModalPage = () => {
+  api.openCustomModalPage(ModalPageComponent);
+};
+
+return (
+  <Flex gap="2xl">
+    <Button mode="primary" appearance="overlay" onClick={openModalPage}>
+      Відкрити ModalPage
+    </Button>
+    <Button mode="secondary" onClick={openModalCard}>
+      Відкрити ModalCard
+    </Button>
+    {contextHolder}
+  </Flex>
+);
+```
+
+</Playground>

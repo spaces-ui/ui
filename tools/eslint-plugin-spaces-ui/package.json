@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "name": "@project-tools/eslint-plugin-spaces-ui",
+  "version": "1.0.0",
+  "main": "index.mjs",
+  "scripts": {
+    "build": "echo no build",
+    "test": "echo no test",
+    "test:ci": "echo no test:ci"
+  }
+}

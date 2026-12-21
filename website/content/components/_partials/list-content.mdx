@@ -1,0 +1,49 @@
+Контейнер для списку з елементами, які можна перетягувати, `<Cell draggable />`. Підходить і для звичайних `Cell`, якщо потрібна семантика списку.
+
+{/* @example-description: Приклад `List` з елементами `Cell`, які можна перетягувати, і оновленням порядку. */}
+<Playground style={{ height: 250, overflowY: 'auto' }}>
+
+```jsx
+const [draggingList, updateDraggingList] = React.useState([
+  'Say',
+  'Hello',
+  'To',
+  'My',
+  'Little',
+  'Friend',
+]);
+
+const onDragFinish = ({ from, to }) => {
+  const _list = [...draggingList];
+  _list.splice(from, 1);
+  _list.splice(to, 0, draggingList[from]);
+  updateDraggingList(_list);
+};
+
+return (
+  <List gap={5}>
+    {draggingList.map((item) => (
+      <Cell key={item} before={<Avatar />} draggable onDragFinish={onDragFinish}>
+        {item}
+      </Cell>
+    ))}
+  </List>
+);
+```
+
+</Playground>
+
+### Відступи між елементами
+
+Властивість `gap` задає відстань між елементами.
+
+```jsx
+<List gap={16}>
+  <Cell before={<Icon28User />}>Профіль</Cell>
+  <Cell before={<Icon28Settings />}>Налаштування</Cell>
+</List>
+```
+
+### Доступність (a11y) [#list-a11y]
+
+`List` автоматично додає `role="list"`.

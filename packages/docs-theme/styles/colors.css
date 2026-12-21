@@ -1,0 +1,46 @@
+/* stylelint-disable declaration-property-value-disallowed-list */
+:root {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --spaces_docs--color_text_primary: var(--spaces--color_text_muted);
+    --spaces_docs--color_background_content: #fafafa;
+    --spaces_docs--color_background_icon: #fff;
+    --spaces_docs--color_stroke_separator_secondary: #ebebeb;
+    --spaces_docs--color_background_playground: #f7f7f7;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --spaces_docs--color_text_primary: #cfd8d8;
+    --spaces_docs--color_background_content: #161617;
+    --spaces_docs--color_background_icon: #1f1f1f;
+    --spaces_docs--color_stroke_separator_secondary: #272728;
+    --spaces_docs--color_background_playground: #0e0e0f;
+  }
+}
+
+.spaces--spacesBase--light {
+  color-scheme: light;
+
+  --spaces_docs--color_text_primary: var(--spaces--color_text_muted);
+  --spaces_docs--color_background_content: #fafafa;
+  --spaces_docs--color_background_icon: #fff;
+  --spaces_docs--color_stroke_separator_secondary: #ebebeb;
+  --spaces_docs--color_background_playground: #f7f7f7;
+}
+
+.spaces--spacesBase--dark {
+  color-scheme: dark;
+
+  --spaces_docs--color_background_content: #161617;
+  --spaces_docs--color_background_icon: #1f1f1f;
+  --spaces_docs--color_stroke_separator_secondary: #272728;
+  --spaces_docs--color_background_playground: #0e0e0f;
+}
+
+.spaces--spacesBase--dark.spaces--spacesBase--dark {
+  --spaces_docs--color_text_primary: #cfd8d8;
+}

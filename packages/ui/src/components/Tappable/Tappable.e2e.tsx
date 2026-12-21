@@ -1,0 +1,29 @@
+import { test } from '@spaces-ui-e2e/test';
+import { Platform } from '../../lib/platform';
+test('Tappable', async ({ mount, expectScreenshotClippedToContent, componentPlaygroundProps }) => {
+  await mount('TappablePlayground', componentPlaygroundProps);
+  await expectScreenshotClippedToContent();
+});
+
+test.describe('Tappable', () => {
+  test.describe('State: Focus Visible', () => {
+    test.use({
+      onlyForPlatforms: [Platform.ANDROID],
+      onlyForColorSchemes: ['light'],
+    });
+
+    ['inside', 'outside'].forEach((mode) => {
+      test(`focusVisibleMode="${mode}"`, async ({
+        mount,
+        page,
+        expectScreenshotClippedToContent,
+        componentPlaygroundProps,
+      }) => {
+        await mount('TappableFocusVisiblePlayground', { ...componentPlaygroundProps, mode: mode });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.keyboard.press('Tab');
+        await expectScreenshotClippedToContent();
+      });
+    });
+  });
+});

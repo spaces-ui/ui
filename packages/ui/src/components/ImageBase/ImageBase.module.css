@@ -1,0 +1,120 @@
+.host {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  /*
+   * The direction is needed for Safari to work correctly
+  */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--spaces_internal--icon_color, var(--spaces--color_icon_secondary));
+  background-color: var(--spaces--color_background_secondary);
+  background-size: cover;
+  isolation: isolate;
+}
+
+.loaded,
+.transparentBackground {
+  background-color: transparent;
+}
+
+.children,
+.border {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.children {
+  display: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  border-radius: inherit;
+}
+
+.border {
+  z-index: var(--spaces_internal--z_index_image_base_border);
+  box-sizing: border-box;
+  pointer-events: none;
+  border: var(--spaces--size_border--regular) solid var(--spaces--color_image_border_alpha);
+  border-radius: inherit;
+  transform-origin: left top;
+}
+
+.imgWithFilterContainer {
+  overflow: hidden; /* Clips side effects of the `filter` property. */
+}
+
+.img,
+.imgWithFilterContainer {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+}
+
+.img {
+  display: block;
+  /* Hides the text from the alt attribute. */
+  color: transparent;
+  /*
+  Hides the alternative icon that appears when there is no alt attribute.
+  Works only in Chromium. Otherwise `.imgHiddenAlt`, added on `onError`, applies.
+  */
+  text-indent: 10000px;
+  border: 0;
+}
+
+.imgKeepRatio {
+  inline-size: auto;
+  block-size: auto;
+}
+
+.imgObjectFitContain {
+  object-fit: contain;
+}
+
+.imgObjectFitCover {
+  object-fit: cover;
+}
+
+.imgObjectFitNone {
+  object-fit: none;
+}
+
+.imgObjectFitScaleDown {
+  object-fit: scale-down;
+}
+
+.withObjectPosition {
+  --spaces_internal--ImageBase_object_position_default: 50% 50%;
+
+  object-position: var(
+    --spaces_internal--ImageBase_object_position,
+    var(--spaces_internal--ImageBase_object_position_default)
+  );
+}
+
+.withFilter {
+  --spaces_internal--ImageBase_object_filter_default: none;
+
+  filter: var(
+    --spaces_internal--ImageBase_object_filter,
+    var(--spaces_internal--ImageBase_object_filter_default)
+  );
+}
+
+.imgHiddenAlt {
+  opacity: 0;
+}
+
+.fallback {
+  position: absolute;
+
+  /* Relies on centering via the parent's `display: flex` */
+  inset-block-start: auto;
+  inset-inline-start: auto;
+}

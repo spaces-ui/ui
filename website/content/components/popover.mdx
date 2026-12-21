@@ -1,0 +1,383 @@
+---
+description: Спливне вікно поруч з елементом інтерфейсу.
+tags: overlay
+---
+
+<Overview group="modals">
+
+# Popover [tag:component]
+
+Спливне вікно поруч з елементом інтерфейсу.
+
+</Overview>
+
+<Playground hide>
+  ```jsx
+  <Popover
+    placement="bottom"
+    hideWhenReferenceHidden
+    strategy="absolute"
+    disableFlipMiddleware
+    shown
+    autoFocus={false}
+    content={
+      <Box padding="system">
+        <Text>Привіт</Text>
+      </Box>
+    }
+  >
+    <Button mode="outline">
+      Натисни на мене
+    </Button>
+  </Popover>
+  ```
+</Playground>
+
+{/* @example-description: Базовий `Popover` із тригером за кліком і спливним текстовим вмістом. */}
+<Playground>
+  ```jsx
+  <Popover
+    placement="bottom"
+    role="tooltip"
+    aria-describedby="tooltip-1"
+    content={
+      <Box padding="system">
+        <Text>Привіт</Text>
+      </Box>
+    }
+    restoreFocus="anchor-element"
+  >
+    <Button id="tooltip-1" mode="outline">
+      Натисни на мене
+    </Button>
+  </Popover>
+  ```
+</Playground>
+
+## Функціональність
+
+Передайте якірний елемент у `children`. Спливне вікно відкриється поруч із ним.
+
+> Якщо якірний елемент — користувацький компонент, він має передавати властивість `getRootRef` або реалізовувати [forwardRef](https://react.dev/reference/react/forwardRef) на кореневий `DOM`-елемент.
+> Також передавайте на кореневий елемент усі `DOM`-атрибути й обробники подій (зокрема, `onMouseOver`, `onMouseLeave`, `onClick`, `onFocus`, `onBlur`).
+
+## Механізм виклику спливного вікна
+
+Властивість `trigger` визначає, як відкривається й закривається вікно.
+
+### `"click"`
+
+Натискання на якірний елемент відкриває або закриває вікно.
+
+{/* @example-description: Поведінка `Popover` із тригером `click` для явного відкриття/закриття. */}
+<Playground>
+  ```jsx
+  <Popover
+    placement="bottom"
+    role="tooltip"
+    aria-describedby="tooltip-1"
+    content={
+      <Box padding="system">
+        <Text>Привіт</Text>
+      </Box>
+    }
+    restoreFocus="anchor-element"
+  >
+    <Button id="tooltip-1" mode="outline">
+      Натисни на мене
+    </Button>
+  </Popover>
+  ```
+</Playground>
+
+### `"hover"`
+
+Вікно відкривається під час наведення вказівника на якірний елемент і закривається, коли вказівник залишає його.
+
+Використовуйте лише `hover` для декоративних елементів у поєднанні з `aria-hidden` і `disableFocusTrap`. Докладніше в розділі [«Доступність»](#a11y).
+
+> ⚠️ Попередження щодо `"hover"`:
+>
+> - Уникайте використання лише `trigger="hover"`, адже користувачі клавіатури або скрінрідерів не зможуть скористатися компонентом.
+> - На сенсорному екрані натисніть на якірний елемент, щоб відкрити вікно. Щоб закрити його, натисніть за межами вікна і якірного елемента.
+
+{/* @example-description: `Popover` із тригером `hover` для декоративної підказки. */}
+<Playground>
+  ```jsx
+  <Popover
+    trigger="hover"
+    placement="bottom"
+    content={
+      <Box padding="system">
+        <Text>Привіт</Text>
+      </Box>
+    }
+    aria-hidden="true"
+    disableFocusTrap
+  >
+    <Button mode="outline">Наведи на мене</Button>
+  </Popover>
+  ```
+</Playground>
+
+### `"focus"`
+
+Вікно відкривається, коли якірний елемент отримує фокус, і закривається, коли елемент його втрачає.
+
+{/* @example-description: `Popover` із тригером `focus` для клавіатурної навігації. */}
+<Playground>
+  ```jsx
+  <Popover
+    trigger="focus"
+    placement="bottom"
+    role="tooltip"
+    aria-describedby="tooltip-1"
+    content={
+      <Box padding="system">
+        <Text>Привіт</Text>
+      </Box>
+    }
+    restoreFocus="anchor-element"
+  >
+    <Button id="tooltip-1" mode="outline">
+      Сфокусуйся на мені (Tab або клік)
+    </Button>
+  </Popover>
+  ```
+</Playground>
+
+### `"manual"`
+
+У цьому режимі видимість вікна задає лише `shown`. Після натискання `Esc` або на область за межами вікна і якірного елемента викликається `onShownChange`.
+
+{/* @example-description: Ручне керування видимістю `Popover` через `shown` і `onShownChange`. */}
+<Playground>
+
+```jsx
+const [shown, setShown] = React.useState(false);
+
+const handleShownChange = React.useCallback((value, reason) => {
+  if (!value) {
+    switch (reason) {
+      case 'callback':
+      case 'escape-key':
+      case 'click-outside':
+        setShown(false);
+        break;
+      default:
+        break;
+    }
+  }
+}, []);
+
+return (
+  <Popover
+    trigger="manual"
+    shown={shown}
+    placement="bottom"
+    role="tooltip"
+    aria-describedby="tooltip-1"
+    onShownChange={handleShownChange}
+    content={
+      <Box padding="system">
+        <Text>Привіт</Text>
+      </Box>
+    }
+    restoreFocus="anchor-element"
+  >
+    <Button id="tooltip-1" onClick={() => setShown((prev) => !prev)} mode="outline">
+      Натисни на мене
+    </Button>
+  </Popover>
+);
+```
+
+</Playground>
+
+## Модальний режим
+
+Типово `Popover` працює в немодальному режимі: користувач може взаємодіяти з рештою сторінки. Щоб показати підкладку й заблокувати взаємодію із вмістом сторінки та її прокручування, передайте властивість `modal`.
+
+Для модального режиму використовуйте `trigger="click"` або `trigger="manual"`. Блокування прокручування працює за наявності `AppRoot`.
+
+Для налаштування підкладки використовуйте `slotProps.backdrop`. Натискання на підкладку закриває `Popover`, якщо закриття натисканням зовні не вимкнено властивістю `disableCloseOnClickOutside`.
+
+{/* @example-description: `Popover` із підкладкою, яка блокує взаємодію із вмістом сторінки. */}
+<Playground scroll="global">
+  ```jsx
+  <Popover
+    modal
+    trigger="click"
+    placement="bottom"
+    role="dialog"
+    aria-labelledby="popover-with-backdrop-trigger"
+    content={<Box padding="m">Вміст Popover</Box>}
+  >
+    <Button id="popover-with-backdrop-trigger">Відкрити Popover із підкладкою</Button>
+  </Popover>
+  ```
+</Playground>
+
+### Вкладені Popover
+
+Усередині `Popover` можна відкрити інший `Popover`. Натискання на підкладку вкладеного вікна закриє лише його; батьківське вікно лишиться відкритим.
+
+{/* @example-description: Вкладені модальні вікна Popover. */}
+<Playground scroll="global">
+  ```jsx
+  <Popover
+    modal
+    placement="bottom"
+    role="dialog"
+    aria-labelledby="parent-popover-trigger"
+    content={
+      <Box padding="m">
+        <Popover
+          modal
+          placement="bottom"
+          role="dialog"
+          aria-labelledby="nested-popover-trigger"
+          content={<Box padding="m">Вміст вкладеного Popover</Box>}
+        >
+          <Button id="nested-popover-trigger">Відкрити вкладений Popover</Button>
+        </Popover>
+      </Box>
+    }
+  >
+    <Button id="parent-popover-trigger">Відкрити Popover</Button>
+  </Popover>
+  ```
+</Playground>
+
+## Хук usePopover [#use-popover]
+
+Хук `usePopover` дає змогу задати якірний елемент окремо від `children`.
+
+{/* @example-description: Використання хука `usePopover` для керування якорем і рендером поповера. */}
+<Playground>
+
+```jsx
+const { anchorRef, anchorProps, popover } = usePopover({
+  'trigger': 'click',
+  'role': 'dialog',
+  'id': 'menupopup',
+  'aria-labelledby': 'menubutton',
+  'content': ({ onClose }) => (
+    <Box padding="system">
+      <Text>Привіт</Text>
+    </Box>
+  ),
+});
+
+return (
+  <>
+    {popover}
+    <Button getRootRef={anchorRef} id="menubutton" aria-controls="menupopup" {...anchorProps}>
+      Натисни на мене
+    </Button>
+  </>
+);
+```
+
+</Playground>
+
+### Модальний режим з usePopover
+
+Передайте `modal` в `usePopover`, щоб показати підкладку й заблокувати прокручування.
+
+{/* @example-description: Модальний Popover із використанням хука usePopover. */}
+<Playground scroll="global">
+
+```jsx
+const { anchorRef, anchorProps, popover } = usePopover({
+  'modal': true,
+  'placement': 'bottom',
+  'role': 'dialog',
+  'aria-labelledby': 'hook-modal-trigger',
+  'content': <Box padding="m">Вміст Popover</Box>,
+});
+
+return (
+  <>
+    <Button id="hook-modal-trigger" getRootRef={anchorRef} {...anchorProps}>
+      Відкрити Popover із підкладкою
+    </Button>
+    {popover}
+  </>
+);
+```
+
+</Playground>
+
+### Вкладені usePopover
+
+Розмістіть якірний елемент і `popover` вкладеного вікна у вмісті батьківського.
+
+{/* @example-description: Вкладені модальні вікна з використанням хука usePopover. */}
+<Playground scroll="global">
+
+```jsx
+const nested = usePopover({
+  'modal': true,
+  'placement': 'bottom',
+  'role': 'dialog',
+  'aria-labelledby': 'hook-nested-trigger',
+  'content': <Box padding="m">Вміст вкладеного Popover</Box>,
+});
+
+const parent = usePopover({
+  'modal': true,
+  'placement': 'bottom',
+  'role': 'dialog',
+  'aria-labelledby': 'hook-parent-trigger',
+  'content': (
+    <Box padding="m">
+      <Button id="hook-nested-trigger" getRootRef={nested.anchorRef} {...nested.anchorProps}>
+        Відкрити вкладений Popover
+      </Button>
+      {nested.popover}
+    </Box>
+  ),
+});
+
+return (
+  <>
+    <Button id="hook-parent-trigger" getRootRef={parent.anchorRef} {...parent.anchorProps}>
+      Відкрити Popover
+    </Button>
+    {parent.popover}
+  </>
+);
+```
+
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+### Текстові мітки
+
+Задайте спливному вікну [`role`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles). Наприклад, для текстової підказки підходить [`tooltip`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tooltip_role), для діалогового вікна — [`dialog`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role).
+
+Атрибути `aria-*` якірного елемента залежать від ролі вікна. Звіртеся з документацією вибраної ролі. Компонент задає `aria-expanded` автоматично з урахуванням ролі.
+
+### `trigger="hover"` [#a11y-hover]
+
+Події наведення не виникають під час навігації з клавіатури або скрінрідера. Поєднуйте `hover` з `focus`, щоб вміст вікна був доступним під час такої навігації.
+
+```jsx
+// ❌ WCAG
+<Popover trigger="hover">{children}</Popover>
+
+// ✅ WCAG
+<Popover trigger={['hover', 'focus']}>{children}</Popover>
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="Popover">
+
+### Popover [#popover-api]
+
+### usePopover [#use-popover-api]
+
+</PropsTable>

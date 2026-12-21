@@ -1,0 +1,103 @@
+---
+description: Компонент надає смузі прокручування єдиного вигляду на різних платформах.
+tags: layout
+---
+
+<Overview group="utils">
+
+# CustomScrollView [tag:component]
+
+Компонент надає смузі прокручування єдиного вигляду на різних платформах.
+
+</Overview>
+
+> Компонент оформлює смугу прокручування засобами браузера. У Firefox до версії 64 смуга зберігає стандартний вигляд.
+
+{/* @example-description: Список із налаштованою вертикальною смугою прокручування. */}
+<Playground style={{ height: 150 }}>
+  ```jsx
+  <CustomScrollView>
+    {['Say', 'Hello', 'To', 'My', 'Little', 'Friend'].map((item) => (
+      <Cell key={item} before={<Avatar />}>
+        {item}
+      </Cell>
+    ))}
+  </CustomScrollView>
+  ```
+</Playground>
+
+## Прокручуваний вміст
+
+Передайте прокручуваний вміст у `children`.
+
+## Параметри прокручування
+
+### `overscrollBehavior`
+
+Властивість `overscrollBehavior` задає поведінку після досягнення краю прокручуваної області. Можливі значення описано в [документації `overscroll-behavior`](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior).
+
+### `scrollBehavior`
+
+Властивість `scrollBehavior` задає анімацію прокручування. Можливі значення описано в [документації `scroll-behavior`](https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior).
+
+### Приховування смуги прокручування
+
+Властивість `scrollbarHidden` дає змогу керувати видимістю смуги прокручування.
+
+- `true` — смугу прокручування приховано;
+- `false` — смугу прокручування видно (типово).
+
+## Горизонтальна смуга прокручування
+
+Властивість `enableHorizontalScroll` дає змогу показувати горизонтальну смугу прокручування.
+
+- `true` — горизонтальну смугу прокручування видно;
+- `false` — горизонтальну смугу прокручування приховано (типово).
+
+{/* @example-description: Горизонтальне прокручування вмісту з увімкненим `enableHorizontalScroll`. */}
+<Playground>
+  ```jsx
+  <CustomScrollView enableHorizontalScroll>
+    <Flex gap="m" noWrap>
+      {Array.from({ length: 20 }).map((_, index) => (
+        <Avatar key={index} size={56} />
+      ))}
+    </Flex>
+  </CustomScrollView>
+  ```
+</Playground>
+
+## Обробники подій
+
+Передайте обробник події `scroll` в `onScroll`.
+
+## useCustomScrollViewTint
+
+Хук додає тінь через CSS-маску (`maskImage`) біля країв, за якими лишився вміст.
+
+Хук повертає об’єкт із трьома властивостями, які треба передати прокручуваному елементу:
+
+- `getRootRef` — посилання на прокручуваний елемент;
+- `onScroll` — обробник події `scroll`;
+- `style` — об’єкт зі стилями `maskImage` і `maskComposite`.
+
+{/* @example-description: Підсвічування країв прокручуваної області через useCustomScrollViewTint. */}
+<Playground style={{ height: 150 }}>
+  ```jsx
+  const { getRootRef, onScroll, style } = useCustomScrollViewTint();
+
+  return (
+    <CustomScrollView getRootRef={getRootRef} onScroll={onScroll} style={style}>
+      {['Say', 'Hello', 'To', 'My', 'Little', 'Friend'].map((item) => (
+        <Cell key={item} before={<Avatar />}>
+          {item}
+        </Cell>
+      ))}
+    </CustomScrollView>
+  );
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="CustomScrollView" />

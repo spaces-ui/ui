@@ -1,0 +1,345 @@
+/* stylelint-disable selector-max-universal */
+
+/*
+ * Automatic mode detection:
+ *
+ * - smallTabletMinus (mobile)  -> mode="plain"
+ * - smallTabletPlus (desktop) -> mode="card"
+ */
+.host {
+  --spaces_internal--Group_padding_inline: 0;
+  --spaces_internal--Group_padding_block: var(--spaces--spacing_size_m);
+  --spaces_internal--Group_card_mode_padding_size: 0;
+
+  padding-block: var(--spaces_internal--Group_padding_block);
+  padding-inline: var(--spaces_internal--Group_padding_inline);
+  color: var(--spaces--color_text_primary);
+}
+
+.hasBlockSize {
+  box-sizing: border-box;
+}
+
+.paddingS {
+  --spaces_internal--Group_card_mode_padding_size: var(--spaces--spacing_size_xs);
+}
+
+.paddingM {
+  --spaces_internal--Group_card_mode_padding_size: var(--spaces--spacing_size_m);
+}
+
+/* separator with mode="card" */
+.modeCard,
+.viewWidthSmallTabletPlus.modeNone {
+  --spaces_internal--Group_padding_inline: var(--spaces_internal--Group_card_mode_padding_size);
+  --spaces_internal--Group_padding_block: var(--spaces_internal--Group_card_mode_padding_size);
+
+  position: relative;
+  background: var(--spaces--color_background_content);
+}
+
+.modeCard.noBlockStartRoundingFalseOrUndefined,
+.viewWidthSmallTabletPlus.modeNone.noBlockStartRoundingFalseOrUndefined {
+  border-start-start-radius: var(--spaces--size_border_radius_paper--regular);
+  border-start-end-radius: var(--spaces--size_border_radius_paper--regular);
+}
+
+.modeCard.noBlockEndRoundingFalseOrUndefined,
+.viewWidthSmallTabletPlus.modeNone.noBlockEndRoundingFalseOrUndefined {
+  border-end-start-radius: var(--spaces--size_border_radius_paper--regular);
+  border-end-end-radius: var(--spaces--size_border_radius_paper--regular);
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .viewWidthNone.modeNone {
+    --spaces_internal--Group_padding_inline: var(--spaces_internal--Group_card_mode_padding_size);
+    --spaces_internal--Group_padding_block: var(--spaces_internal--Group_card_mode_padding_size);
+
+    position: relative;
+    background: var(--spaces--color_background_content);
+  }
+
+  .viewWidthNone.modeNone.noBlockStartRoundingFalseOrUndefined {
+    border-start-start-radius: var(--spaces--size_border_radius_paper--regular);
+    border-start-end-radius: var(--spaces--size_border_radius_paper--regular);
+  }
+
+  .viewWidthNone.modeNone.noBlockEndRoundingFalseOrUndefined {
+    border-end-start-radius: var(--spaces--size_border_radius_paper--regular);
+    border-end-end-radius: var(--spaces--size_border_radius_paper--regular);
+  }
+}
+
+.viewWidthSmallTabletMinus.modeCard {
+  --spaces_internal--Group_padding_inline: 0;
+}
+
+.viewWidthSmallTabletMinus.modeCard.noBlockStartRoundingFalseOrUndefined {
+  border-start-start-radius: var(--spaces--size_border_radius_promo--regular);
+  border-start-end-radius: var(--spaces--size_border_radius_promo--regular);
+}
+
+.viewWidthSmallTabletMinus.modeCard.noBlockEndRoundingFalseOrUndefined {
+  border-end-start-radius: var(--spaces--size_border_radius_promo--regular);
+  border-end-end-radius: var(--spaces--size_border_radius_promo--regular);
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .viewWidthNone.modeCard {
+    --spaces_internal--Group_padding_inline: 0;
+  }
+
+  .viewWidthNone.modeCard.noBlockStartRoundingFalseOrUndefined {
+    border-start-start-radius: var(--spaces--size_border_radius_promo--regular);
+    border-start-end-radius: var(--spaces--size_border_radius_promo--regular);
+  }
+
+  .viewWidthNone.modeCard.noBlockEndRoundingFalseOrUndefined {
+    border-end-start-radius: var(--spaces--size_border_radius_promo--regular);
+    border-end-end-radius: var(--spaces--size_border_radius_promo--regular);
+  }
+}
+
+/* TODO [>=9]: Get rid of the magic of rounding the first item */
+
+.noBlockStartRoundingUndefined.viewWidthSmallTabletMinus.modeCard:first-of-type {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.noBlockEndRoundingUndefined.viewWidthSmallTabletMinus.modeCard:first-of-type {
+  border-end-start-radius: var(--spaces--size_border_radius_promo--regular);
+  border-end-end-radius: var(--spaces--size_border_radius_promo--regular);
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .noBlockStartRoundingUndefined.viewWidthNone.modeCard:first-of-type {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+
+  .noBlockEndRoundingUndefined.viewWidthNone.modeCard:first-of-type {
+    border-end-start-radius: var(--spaces--size_border_radius_promo--regular);
+    border-end-end-radius: var(--spaces--size_border_radius_promo--regular);
+  }
+}
+
+/*
+ * Changed from ::after to ::before
+ * because with ::after the absolutely positioned element overlaps
+ * any other absolutely positioned element inside Group,
+ * for example a Tooltip
+ * See the example: Slider with the withTooltip prop
+ */
+.modeCard::before,
+.viewWidthSmallTabletPlus.modeNone::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  content: '';
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--spaces--size_border--regular) var(--spaces--color_separator_primary);
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .viewWidthNone.modeNone::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+    content: '';
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 var(--spaces--size_border--regular)
+      var(--spaces--color_field_border_alpha);
+  }
+}
+
+.viewWidthSmallTabletMinus.modeCard::before {
+  box-shadow: none;
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .viewWidthNone.modeCard::before {
+    box-shadow: none;
+  }
+}
+
+/*
+ * Header
+ */
+.header:empty {
+  display: none;
+}
+
+.modePlain:not(:first-of-type) > .header,
+.viewWidthSmallTabletMinus.modeNone:not(:first-of-type) > .header {
+  margin-block-start: calc(-1 * var(--spaces--spacing_size_m));
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .viewWidthNone.modeNone:not(:first-of-type) > .header {
+    margin-block-start: calc(-1 * var(--spaces--spacing_size_m));
+  }
+}
+
+.modeCard > .header,
+.viewWidthSmallTabletPlus.modeNone > .header {
+  margin-block-start: calc(-1 * var(--spaces--spacing_size_xs));
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .viewWidthNone.modeNone > .header {
+    margin-block-start: calc(-1 * var(--spaces--spacing_size_xs));
+  }
+}
+
+/*
+ * Description
+ */
+.description {
+  display: block;
+  padding-block: var(--spaces--spacing_size_xs) var(--spaces--spacing_size_2xl);
+  padding-inline: var(--spaces--size_base_padding_horizontal--regular);
+  color: var(--spaces--color_text_secondary);
+}
+
+/*
+ * Separator (sibling)
+ *
+ * ⚠️ Located outside Group
+ */
+.separatorSibling {
+  --spaces_internal--Group__separator_hr: none;
+
+  position: relative;
+  box-sizing: border-box;
+}
+
+.separatorSibling::before {
+  display: var(--spaces_internal--Group__separator_hr);
+  block-size: var(--spaces--size_border--regular);
+  margin-block-end: calc(-1 * var(--spaces--size_border--regular));
+  content: '';
+  background: var(--spaces--color_separator_primary);
+}
+
+/* separator with mode="plain" */
+.modePlain + .separatorSibling,
+.viewWidthSmallTabletMinus.modeNone + .separatorSibling {
+  --spaces_internal--Group__separator_hr: block;
+
+  padding-block: var(--spaces--spacing_size_m);
+  padding-inline: var(--spaces--size_base_padding_horizontal--regular);
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .viewWidthNone.modeNone + .separatorSibling {
+    --spaces_internal--Group__separator_hr: block;
+
+    padding-block: var(--spaces--spacing_size_m);
+    padding-inline: var(--spaces--size_base_padding_horizontal--regular);
+  }
+}
+
+.modePlain:last-of-type + .separatorSibling:not(.separatorSiblingForced) {
+  display: none;
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .viewWidthNone.modeNone:last-of-type + .separatorSibling:not(.separatorSiblingForced) {
+    display: none;
+  }
+}
+
+/* separator with mode="card" */
+.modeCard + .separatorSibling,
+.viewWidthSmallTabletPlus.modeNone + .separatorSibling {
+  block-size: var(--spaces--spacing_size_2xl);
+  padding-block: calc(var(--spaces--spacing_size_2xl) / 2);
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .viewWidthNone.modeNone + .separatorSibling {
+    block-size: var(--spaces--spacing_size_2xl);
+    padding-block: calc(var(--spaces--spacing_size_2xl) / 2);
+  }
+}
+
+.viewWidthSmallTabletMinus.modeCard + .separatorSibling {
+  block-size: var(--spaces--spacing_size_m);
+  padding-block: calc(var(--spaces--spacing_size_m) / 2);
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .viewWidthNone.modeCard + .separatorSibling {
+    block-size: var(--spaces--spacing_size_m);
+    padding-block: calc(var(--spaces--spacing_size_m) / 2);
+  }
+}
+
+/*
+ * Group nested in ModalPage
+ *
+ * note: ModalPage forces mode="plain" for Group
+ */
+@media (--viewWidth-smallTabletPlus) {
+  .modePlainInsideModal {
+    --spaces_internal--Group_padding_inline: var(--spaces--spacing_size_m);
+    --spaces_internal--Group_padding_block: var(--spaces--spacing_size_m);
+  }
+
+  .modePlainInsideModal + .separatorSibling {
+    padding-inline: calc(
+      var(--spaces--size_base_padding_horizontal--regular) +
+      var(--spaces--spacing_size_m)
+    );
+  }
+}
+
+/*
+ * Group nested in Group
+ */
+.host .host {
+  --spaces_internal--Group_padding_inline: 0;
+}
+
+.host .host + .separatorSibling {
+  padding-inline: var(--spaces--size_base_padding_horizontal--regular);
+}
+
+.host .host:first-of-type {
+  padding-block-start: 0;
+}
+
+.host .host:last-of-type {
+  padding-block-end: 0;
+}
+
+/*
+ * Group.host
+ * compensates the Group paddings depending
+ * on the mode: inline / block
+ */
+
+.expandedContentInline {
+  margin-inline: calc(-1 * var(--spaces_internal--Group_padding_inline));
+}
+
+.expandedContentBlock {
+  margin-block: calc(-1 * var(--spaces_internal--Group_padding_block));
+}
+
+.host .host:first-of-type .expandedContentBlock {
+  margin-inline-start: 0;
+}
+
+.host .host:last-of-type .expandedContentBlock {
+  margin-inline-start: 0;
+}
+
+/* TODO [>=9]: Get rid of the magic of rounding the first item */

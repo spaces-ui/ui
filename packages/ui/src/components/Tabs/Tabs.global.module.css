@@ -1,0 +1,32 @@
+.spacesInternalTabs .horizontalScrollHost {
+  min-inline-size: 100%;
+}
+
+.spacesInternalTabsWithGaps .horizontalScrollInWrapper::after,
+.spacesInternalTabsWithGaps .horizontalScrollInWrapper::before {
+  display: block;
+  flex-shrink: 0;
+  inline-size: var(--spaces--size_base_padding_horizontal--regular);
+  block-size: 1px;
+  content: '';
+}
+
+.spacesInternalTabsWeb .tabsItemHost {
+  flex-grow: 0;
+  min-inline-size: auto;
+  padding-inline: 10px;
+}
+
+/* WEB positioning takes precedence over TabsItem's density-specific offsets. */
+.spacesInternalTabsWeb .tabsItemUnderline.tabsItemUnderline {
+  inset-block-end: 0;
+  inset-inline: 2px;
+}
+
+/* Scrollable items override the WEB sizing above. */
+.horizontalScrollHost .tabsItemHost {
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: auto;
+  min-inline-size: 64px;
+}

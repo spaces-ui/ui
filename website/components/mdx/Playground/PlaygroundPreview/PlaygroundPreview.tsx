@@ -1,0 +1,88 @@
+import type * as React from 'react';
+import {
+  AppRoot,
+  type AppRootProps,
+  classNames,
+  ConfigProvider,
+  Flex,
+  type FlexProps,
+  PanelSpinner,
+} from '@spaces-ui/ui';
+import { useMounted } from 'nextra/hooks';
+import { usePlaygroundStore } from '@/providers/playgroundStoreProvider';
+import { useResolvedColorScheme } from '../hooks/useResolvedColorScheme';
+import { makeTokenClassName } from '../spacesThemes/helpers';
+import styles from './PlaygroundPreview.module.css';
+
+function DefaultWrapper({
+  direction = 'row',
+  children,
+  align = 'center',
+  justify = 'center',
+  className,
+  ...restProps
+}: React.PropsWithChildren<Pick<FlexProps, 'direction' | 'align' | 'justify' | 'className'>>) {
+  return (
+    <Flex
+      gap="m"
+      direction={direction}
+      align={align}
+      justify={justify}
+      className={classNames(className, styles.wrapper)}
+      {...restProps}
+    >
+      {children}
+    </Flex>
+  );
+}
+
+export interface PlaygroundPreviewProps
+  extends Pick<FlexProps, 'direction' | 'align' | 'justify'>,
+    Pick<AppRootProps, 'scroll'> {
+  className?: string | undefined;
+  Wrapper?:
+    | React.ComponentType<
+        React.PropsWithChildren<Pick<FlexProps, 'direction' | 'align' | 'justify'>>
+      >
+    | undefined;
+  children?: React.ReactNode;
+}
+
+export function PlaygroundPreview({
+  className,
+  Wrapper = DefaultWrapper,
+  scroll = 'contain',
+  children,
+  ...restProps
+}: PlaygroundPreviewProps) {
+  const mounted = useMounted();
+  const colorScheme = useResolvedColorScheme();
+  const { platform, themeName, playgroundLoading } = usePlaygroundStore((store) => store);
+
+  return (
+    <div
+      className={classNames(
+        styles.root,
+        styles.previewBackground,
+        colorScheme === 'dark' && styles.previewBackgroundDark,
+        className,
+      )}
+    >
+      {playgroundLoading && <PanelSpinner visibilityDelay={250} />}
+      {mounted && !playgroundLoading && (
+        <AppRoot style={{ height: '100%', width: '100%' }} mode="partial" scroll={scroll}>
+          <ConfigProvider
+            platform={platform}
+            colorScheme={colorScheme}
+            tokensClassNames={{
+              light: makeTokenClassName(themeName, 'light'),
+              dark: makeTokenClassName(themeName, 'dark'),
+            }}
+          >
+            <Wrapper {...restProps}>{children}</Wrapper>
+          </ConfigProvider>
+        </AppRoot>
+      )}
+    </div>
+  );
+}

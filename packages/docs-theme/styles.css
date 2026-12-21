@@ -1,0 +1,20 @@
+/* spaces-tokens */
+@import '@spaces-ui/tokens/themes/spacesBase/cssVars/declarations/onlyVariables.css'
+  (prefers-color-scheme: light);
+@import '@spaces-ui/tokens/themes/spacesBaseDark/cssVars/declarations/onlyVariables.css'
+  (prefers-color-scheme: dark);
+@import '@spaces-ui/tokens/themes/spacesBase/cssVars/declarations/onlyVariablesLocal.css';
+@import '@spaces-ui/tokens/themes/spacesBaseDark/cssVars/declarations/onlyVariablesLocal.css';
+
+/* Spaces UI styles */
+@import '../ui/src/styles/constants.css';
+@import '../ui/src/styles/common.css';
+@import '../ui/src/styles/dynamicTokens.css';
+@import '../ui/src/styles/adaptivity.module.css';
+
+/* Docs styles */
+@import './styles/constants.css';
+@import './styles/colors.css';
+
+/* Global styles */
+@import './styles/global.css';

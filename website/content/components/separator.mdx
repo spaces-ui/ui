@@ -1,0 +1,57 @@
+---
+description: Горизонтальний або вертикальний роздільник.
+---
+
+<Overview group="layout">
+
+# Separator [tag:component]
+
+Горизонтальний або вертикальний роздільник. Колір і відступи роздільника можна налаштувати.
+
+</Overview>
+
+## Основне використання
+
+### Горизонтальний роздільник
+
+import { BlockWrapper } from "@/components/wrappers";
+
+{/* @example-description: Базовий горизонтальний роздільник `Separator` між блоками вмісту. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Separator />
+  ```
+</Playground>
+
+### Вертикальний роздільник
+
+Помістіть вертикальний роздільник у `flex`-контейнер.
+
+{/* @example-description: Вертикальні роздільники `Separator` між елементами в рядку. */}
+<Playground>
+  ```jsx
+  <Link href="#news">Новини</Link>
+  <Separator direction="vertical" size="xl" />
+  <Link href="#calls">Дзвінки</Link>
+  <Separator direction="vertical" size="xl" />
+  <Link href="#friends">Друзі</Link>
+  ```
+</Playground>
+
+## Відступи
+
+Щоб додати відступи навколо роздільника, передайте в `size` значення з дизайн-системи (наприклад, `"s"`, `"m"`, `"l"`), число або CSS-змінну.
+
+```jsx
+<Separator size="xs" /> // 4px
+<Separator size={32} /> // 32px
+<Separator size="var(--custom-spacing)" /> // Власна CSS-змінна
+```
+
+## Властивості компонентів розкладки
+
+> `Separator` приймає ті самі властивості `flex`, що й [`Box`](/components/box/#flex-props).
+
+## Властивості й методи [#api]
+
+<PropsTable name="Separator" />

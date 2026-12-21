@@ -1,0 +1,93 @@
+---
+description: Рядок для статичної інформації у форматі «заголовок — значення».
+tags: list
+---
+
+<Overview group="data-display">
+
+# InfoRow [tag:component]
+
+Рядок для статичної інформації у форматі «заголовок — значення».
+Радимо розміщувати всередині [`SimpleCell`](/components/simple-cell) та інших комірок.
+
+Пов’язані компоненти:
+
+- [`SimpleCell`](/components/simple-cell)
+
+</Overview>
+
+{/* @example-description: Базовий рядок `InfoRow` із заголовком і значенням. */}
+<Playground>
+  ```jsx
+  <InfoRow header="Загальний бюджет">3000 балів</InfoRow>
+  ```
+</Playground>
+
+## Групи елементів
+
+Пов’язані рядки можна об’єднати в [`Group`](/components/group) зі спільним заголовком.
+
+{/* @example-description: Група `InfoRow` усередині `Group` для показу профілю користувача. */}
+<Playground>
+  ```jsx
+  <Group header={<Header mode="secondary">Профіль</Header>}>
+    <SimpleCell>
+      <InfoRow header="Посада">Frontend-розробник</InfoRow>
+    </SimpleCell>
+    <SimpleCell>
+      <InfoRow header="Стаж">5 років</InfoRow>
+    </SimpleCell>
+  </Group>
+  ```
+</Playground>
+
+## Багаторядковий вміст
+
+{/* @example-description: Багаторядковий опис в `InfoRow` усередині `SimpleCell multiline`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <SimpleCell multiline>
+    <InfoRow header="Опис">
+      Розробка інтерфейсів для вебу з використанням React і TypeScript
+    </InfoRow>
+  </SimpleCell>
+  ```
+</Playground>
+
+## Коли використовувати
+
+- Показ статичних даних.
+- Картки профілів.
+- Деталізація записів.
+- Списки характеристик.
+
+```jsx
+// ❌ Неправильно (інтерактивний елемент)
+<InfoRow header="Налаштування">
+  <Switch checked={value} />
+</InfoRow>
+
+// ✅ Правильно (лише статичний вміст)
+<InfoRow header="Статус">
+  <Text>Активний</Text>
+</InfoRow>
+```
+
+## Стан завантаження
+
+Передайте окремі заглушки для заголовка в `header` і для значення в `children`.
+
+{/* @example-description: Заглушка `InfoRow` для заголовка й значення. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <InfoRow header={<Skeleton width={80} />} aria-busy>
+      <Skeleton width={120} />
+    </InfoRow>
+  </Group>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="InfoRow" />

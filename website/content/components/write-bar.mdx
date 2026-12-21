@@ -1,0 +1,291 @@
+---
+description: Поле введення повідомлення з кнопками дій.
+keywords:
+  - WriteBarIcon
+---
+
+<Overview group="forms">
+
+# WriteBar [tag:component]
+
+`WriteBar` — поле введення повідомлення, як у месенджері. Приймає властивості нативного `<textarea>`.
+
+</Overview>
+
+{/* @example-description: Базовий `WriteBar` з іконкою вкладень у слоті `before`. */}
+<Playground>
+  ```jsx
+  <WriteBar name="message" before={<WriteBarIcon mode="attach" />} placeholder="Введіть повідомлення..." />
+  ```
+</Playground>
+
+## Режим роботи
+
+Поле підтримує контрольований і неконтрольований режими. [Документація React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не вказуйте `value`. Початкове значення можна задати через `defaultValue`.
+У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+```jsx
+// Неконтрольований стан
+<WriteBar defaultValue="Текст" />;
+
+// Контрольований стан
+const [text, setText] = React.useState('Текст');
+
+<WriteBar value={text} onChange={(event) => setText(event.target.value)} />;
+```
+
+## Основні елементи
+
+- `before` — елементи ліворуч від поля введення.
+- `after` — елементи праворуч.
+- `inlineAfter` — елементи поверх поля (актуально для iOS).
+
+{/* @example-description: Приклад `WriteBar` з елементами в `before`, `after` і `inlineAfter`. */}
+<Playground>
+  ```jsx
+  <WriteBar
+    name="message-with-actions"
+    before={<WriteBarIcon mode="attach" />}
+    after={
+      <WriteBarIcon label="Записати голосове повідомлення">
+        <Icon24VoiceOutline />
+      </WriteBarIcon>
+    }
+    inlineAfter={
+      <WriteBarIcon label="Смайли та стікери">
+        <Icon24SmileOutline />
+      </WriteBarIcon>
+    }
+    placeholder="Введіть повідомлення..."
+  />
+  ```
+</Playground>
+
+## Використання іконок [#icons]
+
+Для бічних кнопок використовуйте `WriteBarIcon`, а для вибору розміру іконки за щільністю інтерфейсу — [`AdaptiveIconRenderer`](/components/adaptive-icon-renderer).
+
+За правилами дизайн-системи використовуйте розмір `28px` за щільності `"regular"` і `24px` за `"compact"`. На iOS за щільності `"compact"` допустимі іконки розміром `28px`.
+
+{/* @example-description: Адаптивні іконки й динамічні дії у `WriteBar` залежно від введеного тексту. */}
+<Playground style={{ width: 290 }}>
+
+```jsx
+const [text, setText] = React.useState('');
+const platform = usePlatform();
+
+const SmileOutlineIcon = (
+  <AdaptiveIconRenderer
+    IconCompact={platform === 'ios' ? Icon28SmileOutline : Icon24SmileOutline}
+    IconRegular={Icon28SmileOutline}
+  />
+);
+
+const VoiceOutlineIcon = (
+  <AdaptiveIconRenderer
+    IconCompact={platform === 'ios' ? Icon28VoiceOutline : Icon24VoiceOutline}
+    IconRegular={Icon28VoiceOutline}
+  />
+);
+
+const KeyboardBotsOutlineIcon = (
+  <AdaptiveIconRenderer
+    IconCompact={platform === 'ios' ? Icon28KeyboardBotsOutline : Icon24KeyboardBotsOutline}
+    IconRegular={Icon28KeyboardBotsOutline}
+  />
+);
+
+return (
+  <WriteBar
+    name="chat-message"
+    value={text}
+    onChange={(e) => setText(e.target.value)}
+    before={<WriteBarIcon mode="attach" />}
+    inlineAfter={
+      <>
+        {text.length === 0 && (
+          <WriteBarIcon label="Відкрити меню бота">{KeyboardBotsOutlineIcon}</WriteBarIcon>
+        )}
+        {text.length > 0 && (
+          <WriteBarIcon label="Емодзі та стікери">{SmileOutlineIcon}</WriteBarIcon>
+        )}
+      </>
+    }
+    after={
+      <>
+        {text.length === 0 && (
+          <WriteBarIcon label="Емодзі та стікери">{SmileOutlineIcon}</WriteBarIcon>
+        )}
+        {text.length === 0 && (
+          <WriteBarIcon label="Записати голосове повідомлення">{VoiceOutlineIcon}</WriteBarIcon>
+        )}
+        {text.length > 0 && <WriteBarIcon mode="send" />}
+      </>
+    }
+    placeholder="Повідомлення"
+  />
+);
+```
+
+</Playground>
+
+## WriteBarIcon [tag:component]
+
+`WriteBarIcon` — кнопка з іконкою всередині `WriteBar`.
+
+### Особливості поведінки
+
+- Успадковує всі властивості `<button>`.
+- Добирає іконку й підпис для Android та iOS у попередньо встановлених режимах.
+
+### Попередньо встановлені режими
+
+Виберіть попередньо встановлений режим, щоб компонент дібрав іконку й підпис для платформи. Якщо режим розпізнано, компонент ігнорує `children` і типово використовує англійський підпис у `label`.
+
+- `attach` — «Attach a file».
+- `send` — «Send».
+- `done` — «Done».
+
+{/* @example-description: Попередньо встановлені режими `WriteBarIcon`: `attach`, `send`, `done`. */}
+<Playground>
+  ```jsx
+  <WriteBarIcon mode="attach" />
+  <WriteBarIcon mode="send" />
+  <WriteBarIcon mode="done" />
+  ```
+</Playground>
+
+### Використання власної іконки [#custom-icon]
+
+{/* @example-description: Приклад `WriteBarIcon` з користувацькою іконкою й підписом. */}
+<Playground>
+
+```jsx
+const platform = usePlatform();
+
+return (
+  <WriteBarIcon label="Голосове повідомлення">
+    <AdaptiveIconRenderer
+      IconCompact={platform === 'ios' ? Icon28VoiceOutline : Icon24VoiceOutline}
+      IconRegular={Icon28VoiceOutline}
+    />
+  </WriteBarIcon>
+);
+```
+
+</Playground>
+
+### Відображення лічильника
+
+Властивість `count` додає до кнопки лічильник, наприклад кількість прикріплених файлів.
+
+{/* @example-description: Приклад `WriteBarIcon` з лічильником через властивість `count`. */}
+<Playground>
+  ```jsx
+  <WriteBarIcon mode="attach" count={3} label="Прикріплені файли" />
+  ```
+</Playground>
+
+## Кастомізація
+
+Передавайте властивості внутрішнім елементам через `slotProps`. Це можуть бути CSS-класи, атрибути `data-*` і `aria-*`,
+обробники подій або `getRootRef` для доступу до DOM-елемента.
+
+{/* @example-description: Кастомізація `WriteBar` через `slotProps` для кореня й поля введення. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  const textareaRef = React.useRef();
+
+  return (
+    <WriteBar
+      before={<WriteBarIcon mode="attach" />}
+      placeholder="Введіть повідомлення..."
+      className="my-root-class"
+      data-testid="write-bar-root"
+      id="write-bar-textarea-id"
+      slotProps={{
+        root: {
+          id: 'write-bar-root-id',
+        },
+        input: {
+          className: 'my-textarea-class',
+          'aria-label': 'Приклад slotProps',
+          getRootRef: textareaRef,
+        },
+      }}
+    />
+  )
+  ```
+</Playground>
+
+### Доступність (a11y) [#a11y]
+
+Укажіть текстовий опис одним зі способів:
+
+- Через властивість `label`:
+
+  ```jsx
+  <WriteBarIcon label="Прикріпити файл">
+    <Icon24Attachment />
+  </WriteBarIcon>
+  ```
+
+- Через ARIA-атрибути:
+
+  ```jsx
+  <WriteBarIcon aria-label="Надіслати повідомлення">
+    <Icon24Send />
+  </WriteBarIcon>
+  ```
+
+- Через `VisuallyHidden`:
+
+  ```jsx
+  <WriteBarIcon>
+    <Icon24SmileOutline />
+    <VisuallyHidden>Емодзі</VisuallyHidden>
+  </WriteBarIcon>
+  ```
+
+- Через `aria-labelledby` з посиланням на `id` підпису:
+
+  ```jsx
+  <VisuallyHidden id="write_bar_icon_voice">Записати голосове повідомлення</VisuallyHidden>
+    <WriteBarIcon aria-labelledby="write_bar_icon_voice">
+    <Icon28VoiceOutline />
+  </WriteBarIcon>
+  ```
+
+## Підкомпоненти
+
+<Playground>
+  ```jsx
+  <WriteBar.Root>
+    <WriteBar.Before>
+      <WriteBarIcon mode="attach" />
+    </WriteBar.Before>
+    <WriteBar.FormField>
+      <WriteBar.Textarea name="composed-message" placeholder="Введіть повідомлення..." />
+      <WriteBar.FormField.InlineAfter>
+        <WriteBarIcon label="Смайли та стікери">
+          <Icon24SmileOutline />
+        </WriteBarIcon>
+      </WriteBar.FormField.InlineAfter>
+    </WriteBar.FormField>
+    <WriteBar.After>
+      <WriteBarIcon mode="attach" />
+    </WriteBar.After>
+  </WriteBar.Root>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name={["WriteBar", "WriteBarIcon"]}>
+### WriteBar [#write-bar-api]
+
+### WriteBarIcon [#write-bar-icon-api]
+
+</PropsTable>

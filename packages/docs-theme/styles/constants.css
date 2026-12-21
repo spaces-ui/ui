@@ -1,0 +1,14 @@
+/* stylelint-disable declaration-property-value-disallowed-list */
+:root {
+  --spaces_docs--navbar-height: 52px;
+  --spaces_docs--footer-height: 100px;
+  --spaces_docs--sidebar-width: 260px;
+  --spaces_docs--max-width: 1440px;
+  --spaces_docs_blog--max-width: 960px;
+}
+
+@media (--viewWidth-desktopPlus) {
+  :root {
+    --spaces_docs--navbar-height: 60px;
+  }
+}

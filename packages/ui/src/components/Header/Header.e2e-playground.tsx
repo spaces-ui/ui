@@ -1,0 +1,110 @@
+import {
+  Icon12Fire,
+  Icon12Tag,
+  Icon16LockOutline,
+  Icon16UnlockOutline,
+  Icon28UserCircleFillBlue,
+} from '@spaces-ui/icons';
+import {
+  ComponentPlayground,
+  type ComponentPlaygroundProps,
+} from '@spaces-ui-e2e/playground-helpers';
+import { withLabel } from '@spaces-ui-e2e/utils';
+import { Counter } from '../Counter/Counter';
+import { Link } from '../Link/Link';
+import { Header, type HeaderProps } from './Header';
+
+export const HeaderPlayground = (props: ComponentPlaygroundProps) => {
+  return (
+    <ComponentPlayground
+      {...props}
+      propSets={[
+        {
+          size: ['s', 'm', 'l', 'xl'],
+          children: ['Who can post on my page'],
+          multiline: [undefined, true],
+        },
+        {
+          size: ['m'],
+          after: [<Link key="link">Show all</Link>],
+        },
+        {
+          size: ['s', 'm', 'l', 'xl'],
+          subtitle: ['SOHN — Conrad'],
+        },
+        {
+          size: ['m'],
+          indicator: [
+            12,
+            <Counter key="counter" size="s" mode="primary" appearance="accent-red">
+              3
+            </Counter>,
+          ],
+        },
+        {
+          size: ['m'],
+          subtitle: ['SOHN — Conrad'],
+          after: [<Link key="link">Show all</Link>],
+          indicator: [12],
+        },
+        {
+          size: ['m'],
+          indicator: [
+            12,
+            <Counter key="counter" size="s" mode="primary" appearance="accent-red">
+              3
+            </Counter>,
+          ],
+        },
+        {
+          size: ['m'],
+          children: ['Who can post on my page'],
+          before: [<Icon28UserCircleFillBlue key="user" />],
+        },
+        {
+          size: ['m'],
+          children: ['Who can post on my page'],
+          beforeTitle: [<Icon16LockOutline key="beforeTitle" />],
+        },
+        {
+          size: ['m'],
+          children: ['Who can post on my page'],
+          afterTitle: [<Icon16UnlockOutline key="afterTitle" />],
+        },
+        {
+          size: ['m'],
+          children: ['Who can post on my page'],
+          subtitle: ['SOHN — Conrad'],
+          beforeSubtitle: [<Icon12Tag key="beforeSubtitle" />],
+        },
+        {
+          size: ['m'],
+          children: ['Who can post on my page'],
+          subtitle: ['SOHN — Conrad'],
+          afterSubtitle: [<Icon12Fire key="afterSubtitle" />],
+        },
+        {
+          size: ['s', 'm', 'l', 'xl'],
+          children: ['Who can post on my page'],
+          before: [<Icon28UserCircleFillBlue key="user" />],
+          beforeTitle: [<Icon16LockOutline key="beforeTitle" />],
+          afterTitle: [<Icon16UnlockOutline key="afterTitle" />],
+          beforeSubtitle: [<Icon12Tag key="beforeSubtitle" />],
+          afterSubtitle: [<Icon12Fire key="afterSubtitle" />],
+          subtitle: ['SOHN — Conrad'],
+        },
+        {
+          children: [withLabel('Very long children '.repeat(8), 'Very long children')],
+          subtitle: [withLabel('Very long subtitle '.repeat(16), 'Very long subtitle')],
+          afterSubtitle: [<Icon12Fire key="afterSubtitle" />],
+          afterTitle: [<Icon16UnlockOutline key="afterTitle" />],
+          multiline: [false, true],
+        },
+      ]}
+    >
+      {({ children, ...restProps }: HeaderProps) => (
+        <Header {...restProps}>{!!children ? children : 'Playlists'}</Header>
+      )}
+    </ComponentPlayground>
+  );
+};

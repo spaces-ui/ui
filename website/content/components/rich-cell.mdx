@@ -1,0 +1,136 @@
+---
+description: Комірка з кількома текстовими блоками й діями.
+tags: list
+---
+
+<Overview group="data-display">
+
+# RichCell [tag:component]
+
+Комірка з кількома текстовими блоками й діями. Підходить для карток користувачів, списків транзакцій та інших елементів із додатковими відомостями.
+
+</Overview>
+
+{/* @example-description: Базовий `RichCell` з аватаром, описом і кнопками дій. */}
+<Playground>
+  ```jsx
+  <RichCell
+    before={<Avatar size={72} />}
+    overTitle="Команда Spaces UI"
+    subtitle="Львів"
+    actions={
+      <ButtonGroup mode="horizontal" gap="s" stretched>
+        <Button mode="primary" size="s">
+          Прийняти
+        </Button>
+        <Button mode="secondary" size="s">
+          Відхилити
+        </Button>
+      </ButtonGroup>
+    }
+  >
+    Ілля Гриценко
+  </RichCell>
+  ```
+</Playground>
+
+## Основні можливості
+
+### Візуальні блоки
+
+#### Вміст на початку/в кінці
+
+У `before` передайте елементи ліворуч від основного вмісту, в `after` — праворуч.
+
+Для `before` радимо аватари `Avatar` розміром `40px`, `48px` і `72px`. Для `after` — іконки `RichCell.Icon` розміром `28px` або короткі значення, наприклад суми й відсотки.
+
+> Щоб показати додаткові відомості всередині основного блока, використовуйте `meta` і `submeta`.
+
+### Текстові елементи
+
+Компонент підтримує такі текстові елементи:
+
+- `overTitle` — надзаголовок;
+- `subtitle` — основний підзаголовок;
+- `extraSubtitle` — додатковий опис;
+- `meta` — текст після основного вмісту (усередині центрального блока);
+- `submeta` — текст під `meta`.
+
+### Інтерактивні елементи
+
+Для групи кнопок (`actions`) радимо:
+
+- використовувати кнопки розміру `s`;
+- застосовувати режими `primary` і `secondary`.
+
+## Вирівнювання елементів
+
+### Властивості вирівнювання
+
+Компонент підтримує такі властивості:
+
+- `beforeAlign` — вертикальне вирівнювання лівого блока;
+- `contentAlign` — вертикальне вирівнювання основного вмісту;
+- `afterAlign` — вертикальне вирівнювання правого блока.
+
+{/* @example-description: Налаштування вертикального вирівнювання блоків `before/content/after` у `RichCell`. */}
+<Playground>
+  ```jsx
+  <RichCell
+    beforeAlign="center"
+    contentAlign="center"
+    afterAlign="center"
+    before={<Icon56WalletOutline />}
+    after="+5%"
+  >
+    <Text weight="2">Преміум-статус</Text>
+    <Text>Активний до 12.12.2024</Text>
+  </RichCell>
+  ```
+</Playground>
+
+## Багаторядковий режим
+
+Передайте `multiline`, щоб дозволити перенесення довгого тексту.
+
+### Поведінка під час перенесення тексту [#specifics]
+
+Текст переноситься в усіх текстових блоках. Комірка підлаштовує висоту під вміст і зберігає вертикальні відступи.
+
+{/* @example-description: `RichCell` із перенесенням довгого тексту й додатковими відомостями. */}
+<Playground>
+  ```jsx
+  <RichCell
+    multiline
+    subtitle="Довгий опис новини, який не має обрізатися й потребує перенесення на кілька рядків, щоб повністю показати інформацію користувачеві"
+    meta="15:30"
+    submeta="Час публікації"
+  >
+    Важливе оновлення правил платформи
+  </RichCell>
+  ```
+</Playground>
+
+## Стан завантаження
+
+Збережіть розмір аватара в `before` і використовуйте окрему заглушку для кожного рядка тексту.
+
+{/* @example-description: `RichCell` із заглушками аватара й кількох рядків тексту. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <RichCell
+      before={<Skeleton width={72} height={72} borderRadius="50%" />}
+      overTitle={<Skeleton width={80} />}
+      subtitle={<Skeleton width={160} />}
+      extraSubtitle={<Skeleton width={120} />}
+    >
+      <Skeleton width={140} />
+    </RichCell>
+  </Group>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="RichCell" />

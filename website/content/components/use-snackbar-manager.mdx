@@ -1,0 +1,488 @@
+---
+description: Керування сповіщеннями Snackbar.
+---
+
+<Overview group="utils" type="hook" forcedPath="hooks/useSnackbarManager/useSnackbarManager.tsx">
+
+# useSnackbarManager
+
+`useSnackbarManager` відкриває, оновлює й закриває сповіщення `Snackbar`.
+
+Пов’язані компоненти:
+
+- [Snackbar](/components/snackbar)
+
+</Overview>
+
+import { BlockWrapper } from "@/components/wrappers";
+
+## Швидкий старт
+
+Викличте хук, щоб отримати методи керування снекбарами, і додайте повернутий React-елемент у розмітку.
+
+```jsx
+const [snackbarApi, snackbarHolder] = useSnackbarManager();
+
+// Показати сповіщення
+snackbarApi.open({
+  children: "Привіт, світе!",
+});
+
+// Не забудьте додати holder у JSX
+return (
+  <>
+    {/* Ваш вміст */}
+    {snackbarHolder}
+  </>
+);
+```
+
+## API
+
+### Параметри
+
+Усі параметри необов’язкові. Хук можна викликати без аргументів — `useSnackbarManager()`.
+
+| Параметр        | Тип                  | Опис |
+| --------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `limit` | `number` | Максимум одночасно відкритих снекбарів для одного значення `placement`. Типово — `4`. |
+| `queueStrategy` | `"queue" \| "shift"` | Коли досягнуто ліміту, з `"queue"` нові снекбари чекають вільного місця, а з `"shift"` закривають старі. Типово — `"shift"`. |
+| `offsetYStart` | `string \| number` | Відступ контейнера від верхнього краю сторінки. Його можна використовувати разом із `FixedLayout`. |
+| `offsetYEnd` | `string \| number` | Відступ контейнера від нижнього краю сторінки. Його можна використовувати разом із `FixedLayout`. |
+| `zIndex`        | `string \| number`   | Значення `z-index` для контейнера снекбарів. |
+
+### Значення, що повертається
+
+Хук повертає масив із двох елементів:
+
+1. **`snackbarApi`** — методи керування снекбарами.
+2. **`snackbarHolder`** — React-елемент, який треба додати в JSX компонента.
+
+### Методи
+
+#### `open(config)` — відкрити снекбар
+
+Показує нове сповіщення. Приймає ті самі властивості, що й компонент `Snackbar` (крім `open` і `offsetY`).
+
+Метод повертає об’єкт [OpenReturn](#open-return) для керування відкритим снекбаром.
+
+```jsx
+const result = snackbarApi.open({
+  children: "Операцію виконано успішно",
+  action: "Закрити",
+  onActionClick: () => console.log("Кнопку натиснуто"),
+});
+
+// Можна одразу закрити
+result.close();
+```
+
+#### `openCustom(payload)` — відкрити власний снекбар
+
+Відкриває снекбар зі своєю розміткою. [Користувацькі снекбари](#custom-snackbar).
+
+#### `close(id)` — закрити снекбар
+
+Закриває снекбар за його ідентифікатором.
+
+```jsx
+const result = snackbarApi.open({ children: "Сповіщення" });
+snackbarApi.close(result.id);
+```
+
+#### `closeAll()` — закрити всі снекбари
+
+Закриває всі відкриті снекбари одночасно.
+
+```jsx
+snackbarApi.closeAll();
+```
+
+#### `update(id, config)` — оновити властивості снекбара
+
+Оновлює властивості відкритого снекбара. Властивості `id` і `placement` змінити не можна.
+
+```jsx
+const result = snackbarApi.open({ children: "Старий текст" });
+
+// Пізніше оновлюємо вміст
+snackbarApi.update(result.id, {
+  children: "Новий текст",
+  action: "OK",
+});
+```
+
+#### `setLimit(count)` — змінити ліміт снекбарів
+
+Змінює максимальну кількість одночасно відкритих снекбарів.
+
+```jsx
+snackbarApi.setLimit(6); // Тепер можна показати до 6 снекбарів
+```
+
+#### `setQueueStrategy(behavior)` — змінити стратегію черги
+
+Вибирає поведінку після досягнення ліміту — `"queue"` або `"shift"`.
+
+```jsx
+snackbarApi.setQueueStrategy("queue"); // Нові снекбари чекатимуть
+```
+
+#### `setOffsetYStart(offset)` і `setOffsetYEnd(offset)` — змінити відступи
+
+Задають верхній і нижній відступи контейнера зі снекбарами від країв сторінки.
+
+```jsx
+snackbarApi.setOffsetYStart(60); // Відступ зверху 60px
+snackbarApi.setOffsetYEnd(20); // Відступ знизу 20px
+```
+
+#### `setZIndex(zIndex)` — змінити z-index
+
+Змінює значення `z-index` контейнера снекбарів.
+
+```jsx
+snackbarApi.setZIndex(9999);
+```
+
+### OpenReturn [#open-return]
+
+Методи `open` і `openCustom` повертають цей об’єкт для керування відкритим снекбаром.
+
+| Властивість         | Тип                     | Опис                                                                                        |
+| ------------------- | ----------------------- | ------------------------------------------------------------------------------------------- |
+| `id`                | `string`                | Ідентифікатор снекбара. Якщо під час відкриття його не задали, хук створює його автоматично. |
+| `close()`           | `() => void`            | Закриває цей снекбар.                                                                       |
+| `update(props)`     | `(props) => void`       | Оновлює властивості снекбара.                                                               |
+| `onClose(resolve?)` | `(resolve?) => Promise` | Повертає проміс, який вирішується після закриття снекбара. |
+
+**Приклад використання `onClose`:**
+
+```jsx
+const result = snackbarApi.open({ children: "Повідомлення" });
+
+// Виконати дію після закриття
+result.onClose().then(() => {
+  console.log("Снекбар закрито!");
+});
+```
+
+## Приклади використання
+
+### Базовий приклад
+
+{/* @example-description: Базовий приклад `useSnackbarManager` для показу простого сповіщення. */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const [snackbarApi, snackbarHolder] = useSnackbarManager();
+
+const showSuccess = () => {
+  snackbarApi.open({
+    children: "Операцію виконано успішно!",
+    action: "OK",
+  });
+};
+
+return (
+  <>
+    <Button onClick={showSuccess}>Показати сповіщення</Button>
+    {snackbarHolder}
+  </>
+);
+```
+
+</Playground>
+
+### Керування конкретним снекбаром
+
+{/* @example-description: Керування конкретним снекбаром: відкриття й програмне закриття. */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const [snackbarApi, snackbarHolder] = useSnackbarManager();
+const snackbarRef = useRef(null);
+
+const showSnackbar = () => {
+  if (snackbarRef.current) {
+    snackbarApi.close(snackbarRef.current.id);
+  }
+
+  const result = snackbarApi.open({
+    children: "Це сповіщення можна закрити програмно",
+    action: "Закрити",
+  });
+  snackbarRef.current = result;
+};
+
+const closeProgrammatically = () => {
+  if (snackbarRef.current) {
+    snackbarRef.current.close();
+  }
+};
+
+return (
+  <>
+    <Flex gap="m">
+      <Button onClick={showSnackbar}>Показати</Button>
+      <Button onClick={closeProgrammatically}>Закрити програмно</Button>
+    </Flex>
+    {snackbarHolder}
+  </>
+);
+```
+
+</Playground>
+
+### Оновлення снекбара
+
+{/* @example-description: Оновлення вмісту вже відкритого снекбара через `update`. */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const [snackbarApi, snackbarHolder] = useSnackbarManager();
+const snackbarRef = useRef(null);
+
+const showSnackbar = () => {
+  if (snackbarRef.current) {
+    snackbarApi.close(snackbarRef.current.id);
+  }
+
+  snackbarRef.current = snackbarApi.open({
+    children: "Завантаження...",
+  });
+};
+
+const updateSnackbar = () => {
+  if (snackbarRef.current) {
+    snackbarApi.update(snackbarRef.current.id, {
+      children: "Готово!",
+      action: "OK",
+    });
+  }
+};
+
+return (
+  <>
+    <Flex gap="m">
+      <Button onClick={showSnackbar}>Показати</Button>
+      <Button onClick={updateSnackbar}>Оновити</Button>
+    </Flex>
+    {snackbarHolder}
+  </>
+);
+```
+
+</Playground>
+
+### Налаштування ліміту й стратегії черги
+
+{/* @example-description: Налаштування ліміту й стратегії черги снекбарів (`limit` і `queueStrategy`). */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const [snackbarApi, snackbarHolder] = useSnackbarManager({
+  limit: 2, // Максимум 2 снекбари одночасно
+  queueStrategy: "queue", // Нові чекатимуть
+});
+const [snackbarsShowed, setSnackbarsShowed] = React.useState(false);
+
+const showMultiple = () => {
+  if (snackbarsShowed) {
+    snackbarApi.closeAll();
+    setSnackbarsShowed(false);
+    return;
+  }
+
+  setSnackbarsShowed(true);
+  Promise.all([
+    snackbarApi.open({ children: "Перше сповіщення" }).onClose(),
+    snackbarApi.open({ children: "Друге сповіщення" }).onClose(),
+    snackbarApi.open({ children: "Третє (чекатиме)" }).onClose(),
+  ]).then(() => setSnackbarsShowed(false));
+};
+
+return (
+  <>
+    <Button onClick={showMultiple}>{snackbarsShowed ? 'Закрити всі' : 'Показати кілька'}</Button>
+    {snackbarHolder}
+  </>
+);
+```
+
+</Playground>
+
+## Користувацькі снекбари [#custom-snackbar]
+
+Метод `openCustom` відкриває снекбар зі своєю розміткою. Використовуйте його, щоб передати додаткові дані, задати вміст, який не можна описати властивостями `open`, чи відокремити виклик снекбара від його розмітки.
+
+### Як це працює
+
+Передайте React-компонент, який виводить вміст снекбара. Він отримає:
+
+- `snackbarProps` — властивості для `Snackbar`;
+- `id` — ідентифікатор снекбара;
+- `close()` — функцію закриття;
+- `update(props)` — функцію оновлення властивостей;
+- додаткові властивості, якщо їх передали.
+
+### Два способи використання
+
+Щоб передати додаткові властивості, використовуйте об’єкт налаштувань.
+
+```jsx
+snackbarApi.openCustom({
+  component: MySnackbarComponent,
+  additionalProps: {
+    userName: "Іван",
+  },
+  baseProps: {
+    // Властивості для Snackbar
+    action: "OK",
+  },
+});
+```
+
+Якщо додаткових властивостей немає, передайте компонент напряму.
+
+```jsx
+snackbarApi.openCustom(MySnackbarComponent);
+```
+
+### Типи
+
+**`CustomSnackbar.Payload<AdditionalProps>`** — об’єкт із налаштуваннями:
+
+- `component` — React-компонент, який виводить вміст снекбара;
+- `additionalProps?` — додаткові властивості для компонента
+- `baseProps?` — базові властивості для `Snackbar`
+- `id?` — ідентифікатор (генерується автоматично, якщо не вказано)
+
+**`CustomSnackbar.Props<AdditionalProps>`** — властивості, які отримує ваш компонент:
+
+- додаткові властивості з `AdditionalProps`;
+- `snackbarProps` — властивості для `Snackbar`
+- `id` — ідентифікатор снекбара
+- `close()` — функція закриття снекбара;
+- `update(props)` — функція оновлення властивостей.
+
+> Ключі `update`, `close`, `id` і `snackbarProps` зарезервовано. Не додавайте їх в `AdditionalProps`. Типи експортуються разом із хуком.
+
+### Приклад із додатковими властивостями
+
+У прикладі додаткова властивість передає ім’я користувача.
+
+{/* @example-description: Снекбар зі своєю розміткою й додатковими властивостями. */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const SnackbarComponent = ({
+  userName,
+  update,
+  close,
+  snackbarProps,
+}: CustomSnackbar.Props<{ userName: string }>) => {
+  return (
+    <Snackbar action="Добре" {...snackbarProps}>
+      Надіслано користувачеві: {userName}
+    </Snackbar>
+  );
+};
+
+const [snackbarApi, snackbarHolder] = useSnackbarManager();
+
+const showSnackbar = () => {
+  snackbarApi.openCustom({
+    component: SnackbarComponent,
+    additionalProps: {
+      userName: "Іван Бондаренко",
+    },
+  });
+};
+
+return (
+  <>
+    <Button onClick={showSnackbar}>Показати сповіщення</Button>
+    {snackbarHolder}
+  </>
+);
+```
+
+</Playground>
+
+### Приклад без додаткових властивостей
+
+Передайте компонент напряму, якщо додаткових властивостей немає.
+
+{/* @example-description: Передавання компонента снекбара напряму. */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const SnackbarComponent = ({
+  update,
+  close,
+  snackbarProps,
+}: CustomSnackbar.Props) => {
+  return (
+    <Snackbar action="Добре" {...snackbarProps}>
+      Повідомлення надіслано
+    </Snackbar>
+  );
+};
+
+const [snackbarApi, snackbarHolder] = useSnackbarManager();
+
+const showSnackbar = () => {
+  snackbarApi.openCustom(SnackbarComponent);
+};
+
+return (
+  <>
+    <Button onClick={showSnackbar}>Показати сповіщення</Button>
+    {snackbarHolder}
+  </>
+);
+```
+
+</Playground>
+
+### Приклад із використанням методів усередині компонента
+
+Усередині власного компонента можна викликати `close()` і `update()`.
+
+{/* @example-description: Виклик `close` усередині компонента снекбара. */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const SnackbarComponent = ({
+  userName,
+  close,
+  snackbarProps,
+}: CustomSnackbar.Props<{ userName: string }>) => {
+  return (
+    <Snackbar action="Закрити" onActionClick={close} {...snackbarProps}>
+      Привіт, {userName}!
+    </Snackbar>
+  );
+};
+
+const [snackbarApi, snackbarHolder] = useSnackbarManager();
+
+const showSnackbar = () => {
+  snackbarApi.openCustom({
+    component: SnackbarComponent,
+    additionalProps: {
+      userName: "Іван",
+    },
+  });
+};
+
+return (
+  <>
+    <Button onClick={showSnackbar}>Показати сповіщення</Button>
+    {snackbarHolder}
+  </>
+);
+```
+
+</Playground>

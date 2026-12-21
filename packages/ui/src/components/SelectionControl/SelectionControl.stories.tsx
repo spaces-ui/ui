@@ -1,0 +1,20 @@
+import type { Meta, StoryFn } from '@storybook/react';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import { Checkbox } from '../Checkbox/Checkbox';
+import { SelectionControl, type SelectionControlProps } from './SelectionControl';
+
+const story: Meta<SelectionControlProps> = {
+  title: 'Utils/SelectionControl',
+  component: SelectionControl,
+  parameters: { ...CanvasFullLayout, ...DisableCartesianParam },
+  tags: ['Utilities'],
+};
+
+export default story;
+
+export const Playground: StoryFn<SelectionControlProps> = (props: SelectionControlProps) => (
+  <SelectionControl {...props}>
+    <Checkbox.Input />
+    <SelectionControl.Label>I agree</SelectionControl.Label>
+  </SelectionControl>
+);

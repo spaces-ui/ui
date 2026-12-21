@@ -1,0 +1,113 @@
+---
+description: Перевизначає параметри адаптивності для всього застосунку або його частини.
+tags: provider
+---
+
+<Overview group="configuration">
+
+# AdaptivityProvider [tag:component]
+
+Перевизначає налаштування [адаптивності](/overview/adaptivity) для всього застосунку або його частини. Підтримує всі [параметри адаптивності](/overview/adaptivity#adaptivity-props).
+
+</Overview>
+
+## Коли використовувати? [#when-to-use]
+
+- Щоб задати [щільність інтерфейсу](/overview/adaptivity#density) `compact` або `regular`.
+- Щоб зафіксувати [брейкпоінт](/overview/adaptivity#breakpoints), наприклад для смартфона, планшета або настільного пристрою.
+- Щоб задати поведінку компонента залежно від [наявності точного вказівника](/overview/adaptivity#pointer).
+
+## Логіка роботи
+
+Вкладений `AdaptivityProvider` створює власний контекст і не успадковує властивості батьківського.
+
+Типово властивості дорівнюють `undefined`. Компонент обчислює `density` автоматично, якщо передано `viewWidth` і `viewHeight`, `viewWidth` і `hasPointer` або лише `viewHeight`.
+
+## Глобальне перевизначення [#override-global]
+
+Огорніть увесь застосунок в `AdaptivityProvider`.
+
+```jsx filename="index.js" {9}
+import { ConfigProvider, AdaptivityProvider, AppRoot, ViewWidth } from '@spaces-ui/ui';
+
+/**
+ * Зафіксували верстку й поведінку під настільні екрани.
+ */
+export function AlwaysDesktopWithMouse() {
+  return (
+    <ConfigProvider>
+      <AdaptivityProvider viewWidth={ViewWidth.DESKTOP} hasPointer>
+        <AppRoot>{/* застосунок */}</AppRoot>
+      </AdaptivityProvider>
+    </ConfigProvider>
+  );
+}
+```
+
+## Локальне перевизначення [#override-local]
+
+Огорніть потрібний компонент або групу компонентів в `AdaptivityProvider`.
+
+```jsx {8}
+import { AdaptivityProvider, Button } from '@spaces-ui/ui';
+
+/**
+ * Зафіксували висоту кнопки в розмірі "regular".
+ */
+export function ReallyBigButton() {
+  return (
+    <AdaptivityProvider density="regular">
+      <Button size="l">Я справді велика кнопка</Button>
+    </AdaptivityProvider>
+  );
+}
+```
+
+## Хук useAdaptivity [#use-adaptivity]
+
+Хук повертає з контексту властивості, передані в `AdaptivityProvider`.
+
+```jsx filename="example.jsx"
+import { AdaptivityProvider, useAdaptivity } from '@spaces-ui/ui';
+
+function AdaptivityPropsByContext() {
+  const {
+    density = 'undefined',
+    viewWidth = 'undefined',
+    viewHeight = 'undefined',
+    hasPointer = 'undefined',
+  } = useAdaptivity();
+
+  return (
+    <pre>
+      density: {density}, viewWidth: {viewWidth}, viewHeight: {viewHeight}, hasPointer:{' '}
+      {hasPointer}
+    </pre>
+  );
+}
+
+// На сторінці побачимо таке виведення
+//
+// density: compact, viewWidth: undefined, viewHeight: undefined, hasPointer: undefined
+export function App() {
+  return (
+    <AdaptivityProvider density="compact">
+      <AdaptivityPropsByContext />
+    </AdaptivityProvider>
+  );
+}
+```
+
+<Callout>
+  Для створення адаптивних інтерфейсів використовуйте [утиліти адаптивності](/overview/adaptivity#utils).
+</Callout>
+
+## Властивості й методи [#api]
+
+<PropsTable name="AdaptivityProvider">
+
+### AdaptivityProvider [#adaptivity-provider-api]
+
+### useAdaptivity [#use-adaptivity-api]
+
+</PropsTable>

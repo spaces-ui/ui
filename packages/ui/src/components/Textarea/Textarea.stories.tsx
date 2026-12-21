@@ -1,0 +1,28 @@
+import type { Meta, StoryFn } from '@storybook/react';
+import { fn } from 'storybook/test';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import { getFormFieldIconsPresets } from '../../testing/presets/getFormFieldIconsPresets';
+import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Textarea, type TextareaProps } from './Textarea';
+
+const iconsPresets = getFormFieldIconsPresets();
+
+const story: Meta<TextareaProps> = {
+  title: 'Forms/Textarea',
+  component: Textarea,
+  parameters: createStoryParameters('Textarea', CanvasFullLayout, DisableCartesianParam),
+  args: { onResize: fn() },
+  argTypes: {
+    before: iconsPresets,
+    after: iconsPresets,
+  },
+  tags: ['Forms and inputs'],
+};
+
+export default story;
+
+export const Playground: StoryFn<TextareaProps> = (props: TextareaProps) => <Textarea {...props} />;
+
+Playground.args = {
+  'aria-label': 'Favorite music',
+};

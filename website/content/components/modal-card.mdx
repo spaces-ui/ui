@@ -1,0 +1,193 @@
+---
+description: Модальна картка для коротких сповіщень і форм.
+---
+
+<Overview group="modals">
+
+# ModalCard [tag:component]
+
+Показує короткі сповіщення й форми поверх поточної сторінки.
+
+</Overview>
+
+<Playground hide>
+
+```jsx
+<PlatformProvider value="web">
+  <ModalCard
+    open
+    onClose={() => {}}
+    icon={<Icon56NotificationOutline />}
+    disableModalOverlay
+    title="Застосунок просить дозволу надсилати Вам сповіщення"
+    actions={
+      <React.Fragment>
+        <Spacing size={16} />
+        <ButtonGroup gap="m" stretched>
+          <Button key="deny" size="l" mode="secondary" stretched>
+            Заборонити
+          </Button>
+          <Button key="allow" size="l" mode="primary" stretched>
+            Дозволити
+          </Button>
+        </ButtonGroup>
+      </React.Fragment>
+    }
+  />
+</PlatformProvider>
+```
+
+</Playground>
+
+{/* @example-description: `ModalCard` з керуванням через `open` і `onClose` та кнопками для відповіді на запит. */}
+<Playground>
+
+```jsx
+const [open, setOpen] = React.useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Відкрити</Button>
+    <ModalCard
+      open={open}
+      onClose={() => setOpen(false)}
+      icon={<Icon56NotificationOutline />}
+      title="Застосунок просить дозволу надсилати Вам сповіщення"
+      actions={
+        <React.Fragment>
+          <Spacing size={16} />
+          <ButtonGroup gap="m" stretched>
+            <Button key="deny" size="l" mode="secondary" stretched onClick={() => setOpen(false)}>
+              Заборонити
+            </Button>
+            <Button key="allow" size="l" mode="primary" stretched onClick={() => setOpen(false)}>
+              Дозволити
+            </Button>
+          </ButtonGroup>
+        </React.Fragment>
+      }
+    />
+  </>
+);
+```
+
+</Playground>
+
+## Сфера застосування
+
+- Сповіщення про нову функцію.
+- Форма для введення коду з SMS.
+
+## Анатомія
+
+`ModalCard` використовує верстку й властивості [`ModalCardBase`](/components/modal-card-base). Внутрішні компоненти відповідають за поведінку картки.
+
+- `ModalOutlet` розміщує картку поверх сторінки за допомогою контейнера з фіксованим позиціонуванням.
+- `ModalOverlay` створює інтерактивну підкладку.
+- `ModalCardInternal` керує поведінкою картки.
+
+## Поведінка
+
+Властивість `open` відкриває й закриває картку. Типово вона закрита. З `open={false}` компонент розмонтовується. Щоб зберегти його в DOM, передайте `keepMounted`.
+
+Компонент анімує картку й підкладку. Він викликає `onOpen` на початку відкриття, `onOpened` після відкриття й `onClosed` після закриття. Коли користувач намагається закрити картку, компонент викликає `onClose` і передає причину. Щоб закрити картку, встановіть `open={false}`.
+
+В обох режимах відкрита картка утримує фокус усередині себе під час навігації за допомогою `Tab` і `Shift` + `Tab`.
+
+> Поки поверх картки відкрито інше модальне вікно, вимкніть захоплення фокусу в картки за допомогою `disableFocusTrap`. Див. [приклад вимкнення захоплення фокусу у `FocusTrap`](/components/focus-trap#disable-focus-trap).
+
+### Настільний режим
+
+У настільному режимі картка виглядає як діалогове вікно. Настільний режим вмикається за ширини від 768 пікселів, якщо пристрій має вказівник або висота області перегляду сягає `ViewHeight.MEDIUM`. На платформі `web` настільний режим увімкнено завжди.
+
+Типово `onClose` отримує один із таких аргументів.
+
+- `click-close-button` після натискання на кнопку закриття.
+- `click-overlay` після натискання на підкладку `ModalOverlay`.
+- `escape-key` після натискання `Esc`.
+
+### Мобільний режим
+
+У мобільному режимі картка висувається знизу як панель (bottom card).
+
+Типово `onClose` отримує один із таких аргументів.
+
+- `click-overlay` після натискання на підкладку `ModalOverlay`.
+- `escape-key` після натискання `Esc`.
+- `swipe-down` після змахування або перетягування панелі вниз за правилами нижче.
+
+#### Взаємодія дотиком або вказівником миші
+
+> `<ConfigProvider platform="web" />`
+>
+> Платформа `web` вмикає настільний режим. Висота картки залежить від вмісту, а перетягування вимкнено.
+
+Під час перетягування панелі вниз підкладка `ModalOverlay` стає прозорішою.
+
+Компонент викликає `onClose('swipe-down')` у трьох випадках.
+
+- Висота панелі сягнула нуля під час перетягування.
+- Користувач відпустив панель, коли її висота була меншою за половину висоти вмісту.
+- Користувач різко змахнув панель униз.
+
+Перетягування блокується під час взаємодії з горизонтальним прокручуванням, текстовим полем або виділеним текстом. Воно також блокується, якщо елемент викликає `event.stopPropagation()` в `onTouchStart` чи `onMouseDown` або має атрибут `data-spaces-block-sheet-behavior`.
+
+## Хук `useModalManager`
+
+Щоб керувати модальними вікнами, скористайтеся хуком [`useModalManager`](/components/use-modal-manager).
+
+## Доступність (a11y)
+
+`ModalCard` з роллю `dialog` повинна мати доступне ім’я. Скрінрідер оголошує його під час відкриття картки.
+
+- Якщо передати заголовок у `title`, картка зв’яже його з діалоговим вікном через `aria-labelledby`.
+- Ім’я також можна передати напряму через `aria-label` або зв’язати з іншим елементом через `aria-labelledby`.
+- Якщо вкласти [`ModalPageHeader`](/components/modal-page-header), він зв’яже свій заголовок із карткою через `aria-labelledby`.
+
+## FAQ
+
+### Як правильно застосовувати параметр `autoFocus`?
+
+У React `autoFocus` може перервати CSS-анімацію відкриття. Щоб сфокусувати поле після анімації, викличте `focus()` в обробнику `onOpened`.
+
+{/* @example-description: Ручне встановлення фокусу в `ModalCard` після відкриття через обробник `onOpened`. */}
+<Playground>
+
+```jsx
+const [open, setOpen] = React.useState(false);
+
+const inputRef = React.useRef(null);
+
+const handleOpen = React.useCallback(() => {
+  if (inputRef.current) {
+    inputRef.current.focus();
+  }
+}, []);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Відкрити</Button>
+    <ModalCard
+      id="modal-with-auto-focus"
+      title="Введіть PIN-код"
+      open={open}
+      onOpened={handleOpen}
+      onClose={() => setOpen(false)}
+    >
+      <Spacing size="xl" />
+      <Flex direction="row" gap={24} noWrap>
+        <Input type="number" min={0} max={9} pattern="[0-9]{2}" getRootRef={inputRef} />
+        <Input type="number" min={0} max={9} pattern="[0-9]{2}" />
+        <Input type="number" min={0} max={9} pattern="[0-9]{2}" />
+        <Input type="number" min={0} max={9} pattern="[0-9]{2}" />
+      </Flex>
+    </ModalCard>
+  </>
+);
+```
+
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="ModalCard" />

@@ -1,0 +1,69 @@
+.host {
+  --spaces_internal--skeleton_color_from: var(--spaces--color_skeleton_from);
+  --spaces_internal--skeleton_color_to: var(--spaces--color_skeleton_to);
+  --spaces_internal--skeleton_animation_duration: 1.5s;
+  --spaces_internal--skeleton_gradient_left: 0;
+
+  position: relative;
+  display: inline-flex;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  overflow: hidden;
+  line-height: 1;
+  background-color: var(--spaces_internal--skeleton_color_from);
+  border-radius: 6px;
+}
+
+/* A skeleton inside another skeleton changes color */
+.host .host {
+  --spaces_internal--skeleton_color_from: var(--spaces--color_background_content);
+  --spaces_internal--skeleton_color_to: var(--spaces--color_background_tertiary);
+}
+
+.host .host .host {
+  --spaces_internal--skeleton_color_from: var(--spaces--color_skeleton_from);
+  --spaces_internal--skeleton_color_to: var(--spaces--color_skeleton_to);
+}
+
+.host::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--spaces_internal--skeleton_gradient_left);
+  inline-size: 100vw;
+  block-size: 100%;
+  content: ' ';
+  background-image: linear-gradient(
+    90deg,
+    var(--spaces_internal--skeleton_color_from),
+    var(--spaces_internal--skeleton_color_to),
+    var(--spaces_internal--skeleton_color_from)
+  );
+  transform: translateX(-100vw);
+  animation-name: animationSkeleton;
+  animation-duration: 1.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: normal /*rtl:reverse*/;
+}
+
+@keyframes animationSkeleton {
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+.disableAnimation::before {
+  background-image: none;
+  /**
+   * Safari spends time recalculating the animation even when the element is hidden.
+   * The animation must be turned off for better performance.
+   */
+  animation-name: none;
+}
+
+@media (--reduce-motion) {
+  .host::before {
+    background-image: none;
+    animation-name: none;
+  }
+}

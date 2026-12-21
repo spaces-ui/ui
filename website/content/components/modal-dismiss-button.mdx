@@ -1,0 +1,42 @@
+---
+description: Кнопка для закриття модальних вікон на широкому екрані.
+tags: buttons
+---
+
+<Overview group="modals">
+
+# ModalDismissButton [tag:component]
+
+Кнопка для закриття модальних вікон на широкому екрані.
+Помістіть кнопку в контейнер із `position: relative` і показуйте її на екранах завширшки від `ViewWidth.SMALL_TABLET`.
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+<Playground hide>
+  ```jsx
+  <Box position="relative" inlineSize={1}>
+    <ModalDismissButton onClick={() => {}}>Закрити модальне вікно</ModalDismissButton>
+  </Box>
+  ```
+</Playground>
+
+{/* @example-description: Кнопка закриття модального вікна для режиму `compact` на широких екранах. */}
+<Playground Wrapper={BlockWrapper} style={{ width: 1 }}>
+  ```jsx
+  <ModalDismissButton onClick={() => {}}>Закрити модальне вікно</ModalDismissButton>
+  ```
+</Playground>
+
+## Доступність (a11y)
+
+Скрінрідер типово оголошує кнопку як «Close». Щоб замінити візуально прихований текст, передайте його в `children`.
+
+```jsx
+<ModalDismissButton>Закрити власне модальне вікно</ModalDismissButton>
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="ModalDismissButton" />

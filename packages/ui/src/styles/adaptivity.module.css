@@ -1,0 +1,73 @@
+/*
+Utility classes that implement adaptivity in CSS by showing/hiding the element.
+
+Modifier glossary:
+
+- `forced` – a specific view is hard-coded in `AdaptiveProvider` (e.g. `<AdaptiveProvider density="regular">`).
+- `mq` – a CSS Media Query is used to switch the view.
+
+---
+
+Note: classes start with a separator (`-`) so the library prefix is added nicely after the build.
+
+*/
+
+/* ================================================================================================================== */
+
+@media (--density-regular) {
+  .densityCompactMq {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+}
+@media (--density-compact) {
+  .densityRegularMq {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+}
+
+/* ================================================================================================================== */
+
+@media (--viewWidth-tabletPlus) {
+  .viewWidthTabletMinusMq {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+}
+@media (--viewWidth-tabletMinus) {
+  .viewWidthTabletPlusMq {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+}
+
+/* ================================================================================================================== */
+
+@media (--viewWidth-smallTabletPlus) {
+  .viewWidthSmallTabletMinusMq {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+}
+@media (--viewWidth-smallTabletMinus) {
+  .viewWidthSmallTabletPlusMq {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+}
+
+/* ================================================================================================================== */
+
+@media (--desktop) {
+  .deviceTypeMobileMq {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+}
+@media (--mobile) {
+  .deviceTypeDesktopMq {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+}

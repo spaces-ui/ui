@@ -1,0 +1,87 @@
+---
+description: Оновлення вмісту жестом «потягнути вниз».
+tags: loading
+---
+
+<Overview group="feedback">
+
+# PullToRefresh [tag:component]
+
+На сенсорному пристрої користувач тягне вміст униз, щоб оновити його.
+
+</Overview>
+
+{/* @example-description: Базовий `PullToRefresh` із жестом оновлення й контролем стану завантаження. */}
+<Playground style={{ userSelect: 'none', alignItems: 'unset', height: 150, overflow: 'auto' }}>
+
+```jsx
+const [users, setUsers] = React.useState([]);
+const [fetching, setFetching] = React.useState(false);
+
+const onRefresh = React.useCallback(() => {
+  setFetching(true);
+
+  setTimeout(() => {
+    setFetching(false);
+    setUsers(Array.from({ length: 20 }));
+  }, 2000);
+}, []);
+
+return (
+  <PullToRefresh onRefresh={onRefresh} isFetching={fetching}>
+    <Box padding="system">
+      {!users.length && <Text>Потягніть униз</Text>}
+      {users.map((_, i) => {
+        return (
+          <Cell key={i} before={<Avatar />}>
+            {i}
+          </Cell>
+        );
+      })}
+    </Box>
+  </PullToRefresh>
+);
+```
+
+</Playground>
+
+## Обов’язкові властивості
+
+### Обробник `onRefresh`
+
+Передайте в `onRefresh` мемоїзований обробник, який запускає оновлення даних.
+
+## Особливості роботи
+
+### Керування станом
+
+- Встановлюйте `isFetching={true}` на початку завантаження.
+- Встановлюйте `isFetching={false}` після завершення завантаження.
+
+## Доступність (a11y) [#a11y]
+
+VoiceOver перехоплює жест оновлення. Наприклад, змахування вниз трьома пальцями не запускає `PullToRefresh`.
+
+Компонент додає кнопку оновлення. Вона з’являється під час переходу до неї за допомогою `Tab`, а скрінрідер оголошує її ім’я. Натискання `Enter` або пробілу викликає `onRefresh`. Поки дані завантажуються, кнопка недоступна, а стан області передається через `aria-busy` та `aria-live="polite"`.
+
+Щоб змінити ім’я області або кнопки, передайте `accessibilityLabel` або `refreshLabel`.
+
+```jsx
+<PullToRefresh
+  onRefresh={onRefresh}
+  isFetching={fetching}
+  accessibilityLabel="Стрічка користувачів"
+  refreshLabel="Оновити стрічку"
+>
+  {content}
+</PullToRefresh>
+```
+
+- `accessibilityLabel` — підпис області (типово `Refreshing content`).
+- `refreshLabel` — текст кнопки (типово `Refresh`).
+
+> Щоб кнопку було видно постійно, додайте окрему кнопку з тим самим `onRefresh`, наприклад у `PanelHeader`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="PullToRefresh" />

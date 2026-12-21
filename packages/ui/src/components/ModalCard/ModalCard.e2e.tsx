@@ -1,0 +1,62 @@
+import { test } from '@spaces-ui-e2e/test';
+import { ViewWidth } from '../../lib/adaptivity';
+test.describe('ModalCard', () => {
+  test.use({
+    adaptivityProviderProps: {
+      viewWidth: ViewWidth.MOBILE,
+      density: 'regular',
+    },
+    onlyForPlatforms: ['ios', 'android'],
+  });
+  test('mobile', async ({ mount, expectScreenshotClippedToContent, componentPlaygroundProps }) => {
+    await mount('ModalCardPlayground', componentPlaygroundProps);
+    await expectScreenshotClippedToContent();
+  });
+});
+
+test.describe('ModalCard', () => {
+  test.use({
+    adaptivityProviderProps: {
+      viewWidth: ViewWidth.SMALL_TABLET,
+      density: 'compact',
+    },
+    onlyForPlatforms: ['ios', 'android'],
+  });
+  test('tablet', async ({ mount, expectScreenshotClippedToContent, componentPlaygroundProps }) => {
+    await mount('ModalCardPlayground', componentPlaygroundProps);
+    await expectScreenshotClippedToContent();
+  });
+});
+
+test.describe(() => {
+  test.use({
+    onlyForPlatforms: ['web'],
+  });
+  test('ModalCard', async ({
+    mount,
+    expectScreenshotClippedToContent,
+    componentPlaygroundProps,
+  }) => {
+    await mount('ModalCardPlayground', componentPlaygroundProps);
+    await expectScreenshotClippedToContent();
+  });
+});
+
+test.describe('ModalCard', () => {
+  test.use({
+    adaptivityProviderProps: {
+      viewWidth: ViewWidth.SMALL_TABLET,
+      density: 'compact',
+    },
+    onlyForPlatforms: ['ios', 'android'],
+    onlyForColorSchemes: ['light'],
+  });
+  test('OutsideButton', async ({
+    mount,
+    expectScreenshotClippedToContent,
+    componentPlaygroundProps,
+  }) => {
+    await mount('ModalCardOutsideButtonPlayground', componentPlaygroundProps);
+    await expectScreenshotClippedToContent();
+  });
+});

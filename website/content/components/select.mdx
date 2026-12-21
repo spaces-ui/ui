@@ -1,0 +1,241 @@
+---
+description: Адаптивний випадний список для вибору одного значення.
+tags: selection
+---
+
+<Overview group="forms">
+
+# Select [tag:component]
+
+Адаптивний випадний список для вибору одного значення. На мобільних пристроях використовує [`NativeSelect`](/components/native-select), в інших випадках — [`CustomSelect`](/components/custom-select).
+
+Пов’язані компоненти:
+
+- [`NativeSelect`](/components/native-select)
+- [`CustomSelect`](/components/custom-select)
+
+</Overview>
+
+{/* @example-description: Базовий адаптивний `Select` із попередньо встановленим значенням і списком опцій. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <FormItem top="Опція" htmlFor="select-input-1">
+    <Select
+      id="select-input-1"
+      name="adaptive-option"
+      defaultValue="2"
+      options={[
+        { value: '1', label: 'Опція 1' },
+        { value: '2', label: 'Опція 2' },
+        { value: '3', label: 'Опція 3' },
+      ]}
+    />
+  </FormItem>
+  ```
+</Playground>
+
+## Режим роботи
+
+- У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте `defaultValue`.
+- У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+Докладніше про режими роботи в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+```jsx
+const colors = [
+  {
+    value: 'red',
+    label: 'Червоний',
+  },
+  {
+    value: 'green',
+    label: 'Зелений',
+  },
+  {
+    value: 'blue',
+    label: 'Синій',
+  },
+];
+
+// Неконтрольований стан
+<Select options={colors} defaultValue="red" />;
+
+// Контрольований стан
+const [color, setColor] = React.useState('red');
+
+<Select options={colors} value={color} onChange={(_, newColor) => setColor(newColor)} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і показує, що він недоступний.
+
+{/* @example-description: `Select` у неактивному стані `disabled`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormItem top="Колір" htmlFor="select-input-2" disabled>
+    <Select
+      name="select-option-2"
+      id="select-input-2"
+      options={[{ value: 'red', label: 'Червоний' }]}
+      defaultValue="red"
+      disabled
+    />
+  </FormItem>
+  ```
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Використовуйте `"error"` для помилки й `"valid"` для успішної перевірки.
+
+> Якщо ви використовуєте `Select` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+{/* @example-description: Стани валідації `Select` зі статусами `error` і `valid`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormItem top="Колір" htmlFor="select-input-3" status="error">
+    <Select
+      name="select-option-3"
+      id="select-input-3"
+      options={[{ value: 'red', label: 'Червоний' }]}
+      defaultValue="red"
+    />
+  </FormItem>
+  <FormItem top="Колір" htmlFor="select-input-4" status="valid">
+    <Select
+      name="select-option-4"
+      id="select-input-4"
+      options={[{ value: 'green', label: 'Зелений' }]}
+      defaultValue="green"
+    />
+  </FormItem>
+  ```
+</Playground>
+
+## Тестування (e2e) [#e2e]
+
+Якщо `Select` використовує `NativeSelect`, передайте тестовий ідентифікатор через атрибут `data-*`. Якщо використовується `CustomSelect`, дотримуйтеся рекомендацій розділу [«Тестування (e2e)»](/components/custom-select#e2e).
+
+```jsx
+<View activePanel="select">
+  <Panel id="select">
+    <PanelHeader>Select</PanelHeader>
+    <Group>
+      <FormItem
+        top="Адміністратор"
+        htmlFor="select-id"
+        bottom="Приклад використання Select для вибору адміністратора зі списку"
+      >
+        <Select
+          id="select-id"
+          placeholder="Не вибрано"
+          options={getRandomUsers(10).map((user) => ({
+            label: user.name,
+            value: user.id,
+            avatar: user.photo_100,
+          }))}
+          renderOption={({ option, ...restProps }) => (
+            <CustomSelectOption
+              {...restProps}
+              key={option.value}
+              before={<Avatar size={24} src={option.avatar} />}
+            />
+          )}
+        />
+      </FormItem>
+    </Group>
+  </Panel>
+</View>
+```
+
+## Стан завантаження
+
+Поки варіанти завантажуються, покажіть `SelectMimicry` зі `Skeleton`. Так поле збереже вигляд і висоту після зміни щільності інтерфейсу.
+
+{/* @example-description: Заглушка поля `Select` на основі `SelectMimicry`. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SelectMimicry after={<Skeleton width={16} />} aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Зв’яжіть список із текстовою міткою, щоб скрінрідер оголошував його призначення.
+
+- Якщо мітку задано елементом `label`, передайте `id` списку в `htmlFor`. Натискання на мітку переведе фокус на список.
+- Якщо мітку не можна оформити як `label`, передайте її `id` списку в [`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby).
+- Якщо в дизайні немає видимої мітки, додайте її за допомогою `VisuallyHidden`, щоб вона лишалася доступною скрінрідерам. Якщо це неможливо, задайте ім’я через [`aria-label`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label).
+- Якщо список розташований у `FormItem`, дотримуйтеся рекомендацій його розділу [«Доступність»](/components/form-item#a11y).
+
+Радимо передавати `placeholder`, щоб показати підказку до вибору значення.
+
+Приклади текстових міток для `Select`.
+
+- разом із `label`
+
+```jsx
+<label htmlFor="select-id">Колір</label>
+<Select
+  id="select-id"
+  placeholder="Не вибрано"
+  options={[ id: 'red', name: 'Червоний' ]}
+/>
+```
+
+- разом із `FormItem`
+
+```jsx
+<FormItem top="Колір" htmlFor="select-id">
+  <Select id="select-id" placeholder="Не вибрано" options={[ id: 'red', name: 'Червоний' ]} />
+</FormItem>
+```
+
+- разом із `VisuallyHidden` (використовуючи `label` і `htmlFor`)
+
+```jsx
+<VisuallyHidden Component="label" htmlFor="select-id">Колір</VisuallyHidden>
+<Select
+  id="select-id"
+  placeholder="Не вибрано"
+  options={[ id: 'red', name: 'Червоний' ]}
+/>
+```
+
+- разом з [aria-labelledby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby)
+
+```jsx
+<span id="select-label-id">Колір</span>
+<Select
+  aria-labelledby="select-label-id"
+  placeholder="Не вибрано"
+  options={[ id: 'red', name: 'Червоний' ]}
+/>
+```
+
+- разом із `VisuallyHidden` (використовуючи [aria-labelledby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby))
+
+```jsx
+<VisuallyHidden Component="span" id="select-label-id">Колір</VisuallyHidden>
+<Select
+  aria-labelledby="select-label-id"
+  placeholder="Не вибрано"
+  options={[ id: 'red', name: 'Червоний' ]}
+/>
+```
+
+- разом з [aria-label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label)
+
+```jsx
+<Select aria-label="Колір" placeholder="Не вибрано" options={[ id: 'red', name: 'Червоний' ]} />
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="Select" />

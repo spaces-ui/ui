@@ -1,0 +1,152 @@
+---
+description: Зображення з адаптивними розмірами, заокругленням кутів та елементами поверх нього.
+tags: media
+---
+
+<Overview group="data-display">
+
+# Image [tag:component]
+
+Зображення з адаптивними розмірами, заокругленням кутів та елементами поверх нього.
+Компонент приймає стандартні атрибути `<img>`, підтримує заокруглення з дизайн-системи й розміщує індикатори з урахуванням розміру зображення.
+
+</Overview>
+
+{/* @example-description: Базовий компонент `Image` для показу зображення заданого розміру. */}
+<Playground>
+  ```jsx
+  <Image size={96} src="https://placehold.co/400x400/png" />
+  ```
+</Playground>
+
+## Адаптивні розміри
+
+Розміри задаються так само, як у [`ImageBase`](/components/image-base#sizes).
+
+## Заокруглення
+
+Радіус можна задати одразу для всіх кутів або для кожного окремо.
+
+### Єдине заокруглення
+
+{/* @example-description: Заокруглення всіх кутів зображення через властивість `borderRadius`. */}
+<Playground>
+  ```jsx
+  <Image
+    size={96}
+    borderRadius="m"
+    src="https://placehold.co/400x400/png"
+  />
+  ```
+</Playground>
+
+### Індивідуальні кути
+
+{/* @example-description: Налаштування заокруглення окремих кутів зображення. */}
+<Playground>
+  ```jsx
+  <Image
+    size={64}
+    borderStartStartRadius="l"
+    borderEndEndRadius="l"
+    src="https://placehold.co/400x400/png"
+  />
+  ```
+</Playground>
+
+## Додаткові елементи
+
+### Іконка-заглушка
+
+Якщо зображення не завантажується, компонент показує іконку з `fallbackIcon`. Добирайте її розмір за розміром зображення.
+
+{/* @example-description: `Image` із fallback-іконкою для випадку помилки завантаження картинки. */}
+<Playground>
+  ```jsx
+  <Image fallbackIcon={<Icon3218CircleOutline />} />
+  ```
+</Playground>
+
+> Для добору розміру використовуйте [`getFallbackIconSizeByImageBaseSize`](/components/image-base#getfallbackiconsizebyimagebasesize).
+
+### Індикатор
+
+Індикатор у правому нижньому куті компонента:
+
+{/* @example-description: Індикатор стану в куті зображення через `Image.Badge`. */}
+<Playground>
+  ```jsx
+  <Image src="https://placehold.co/400x400/png">
+    <Image.Badge background="stroke">
+      <Icon20PrivacyCircleFillRed />
+    </Image.Badge>
+  </Image>
+  ```
+</Playground>
+
+> Для добору розміру використовуйте [`getBadgeIconSizeByImageBaseSize`](/components/image-base#getbadgeiconsizebyimagebasesize).
+
+### Накладання
+
+Використовуйте `Image.Overlay`, щоб додати шар поверх зображення.
+
+{/* @example-description: Оверлей поверх зображення з іконкою дії й постійною видимістю. */}
+<Playground>
+  ```jsx
+  <Image src="https://placehold.co/400x400/png">
+    <Image.Overlay theme="dark" visibility="always">
+      <Icon24AddOutline />
+    </Image.Overlay>
+  </Image>
+  ```
+</Playground>
+
+> Для добору розміру використовуйте [`getOverlayIconSizeByImageBaseSize`](/components/image-base#getoverlayiconsizebyimagebasesize).
+
+> Типово на пристроях із вказівником `Image.Overlay` з’являється під час наведення на зображення, на пристроях без вказівника його видно завжди. Цю поведінку можна змінити через `visibility`.
+
+### Позиціонований компонент
+
+Використовуйте `Image.FloatElement`, щоб розмістити елемент у потрібній точці поверх зображення.
+
+{/* @example-description: Позиціонована кнопка поверх зображення через `Image.FloatElement`. */}
+<Playground>
+  ```jsx
+  <Image size={96} src="https://placehold.co/400x400/png">
+    <Image.FloatElement placement="top-end" inlineIndent="xs" blockIndent="xs">
+      <Button size="s" mode="primary" after={<Icon16MoreHorizontal />} />
+    </Image.FloatElement>
+  </Image>
+  ```
+</Playground>
+
+## Стан завантаження
+
+Задайте заглушці ті самі розміри й радіус заокруглення, що й у зображення.
+
+{/* @example-description: Заглушка для квадратного зображення розміром `96px`. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Skeleton
+      width={96}
+      height={96}
+      borderRadius="var(--spaces--size_border_radius--regular)"
+      aria-label="Зображення завантажується"
+    />
+  </Group>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Image">
+### Image [#image-api]
+
+### Image.Badge [#image-badge-api]
+
+### Image.Overlay [#image-overlay-api]
+
+### Image.FloatElement [#image-float-element-api]
+
+</PropsTable>

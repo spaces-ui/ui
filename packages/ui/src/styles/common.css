@@ -1,0 +1,60 @@
+/*
+ * In full mode the .spaces class is needed on the html element
+ * so color-scheme is set correctly,
+ * painting the html background and scrollbar in the colors of the current
+ * color scheme.
+ * Since color-scheme depends on a spaces token, in
+ * full mode the spaces tokens class must also
+ * be set on html.
+ *
+ * SSR has a problem: to set the right class on the server,
+ * the tokens need to know the user's preferred color
+ * scheme, passed via the appearance prop.
+ * If the server gets the scheme wrong, the user
+ * may get the wrong scheme or see the interface flicker
+ * when switching from the light theme to the dark one.
+ * To get rid of this problem for good,
+ * spaces-tokens would have to create themes with both color schemes built in,
+ * and switching between them would be done with media queries
+ * using prefers-color-scheme.
+ * */
+/* stylelint-disable-next-line selector-max-type */
+.spaces > body,
+.spaces,
+.spaces__root {
+  block-size: 100%;
+  padding: 0;
+  margin: 0;
+  color-scheme: var(--spaces--colors_scheme);
+}
+
+.spaces {
+  /* prevents scroll chaining */
+  background: var(--spaces--color_background);
+}
+
+.spaces__root {
+  /* so the app size can be limited
+   * from outside with max-height, max-width */
+  max-inline-size: inherit;
+  max-block-size: inherit;
+}
+
+.spaces__root--embedded {
+  background: var(--spaces--color_background);
+}
+
+.spaces--layout-card {
+  background: var(--spaces--color_background);
+}
+
+.spaces--layout-plain {
+  background: var(--spaces--color_background_content);
+}
+
+/* disable the native pull-to-refresh while interacting with the
+ * PullToRefresh component or when a modal is open */
+.spaces--disable-overscroll-behavior {
+  /* Safari >= 16 */
+  overscroll-behavior-y: none;
+}

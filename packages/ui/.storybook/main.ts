@@ -1,0 +1,90 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import type { StorybookConfig } from '@storybook/react-vite';
+
+const require = createRequire(import.meta.url);
+const DIRNAME = path.dirname(fileURLToPath(import.meta.url));
+
+const getGlobalAddonPath = (addonName: string, presetDir?: string) => {
+  const resolvedPath = path.dirname(require.resolve(path.join(addonName, 'package.json')));
+  return presetDir ? `${resolvedPath}/${presetDir}` : resolvedPath;
+};
+
+const getLocalAddonPath = (addonName: string) => fileURLToPath(import.meta.resolve(addonName));
+
+const config: StorybookConfig = {
+  stories: ['../website/**/*.mdx', '../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|ts|tsx)'],
+  storySorts: [
+    {
+      order: [
+        'Introduction',
+        'Layout',
+        ['Group', ['*', 'Header']],
+        'Forms',
+        'Dates',
+        'Buttons',
+        'Navigation',
+        'Feedback',
+        'Modals',
+        'Data Display',
+        'Typography',
+        'Configuration',
+        'Utils',
+      ],
+    },
+  ],
+  staticDirs: [
+    // needed to load monaco-editor workers (live-code-editor addon)
+    {
+      from: path.resolve(DIRNAME, '../../../node_modules/monaco-editor/esm'),
+      to: 'monaco-editor/esm',
+    },
+    // needed to add React types to monaco-editor (live-code-editor addon)
+    { from: path.resolve(DIRNAME, '../../../node_modules/@types/react'), to: '@types/react' },
+  ],
+  addons: [
+    getLocalAddonPath('@spaces-ui/storybook-addons/live-code-editor'),
+    getGlobalAddonPath('@storybook/addon-links'),
+    getGlobalAddonPath('@storybook/addon-a11y'),
+    getGlobalAddonPath('@storybook/addon-designs', 'dist'),
+    getGlobalAddonPath('@storybook/addon-docs'),
+    getGlobalAddonPath('@project-tools/storybook-addon-cartesian'),
+    getLocalAddonPath('@spaces-ui/storybook-addons/color-scheme'),
+    getLocalAddonPath('./addons/pointer'),
+    getLocalAddonPath('./addons/customPanelHeaderAfter'),
+    getLocalAddonPath('@spaces-ui/storybook-addons/source-button'),
+    getLocalAddonPath('./addons/documentation-button'),
+    getLocalAddonPath('@spaces-ui/storybook-addons/storybook-theme'),
+  ],
+  framework: getGlobalAddonPath('@storybook/react-vite'),
+  viteFinal: async (config) => {
+    const { mergeConfig } = await import('vite');
+    const packageJSON = JSON.parse(readFileSync('./package.json', 'utf-8'));
+
+    return mergeConfig(config, {
+      define: {
+        __DOCS_BASE_URL__: JSON.stringify(packageJSON.homepage),
+        __COMPONENTS_SOURCE_BASE_URL__: JSON.stringify(
+          `${packageJSON.repository.url.replace('.git', '')}/tree/master/${packageJSON.repository.directory}`,
+        ),
+      },
+    });
+  },
+  features: {
+    // Storybook 11.0 needs builder docgen for snippets to update when args change.
+    docgenServer: false,
+  },
+  typescript: {
+    reactDocgen: 'react-docgen-typescript',
+    reactDocgenTypescriptOptions: {
+      tsconfigPath: fileURLToPath(new URL('../tsconfig.docgen.json', import.meta.url)),
+      include: ['src/**/*.tsx', 'website/**/*.tsx', '../storybook-addons/src/**/*.tsx'],
+      shouldExtractLiteralValuesFromEnum: true,
+      shouldRemoveUndefinedFromOptional: true,
+    },
+  },
+};
+
+export default config;

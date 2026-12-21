@@ -1,0 +1,70 @@
+.icon {
+  box-sizing: content-box;
+}
+
+.copyIcon {
+  opacity: 1;
+}
+
+.doneIcon {
+  position: absolute;
+  inset-block-start: 0;
+  opacity: 0;
+}
+
+.copied .copyIcon {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copied .copyIcon {
+    animation: animationHideIcon 1.25s forwards;
+  }
+}
+
+.copied .doneIcon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copied .doneIcon {
+    animation: animationShowIcon 1.25s 0.15s both;
+  }
+}
+
+@keyframes animationHideIcon {
+  0% {
+    opacity: 1;
+  }
+
+  20% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  80% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes animationShowIcon {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

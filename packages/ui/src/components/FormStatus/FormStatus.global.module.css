@@ -1,0 +1,11 @@
+.spacesInternalFormStatus.formStatusBanner::before {
+  border: 0;
+}
+
+.spacesInternalFormStatusModeError.formStatusBanner {
+  background-color: var(--spaces--color_background_negative_tint);
+}
+
+.spacesInternalFormStatusModeError .formStatusSubtitle {
+  color: var(--spaces--color_background_negative);
+}

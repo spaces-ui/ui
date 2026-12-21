@@ -1,0 +1,197 @@
+---
+description: Компонент для показу коротких повідомлень і сповіщень.
+tags: notification
+---
+
+<Overview group="feedback">
+
+# Snackbar [tag:component]
+
+Показує короткі сповіщення про події в застосунку, наприклад «Статтю додано до закладок». Сповіщення можна змахнути.
+
+</Overview>
+
+<Playground hide Wrapper={BlockWrapper}>
+  ```jsx
+  <Snackbar.Basic
+    before={<Icon28CheckCircleOutline fill="var(--spaces--color_icon_positive)" />}
+    after={
+      <Button mode="link" appearance="accent" size="s">
+        Поділитися
+      </Button>
+    }
+  >
+    Посилання скопійовано
+  </Snackbar.Basic>
+  ```
+</Playground>
+
+{/* @example-description: Базовий `Snackbar` з дією та іконкою, керований через стан. */}
+<Playground>
+
+```jsx
+const [snackbar, setSnackbar] = React.useState(null);
+
+const showSnackbar = () => {
+  if (snackbar) return;
+  setSnackbar(
+    <Snackbar
+      onClosed={() => setSnackbar(null)}
+      action="Поділитися"
+      before={
+        <Avatar size={24} style={{ background: 'var(--spaces--color_background_accent)' }}>
+          <Icon16Done fill="#fff" width={14} height={14} />
+        </Avatar>
+      }
+    >
+      Посилання скопійовано
+    </Snackbar>,
+  );
+};
+
+return (
+  <>
+    <Button onClick={showSnackbar}>Показати сповіщення</Button>
+    {snackbar}
+  </>
+);
+```
+
+</Playground>
+
+## Обов’язкові властивості
+
+### `onClosed`
+
+Компонент викликає `onClosed` після анімації закриття. У цьому обробнику видаліть `Snackbar` із DOM, щоб сповіщення можна було відкрити повторно і воно не заважало взаємодії з іншими елементами.
+
+> За допомогою властивості `duration` можна задати час у мілісекундах, через який компонент приховається (типово `4000`).
+
+## Текстові елементи [#text]
+
+Основний текст повідомлення або сповіщення передається через властивість `children`.
+Додатковий текст під основним можна задати за допомогою властивості `subtitle`.
+
+> Властивість `subtitle` не можна використовувати одночасно з [кнопкою дії](#action).
+
+## Вміст на початку/в кінці
+
+Передайте елементи ліворуч від тексту в `before`, праворуч — в `after`.
+
+У `before` радимо розміщувати такий вміст:
+
+- іконка розміром `24px` або `28px`;
+- аватар `Avatar` розміром `32px`;
+- зображення `Image` розміром `40px`.
+
+В `after` радимо розміщувати такий вміст:
+
+- кнопки `Button` розміром `size="s"`;
+- іконки розміром `24px`.
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Візуальний приклад `Snackbar.Basic` з іконкою й кнопкою дії праворуч. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Snackbar.Basic
+    before={<Icon28CheckCircleOutline fill="var(--spaces--color_icon_positive)" />}
+    after={
+      <Button mode="link" appearance="accent" size="s">
+        Поділитися
+      </Button>
+    }
+  >
+    Посилання скопійовано
+  </Snackbar.Basic>
+  ```
+</Playground>
+
+## Стилі відображення
+
+Задається властивістю `mode`.
+
+- `"default"` — стандартний вигляд компонента;
+- `"dark"` — темна тема компонента.
+
+## Позиціонування
+
+### `placement`
+
+Властивість визначає положення сповіщення на екрані.
+
+- `"top-start"` — розташування у верхньому лівому куті;
+- `"top"` — розташування по центру зверху;
+- `"top-end"` — розташування у верхньому правому куті;
+- `"bottom-start"` — розташування в нижньому лівому куті (типово);
+- `"bottom"` — розташування по центру знизу;
+- `"bottom-end"` — розташування в нижньому правому куті.
+
+Напрямок анімації залежить від положення сповіщення. Наприклад, з `"top-start"` воно з’являється з верхнього лівого краю, а з `"bottom"` — знизу. Сповіщення приховується у зворотному напрямку. Його можна змахнути в той самий бік.
+
+> **Обмеження для мобільних пристроїв**
+>
+> Значення `"top-start"`/`"top-end"` рівнозначні `"top"`, щоб зберегти імітацію нативної поведінки.
+>
+> Значення `"bottom"` рівнозначне `"bottom-start"`, щоб уникнути виклику системних функцій,
+> як-от `Pull To Refresh` і режим керування однією рукою.
+>
+> Значення `"bottom-start"`/`"bottom-end"` закриваються змахуванням у будь-якому напрямку горизонтальної осі.
+
+### Відступи
+
+Щоб сповіщення не перекривало інші елементи інтерфейсу, задайте відступ у пікселях через `offsetY`. Для `placement="bottom*"` відступ додається знизу, для `placement="top*"` — зверху.
+
+## Кнопка дії [#action]
+
+Передайте текст кнопки дії в `action`.
+
+> Властивість `action` не можна використовувати одночасно з властивістю [`subtitle`](#text).
+
+```jsx
+<Snackbar action="Перейти до розділу «Сподобалося»" onActionClick={() => alert('Ти — молодець!')}>
+  Посилання збережено в закладки
+</Snackbar>
+```
+
+Задати варіант розташування кнопки дії можна за допомогою властивості `layout`:
+
+- `"vertical"` — кнопка розташована праворуч від основного тексту;
+- `"horizontal"` — кнопка розташована під основним текстом.
+
+За ширини екрана від `ViewWidth.SMALL_TABLET` або за наявності `after` типово використовується `"vertical"`. В інших випадках — `"horizontal"`.
+
+Передайте обробник натискання в `onActionClick`.
+
+## Snackbar.Basic [tag:component]
+
+Використовуйте `Snackbar.Basic`, коли розміщенням і закриттям сповіщень керує зовнішній код, наприклад у сторонній системі сповіщень.
+
+{/* @example-description: Оформлення сповіщення за допомогою `Snackbar.Basic`. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Snackbar.Basic
+    before={<Icon28CheckCircleOutline fill="var(--spaces--color_icon_positive)" />}
+    after={
+      <Button mode="link" appearance="accent" size="s">
+        Поділитися
+      </Button>
+    }
+  >
+    Посилання скопійовано
+  </Snackbar.Basic>
+  ```
+</Playground>
+
+## Хук `useSnackbarManager`
+
+Для керування сповіщеннями використовуйте хук [`useSnackbarManager`](/components/use-snackbar-manager).
+
+## Властивості й методи [#api]
+
+<PropsTable name="Snackbar">
+### Snackbar [#snackbar-api]
+
+### Snackbar.Basic [#snackbar-basic-api]
+
+</PropsTable>

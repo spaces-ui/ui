@@ -1,0 +1,17 @@
+import type { Meta, StoryFn } from '@storybook/react';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { ScrollArrow, type ScrollArrowProps } from './ScrollArrow';
+
+const story: Meta<ScrollArrowProps> = {
+  title: 'Utils/ScrollArrow',
+  component: ScrollArrow,
+  parameters: createStoryParameters('ScrollArrow', CanvasFullLayout, DisableCartesianParam),
+  tags: ['Utilities'],
+};
+
+export default story;
+
+export const Playground: StoryFn<ScrollArrowProps> = (props: ScrollArrowProps) => (
+  <ScrollArrow {...props} />
+);

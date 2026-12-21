@@ -1,0 +1,39 @@
+.in {
+  /* A negative margin compensates the padding increased because of the shadow (12px -> 20px) */
+  margin-block: -8px;
+  margin-inline: 0;
+}
+
+.scrollIn {
+  margin-trim: inline-start;
+  display: flex;
+  padding-block: calc(var(--spaces--size_subnavigation_bar_padding_vertical--regular) + 8px);
+  padding-inline: 0;
+  margin: 0;
+}
+
+.scrollIn::before,
+.scrollIn::after {
+  min-inline-size: var(--spaces--size_base_padding_horizontal--regular);
+  content: '';
+}
+
+.noPadding {
+  padding: 0;
+}
+
+.noPadding::before,
+.noPadding::after {
+  display: none;
+}
+
+.item {
+  display: flex;
+  margin-inline-start: var(--spaces--size_subnavigation_bar_gap--regular);
+  list-style-type: none;
+}
+
+.modeFixed .item {
+  flex: 1;
+  min-inline-size: 0;
+}

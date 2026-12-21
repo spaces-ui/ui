@@ -1,0 +1,22 @@
+import { noop } from '@spaces-ui/utils';
+import type { Meta, StoryFn } from '@storybook/react';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { WriteBarIcon, type WriteBarIconProps } from './WriteBarIcon';
+
+const story: Meta<WriteBarIconProps> = {
+  title: 'Forms/WriteBar/WriteBarIcon',
+  component: WriteBarIcon,
+  parameters: createStoryParameters('WriteBarIcon', CanvasFullLayout, DisableCartesianParam),
+};
+
+export default story;
+
+export const Playground: StoryFn<WriteBarIconProps> = (props: WriteBarIconProps) => (
+  <WriteBarIcon {...props} />
+);
+
+Playground.args = {
+  mode: 'attach',
+  onClick: noop,
+};

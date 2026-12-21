@@ -1,0 +1,77 @@
+import * as React from 'react';
+import { isFunction, noop } from '@spaces-ui/utils';
+
+type DispatchWithDelay<S> = (value: S, delay?: number) => void;
+
+/**
+ * Returns the state value and functions to update it
+ * with and without a delay.
+ *
+ * # Example
+ *
+ * ```ts
+ * const [count, setCount] = useStateWithDelay(initialState);
+ *
+ * const click = () => {
+ *   setCount(count + 1, 500)
+ * }
+ * ```
+ *
+ * You can pass a handler function that is
+ * called right after setState with the new state value
+ * as its argument.
+ *
+ * ```ts
+ * const onCountChange = React.useCallback((count) => {
+ *   // handler for the new count value
+ *   // called after 500ms
+ * }, []);
+ *
+ *
+ * const [count, setCount] = useStateWithDelay(initialState, 0, onCountChange);
+ *
+ * const click = () => {
+ *   setCount(count + 1, 500)
+ * }
+ * ```
+ */
+export function useStateWithDelay<S>(
+  initialState: S | (() => S),
+  defaultDelay = 0,
+  onStateChange: (v: S) => void = noop,
+): [S, DispatchWithDelay<React.SetStateAction<S>>] {
+  const [value, setValue] = React.useState(initialState);
+  const timeout = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const handleSetValue = React.useCallback(
+    (nextValue: React.SetStateAction<S>) => {
+      if (isFunction(nextValue)) {
+        setValue((prevValue) => {
+          const value = nextValue(prevValue);
+          onStateChange(value);
+
+          return value;
+        });
+      } else {
+        setValue(nextValue);
+        onStateChange(nextValue);
+      }
+    },
+    [onStateChange],
+  );
+
+  const setValueWithDelay = React.useCallback(
+    (newValue: React.SetStateAction<S>, delay: number = defaultDelay) => {
+      clearTimeout(timeout.current);
+      if (delay === 0) {
+        handleSetValue(newValue);
+        return;
+      }
+
+      timeout.current = setTimeout(() => handleSetValue(newValue), delay);
+    },
+    [defaultDelay, handleSetValue],
+  );
+
+  return [value, setValueWithDelay];
+}

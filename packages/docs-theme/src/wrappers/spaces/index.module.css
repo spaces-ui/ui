@@ -1,0 +1,10 @@
+.root {
+  inline-size: 100%;
+  block-size: unset;
+  font-family: var(--spaces--font_family_base);
+  color: var(--spaces--color_text_primary);
+  color-scheme: var(--spaces--colors_scheme);
+  background-color: var(--spaces--color_background_content);
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}

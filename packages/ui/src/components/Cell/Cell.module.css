@@ -1,0 +1,67 @@
+.host {
+  position: relative;
+}
+
+.dragging {
+  background-color: var(--spaces--color_background_secondary);
+  box-shadow: var(--spaces--elevation3);
+}
+
+.checkbox,
+.dragger {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.checkbox {
+  margin-inline-end: var(--spaces--spacing_size_2xl);
+}
+
+.dragger {
+  display: flex;
+  align-items: center;
+  block-size: 100%;
+  padding-inline-end: var(--spaces--spacing_size_2xl);
+}
+
+.dragger.controlNoBefore {
+  padding-inline-end: 0;
+}
+
+.controlNoBefore {
+  /* When before contains only a dragger or a checkbox, add a compensating offset */
+  margin-inline-end: calc(var(--spaces--spacing_size_2xl) - var(--spaces--spacing_size_xl));
+}
+
+.content {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.removable .content {
+  flex-grow: 1;
+  /* removable icon size */
+  padding-inline-end: 44px;
+}
+
+/**
+ * iOS
+ */
+.ios .dragger {
+  padding-inline: var(--spaces--spacing_size_xl) 0;
+}
+
+.ios .checkbox {
+  margin-inline-end: var(--spaces--spacing_size_xl);
+}
+
+.ios .controlNoBefore {
+  /* When before contains only a dragger or a checkbox, keep only the before offset in SimpleCell */
+  margin-inline-end: 0;
+}
+
+.ios.removable .content {
+  /* removable icon size + icon margins*/
+  padding-inline: 48px var(--spaces--size_base_padding_horizontal--regular);
+  /* right padding from removable, which is reset below */
+}

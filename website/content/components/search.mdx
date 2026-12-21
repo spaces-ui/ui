@@ -1,0 +1,157 @@
+---
+description: Поле пошуку з власною іконкою та кнопкою «Знайти».
+tags: search, forms
+---
+
+<Overview group="utils">
+
+# Search [tag:component]
+
+Поле пошуку з іконкою, яку можна налаштувати, і кнопкою «Знайти». Приймає властивості HTML-елемента `<input type="search">`.
+
+</Overview>
+
+{/* @example-description: Базове пошукове поле `Search` без додаткових налаштувань. */}
+<Playground>
+  ```jsx
+  <Box maxInlineSize={400}>
+    <Search />
+  </Box>
+  ```
+</Playground>
+
+## Використання
+
+Використовуйте `Search` як окремий рядок пошуку, наприклад у шапці екрана. Щоб прибрати відступи навколо поля, передайте `noPadding`.
+
+Щоб вирівняти поле пошуку за висотою із сусідніми полями або кнопкою [`Button`](/components/button) розміру `l`, використовуйте [`Input`](/components/input) з `type="search"`.
+
+Розміри в темі `spacesBase` залежать від [щільності інтерфейсу](/overview/adaptivity#density).
+
+- `Search` — висота поля `36px` з `density="regular"` і `32px` з `density="compact"`.
+- Висота `Input` і мінімальна висота `Button size="l"` — `44px` з `density="regular"` і `36px` з `density="compact"`.
+
+{/* @example-description: Пошукове поле у вмісті з кнопкою скидання. */}
+<Playground style={{ maxWidth: 320 }}>
+  ```jsx
+  const [query, setQuery] = React.useState('');
+
+  return (
+    <Flex direction="column" gap="s">
+      <Input
+        type="search"
+        placeholder="Пошук за назвою"
+        before={<Icon20Search aria-hidden />}
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        slotProps={{ input: { 'aria-label': 'Пошук за назвою' } }}
+      />
+      <Button size="l" mode="secondary" onClick={() => setQuery('')} disabled={!query}>
+        Скинути
+      </Button>
+    </Flex>
+  );
+  ```
+</Playground>
+
+## Режим роботи
+
+- У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте `defaultValue`.
+- У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+Докладніше про режими роботи в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+```jsx
+// Неконтрольований стан
+<Search defaultValue="Пошук" />;
+
+// Контрольований стан
+const [value, setValue] = React.useState('Пошук');
+
+<Search value={value} onChange={(event) => setValue(event.target.value)} />;
+```
+
+## Користувацька іконка пошуку
+
+Щоб замінити іконку пошуку, передайте її в `icon`. Для керування відмальовуванням передайте в `icon` функцію. Вона отримає функцію відмальовування кнопки типу `RenderIconButtonFn`.
+
+{/* @example-description: Власна кнопка іконки пошуку з фільтрами через `Popover` у властивості `icon`. */}
+<Playground>
+  ```jsx
+  <Search
+    defaultValue="value"
+    icon={(renderButton) => (
+      <Popover
+        content={({ onClose }) => (
+          <Box padding="system">
+            <CellButton before={<Icon28TagOutline />} onClick={onClose}>
+              За тегами
+            </CellButton>
+            <CellButton before={<Icon28CalendarOutline />} onClick={onClose}>
+              За датою
+            </CellButton>
+          </Box>
+        )}
+      >
+        {renderButton(<Icon24Filter />, { 'aria-label': 'Фільтри' })}
+      </Popover>
+    )}
+  />
+  ```
+</Playground>
+
+## Кнопка «Знайти»
+
+Передайте обробник в `onFindButtonClick`, щоб показати кнопку «Знайти».
+
+{/* @example-description: `Search` із кнопкою «Знайти» й обробником `onFindButtonClick`. */}
+<Playground>
+  ```jsx
+  <Search defaultValue="Пошук" onFindButtonClick={() => alert('Хто шукає, той завжди знайде.')} />
+  ```
+</Playground>
+
+## Особливості iOS
+
+Щоб змінити текст кнопки скидання на iOS, передайте його в `after`.
+
+{/* @example-description: Власний текст кнопки скидання `Search` через властивість `after`. */}
+<Playground>
+  ```jsx
+  <Search after="Скинути" />
+  ```
+</Playground>
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості внутрішнім елементам, наприклад CSS-класи, атрибути `data-*` і `aria-*` або обробники подій. Для доступу до елемента передайте `getRootRef`.
+
+{/* @example-description: Кастомізація внутрішніх слотів `Search` через `slotProps` і `getRootRef`. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  const inputRef = React.useRef();
+
+  return (
+    <Search
+      defaultValue="Приклад зі slotProps"
+      className="my-root-class"
+      data-testid="search-root"
+      id="search-input-id"
+      slotProps={{
+        root: {
+          id: 'search-root-id',
+        },
+        input: {
+          className: 'my-input-class',
+          'aria-label': 'Приклад slotProps',
+          getRootRef: inputRef,
+        },
+      }}
+    />
+  )
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Search" />

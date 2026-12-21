@@ -1,0 +1,71 @@
+.host {
+  --spaces_internal--snackbars_container_animation_duration: 340ms;
+  --spaces_internal--SnackbarAnimatedWrapper_height: 0;
+  --spaces_internal--SnackbarAnimatedWrapper_margin_top: 0;
+
+  margin-block-start: var(--spaces_internal--SnackbarAnimatedWrapper_margin_top);
+  animation-duration: var(--spaces_internal--snackbars_container_animation_duration);
+  animation-timing-function: var(--spaces--animation_easing_platform);
+  animation-fill-mode: both;
+}
+
+.placementTop:not(:last-child),
+.placementBottom:not(:first-child) {
+  --spaces_internal--SnackbarAnimatedWrapper_margin_top: var(--spaces--spacing_size_2xl);
+}
+
+.ios {
+  --spaces_internal--snackbars_container_animation_duration: 400ms;
+}
+
+.stateEnter {
+  animation-name: animationSnackbarGrowIn;
+}
+
+.stateExit {
+  animation-name: animationSnackbarGrowOut;
+}
+
+@media (--reduce-motion) {
+  /* These animations keep the timing and events of Snackbar appearing and closing. */
+  .stateEnter {
+    animation-name: animationSnackbarKeepSizeOnEnter;
+  }
+
+  .stateExit {
+    animation-name: animationSnackbarKeepSizeOnExit;
+  }
+}
+
+@keyframes animationSnackbarKeepSizeOnEnter {
+  to {
+    margin-block-start: var(--spaces_internal--SnackbarAnimatedWrapper_margin_top);
+  }
+}
+@keyframes animationSnackbarKeepSizeOnExit {
+  to {
+    margin-block-start: var(--spaces_internal--SnackbarAnimatedWrapper_margin_top);
+  }
+}
+@keyframes animationSnackbarGrowIn {
+  from {
+    max-block-size: 0;
+    margin-block-start: 0;
+  }
+
+  to {
+    max-block-size: 100vh;
+    margin-block-start: var(--spaces_internal--SnackbarAnimatedWrapper_margin_top);
+  }
+}
+@keyframes animationSnackbarGrowOut {
+  from {
+    block-size: var(--spaces_internal--SnackbarAnimatedWrapper_height);
+    margin-block-start: var(--spaces_internal--SnackbarAnimatedWrapper_margin_top);
+  }
+
+  to {
+    block-size: 0;
+    margin-block-start: 0;
+  }
+}

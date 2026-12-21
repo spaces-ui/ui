@@ -1,0 +1,80 @@
+import {
+  ComponentPlayground,
+  type ComponentPlaygroundProps,
+} from '@spaces-ui-e2e/playground-helpers';
+import { Avatar } from '../../Avatar/Avatar';
+import { HorizontalCell } from '../../HorizontalCell/HorizontalCell';
+import { HorizontalScroll } from '../HorizontalScroll';
+import { HorizontalCellShowMore, type HorizontalCellShowMoreProps } from './HorizontalCellShowMore';
+
+export const HorizontalCellShowMorePlayground = (props: ComponentPlaygroundProps) => {
+  return (
+    <ComponentPlayground
+      {...props}
+      propSets={[
+        {
+          children: ['Show all'],
+          height: [124, 96],
+          size: ['m'],
+        },
+      ]}
+    >
+      {(props: HorizontalCellShowMoreProps) => (
+        <HorizontalScroll>
+          <AlbumItems height={props.height ?? 124} />
+          <HorizontalCellShowMore {...props} />
+        </HorizontalScroll>
+      )}
+    </ComponentPlayground>
+  );
+};
+
+const albumItems = [
+  {
+    id: 1,
+    title: 'Team <3',
+    size: 4,
+  },
+  {
+    id: 3,
+    title: 'Media gallery',
+    size: 64,
+  },
+];
+
+function AlbumItems({ height }: { height: number }) {
+  return (
+    <>
+      {albumItems.map(({ id, title, size }) => (
+        <HorizontalCell key={id} size="l" title={title} subtitle={`${size} photos`}>
+          <Avatar size={height} />
+        </HorizontalCell>
+      ))}
+    </>
+  );
+}
+
+const smallCells = new Array(3).fill(0).map((_, i) => (
+  <HorizontalCell key={i} title={`item ${i + 1}`}>
+    <Avatar size={56} />
+  </HorizontalCell>
+));
+export const HorizontalCellShowMoreMobilePlayground = (props: ComponentPlaygroundProps) => {
+  return (
+    <ComponentPlayground
+      {...props}
+      propSets={[
+        {
+          size: ['s'],
+        },
+      ]}
+    >
+      {(props: HorizontalCellShowMoreProps) => (
+        <HorizontalScroll>
+          {smallCells}
+          <HorizontalCellShowMore {...props} />
+        </HorizontalScroll>
+      )}
+    </ComponentPlayground>
+  );
+};

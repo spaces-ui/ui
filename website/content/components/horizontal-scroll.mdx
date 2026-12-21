@@ -1,0 +1,218 @@
+---
+description: Контейнер із горизонтальним прокручуванням.
+tags: layout
+keywords:
+  - HorizontalCellShowMore
+---
+
+<Overview group="data-display">
+
+# HorizontalScroll [tag:component]
+
+Контейнер із горизонтальним прокручуванням.
+Підтримує навігацію жестами й з клавіатури. Наприклад, усередині можна розмістити список карток [`HorizontalCell`](/components/horizontal-cell).
+
+Пов’язані компоненти:
+
+- [`HorizontalCell`](/components/horizontal-cell)
+
+</Overview>
+
+<Playground hide>
+  ```jsx
+  <Box maxInlineSize={400}>
+    <HorizontalScroll showArrows="always" getScrollToLeft={(i) => i - 120} getScrollToRight={(i) => i + 120}>
+      {Array.from({ length: 20 }).map((_, index) => {
+        return (
+          <HorizontalCell onClick={() => {}} key={index} title={index}>
+            <Avatar size={56} />
+          </HorizontalCell>
+        );
+      })}
+    </HorizontalScroll>
+  </Box>
+  ```
+</Playground>
+
+{/* @example-description: Базовий `HorizontalScroll` зі списком `HorizontalCell` і кроком прокручування стрілками. */}
+<Playground>
+  ```jsx
+  <HorizontalScroll getScrollToLeft={(i) => i - 120} getScrollToRight={(i) => i + 120}>
+    {Array.from({ length: 20 }).map((_, index) => {
+      return (
+        <HorizontalCell onClick={() => {}} key={index} title={index}>
+          <Avatar size={56} />
+        </HorizontalCell>
+      );
+    })}
+  </HorizontalScroll>
+  ```
+</Playground>
+
+## Параметри прокручування
+
+### Величина прокручування
+
+Функції `getScrollToLeft` і `getScrollToRight` задають нове положення прокручування після натискання на ліву й праву стрілки відповідно.
+
+```jsx
+function handleScrollToLeft(currentPosition) {
+  // зсуваємо поточне положення прокручування на 120px назад
+  return currentPosition - 120;
+}
+
+function handleScrollToRight(currentPosition) {
+  // зсуваємо поточне положення прокручування на 120px вперед
+  return currentPosition + 120;
+}
+
+<HorizontalScroll getScrollToLeft={handleScrollToLeft} getScrollToRight={handleScrollToRight}>
+  {/* вміст для прокручування */}
+</HorizontalScroll>;
+```
+
+Типово зсув відбувається на всю ширину видимого вмісту.
+
+### Тривалість анімації прокручування
+
+Властивість `scrollAnimationDuration` задає тривалість анімації після натискання на стрілку. Типово — 250 мс.
+
+### Прокручування колесом миші
+
+Типово для горизонтального прокручування колесом миші утримуйте `Shift`.
+
+Увімкніть `scrollOnAnyWheel`, щоб колесо прокручувало вміст по горизонталі без `Shift`, коли вказівник перебуває над компонентом або його нащадками.
+
+> В області стрілок колесо прокручує сторінку по вертикалі.
+
+## Стрілки навігації
+
+### Видимість стрілок
+
+Задається властивістю `showArrows`.
+
+- `true` — стрілки показуються під час наведення на компонент (типово);
+- `false` — стрілки приховано;
+- `"always"` — стрілки завжди видно.
+
+Біля краю прокручування стрілка у відповідному напрямку приховується.
+
+### Розмір стрілок
+
+Задається властивістю `arrowSize`.
+
+- `"s"` — зменшений розмір;
+- `"m"` — стандартний розмір (типово).
+
+### Зміщення стрілок по вертикалі
+
+Властивість `arrowOffsetY` задає вертикальне зміщення стрілок. Передайте число в пікселях або рядок із токеном.
+Додатне значення зсуває стрілку вниз, від’ємне — вгору.
+
+## Обгортка для вмісту
+
+Типово компонент огортає вміст у `<div>`. Щоб змінити тег обгортки, передайте його в `ContentWrapperComponent`. Наприклад, використовуйте `ul`, якщо всередині елементи `li`.
+
+Через `contentWrapperClassName` задайте CSS-клас обгортки, через `contentWrapperRef` отримайте [посилання на її DOM-елемент](https://react.dev/learn/manipulating-the-dom-with-refs).
+
+```jsx
+const refContainer = React.useRef(null);
+
+<HorizontalScroll
+  ContentWrapperComponent="ul"
+  contentWrapperRef={refContainer}
+  contentWrapperClassName="custom-class"
+>
+  <li>Перший</li>
+  <li>Другий</li>
+  <li>Третій</li>
+</HorizontalScroll>;
+```
+
+## Підтримка RTL
+
+У режимі RTL напрямок стрілок і прокручування змінюється на протилежний.
+
+## Тестування (e2e) [#e2e]
+
+Для пошуку стрілок у тестах задайте їхні ідентифікатори:
+
+- `nextButtonTestId` — `id` стрілки навігації в напрямку наступного елемента;
+- `prevButtonTestId` — `id` стрілки навігації в напрямку попереднього елемента.
+
+## HorizontalCellShowMore [#horizontal-cell-show-more]
+
+Кнопка «Показати всі» в кінці списку `HorizontalScroll`.
+
+{/* @example-description: Використання `HorizontalCellShowMore` як завершального елемента горизонтального списку. */}
+<Playground>
+  ```jsx
+  <HorizontalScroll getScrollToLeft={(i) => i - 120} getScrollToRight={(i) => i + 120}>
+    <HorizontalCell size="m" onClick={() => {}} title="Перший">
+      <Image size={88} borderRadius="l" />
+    </HorizontalCell>
+    <HorizontalCell size="m" onClick={() => {}} title="Другий">
+      <Image size={88} borderRadius="l" />
+    </HorizontalCell>
+    <HorizontalCellShowMore onClick={() => {}} size="m" height={56} centered />
+  </HorizontalScroll>
+  ```
+</Playground>
+
+### Розміри
+
+Задається властивістю `size`.
+
+- `"s"` — зменшений розмір (типово);
+- `"m"` — стандартний розмір.
+
+Якщо для карток `HorizontalCell` задано `size="s"`, виберіть той самий розмір для `HorizontalCellShowMore`. Для решти розмірів карток підійде `size="m"`.
+
+### Висота
+
+Задайте в `height` висоту сусідніх елементів.
+
+```jsx
+<HorizontalScroll>
+  <HorizontalCell size="xl" title="Команда" subtitle="4 фотографії">
+    <img />
+  </HorizontalCell>
+  <HorizontalCell size="xl" title="Медіагалерея" subtitle="64 фотографії">
+    <img />
+  </HorizontalCell>
+  <HorizontalCellShowMore size="m" height={124} />
+</HorizontalScroll>
+```
+
+> Властивість не діє з `size="s"`.
+
+### Текст
+
+Задається через `children`.
+
+- для `size="s"` типово відображається «All»;
+- для `size="m"` типово відображається «Show all».
+
+```jsx
+<HorizontalCellShowMore size="m">Ще</HorizontalCellShowMore>
+```
+
+### Вирівнювання
+
+Задається властивістю `centered`.
+
+- `false` — стандартне вирівнювання (типово);
+- `true` — вирівнювання за центром відносно батьківського елемента.
+
+```jsx
+<HorizontalCellShowMore centered />
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name={["HorizontalScroll", "HorizontalScroll/HorizontalCellShowMore/HorizontalCellShowMore"]}>
+### HorizontalScroll [#horizontal-scroll-api]
+
+### HorizontalCellShowMore [#horizontal-cell-show-more-api]
+
+</PropsTable>

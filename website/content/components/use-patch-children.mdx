@@ -1,0 +1,96 @@
+---
+description: Додавання властивостей дочірньому елементу й отримання посилання на його DOM-вузол.
+---
+
+<Overview type="hook">
+
+# usePatchChildren
+
+`usePatchChildren` додає властивості дочірньому елементу й повертає посилання на його DOM-вузол.
+
+</Overview>
+
+## API
+
+### Параметри
+
+| Параметр      | Тип                                      | Опис                                                     |
+| ------------- | ---------------------------------------- | -------------------------------------------------------- |
+| `children`    | `ChildrenElement<ElementType>`           | Дочірні елементи. |
+| `injectProps` | `InjectProps<ElementType>` (необов’язково) | Властивості, які хук додасть дочірньому елементу. |
+| `externRef`   | `React.Ref<ElementType>` (необов’язково)   | Зовнішнє посилання на DOM-вузол. |
+
+### Значення, що повертається
+
+Хук повертає кортеж із двох елементів.
+
+1. `React.RefObject<ElementType | null>` — посилання на DOM-елемент.
+2. `ChildrenElement<ElementType> | undefined` — дочірній елемент із доданими властивостями.
+
+## Особливості роботи
+
+- Дочірній елемент має приймати стандартні властивості DOM.
+- Хук об’єднує `injectProps` з наявними властивостями елемента.
+- Початкове посилання `ref` і далі працює.
+
+## Рекомендації
+
+Використовуйте для:
+
+- доступу до DOM-вузлів усередині складених компонентів;
+- додавання власних обробників подій;
+- зміни стилів дочірніх елементів;
+- інтеграції з бібліотеками, яким потрібне посилання на DOM-вузол.
+
+Текстові вузли й компоненти без підтримки властивостей DOM не підходять.
+
+```tsx
+// ❌ Невалідно — текстовий вузол
+usePatchChildren('Simple text');
+
+// ❌ Елемент без підтримки DOM-властивостей
+usePatchChildren(<MyCustomComponent />);
+```
+
+## Приклади використання
+
+{/* @example-description: Додавання властивостей дочірньому елементу й отримання посилання на його DOM-вузол. */}
+<Playground direction="column" align="stretch">
+  ```jsx
+  const [originClicks, setOriginClicks] = React.useState(0);
+  const [injectedClicks, setInjectedClicks] = React.useState(0);
+  const [isFocused, setIsFocused] = React.useState(false);
+  const externalRef = React.useRef(null);
+
+  const child = (
+    <Button onClick={() => setOriginClicks((value) => value + 1)}>
+      Клацни або сфокусуй мене
+    </Button>
+  );
+
+  const [, patchedChild] = usePatchChildren(
+    child,
+    {
+      tabIndex: 0,
+      "data-patched": "true",
+      onClick: () => setInjectedClicks((value) => value + 1),
+      onFocus: () => setIsFocused(true),
+      onBlur: () => setIsFocused(false),
+    },
+    externalRef,
+  );
+
+  return (
+    <Flex direction="column" align="start" gap="m">
+      {patchedChild}
+      <Caption level="1">
+        Оригінальний onClick: {originClicks} | Доданий onClick: {injectedClicks}
+      </Caption>
+      <Caption level="1">Фокус: {isFocused ? "так" : "ні"}</Caption>
+      <Caption level="1">
+        Ref указує на: {externalRef.current?.tagName ?? "не визначено"}
+      </Caption>
+    </Flex>
+  );
+  ```
+</Playground>

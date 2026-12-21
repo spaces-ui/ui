@@ -1,0 +1,36 @@
+.spacesInternalCardGrid .cardHost {
+  margin-inline-end: var(--spaces--size_cardgrid_padding--regular);
+}
+
+.spacesInternalCardGridSizeL .cardHost {
+  inline-size: 100%;
+  margin-inline-end: 0;
+}
+
+.spacesInternalCardGridSizeL .cardHost:not(:first-child) {
+  margin-block-start: var(--spaces--size_cardgrid_padding--regular);
+}
+
+.spacesInternalCardGridSizeM .cardHost {
+  inline-size: calc(50% - (var(--spaces--size_cardgrid_padding--regular) / 2));
+}
+
+.spacesInternalCardGridSizeM .cardHost:nth-child(n + 3) {
+  margin-block-start: var(--spaces--size_cardgrid_padding--regular);
+}
+
+.spacesInternalCardGridSizeM .cardHost:nth-child(2n) {
+  margin-inline-end: 0;
+}
+
+.spacesInternalCardGridSizeS .cardHost {
+  inline-size: calc((100% - 2 * var(--spaces--size_cardgrid_padding--regular)) / 3);
+}
+
+.spacesInternalCardGridSizeS .cardHost:nth-child(n + 4) {
+  margin-block-start: var(--spaces--size_cardgrid_padding--regular);
+}
+
+.spacesInternalCardGridSizeS .cardHost:nth-child(3n) {
+  margin-inline-end: 0;
+}

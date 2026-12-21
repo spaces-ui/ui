@@ -1,0 +1,25 @@
+## Features
+
+- [x] opening to a certain size
+- [x] closing on ESC
+  - [x] it must be possible to **disable** the behavior
+- [x] the closing state can be controlled manually
+  - [x] create a handler callback
+- [x] sticky content
+  - [x] header
+  - [x] footer
+    - [x] moves down together
+- [x] closing on backdrop click
+- [x] closing on a strong swipe down
+- [x] animations
+  - [x] bounce
+  - [x] rubber: tension while dragging
+- [x] does not block scrolling
+  - [x] horizontal
+  - [x] vertical
+- [x] does not block the input
+- [x] modalOverlay gets lighter depending on the collapse percentage
+- [x] can be disabled on certain elements
+  - [x] with stopPropagation()
+  - [x] with a data attribute
+- [x] safe-area-inset-bottom is supported

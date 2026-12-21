@@ -1,0 +1,51 @@
+import { FixedLayoutWrapper, BlockWrapper } from '@/components/wrappers';
+
+Закріплює пункти навігації ([`TabbarItem`](/components/epic#tabbar-item)) біля нижнього краю екрана. Передайте `Tabbar` у властивість `tabbar` компонента [`Epic`](/components/epic).
+
+<Playground hide Wrapper={BlockWrapper}>
+  ```jsx
+  <Tabbar>
+    <TabbarItem label="Новини">
+      <Icon28NewsfeedOutline />
+    </TabbarItem>
+    <TabbarItem label="Профіль" selected>
+      <Icon28UserCircleOutline />
+    </TabbarItem>
+  </Tabbar>
+  ```
+</Playground>
+
+{/* @example-description: Базовий `Tabbar` з двома пунктами й активним розділом. */}
+<Playground Wrapper={FixedLayoutWrapper} style={{ height: 60 }}>
+  ```jsx
+  <Tabbar>
+    <TabbarItem label="Новини">
+      <Icon28NewsfeedOutline />
+    </TabbarItem>
+    <TabbarItem label="Профіль" selected>
+      <Icon28UserCircleOutline />
+    </TabbarItem>
+  </Tabbar>
+  ```
+</Playground>
+
+### Вирівнювання [#tabbar-align]
+
+Якщо в `Tabbar` один або два елементи [`TabbarItem`](/components/epic#tabbar-item), їхній вміст розташовується горизонтально. Якщо елементів більше, вміст розташовується вертикально. Щоб задати напрямок незалежно від кількості елементів, передайте `mode`.
+
+- `"vertical"` — вертикальне розташування.
+- `"horizontal"` — горизонтальне розташування.
+
+{/* @example-description: Примусове вертикальне вирівнювання елементів `Tabbar` через `mode="vertical"`. */}
+<Playground Wrapper={FixedLayoutWrapper} style={{ height: 60 }}>
+  ```jsx
+  <Tabbar mode="vertical">
+    <TabbarItem label="Новини">
+      <Icon28NewsfeedOutline />
+    </TabbarItem>
+    <TabbarItem label="Профіль" selected>
+      <Icon28UserCircleOutline />
+    </TabbarItem>
+  </Tabbar>
+  ```
+</Playground>

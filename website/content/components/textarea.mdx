@@ -1,0 +1,106 @@
+---
+description: Багаторядкове поле введення.
+---
+
+<Overview group="forms">
+
+# Textarea [tag:component]
+
+Багаторядкове поле введення, висота якого може змінюватися залежно від вмісту.
+
+</Overview>
+
+{/* @example-description: Базове багаторядкове поле `Textarea` із плейсхолдером. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <Textarea name="text" placeholder="Введіть текст" />
+  ```
+</Playground>
+
+## Режим роботи
+
+Поле підтримує контрольований і неконтрольований режими. [Документація React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не вказуйте `value`. Початкове значення можна задати через `defaultValue`.
+У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+```jsx
+// Неконтрольований стан
+<Textarea defaultValue="Текст" />;
+
+// Контрольований стан
+const [text, setText] = React.useState('Текст');
+
+<Textarea value={text} onChange={(event) => setText(event.target.value)} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з полем.
+
+> Щоб також заблокувати кнопку видалення у [`FormItem`](/components/form-item#removable), задайте `disabled` і для `FormItem`.
+
+{/* @example-description: Приклад `Textarea` у стані `disabled`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <Textarea name="text" defaultValue="Недоступно" disabled />
+  ```
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Значення `"error"` позначає помилку, а `"valid"` — успішну перевірку.
+
+> Якщо ви використовуєте `Textarea` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+{/* @example-description: Приклади `Textarea` з валідаційними статусами `error` і `valid`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <Textarea name="text" placeholder="Введіть текст" status="error" />
+  <Textarea name="text" placeholder="Введіть текст" status="valid" />
+  ```
+</Playground>
+
+## Кастомізація
+
+Передавайте властивості внутрішнім елементам через `slotProps`. Це можуть бути CSS-класи, атрибути `data-*` і `aria-*`,
+обробники подій або `getRootRef` для доступу до DOM-елемента.
+
+{/* @example-description: Кастомізація `Textarea` через `slotProps` із доступом до внутрішнього елемента введення. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  const textareaRef = React.useRef();
+
+  return (
+    <Textarea
+      defaultValue="Приклад зі slotProps"
+      className="my-root-class"
+      data-testid="textarea-root"
+      id="textarea-id"
+      slotProps={{
+        root: {
+          id: 'textarea-root-id',
+        },
+        input: {
+          className: 'my-textarea-class',
+          'aria-label': 'Приклад slotProps',
+          getRootRef: textareaRef,
+        },
+      }}
+    />
+  )
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Компонент використовує нативний елемент `<textarea>` і підтримує його стандартні HTML- та ARIA-атрибути.
+
+Щоб додати полю заголовок і опис, огорніть `Textarea` у `FormItem`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="Textarea" />

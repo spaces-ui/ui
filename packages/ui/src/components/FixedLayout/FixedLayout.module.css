@@ -1,0 +1,38 @@
+.host {
+  position: fixed;
+  /**
+   * ⚠️ WARNING ⚠️
+   * `left: auto` solves the following:
+   * 1. With a fixed component width, it centers the component.
+   * 2. With `SplitLayout`, it places the component to the right of `<SplitCol fixed />`.
+   *
+   * This is a known trade-off of this approach.
+   *
+   * The only problem is with insets in landscape screen orientation.
+   */
+  inset-inline-start: auto;
+  z-index: var(--spaces_internal--z_index_fixed_layout);
+  box-sizing: border-box;
+  padding-inline: var(--spaces_internal--safe_area_inset_left)
+    var(--spaces_internal--safe_area_inset_right);
+}
+
+.filled {
+  background: var(--spaces--color_background_content);
+}
+
+.verticalTop {
+  inset-block-start: 0;
+  inline-size: 100%;
+}
+
+.verticalBottom {
+  inset-block-end: 0;
+  inline-size: 100%;
+  padding-block-end: var(--spaces_internal--safe_area_inset_bottom);
+}
+
+/**
+ * CMP:
+ * PanelHeaderContext
+ */

@@ -1,0 +1,14 @@
+.host {
+  background: var(--spaces--color_background_contrast_themed);
+}
+
+.shadow {
+  box-shadow: var(--spaces--elevation3);
+}
+
+/**
+ * iOS
+ */
+.ios {
+  background: var(--spaces--color_background_content);
+}

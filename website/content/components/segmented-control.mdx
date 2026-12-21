@@ -1,0 +1,141 @@
+---
+description: Група кнопок для вибору одного варіанта.
+tags: selection
+---
+
+<Overview group="forms">
+# SegmentedControl [tag:component]
+
+Група кнопок для вибору одного варіанта.
+Повзунок виділяє вибраний варіант.
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Вибір одного з текстових варіантів у `SegmentedControl`. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <SegmentedControl
+    name="report-type"
+    options={[
+      {
+        label: 'Баг',
+        value: 'bug',
+      },
+      {
+        label: 'Ідея',
+        value: 'idea',
+      },
+      {
+        label: 'Інше',
+        value: 'other',
+      },
+    ]}
+  />
+  ```
+</Playground>
+
+## Застосування компонента
+
+Використовуйте `SegmentedControl` для навігації, як [`Tabs`](/components/tabs), або для вибору значення у формі, як [`RadioGroup`](/components/radio-group).
+
+Радимо від трьох до семи кнопок на планшетах і комп’ютерах та до п’яти на мобільних пристроях.
+
+Оформлюйте всі кнопки однаково — лише з іконками або лише з текстом.
+
+## Режим роботи
+
+- У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте `defaultValue`.
+- У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+Докладніше про режими роботи в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+```jsx
+const colors = [
+  {
+    value: 'red',
+    label: 'Червоний',
+  },
+  {
+    value: 'green',
+    label: 'Зелений',
+  },
+  {
+    value: 'blue',
+    label: 'Синій',
+  },
+];
+
+// Неконтрольований стан
+<SegmentedControl options={colors} defaultValue="red" />;
+
+// Контрольований стан
+const [color, setColor] = React.useState('red');
+
+<SegmentedControl options={colors} value={color} onChange={setColor} />;
+```
+
+## Доступність (a11y) [#a11y]
+
+Типово компонент використовує `role="radiogroup"` і поводиться як група перемикачів.
+
+### Використання як навігаційного елемента [#tabs-usage]
+
+Щоб використовувати `SegmentedControl` для навігації, зв’яжіть кожен варіант з його панеллю.
+
+1. Задайте компоненту `role="tablist"`.
+2. Задайте кожному варіанту унікальний `id`. В `aria-controls` укажіть `id` панелі, яка відкривається після його вибору.
+3. `id` кожної панелі має збігатися зі значенням `aria-controls` відповідного варіанта. Додайте панелі `role="tabpanel"` і `tabIndex={0}`, щоб на неї можна було перейти з клавіатури. В `aria-labelledby` укажіть `id` варіанта, який відкриває панель.
+
+{/* @example-description: Використання `SegmentedControl` як `tablist` з керуванням пов’язаними `tabpanel`. */}
+<Playground Wrapper={BlockWrapper}>
+
+```jsx
+const [selected, setSelected] = React.useState('news');
+
+return (
+  <Group>
+    <SegmentedControl
+      role="tablist"
+      value={selected}
+      onChange={(value) => setSelected(value)}
+      options={[
+        {
+          'label': 'Новини',
+          'value': 'news',
+          'aria-controls': 'tab-content-news',
+          'id': 'tab-news',
+        },
+        {
+          'label': 'Цікаве',
+          'value': 'recommendations',
+          'aria-controls': 'tab-content-recommendations',
+          'id': 'tab-recommendations',
+        },
+      ]}
+    />
+    {selected === 'news' && (
+      <Box padding="system" id="tab-content-news" aria-labelledby="tab-news" role="tabpanel" tabIndex={0}>
+        Вміст новин
+      </Box>
+    )}
+    {selected === 'recommendations' && (
+      <Box padding="system"
+        id="tab-content-recommendations"
+        aria-labelledby="tab-recommendations"
+        role="tabpanel"
+        tabIndex={0}
+      >
+        Вміст рекомендацій
+      </Box>
+    )}
+  </Group>
+);
+```
+
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="SegmentedControl" />

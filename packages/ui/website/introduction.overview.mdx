@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+## Spaces UI playground
+
+This page is primarily meant for development. Here you can test components in more detail by switching
+local and/or global props.
+
+Information about installing and using the library, component descriptions and specifics is in the main documentation
+[spaces-ui.github.io/ui](https://spaces-ui.github.io/ui).
+
+### Navigation
+
+The menu (on the left on desktop, at the bottom on mobile) holds the main component navigation. For a more visual overview,
+all components are collected in the [showcase](?path=/docs/components-overview--docs).
+
+### Settings
+
+Each component page has two sets of tools:
+
+- **Toolbar** (at the top) – provides global settings, the main ones are:
+  - switching the viewport size;
+  - switching the theme both locally and globally;
+  - a link to the source on **GitHub**;
+  - a link to the main documentation at [spaces-ui.github.io/ui](https://spaces-ui.github.io/ui);
+  - switching the platform;
+  - switching the text direction;
+  - opening the component page in a new window;
+  - copying the page link.
+- **Addon Panel** (at the bottom) – provides several tabs related directly to the component. The main ones:
+  - the **Controls** tab for switching component props;
+  - the **Source** tab showing the example on the page as JSX;
+  - the **Accessibility** tab with accessibility recommendations;
+  - the **Design** tab with a preview of the component design in **Figma**.
+
+### FAQ
+
+#### I do not see the **Toolbar** / **Addon Panel**
+
+This means they are currently disabled in the playground settings. Click ⚙️ in the menu and make sure
+**Show toolbar** and **Show addons panel** are enabled.

@@ -1,0 +1,78 @@
+---
+description: Перевизначає колірну схему для частини застосунку.
+tags: provider
+---
+
+<Overview group="configuration">
+
+# ColorSchemeProvider [tag:component]
+
+Перевизначає колірну схему для частини застосунку.
+
+</Overview>
+
+## Колірна схема
+
+Задається властивістю `value`.
+
+- `"light"` — світла схема;
+- `"dark"` — темна схема.
+
+```jsx
+<ColorSchemeProvider value="dark">
+  {/* частина вашого застосунку, що потребує перевизначення колірної схеми */}
+</ColorSchemeProvider>
+```
+
+> Щоб колірна схема застосувалася, огорнутий у `ColorSchemeProvider` компонент має приймати `className`.
+>
+> ```jsx
+> function BadComponent({ children }) {
+>   return (
+>     <Box padding="system">
+>       <Button mode="primary" appearance="accent">
+>         Акцентна кнопка світлої схеми 😔
+>       </Button>
+>     </Box>
+>   );
+> }
+> function GoodComponent({ className, children }) {
+>   return (
+>     <Box padding="system" className={className}>
+>       <Button mode="primary" appearance="accent">
+>         Акцентна кнопка темної схеми 😎
+>       </Button>
+>     </Box>
+>   );
+> }
+> function InfoBoard({ children }) {
+>   return (
+>     <ColorSchemeProvider value="dark">
+>       <BadComponent /> {/* схема "dark" не застосовується */}
+>       <GoodComponent /> {/* схема "dark" застосовується */}
+>     </ColorSchemeProvider>
+>   );
+> }
+> ```
+
+## Хук useColorScheme [#use-color-scheme]
+
+Хук `useColorScheme` повертає поточну колірну схему.
+
+```jsx
+import { useColorScheme } from '@spaces-ui/ui';
+```
+
+```jsx
+const colorScheme = useColorScheme();
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="ColorSchemeProvider">
+
+### ColorSchemeProvider [#color-scheme-provider-api]
+
+### useColorScheme [#use-color-scheme-api]
+
+</PropsTable>

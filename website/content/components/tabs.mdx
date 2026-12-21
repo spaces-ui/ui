@@ -1,0 +1,161 @@
+---
+description: Вкладки для перемикання між розділами.
+keywords:
+  - TabsItem
+---
+
+<Overview group="navigation">
+
+# Tabs [tag:component]
+
+`Tabs` перемикає розділи в одній області інтерфейсу.
+
+</Overview>
+
+{/* @example-description: Базові вкладки `Tabs` із вибором активного елемента за `defaultSelectedId`. */}
+<Playground>
+  ```jsx
+  <Tabs defaultSelectedId="news" layoutFillMode="shrinked">
+    <TabsItem before={<Icon24ThumbsUpOutline />} id="recommendations">
+      Рекомендації
+    </TabsItem>
+    <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
+      Стрічка
+    </TabsItem>
+  </Tabs>
+  ```
+</Playground>
+
+## Режими відображення
+
+Режим відображення задає властивість `mode`.
+
+- `default` — стандартне відображення вкладок;
+- `accent` — акцентний варіант, виділяє активну вкладку;
+- `secondary` — стриманіший стиль для другорядних розділів.
+
+{/* @example-description: Порівняння режимів відображення `Tabs`: `default`, `accent` і `secondary`. */}
+<Playground direction="column">
+  ```jsx
+  <Tabs defaultSelectedId="news" layoutFillMode="shrinked">
+    <TabsItem before={<Icon24UsersOutline />} id="friends">
+      Друзі
+    </TabsItem>
+    <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
+      Стрічка
+    </TabsItem>
+  </Tabs>
+  <Tabs mode="accent" defaultSelectedId="news" layoutFillMode="shrinked">
+    <TabsItem before={<Icon24UsersOutline />} id="friends">
+      Друзі
+    </TabsItem>
+    <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
+      Стрічка
+    </TabsItem>
+  </Tabs>
+  <Tabs mode="secondary" defaultSelectedId="news" layoutFillMode="shrinked">
+    <TabsItem before={<Icon24UsersOutline />} id="friends">
+      Друзі
+    </TabsItem>
+    <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
+      Стрічка
+    </TabsItem>
+  </Tabs>
+  ```
+</Playground>
+
+## Розподіл вкладок
+
+Розподіл вкладок за шириною задає властивість `layoutFillMode`.
+
+- `auto` — автоматичний розподіл (типово):
+  - рівномірно займають усю ширину всередині `HorizontalScroll`;
+   - у режимі `default` рівномірно займають усю ширину на всіх платформах, крім WEB.
+- `stretched` — вкладки розтягуються на всю доступну ширину;
+- `shrinked` — ширина вкладок залежить від їхнього вмісту.
+
+## Прокручування до активної вкладки
+
+Типово автоматичне прокручування до вибраної вкладки вимкнено.
+
+- `withScrollToSelectedTab` — вмикає прокручування до активної вкладки;
+- `scrollBehaviorToSelectedTab` — задає горизонтальне вирівнювання під час прокручування. [Параметри scrollIntoView](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView).
+
+### Особливості прокручування
+
+- Вертикальне прокручування автоматично вимикається, якщо вкладка розташована поза видимою областю по вертикалі.
+- У браузерах без підтримки параметрів `scrollIntoView` прокручування вимкнено.
+
+## Способи керування активною вкладкою
+
+### Використання `selected` у `TabsItem`
+
+Щоб вибрати активну вкладку вручну, задайте їй властивість `selected`.
+
+```jsx
+<Tabs>
+  <TabsItem>Рекомендації</TabsItem>
+  <TabsItem selected>Стрічка</TabsItem>
+</Tabs>
+```
+
+### Використання `selectedId`/`defaultSelectedId` у `Tabs`
+
+Передайте `selectedId` для поточної вкладки або `defaultSelectedId` для початкової. В обох випадках задайте кожній вкладці `TabsItem` властивість `id`.
+
+```jsx
+<Tabs defaultSelectedId="news">
+  <TabsItem id="recommendations">Рекомендації</TabsItem>
+  <TabsItem id="news">Стрічка</TabsItem>
+</Tabs>
+```
+
+```jsx
+const [selected, setSelected] = React.useState('news');
+
+<Tabs selectedId={selected} onSelectedIdChange={setSelected}>
+  <TabsItem id="recommendations">Рекомендації</TabsItem>
+  <TabsItem id="news">Стрічка</TabsItem>
+</Tabs>;
+```
+
+## TabsItem [#tabs-item] [tag:component]
+
+import TabsItemContent from './_partials/tabs-item-content.mdx';
+
+<TabsItemContent />
+
+## Доступність (a11y) [#a11y]
+
+Зв’яжіть вкладку з її областю вмісту, щоб скрінрідер міг визначити цей зв’язок.
+
+1. У [`TabsItem`](#tabs-item) задайте:
+   - `id` — унікальний ідентифікатор вкладки.
+   - `aria-controls` — ідентифікатор пов’язаної області вмісту.
+
+2. В області вмісту задайте:
+   - `id` — те саме значення, що в `aria-controls` вкладки.
+   - `tabIndex="0"` — дає змогу перевести фокус в область.
+   - `aria-labelledby` — ідентифікатор відповідної вкладки.
+
+Приклад коректної розмітки:
+
+```jsx
+<Tabs>
+  <TabsItem id="tab1" aria-controls="content1">
+    Вкладка 1
+  </TabsItem>
+  <div id="content1" tabIndex={0} aria-labelledby="tab1">
+    Вміст 1
+  </div>
+</Tabs>
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name={["Tabs", "TabsItem"]}>
+### Tabs [#tabs-api]
+
+### TabsItem [#tabs-item-api]
+
+</PropsTable>

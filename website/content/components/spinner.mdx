@@ -1,0 +1,119 @@
+---
+description: Індикатор завантаження для асинхронних операцій.
+tags: loading
+---
+
+<Overview group="feedback">
+
+# Spinner [tag:component]
+
+`Spinner` показує, що асинхронна операція ще виконується.
+
+Пов’язані компоненти:
+
+- [`ScreenSpinner`](/components/screen-spinner)
+
+</Overview>
+
+{/* @example-description: Базовий індикатор завантаження `Spinner`. */}
+<Playground>
+  ```jsx
+  <Spinner />
+  ```
+</Playground>
+
+## Налаштування відображення
+
+### Розміри
+
+Розмір індикатора задає властивість `size`.
+
+{/* @example-description: Порівняння розмірів `Spinner`: `xl`, `l`, `m`, `s`. */}
+<Playground aria-busy={true} aria-live="polite">
+  ```jsx
+  <Spinner size="xl" />
+  <Spinner size="l" />
+  <Spinner size="m" />
+  <Spinner size="s" />
+  ```
+</Playground>
+
+### Анімація
+
+Щоб вимкнути анімацію, передайте `disableAnimation`.
+
+{/* @example-description: `Spinner` з вимкненою анімацією через `disableAnimation`. */}
+<Playground>
+  ```jsx
+  <Spinner disableAnimation />
+  ```
+</Playground>
+
+### Колір
+
+Типово індикатор використовує колір `--spaces--color_icon_medium`. Щоб успадкувати `color` батьківського елемента, передайте `noColor`.
+
+{/* @example-description: `Spinner` з користувацьким кольором контейнера й `noColor`. */}
+<Playground>
+  ```jsx
+  <div style={{ color: "#FF0000" }}>
+    <Spinner noColor />
+  </div>
+  ```
+</Playground>
+
+## Коли використовувати
+
+- Під час завантаження даних.
+- Під час фонових операцій.
+- У кнопках і формах, поки виконується дія.
+
+## Альтернатива
+
+Для повного блокування інтерфейсу використовуйте [`ScreenSpinner`](/components/screen-spinner):
+
+```jsx
+<ScreenSpinner state="loading" />
+```
+
+## Доступність (a11y) [#a11y]
+
+### Базові вимоги
+
+Щоб скрінрідер повідомляв про завантаження, додайте атрибути [`aria-busy`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy)
+та [`aria-live`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live) контейнеру, вміст якого оновлюється.
+
+```jsx
+<div aria-busy={true} aria-live="polite">
+  <Spinner />
+</div>
+```
+
+### Користувацький текст для скрінрідерів
+
+Щоб замінити текст, який прочитає скрінрідер, передайте його в `children`.
+Індикатор приховає текст з екрана й лишить доступним для асистивних технологій.
+
+```jsx
+<Spinner>
+  <VisuallyHidden>Триває завантаження профілю...</VisuallyHidden>
+</Spinner>
+```
+
+## unstable_ExpressiveSpinner
+
+Нестабільний індикатор завантаження в стилі
+[M3 Expressive](https://m3.material.io/components/loading-indicator/overview).
+Приймає ті самі властивості, що й `Spinner`. На платформі `ios` відображається звичайний `Spinner`.
+
+<Playground>
+  ```jsx
+  import { unstable_ExpressiveSpinner as ExpressiveSpinner} from "@spaces-ui/ui";
+
+  <ExpressiveSpinner size="xl" />
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Spinner" />

@@ -1,0 +1,148 @@
+.host {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+}
+
+.refreshing {
+  pointer-events: none;
+  touch-action: none;
+}
+
+.controls {
+  z-index: var(--spaces_internal--z_index_fixed_layout);
+  pointer-events: none;
+}
+
+.host:not(.ios) .controls {
+  z-index: var(--spaces_internal--z_index_pull_to_refresh);
+}
+
+.spinner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  margin: auto;
+  color: var(--spaces--color_icon_accent);
+  background: var(--spaces--color_background_modal);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgb(0, 0, 0, 0.2);
+  opacity: 0;
+  transition:
+    transform 300ms cubic-bezier(0.1, 0, 0.25, 1),
+    opacity 220ms ease-out;
+}
+
+.ios .spinner {
+  color: var(--spaces--color_icon_medium);
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.watching .spinner {
+  transition: opacity 220ms ease-out;
+}
+
+.spinnerSelf {
+  stroke: currentColor;
+}
+
+.ios.refreshing .spinnerSelf {
+  animation: animationPullToRefreshToRefreshing 380ms ease-out;
+}
+
+.spinnerPath {
+  transform: rotate(-90deg);
+  transform-origin: center center;
+  transition: stroke-dashoffset 167ms ease-out;
+}
+
+.watching .spinnerPath,
+.refreshing .spinnerPath {
+  transition: none;
+}
+
+.spinnerOn .spinnerPath {
+  animation: animationPullToRefreshRotator var(--spaces_internal--duration) linear infinite;
+}
+
+.content {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  overflow: hidden;
+  /* TODO [>=9]: use clip to avoid creating a scroll container context and breaking sticky elements */
+  overflow: clip;
+  transition: transform 400ms var(--spaces--animation_easing_platform);
+}
+
+.watching .content {
+  transition: none;
+}
+
+@media (--reduce-motion) {
+  .spinner {
+    transition: opacity 220ms ease-out;
+  }
+
+  .ios.refreshing .spinnerSelf,
+  .spinnerOn .spinnerPath {
+    animation: none;
+  }
+
+  .spinnerPath,
+  .content {
+    transition: none;
+  }
+}
+
+/* Hidden “Refresh” button: invisible to sighted users, available to screen readers.
+   On keyboard focus it expands into a popup button so a sighted
+   user navigating with the keyboard can see where they are. */
+.refreshAction {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline: 0;
+  z-index: var(--spaces_internal--z_index_pull_to_refresh);
+  inline-size: fit-content;
+  margin: auto;
+  pointer-events: none;
+  clip-path: inset(50%);
+}
+
+.refreshAction:focus {
+  pointer-events: auto;
+  clip-path: none;
+}
+
+@keyframes animationPullToRefreshToRefreshing {
+  0% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(0.6);
+  }
+
+  90% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes animationPullToRefreshRotator {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

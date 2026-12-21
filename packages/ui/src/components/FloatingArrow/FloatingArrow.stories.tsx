@@ -1,0 +1,34 @@
+import type { Meta, StoryFn } from '@storybook/react';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import { FloatingArrow, type FloatingArrowProps } from './FloatingArrow';
+
+const story: Meta<FloatingArrowProps> = {
+  title: 'Utils/FloatingArrow',
+  component: FloatingArrow,
+  parameters: { ...CanvasFullLayout, ...DisableCartesianParam },
+  tags: ['Utilities'],
+};
+
+export default story;
+
+type Story = StoryFn<FloatingArrowProps>;
+export const Playground: Story = (props: FloatingArrowProps) => (
+  <div
+    style={{
+      width: 60,
+      height: 30,
+      position: 'absolute',
+      insetBlockStart: '50%',
+      insetInlineStart: '50%',
+      transform: 'translate(-50%,-50%)',
+      border: '1px dashed black',
+      borderRadius: '4px',
+    }}
+  >
+    <FloatingArrow {...props} />
+  </div>
+);
+Playground.args = {
+  placement: 'top-end',
+  isStaticOffset: true,
+};

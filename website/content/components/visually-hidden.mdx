@@ -1,0 +1,26 @@
+---
+description: Візуально прихований вміст, доступний асистивним технологіям.
+tags: accessibility
+---
+
+<Overview group="utils">
+# VisuallyHidden [tag:component]
+
+`VisuallyHidden` приховує вміст з екрана, лишаючи його доступним асистивним технологіям.
+Типово компонент виводить вміст у `span`.
+
+</Overview>
+
+{/* @example-description: Базовий приклад `VisuallyHidden` для тексту, доступного лише скрінрідерам. */}
+<Playground>
+  ```jsx
+  <Text>Тут є ще текст для скрінрідера</Text>
+  <VisuallyHidden>Доступно лише для скрінрідерів</VisuallyHidden>
+  ```
+</Playground>
+
+> Щоб приховати вміст і з екрана, і від асистивних технологій, використовуйте CSS-властивості `display: none` або `visibility: hidden`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="VisuallyHidden" />

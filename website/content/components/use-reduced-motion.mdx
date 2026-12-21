@@ -1,0 +1,91 @@
+---
+description: Системне налаштування зменшення анімації.
+---
+
+<Overview type="hook" forcedPath="lib/animation/useReducedMotion.ts">
+
+# useReducedMotion
+
+`useReducedMotion` визначає, чи ввімкнено в користувача зменшення анімації.
+
+</Overview>
+
+## API
+
+### Значення, що повертається
+
+- `true` — користувач увімкнув зменшення анімації.
+- `false` — користувач не вмикав зменшення анімації.
+- `undefined` — триває серверний або перший клієнтський рендеринг.
+
+## Особливості роботи
+
+### Звідки береться налаштування
+
+Хук читає системне налаштування через медіавираз `prefers-reduced-motion`. Користувач може змінити його в налаштуваннях доступності ОС або браузера.
+
+## Приклад використання
+
+{/* @example-description: Анімація з урахуванням `prefers-reduced-motion`. */}
+<Playground direction="column" align="stretch">
+  ```jsx
+  const reducedMotion = useReducedMotion();
+  const modeLabel =
+    reducedMotion === undefined
+      ? "визначається..."
+      : reducedMotion
+        ? "reduce"
+        : "no-preference";
+
+  return (
+    <Flex direction="column" align="start" gap="m">
+      <Caption level="1">
+        prefers-reduced-motion: {modeLabel}
+      </Caption>
+
+      <svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true">
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          fill="none"
+          stroke="var(--spaces--color_icon_accent)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray="42 14"
+        >
+          {reducedMotion === false && (
+            <animateTransform
+              attributeType="XML"
+              attributeName="transform"
+              type="rotate"
+              from="0 12 12"
+              to="360 12 12"
+              dur="0.7s"
+              repeatCount="indefinite"
+            />
+          )}
+          {reducedMotion === true && (
+            <animate
+              attributeName="opacity"
+              keyTimes="0; 0.5; 1"
+              values="1; 0.2; 1"
+              dur="2s"
+              repeatCount="indefinite"
+            />
+          )}
+        </circle>
+      </svg>
+
+      <Caption level="1">
+        {reducedMotion === false &&
+          "Спінер обертається: користувач не обмежив анімації."}
+        {reducedMotion === true &&
+          "Спінер не обертається, натомість використовується плавна зміна прозорості."}
+        {reducedMotion === undefined &&
+          "Стан стане доступним одразу після першого клієнтського рендеру."}
+      </Caption>
+    </Flex>
+  );
+  ```
+</Playground>

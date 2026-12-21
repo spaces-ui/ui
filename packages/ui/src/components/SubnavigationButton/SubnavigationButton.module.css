@@ -1,0 +1,171 @@
+.host {
+  inline-size: 100%;
+  user-select: none;
+  border-radius: var(--spaces--size_border_radius--regular);
+}
+
+.disabled {
+  opacity: var(--spaces--opacity_disable);
+}
+
+.in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/**
+ * size s
+ */
+
+.sizeS .in {
+  block-size: var(--spaces--size_button_small_height--regular);
+}
+
+/**
+ * size m
+ */
+
+.sizeM .in {
+  block-size: var(--spaces--size_button_medium_height--regular);
+}
+
+/**
+ * size l
+ */
+
+.sizeL .in {
+  block-size: var(--spaces--size_button_large_height--regular);
+}
+
+/**
+ * SizeY = compact
+ */
+.densityCompact.sizeS .in {
+  block-size: var(--spaces--size_button_small_height--compact);
+}
+
+.densityCompact.sizeM .in {
+  block-size: var(--spaces--size_button_medium_height--compact);
+}
+
+.densityCompact.sizeL .in {
+  block-size: var(--spaces--size_button_large_height--compact);
+}
+
+@media (--density-compact) {
+  .densityNone.sizeS .in {
+    block-size: var(--spaces--size_button_small_height--compact);
+  }
+
+  .densityNone.sizeM .in {
+    block-size: var(--spaces--size_button_medium_height--compact);
+  }
+
+  .densityNone.sizeL .in {
+    block-size: var(--spaces--size_button_large_height--compact);
+  }
+}
+
+.before {
+  margin-inline-end: 8px;
+  color: var(--spaces--color_icon_accent);
+}
+
+.label {
+  flex-grow: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.after {
+  margin-inline-start: 8px;
+}
+
+.chevronIcon {
+  box-sizing: content-box;
+  margin-block-start: 1px; /* Shifts the icon relative to the text */
+  margin-inline-start: 8px;
+  color: var(--spaces--color_icon_secondary);
+}
+
+.before:first-child,
+.label:first-child {
+  margin-inline-start: var(--spaces--size_button_base_small_padding_horizontal_icon--regular);
+}
+
+.after:last-child,
+.label:last-child,
+.chevronIcon {
+  margin-inline-end: var(--spaces--size_button_base_small_padding_horizontal_icon--regular);
+}
+
+/**
+ * mode
+ */
+
+.modePrimary {
+  background-color: var(--spaces--color_background_contrast_themed);
+  box-shadow: var(--spaces--elevation3);
+}
+
+.modeSecondary {
+  background-color: var(--spaces--color_background_contrast_secondary_alpha);
+}
+
+.modeOutline {
+  box-shadow: inset 0 0 0 var(--spaces--size_border--regular)
+    var(--spaces--color_field_border_alpha);
+}
+
+/**
+ * appearance
+ */
+
+.appearanceNeutral .chevronIcon,
+.appearanceNeutral .before {
+  color: var(--spaces--color_icon_primary);
+}
+
+/**
+ * selected
+ */
+
+.selected {
+  color: var(--spaces--color_text_contrast_themed);
+  background-color: var(--spaces--color_background_accent_themed);
+  border: 0;
+  box-shadow: none;
+}
+
+.selected.modeTertiary,
+.selected.appearanceNeutral {
+  color: var(--spaces--color_text_primary);
+  background-color: var(--spaces--color_transparent--active);
+}
+
+.selected.appearanceAccent:not(.modeTertiary) .before,
+.selected.appearanceAccent:not(.modeTertiary) .chevronIcon {
+  color: var(--spaces--color_icon_contrast_themed);
+}
+
+/**
+ * Impact:
+ * Counter
+ */
+
+.host {
+  --spaces_internal--counter_inherit_background: var(--spaces--color_background_accent_themed);
+  --spaces_internal--counter_inherit_color: var(--spaces--color_text_contrast_themed);
+}
+
+.selected.appearanceAccent:not(.modeTertiary) {
+  --spaces_internal--counter_inherit_background: var(--spaces--color_background_content);
+  --spaces_internal--counter_inherit_color: var(--spaces--color_text_accent_themed);
+}
+
+.selected.appearanceNeutral {
+  --spaces_internal--counter_inherit_background: var(--spaces--color_background_content);
+  --spaces_internal--counter_inherit_color: var(--spaces--color_text_primary);
+}

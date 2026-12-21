@@ -1,0 +1,37 @@
+---
+description: Іконка-стрілка для спливних вікон.
+tags: overlay
+---
+
+<Overview group="utils">
+
+# FloatingArrow [tag:component]
+
+Іконка-стрілка для спливних вікон.
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+<Playground hide>
+  ```jsx
+  <Box position="relative" inlineSize={100} blockSize={100} style={{ border: '1px dashed var(--spaces--color_text_accent)', borderRadius: '4px' }}>
+    <FloatingArrow coords={{ x: 5, y: 10 }} />
+  </Box>
+  ```
+</Playground>
+
+{/* @example-description: Базовий приклад `FloatingArrow` із заданими координатами позиціонування. */}
+<Playground Wrapper={BlockWrapper} style={{ width: 1 }}>
+  ```jsx
+  <FloatingArrow coords={{ x: 5, y: 10 }} />
+  ```
+</Playground>
+
+## Використання
+
+Використовуйте `FloatingArrow` у власних спливних підказках або підказках для знайомства з інтерфейсом. Щоб розташувати стрілку, передайте її координати в `coords`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="FloatingArrow" />

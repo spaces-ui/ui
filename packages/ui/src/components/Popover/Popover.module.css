@@ -1,0 +1,35 @@
+.host {
+  position: relative;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Create a "Safe Zone" */
+.withSafeZone::before {
+  position: absolute;
+  inset: calc(-1 * var(--spaces_internal--popover_safe_zone_padding));
+  content: '';
+}
+
+.in {
+  position: relative;
+}
+
+.inWithStyling {
+  background-color: var(--spaces--color_background_contrast_themed);
+  border-radius: var(--spaces--size_border_radius--regular);
+  box-shadow: var(--spaces--elevation3);
+}
+
+.arrow {
+  color: var(--spaces--color_background_contrast_themed);
+}
+
+.hidden {
+  display: none;
+}

@@ -1,0 +1,4 @@
+.defaultColor {
+  color: var(--spaces--color_text_primary);
+  color-scheme: var(--spaces--colors_scheme);
+}

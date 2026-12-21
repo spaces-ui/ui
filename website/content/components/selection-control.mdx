@@ -1,0 +1,59 @@
+---
+description: Базова обгортка для перемикачів Checkbox, Radio і Switch.
+tags: selection
+---
+
+<Overview group="utils">
+
+# SelectionControl [tag:component]
+
+Базова обгортка для [`Radio`](/components/radio), [`Checkbox`](/components/checkbox) і [`Switch`](/components/switch).
+
+</Overview>
+
+{/* @example-description: Базовий `SelectionControl` з `Checkbox.Input` і текстовою міткою. */}
+<Playground>
+  ```jsx
+  <SelectionControl>
+    <Checkbox.Input name="selection" />
+    <SelectionControl.Label>Згода</SelectionControl.Label>
+  </SelectionControl>
+  ```
+</Playground>
+
+## Застосування компонента
+
+Використовуйте `SelectionControl`, коли треба змінити оформлення або поведінку перемикача. Наприклад, можна задати власну колірну тему або змінити порядок текстових елементів. Для стандартного оформлення й поведінки використовуйте `Radio`, `Checkbox` або `Switch` напряму.
+
+## Структура
+
+Помістіть у `SelectionControl` перемикач (`Checkbox.Input`, `Radio.Input` або `Switch`) і `SelectionControl.Label` із заголовком і підзаголовком. Їх можна розташувати в будь-якому порядку.
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Варіанти `SelectionControl` з `Checkbox`, `Radio` і `Switch` у різних компонуваннях. */}
+<Playground Wrapper={BlockWrapper} style={{ width: 270 }}>
+  ```jsx
+  <SelectionControl>
+    <Checkbox.Input />
+    <SelectionControl.Label titleAfter={<Icon12Lock />}>Заголовок</SelectionControl.Label>
+  </SelectionControl>
+  <SelectionControl>
+    <Radio.Input />
+    <SelectionControl.Label description="Опис">Заголовок</SelectionControl.Label>
+  </SelectionControl>
+  <SelectionControl>
+    <SelectionControl.Label description="Опис">Заголовок</SelectionControl.Label>
+    <Switch />
+  </SelectionControl>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="SelectionControl">
+### SelectionControl [#selection-control-api]
+
+### SelectionControl.Label [#selection-control-label-api]
+
+</PropsTable>

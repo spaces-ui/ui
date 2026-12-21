@@ -1,0 +1,35 @@
+.spacing2xs {
+  --spaces_internal--spacing_size: var(--spaces--spacing_size_2xs);
+}
+
+.spacingXs {
+  --spaces_internal--spacing_size: var(--spaces--spacing_size_xs);
+}
+
+.spacingS {
+  --spaces_internal--spacing_size: var(--spaces--spacing_size_s);
+}
+
+.spacingM {
+  --spaces_internal--spacing_size: var(--spaces--spacing_size_m);
+}
+
+.spacingL {
+  --spaces_internal--spacing_size: var(--spaces--spacing_size_l);
+}
+
+.spacingXl {
+  --spaces_internal--spacing_size: var(--spaces--spacing_size_xl);
+}
+
+.spacing2xl {
+  --spaces_internal--spacing_size: var(--spaces--spacing_size_2xl);
+}
+
+.spacing3xl {
+  --spaces_internal--spacing_size: var(--spaces--spacing_size_3xl);
+}
+
+.spacing4xl {
+  --spaces_internal--spacing_size: var(--spaces--spacing_size_4xl);
+}

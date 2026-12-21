@@ -1,0 +1,81 @@
+---
+description: Індикатор виконання завдання.
+tags: loading
+---
+
+<Overview group="feedback">
+
+# Progress [tag:component]
+
+Індикатор виконання завдання. Колір і висоту індикатора можна налаштувати.
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базовий прогрес-бар `Progress` з поточним значенням виконання. */}
+<Playground Wrapper={BlockWrapper} style={{ maxWidth: 270 }}>
+  ```jsx
+  <Progress value={25} />
+  ```
+</Playground>
+
+## Попередньо встановлені кольори
+
+{/* @example-description: Попередньо встановлені варіанти `Progress` для звичайного, негативного й позитивного станів. */}
+<Playground Wrapper={BlockWrapper} style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormItem id="progresslabel" top="Прогрес">
+    <Progress aria-labelledby="progresslabel" value={40} />
+  </FormItem>
+  <FormItem id="progresslabelNegative" top="Помилка">
+    <Progress appearance="negative" aria-labelledby="progresslabelNegative" value={75} />
+  </FormItem>
+  <FormItem id="progresslabelPositive" top="Завершено">
+    <Progress appearance="positive" aria-labelledby="progresslabelPositive" value={100} />
+  </FormItem>
+  ```
+</Playground>
+
+## Користувацькі кольори
+
+Щоб налаштувати колір смуги прогресу, передайте HEX-код або CSS-змінну в `appearance`.
+
+### HEX-коди
+
+{/* @example-description: Користувацький колір прогресу через HEX-значення в `appearance`. */}
+<Playground Wrapper={BlockWrapper} style={{ maxWidth: 270 }}>
+  ```jsx
+  <Progress appearance="#FFA500" value={45} />
+  ```
+</Playground>
+
+### CSS-змінні
+
+{/* @example-description: Користувацький колір прогресу через CSS-змінну в `appearance`. */}
+<Playground Wrapper={BlockWrapper} style={{ maxWidth: 270 }}>
+  ```jsx
+  <div style={{ '--custom-progress': '#00FF00' }}>
+    <Progress appearance="var(--custom-progress)" value={80} />
+  </div>
+  ```
+</Playground>
+
+## Прозорий фон
+
+Щоб прибрати фон смуги прогресу, передайте `trackDisable`.
+
+{/* @example-description: Прогрес-бар без фону треку з увімкненим `trackDisable`. */}
+<Playground Wrapper={BlockWrapper} style={{ maxWidth: 270 }}>
+  ```jsx
+  <Progress appearance="#FFA500" trackDisable value={65} />
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Компонент використовує роль `progressbar` для позначення перебігу виконання завдання. [Опис ролі у WAI-ARIA](https://www.w3.org/TR/wai-aria-1.2/#progressbar).
+
+## Властивості й методи [#api]
+
+<PropsTable name="Progress" />

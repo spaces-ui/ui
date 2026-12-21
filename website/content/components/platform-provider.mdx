@@ -1,0 +1,76 @@
+---
+description: Перевизначає платформу для частини застосунку.
+tags: provider
+---
+
+<Overview group="configuration">
+# PlatformProvider [tag:component]
+
+Перевизначає платформу для частини застосунку.
+
+</Overview>
+
+## Платформа
+
+Передайте платформу у `value`.
+
+- `"android"` — базове оформлення для настільних і мобільних пристроїв.
+- `"ios"` — оформлення для iOS та iPadOS.
+- `"web"` — компактне оформлення для настільних вебзастосунків. Воно не розраховане на адаптивний інтерфейс.
+
+```jsx
+<PlatformProvider value="ios">
+  {/* частина вашого застосунку, що потребує перевизначення платформи */}
+</PlatformProvider>
+```
+
+> **Зверніть увагу**
+>
+> Щоб стилі вибраної платформи застосувалися, вкладений компонент має приймати `className` і передавати його кореневому елементу.
+>
+> ```jsx
+> function BadComponent({ children }) {
+>   return (
+>     <Box padding="system">
+>       <Button>I'm not ios 😔</Button>
+>     </Box>
+>   );
+> }
+> function GoodComponent({ className, children }) {
+>   return (
+>     <Box padding="system" className={className}>
+>       <Button>I'm ios 😎</Button>
+>     </Box>
+>   );
+> }
+> function InfoBoard({ children }) {
+>   return (
+>     <PlatformProvider value="ios">
+>       <BadComponent /> {/* стилі "ios" не застосовуються */}
+>       <GoodComponent /> {/* стилі "ios" застосовуються */}
+>     </PlatformProvider>
+>   );
+> }
+> ```
+
+## Хук usePlatform [#use-platform]
+
+Хук `usePlatform` повертає поточну платформу.
+
+```jsx
+import { usePlatform } from '@spaces-ui/ui';
+```
+
+```jsx
+const platform = usePlatform();
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="PlatformProvider">
+
+### PlatformProvider [#platform-provider-api]
+
+### usePlatform [#use-platform-api]
+
+</PropsTable>

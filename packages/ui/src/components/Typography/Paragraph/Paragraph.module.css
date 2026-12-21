@@ -1,0 +1,46 @@
+.host {
+  font-family: var(--spaces--font_paragraph--font_family--regular);
+  font-size: var(--spaces--font_paragraph--font_size--regular);
+  font-weight: var(--spaces--font_paragraph--font_weight--regular);
+  line-height: var(--spaces--font_paragraph--line_height--regular);
+}
+
+.densityCompact {
+  font-family: var(
+    --spaces--font_paragraph--font_family--compact,
+    var(--spaces--font_paragraph--font_family--regular)
+  );
+  font-size: var(
+    --spaces--font_paragraph--font_size--compact,
+    var(--spaces--font_paragraph--font_size--regular)
+  );
+  font-weight: var(
+    --spaces--font_paragraph--font_weight--compact,
+    var(--spaces--font_paragraph--font_weight--regular)
+  );
+  line-height: var(
+    --spaces--font_paragraph--line_height--compact,
+    var(--spaces--font_paragraph--line_height--regular)
+  );
+}
+
+@media (--density-compact) {
+  .densityNone {
+    font-family: var(
+      --spaces--font_paragraph--font_family--compact,
+      var(--spaces--font_paragraph--font_family--regular)
+    );
+    font-size: var(
+      --spaces--font_paragraph--font_size--compact,
+      var(--spaces--font_paragraph--font_size--regular)
+    );
+    font-weight: var(
+      --spaces--font_paragraph--font_weight--compact,
+      var(--spaces--font_paragraph--font_weight--regular)
+    );
+    line-height: var(
+      --spaces--font_paragraph--line_height--compact,
+      var(--spaces--font_paragraph--line_height--regular)
+    );
+  }
+}

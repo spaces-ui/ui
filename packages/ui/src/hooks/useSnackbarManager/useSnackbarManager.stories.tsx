@@ -1,0 +1,108 @@
+'use client';
+
+/* eslint-disable no-console, import/no-default-export */
+
+import * as React from 'react';
+import { Icon24ThumbsUpOutline } from '@spaces-ui/icons';
+import type { Meta, StoryFn } from '@storybook/react';
+import { Button } from '../../components/Button/Button';
+import { Checkbox } from '../../components/Checkbox/Checkbox';
+import { Flex } from '../../components/Flex/Flex';
+import { type UseSnackbar, useSnackbarManager } from '../../hooks/useSnackbarManager';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import type { SnackbarPlacement, SnackbarProps } from './types';
+
+const story: Meta<UseSnackbar.Props> = {
+  title: 'Utils/useSnackbarManager',
+  component: () => <div />,
+  parameters: { ...CanvasFullLayout, ...DisableCartesianParam },
+  argTypes: {
+    limit: {
+      control: 'number',
+    },
+    queueStrategy: {
+      control: 'radio',
+      options: ['queue', 'shift'],
+    },
+    offsetYStart: {
+      control: 'number',
+    },
+    offsetYEnd: {
+      control: 'number',
+    },
+  },
+};
+
+export default story;
+
+const PLACEMENT: Array<Exclude<SnackbarProps['placement'], undefined>> = [
+  'top-start',
+  'bottom-start',
+  'top',
+  'bottom',
+  'top-end',
+  'bottom-end',
+];
+
+const COLUMNS = [PLACEMENT.slice(0, 2), PLACEMENT.slice(2, 4), PLACEMENT.slice(4)];
+
+export const Playground: StoryFn<UseSnackbar.Props> = (props: UseSnackbar.Props) => {
+  const [snackbarApi, contextHolder] = useSnackbarManager(props);
+  const [snackbars, setSnackbars] = React.useState<Set<string>>(new Set());
+  const [autoHide, setAutoHide] = React.useState(true);
+  const count = React.useRef(0);
+
+  const _onOpen = (placement: SnackbarPlacement) => {
+    const { id } = snackbarApi.open({
+      duration: autoHide ? undefined : null,
+      before: <Icon24ThumbsUpOutline />,
+      placement,
+      children: `Notification shown! ${count.current}`,
+      onClose: () => {
+        setSnackbars((oldState) => {
+          oldState.delete(id);
+          return new Set([...oldState]);
+        });
+      },
+    });
+    count.current = count.current > 100 ? 0 : count.current + 1;
+    setSnackbars((oldState) => new Set([...oldState, id]));
+  };
+
+  const _onUpdate = () => {
+    [...snackbars].forEach((snackbarId) => {
+      snackbarApi.update(snackbarId, {
+        action: 'Updated',
+        children: 'Text and other stuff',
+      });
+    });
+  };
+
+  return (
+    <>
+      <Flex direction="column" gap="2xl">
+        <Flex gap={3}>
+          {COLUMNS.map((placements) => (
+            <Flex direction="column" gap="xl" key={placements.join('_')}>
+              {placements.map((placement) => (
+                <Button key={placement} onClick={() => _onOpen(placement)}>
+                  {placement}
+                </Button>
+              ))}
+            </Flex>
+          ))}
+        </Flex>
+        <Checkbox checked={autoHide} onChange={() => setAutoHide((v) => !v)}>
+          Auto-hide
+        </Checkbox>
+        <Button appearance="negative" stretched onClick={snackbarApi.closeAll}>
+          Close all
+        </Button>
+        <Button appearance="negative" stretched onClick={_onUpdate}>
+          Update all
+        </Button>
+      </Flex>
+      {contextHolder}
+    </>
+  );
+};

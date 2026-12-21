@@ -1,0 +1,137 @@
+---
+description: Чекбокс для вибору одного або кількох варіантів зі списку.
+tags: selection
+---
+
+<Overview group="forms">
+
+# Checkbox [tag:component]
+
+Чекбокс для вибору одного або кількох варіантів зі списку.
+Підтримує три стани — «вибрано», «не вибрано» і «не визначено».
+
+</Overview>
+
+{/* @example-description: Базовий чекбокс із текстовим підписом. */}
+<Playground>
+  ```jsx
+  <Checkbox name="notifications">Сповіщення ввімкнено</Checkbox>
+  ```
+</Playground>
+
+## Застосування компонента
+
+- Якщо один чекбокс керує групою, використовуйте `indeterminate`, коли вибрано лише частину елементів.
+- Для вибору одного з трьох і більше взаємовиключних варіантів використовуйте групу [`Radio`](/components/radio).
+
+## Режим роботи
+
+Докладніше про режими роботи читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не передавайте `checked`. Щоб задати початковий стан, використовуйте `defaultChecked`.
+У контрольованому режимі задавайте стан через `checked` і обробляйте його зміни в `onChange`.
+
+Щоб задати стан «не визначено», передайте `defaultIndeterminate` у неконтрольованому режимі або `indeterminate` у контрольованому. Обробник `onChange` не повертає цей стан.
+
+```jsx
+// Неконтрольований стан, типово "вибрано"
+<Checkbox defaultChecked />
+
+// Неконтрольований стан, типово "не визначено"
+<Checkbox defaultIndeterminate />
+
+// Контрольований стан, значення "не вибрано"
+const [checked, setChecked] = React.useState(false);
+
+<Checkbox checked={checked} onChange={(event) => setChecked(event.target.checked)} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і додає візуальну індикацію недоступності.
+
+{/* @example-description: Чекбокс у неактивному стані з `disabled`. */}
+<Playground>
+  ```jsx
+  <Checkbox name="notifications" disabled>
+    Сповіщення ввімкнено
+  </Checkbox>
+  ```
+</Playground>
+
+## Візуальне оформлення
+
+Типово компонент використовує два набори іконок для трьох станів — для режимів `regular` і `compact`. Щоб замінити іконки, використовуйте такі властивості.
+
+- `IconIndeterminate` — іконка для невизначеного стану;
+- `IconOffCompact` — іконка для невибраного стану в режимі `"compact"` (планшети, комп’ютери);
+- `IconOffRegular` — іконка для невибраного стану в режимі `"regular"` (мобільні пристрої);
+- `IconOnCompact` — іконка для вибраного стану в режимі `"compact"` (планшети, комп’ютери);
+- `IconOnRegular` — іконка для вибраного стану в режимі `"regular"` (мобільні пристрої).
+
+Радимо використовувати іконки розміром `24px` для режиму `"regular"` і `20px` для режиму `"compact"`.
+
+{/* @example-description: Власний набір іконок для станів чекбокса в режимах `compact` і `regular`. */}
+<Playground>
+  ```jsx
+  <Checkbox
+    IconOffCompact={Icon20LikeOutline}
+    IconOffRegular={Icon24LikeOutline}
+    IconOnCompact={Icon20Like}
+    IconOnRegular={Icon24Like}
+  >
+    Піца з ананасами
+  </Checkbox>
+  ```
+</Playground>
+
+## Кастомізація
+
+Передавайте властивості внутрішнім елементам через `slotProps`.
+
+Наприклад, передайте CSS-клас, атрибут `data-*` або `aria-*`, обробник події чи `getRootRef` для доступу до елемента.
+
+{/* @example-description: Приклад `slotProps` для налаштування кореня й внутрішнього `input` чекбокса. */}
+<Playground>
+  ```jsx
+  const inputRef = React.useRef();
+
+  return (
+    <Checkbox
+      defaultChecked={false}
+      className="my-root-class"
+      data-testid="checkbox-root"
+      id="checkbox-input-id"
+      slotProps={{
+        root: {
+          id: 'checkbox-root-id',
+        },
+        input: {
+          className: 'my-input-class',
+          'aria-label': 'checkbox',
+          getRootRef: inputRef,
+        },
+      }}
+    >
+      Сповіщення ввімкнено
+    </Checkbox>
+  )
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Компонент `Checkbox` забезпечує базову доступність, використовуючи нативні `HTML`-елементи `input[type="checkbox"]` і `label`.
+
+Щоб задати доступне ім’я або опис, передайте `aria-labelledby`, `aria-label` або `aria-describedby`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="Checkbox">
+### Checkbox [#checkbox-api]
+
+### Checkbox.Input [#checkbox-input-api]
+
+</PropsTable>

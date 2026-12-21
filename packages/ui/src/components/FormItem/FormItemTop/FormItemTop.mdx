@@ -1,0 +1,36 @@
+import { Meta, Title, ArgTypes, Story, Stories, Description } from '@storybook/addon-docs/blocks';
+import { FormItemTop } from './FormItemTop';
+import { FormItemTopAside } from './FormItemTopAside';
+import { FormItemTopLabel } from './FormItemTopLabel';
+
+<Meta title="Forms/FormItem/Top Component" />
+
+Sometimes a field header is composite, i.e. contains several separate components
+to segment the information. In that case use the subcomponents,
+which let you build the header yourself and control the props passed
+to the components more flexibly (for example, for `a11y`):
+
+```jsx
+<FormItem
+  top={
+    <FormItem.Top>
+      <FormItem.TopLabel htmlFor="about">Additional information</FormItem.TopLabel>
+      <FormItem.TopAside id="counter">0/100</FormItem.TopAside>
+    </FormItem.Top>
+  }
+>
+  <Textarea id="about" name="about" />
+</FormItem>
+```
+
+<Title>FormItem.Top</Title>
+<Description of={FormItemTop} />
+<ArgTypes of={FormItemTop} />
+
+<Title>FormItem.TopLabel</Title>
+<Description of={FormItemTopLabel} />
+<ArgTypes of={FormItemTopLabel} />
+
+<Title>FormItem.TopAside</Title>
+<Description of={FormItemTopAside} />
+<ArgTypes of={FormItemTopAside} />

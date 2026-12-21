@@ -1,0 +1,137 @@
+---
+description: Перемикач для вибору одного варіанта з групи.
+tags: selection
+---
+
+<Overview group="forms">
+
+# Radio [tag:component]
+
+Перемикач для вибору одного варіанта з групи.
+Кругла мітка показує, чи вибрано варіант.
+
+</Overview>
+
+{/* @example-description: Вибір способу оплати за допомогою `Radio`. */}
+<Playground>
+  ```jsx
+  <Radio name="pay" value="cash">
+    Оплата готівкою
+  </Radio>
+  <Radio name="pay" value="card">
+    Оплата карткою
+  </Radio>
+  ```
+</Playground>
+
+## Режим роботи
+
+- У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте `defaultChecked`.
+- У контрольованому режимі передайте поточне значення в `checked` й оновлюйте його в обробнику `onChange`.
+
+Докладніше про режими роботи в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+```jsx
+// Неконтрольований стан, типово "вибрано"
+<Radio name="pay" value="card" defaultChecked>
+  Оплата карткою
+</Radio>;
+
+// Контрольований стан, значення "не вибрано"
+const [checked, setChecked] = React.useState(false);
+
+<Radio name="pay" value="card" checked={checked} onChange={(event) => setChecked(true)}>
+  Оплата карткою
+</Radio>;
+```
+
+> Властивість `value` задає значення вибраного варіанта, яке надсилається з формою. У прикладі поле `pay` отримає значення `card`.
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і показує, що він недоступний.
+
+{/* @example-description: `Radio` у неактивному стані `disabled` із попередньо встановленим вибором. */}
+<Playground>
+  ```jsx
+  <Radio name="pay" value="card" defaultChecked disabled>
+    Оплата карткою
+  </Radio>
+  ```
+</Playground>
+
+## Застосування компонента
+
+- Об’єднуйте в групу від двох до п’яти `Radio`. Якщо варіантів більше, розгляньте [`Select`](/components/select).
+- Для незалежного вибору одного параметра використовуйте [`Checkbox`](/components/checkbox) або [`Switch`](/components/switch).
+- Для вибору кількох варіантів зі списку використовуйте [`Checkbox`](/components/checkbox).
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості кореневому контейнеру й прихованому `input`, наприклад CSS-класи, атрибути `data-*` і `aria-*` або обробники подій. Для доступу до елемента передайте `getRootRef`.
+
+{/* @example-description: Кастомізація внутрішніх елементів `Radio` через `slotProps` і `getRootRef`. */}
+<Playground>
+  ```jsx
+  const inputRef = React.useRef();
+
+  return (
+    <Radio
+      defaultChecked={false}
+      className="my-root-class"
+      data-testid="radio-root"
+      id="radio-input-id"
+      slotProps={{
+        root: {
+          id: 'radio-root-id',
+        },
+        input: {
+          className: 'my-input-class',
+          'aria-label': 'radio',
+          getRootRef: inputRef,
+        },
+      }}
+    >
+      Оплата карткою
+    </Radio>
+  )
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+`Radio` використовує HTML-елементи `input[type="radio"]` і `label`.
+
+- Об’єднуйте пов’язані варіанти за допомогою [`RadioGroup`](/components/radio-group) або іншої обгортки з `role="radiogroup"`.
+- Передайте додатковий опис у `description`.
+- За потреби задайте доступне ім’я через `aria-label` або `aria-labelledby`.
+
+{/* @example-description: Використання `Radio` усередині `RadioGroup` з підписом через `FormItem` і `aria-labelledby`. */}
+<Playground>
+  ```jsx
+  <FormItem top="Виберіть посадку" topId="placement">
+    <RadioGroup aria-labelledby="placement">
+      <Radio name="fit" value="classic">
+        Classic
+      </Radio>
+      <Radio name="fit" value="regular">
+        Regular
+      </Radio>
+      <Radio name="fit" value="slim" disabled description="Немає в наявності">
+        Slim
+      </Radio>
+    </RadioGroup>
+  </FormItem>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Radio">
+### Radio [#radio-api]
+
+### Radio.Input [#radio-input-api]
+
+</PropsTable>

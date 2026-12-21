@@ -1,0 +1,60 @@
+---
+description: Кнопка, яка відкриває системний діалог вибору файлу.
+---
+
+<Overview group="forms">
+
+# File [tag:component]
+
+Кнопка відкриває системний діалог вибору файлу. Компонент приймає властивості [`Button`](/components/button) і стандартні атрибути `<input type="file" />`.
+
+</Overview>
+
+{/* @example-description: Базова кнопка `File` для відкриття системного діалогу вибору файлу. */}
+<Playground>
+  ```jsx
+  <FormItem top="Вкладення" htmlFor="file-attachment">
+    <File id="file-attachment" name="attachment">Виберіть файл</File>
+  </FormItem>
+  ```
+</Playground>
+
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості вкладеним елементам. Наприклад, CSS-класи, атрибути `data-*` і `aria-*`, обробники подій або `getRootRef` для доступу до елемента.
+
+{/* @example-description: Кастомізація внутрішніх елементів `File` через `slotProps` і `getRootRef`. */}
+<Playground>
+  ```jsx
+  const inputRef = React.useRef();
+
+  return (
+    <File
+      className="my-root-class"
+      data-testid="file-root"
+      id="file-input-id"
+      slotProps={{
+        root: {
+          id: 'file-root-id',
+        },
+        input: {
+          className: 'my-input-class',
+          'aria-label': 'file',
+          getRootRef: inputRef,
+        },
+      }}
+    >
+      Виберіть файл
+    </File>
+  )
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Компонент використовує стандартний елемент `<input type="file" />`. Щоб описати дію, додайте підпис через `FormItem` або зв’яжіть поле з текстом через `aria-describedby` чи `aria-labelledby`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="File" />

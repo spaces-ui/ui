@@ -1,0 +1,254 @@
+---
+description: Контейнер для багатоколонкового інтерфейсу.
+tags: navigation
+keywords:
+  - SplitCol
+---
+
+<Overview group="layout">
+
+# SplitLayout [tag:component]
+
+`SplitLayout` організовує багатоколонковий інтерфейс. Для кожної колонки використовуйте [`SplitCol`](#split-col).
+
+Щоб додати бічні відступи екранам на базі [`Panel`](/components/panel), передайте в [`SplitCol`](#split-col) властивість `autoSpaced`.
+
+Пов’язані сторінки й компоненти:
+
+- [Навігація](/overview/navigation)
+- [`Panel`](/components/panel)
+- [`PanelHeader`](/components/panel-header)
+
+</Overview>
+
+import { FixedLayoutWrapper } from '@/components/wrappers';
+
+<Playground hide>
+
+```jsx
+const { viewWidth } = useAdaptivityConditionalRender();
+
+return (
+  <SplitLayout>
+    {viewWidth.tabletPlus && (
+      <SplitCol className={viewWidth.tabletPlus.className}>
+        <div
+          style={{
+            padding: 12,
+            color: 'white',
+            backgroundColor: 'tomato',
+          }}
+        >
+          Фіксована колонка ліворуч
+        </div>
+      </SplitCol>
+    )}
+    <SplitCol>
+      <div
+        style={{
+          padding: 12,
+          color: 'white',
+          backgroundColor: 'steelblue',
+        }}
+      >
+        Колонка праворуч
+        {viewWidth.tabletMinus && (
+          <p className={viewWidth.tabletMinus.className}>
+            ⚠️ колонку ліворуч приховано за умовою адаптивності
+          </p>
+        )}
+      </div>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+</Playground>
+
+{/* @example-description: Базовий приклад `SplitLayout` із двома колонками й адаптивним приховуванням бічної колонки на вузьких екранах. */}
+<Playground Wrapper={FixedLayoutWrapper}>
+
+```jsx
+const { viewWidth } = useAdaptivityConditionalRender();
+
+return (
+  <SplitLayout>
+    {viewWidth.tabletPlus && (
+      <SplitCol fixed width={280} maxWidth={280} className={viewWidth.tabletPlus.className}>
+        <div
+          style={{
+            padding: 12,
+            color: 'white',
+            backgroundColor: 'tomato',
+          }}
+        >
+          Фіксована колонка ліворуч
+        </div>
+      </SplitCol>
+    )}
+    <SplitCol>
+      <div
+        style={{
+          padding: 12,
+          color: 'white',
+          backgroundColor: 'steelblue',
+        }}
+      >
+        Колонка праворуч
+        {viewWidth.tabletMinus && (
+          <p className={viewWidth.tabletMinus.className}>
+            ⚠️ колонку ліворуч приховано за умовою адаптивності
+          </p>
+        )}
+      </div>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+</Playground>
+
+## Застосування компонента
+
+<Callout>Використовуйте один `SplitLayout` на весь застосунок.</Callout>
+
+Розмістіть `SplitLayout` ближче до кореня застосунку. [Попереднє налаштування навігації](/overview/navigation#initial-setup).
+
+## Вирівнювання
+
+Властивість `center` керує горизонтальним вирівнюванням вмісту.
+
+- `true` — увесь вміст вирівнюється за центром;
+- `false` — вирівнювання не застосовується.
+
+## Наскрізна шапка
+
+Щоб додати спільну шапку над колонками, передайте [`PanelHeader`](/components/panel-header) у властивість `header`.
+
+{/* @example-description: Спільна шапка `PanelHeader` над колонками через властивість `header`. */}
+<Playground Wrapper={FixedLayoutWrapper}>
+
+```jsx
+const platform = usePlatform();
+const hasHeader = platform !== 'web';
+const { viewWidth } = useAdaptivityConditionalRender();
+
+return (
+  <SplitLayout header={hasHeader && <PanelHeader delimiter="none" />}>
+    {viewWidth.tabletPlus && (
+      <SplitCol className={viewWidth.tabletPlus.className} fixed width={280} maxWidth={280}>
+        <Panel layoutMode="card">
+          {hasHeader && <PanelHeader />}
+          <Group>
+            <Box padding="system">Колонка ліворуч</Box>
+          </Group>
+        </Panel>
+      </SplitCol>
+    )}
+    <SplitCol maxWidth="560px" stretchedOnMobile autoSpaced>
+      <Panel layoutMode="card">
+        <PanelHeader>Шапка</PanelHeader>
+        <Group layoutMode="card">
+          <Box padding="system">Колонка праворуч</Box>
+        </Group>
+      </Panel>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+</Playground>
+
+<Callout>
+На платформі `web` властивість `header` можна не вказувати. Платформу визначає хук [`usePlatform`](/components/platform-provider#use-platform).
+
+```jsx showLineNumbers filename="src/App.tsx"
+import { SplitLayout, SplitCol, usePlatform } from '@spaces-ui/ui';
+
+export default function App() {
+  const platform = usePlatform();
+  const hasHeader = platform !== 'web';
+
+  return (
+    <SplitLayout header={hasHeader && <PanelHeader delimiter="none" />}>
+      {/* решта вмісту */}
+    </SplitLayout>
+  );
+}
+```
+
+</Callout>
+
+## Кастомізація
+
+Передавайте властивості внутрішнім елементам через `slotProps`. Це можуть бути CSS-класи, атрибути `data-*` і `aria-*`,
+обробники подій або `getRootRef` для доступу до DOM-елемента.
+
+{/* @example-description: Кастомізація `SplitLayout` через `slotProps` із додаванням класів, `data-testid` і посилання на внутрішній контейнер. */}
+<Playground Wrapper={FixedLayoutWrapper}>
+
+```jsx
+const { viewWidth } = useAdaptivityConditionalRender();
+const contentRef = React.useRef();
+
+return (
+  <SplitLayout
+    className="my-root-class"
+    data-testid="split-layout-root"
+    slotProps={{
+      content: {
+         className: 'my-content-class',
+        'data-testid': 'split-layout-content',
+        getRootRef: contentRef,
+      },
+    }}
+  >
+    {viewWidth.tabletPlus && (
+      <SplitCol fixed width={280} maxWidth={280} className={viewWidth.tabletPlus.className}>
+        <div
+          style={{
+            padding: 12,
+            color: 'white',
+            backgroundColor: 'tomato',
+          }}
+        >
+          Фіксована колонка ліворуч
+        </div>
+      </SplitCol>
+    )}
+    <SplitCol>
+      <div
+        style={{
+          padding: 12,
+          color: 'white',
+          backgroundColor: 'steelblue',
+        }}
+      >
+        Колонка праворуч
+        {viewWidth.tabletMinus && (
+          <p className={viewWidth.tabletMinus.className}>
+            ⚠️ колонку ліворуч приховано за умовою адаптивності
+          </p>
+        )}
+      </div>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+</Playground>
+
+
+## SplitCol [#split-col] [tag:component]
+
+import SplitColContent from './_partials/split-col-content.mdx';
+
+<SplitColContent />
+
+## Властивості й методи [#api]
+
+<PropsTable name={["SplitLayout", "SplitCol"]}>
+### SplitLayout [#split-layout-api]
+
+### SplitCol [#split-col-api]
+
+</PropsTable>

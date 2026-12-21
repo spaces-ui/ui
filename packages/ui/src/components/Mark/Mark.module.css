@@ -1,0 +1,8 @@
+.host {
+  padding: 2px;
+  margin: -2px;
+  color: inherit;
+  /* Override the browser defaults */
+  background-color: var(--spaces--color_background_accent_themed_alpha);
+  border-radius: 4px;
+}

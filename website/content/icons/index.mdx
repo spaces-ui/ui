@@ -1,0 +1,105 @@
+import { Icons } from "../../components/mdx/Icons/Icons";
+import { IconsPage } from "../../components/mdx/Icons/IconsPage";
+import { DoGrid } from "../../components/mdx/Do/DoGrid";
+import { DoBlock } from "../../components/mdx/Do/DoBlock";
+import {
+  DoPixelGrid,
+  DontPixelGrid,
+} from "../../components/examples/icons/index/DoPixelGrid";
+import { BlockWrapper } from "@/components/wrappers";
+
+<IconsPage>
+
+<Overview type="doc">
+# Іконки
+
+Набір SVG-іконок у вигляді React-компонентів.
+
+</Overview>
+
+<Icons />
+
+## Використання іконок
+
+Встановіть пакет `@spaces-ui/icons`:
+
+<PackageManagers
+  npm="npm i --save @spaces-ui/icons"
+  yarn="yarn add @spaces-ui/icons"
+  pnpm="pnpm add @spaces-ui/icons"
+/>
+
+Імпортуйте іконку й використовуйте її як React-компонент:
+
+```tsx
+import { Icon24Cancel } from "@spaces-ui/icons";
+
+<Icon24Cancel />;
+```
+
+## Стилізація
+
+Щоб змінити колір іконки, задайте CSS-властивість `color` самій іконці або батьківському елементу. Заливка SVG використовує `fill: currentColor` і приймає цей колір.
+
+<Playground>
+```tsx
+const [color, setColor] = React.useState("#447bba");
+const inputOnChange = (event) => setColor(event.target.value);
+
+return (
+
+<Box>
+  <Flex padding="m" justify="center" style={{ color }}>
+    <Icon56PaletteOutline />
+  </Flex>
+
+  <FormItem htmlFor="color" top="Колір">
+    <Input
+      after={
+        <input
+          id="color"
+          type="color"
+          style={{
+            border: 'none',
+            background: 'none',
+            width: 24,
+            height: 24,
+          }}
+          value={color}
+          onChange={inputOnChange}
+        />
+      }
+      value={color}
+      onChange={inputOnChange}
+      />
+  </FormItem>
+</Box>
+)
+```
+</Playground>
+
+## Розміри іконок
+
+Число в назві компонента задає розмір іконки в пікселях. Наприклад, `Icon24FolderAdd` розрахована на 24 × 24 пікселі.
+
+Вибирайте іконку потрібного розміру з набору. Її контури вирівняно за піксельною сіткою. Під час масштабування вони можуть опинитися між пікселями: іконка стане розмитою, а обведення матиме нерівномірний вигляд.
+
+<DoGrid>
+  <DoBlock mode="positive" caption="Використовуйте іконку в початковому розмірі">
+    <DoPixelGrid />
+    ```tsx
+    <Icon24FolderAdd />
+    ```
+  </DoBlock>
+  <DoBlock
+    mode="negative"
+    caption="Масштабування може зробити іконку розмитою"
+  >
+    <DontPixelGrid />
+    ```tsx
+    <Icon24FolderAdd width={32} height={32} />
+    ```
+  </DoBlock>
+</DoGrid>
+
+</IconsPage>

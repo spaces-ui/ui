@@ -1,0 +1,11 @@
+.icon {
+  display: block;
+}
+
+.colorMedium {
+  color: var(--spaces--color_icon_medium);
+}
+
+.colorPrimary {
+  color: var(--spaces--color_icon_primary);
+}

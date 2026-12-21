@@ -1,0 +1,121 @@
+---
+description: Розширена версія SimpleCell з підтримкою видалення, перетягування й вибору елементів.
+tags: list
+keywords:
+  - Cell.Checkbox
+  - List
+---
+
+<Overview group="buttons">
+
+# Cell [tag:component]
+
+Розширена версія [`SimpleCell`](/components/simple-cell) з підтримкою видалення, перетягування й вибору елементів.
+
+</Overview>
+
+{/* @example-description: Базовий `Cell` у режимі вибору з аватаром на початку рядка. */}
+<Playground>
+  ```jsx
+  <Cell name="selected-user" mode="selectable" before={<Avatar />}>
+    Петро Коваленко
+  </Cell>
+  ```
+</Playground>
+
+## Основні режими
+
+### `mode="removable"`
+
+Додає кнопку видалення:
+
+{/* @example-description: `Cell` з підтримкою видалення через `mode="removable"` і `onRemove`. */}
+<Playground>
+  ```jsx
+  <Cell
+    mode="removable"
+    before={<Avatar />}
+    onRemove={() => alert('Обробник видалення')}
+  >
+    Петро Коваленко
+  </Cell>
+  ```
+</Playground>
+
+### `mode="selectable"`
+
+Додає чекбокс вибору:
+
+{/* @example-description: `Cell` із чекбоксом вибору в режимі `selectable`. */}
+<Playground>
+  ```jsx
+  <Cell mode="selectable" before={<Avatar />}>
+    Петро Коваленко
+  </Cell>
+  ```
+</Playground>
+
+### `draggable`
+
+Вмикає перетягування. Використовуйте `Cell` з `draggable` усередині [`List`](#list).
+
+### Обмеження
+
+- Перетягування працює лише всередині `List`.
+- Не змінює порядок `DOM`-елементів автоматично.
+
+## Комбінування режимів
+
+Перетягування можна поєднувати з одним із режимів — `mode="removable"` або `mode="selectable"`.
+
+## Cell.Checkbox [tag:component]
+
+Передайте `Cell.Checkbox` у `before` або `after`, щоб розмістити чекбокс збоку. Підкомпонент дає змогу змінити й вигляд чекбокса.
+
+{/* @example-description: Власне розміщення `Cell.Checkbox` у правій частині комірки через `after`. */}
+<Playground>
+  ```jsx
+  <Cell Component="label" after={<Cell.Checkbox />}>
+    Елемент із чекбоксом
+  </Cell>
+  ```
+</Playground>
+
+### Доступність (a11y) [#a11y]
+
+- З `mode="selectable"` компонент використовує тег `label`, щоб зв’язати комірку з чекбоксом.
+- Кнопка для перетягування має текст для скрінрідера, його можна перевизначити за допомогою властивості `draggerLabel`.
+- Також варто ознайомитися з [рекомендаціями щодо доступності компонента `SimpleCell`](/components/simple-cell#a11y).
+
+## List [#list] [tag:component]
+
+import ListContent from './_partials/list-content.mdx';
+
+<ListContent />
+
+## Стан завантаження
+
+Збережіть розмір аватара й кількість рядків тексту. Передайте заглушки в `before`, `subtitle` і `children`.
+
+{/* @example-description: Заглушка `Cell` з аватаром і двома рядками тексту. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Cell
+      before={<Skeleton width={48} height={48} borderRadius="50%" />}
+      subtitle={<Skeleton width={90} />}
+    >
+      <Skeleton width={140} />
+    </Cell>
+  </Group>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name={["Cell", "List"]}>
+### Cell [#cell-api]
+
+### List [#list-api]
+
+</PropsTable>

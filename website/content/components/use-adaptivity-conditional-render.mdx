@@ -1,0 +1,80 @@
+---
+description: Умови видимості інтерфейсу для різних параметрів адаптивності.
+---
+
+<Overview type="hook" forcedPath="hooks/useAdaptivityConditionalRender/useAdaptivityConditionalRender.tsx">
+# useAdaptivityConditionalRender
+
+Хук повертає умови для [параметрів адаптивності](/overview/adaptivity#adaptivity-props) і CSS-класи, які перемикають видимість елемента. Для цього він використовує [медіавирази CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/@media).
+
+Пов’язані сторінки:
+
+- [Адаптивність](/overview/adaptivity)
+- [Серверний рендер | Примітка щодо адаптивності](/overview/ssr#adaptivity-note)
+
+</Overview>
+
+## Коли використовувати? [#when-to-use]
+
+Використовуйте хук, щоб показати або приховати елемент інтерфейсу на потрібному брейкпоінті.
+
+## API
+
+### Значення, що повертається
+
+Об’єкт з адаптивними умовами:
+
+| Властивість  | Тип                                                | Опис                                                                     |
+| ------------ | -------------------------------------------------- | ------------------------------------------------------------------------ |
+| `density`    | `Record<'compact' \| 'regular', false \| { className: string }>` | Умови для щільності інтерфейсу.                                          |
+| `viewWidth`  | `Record<'smallTabletMinus' \| 'smallTabletPlus' \| 'tabletMinus' \| 'tabletPlus', false \| { className: string }>` | Умови для брейкпоінтів ширини екрана.                                    |
+| `deviceType` | `Record<'mobile' \| 'desktop', false \| { className: string }>` | Умови для типу пристрою.                                                 |
+| `sizeX`      | `Record<'compact' \| 'regular', false \| { className: string }>` | Застаріле поле. Використовуйте `density`.                                |
+| `sizeY`      | `Record<'compact' \| 'regular', false \| { className: string }>` | Застаріле поле. Використовуйте `density`.                                |
+
+## Особливості роботи [#behavior-specifics]
+
+Кожна умова може мати два значення.
+
+- `false` — елемент для цієї умови виводити не треба. Наприклад, з `<AdaptivityProvider viewWidth={ViewWidth.MOBILE}>` умова `viewWidth.tabletPlus` дорівнює `false`, бо провайдер завжди використовує мобільний режим.
+- `{ className: string }` — CSS-клас із медіавиразом. Коли умова не виконується, клас приховує елемент через `display: none`. Якщо [`AdaptivityProvider`](/components/adaptivity-provider) уже задав відповідне значення, `className` буде порожнім рядком.
+
+## Приклад використання [#example]
+
+Щоб показувати додаткову колонку лише за умови `tabletPlus`, застосуйте до неї `className` із хука.
+
+{/* @example-description: Колонка для tabletPlus. */}
+<Playground direction="column" align="stretch">
+  ```jsx
+  const { viewWidth, density } = useAdaptivityConditionalRender();
+
+  return (
+    <Flex direction="column" gap="m" inlineSize="100%">
+      <Caption level="1">
+        `tabletPlus`: {viewWidth.tabletPlus ? "активний" : "вимкнений (перевизначено через AdaptivityProvider)"}
+      </Caption>
+      <Caption level="1">
+        `density.compact`: {density.compact ? "активний" : "вимкнений (перевизначено через AdaptivityProvider)"}
+      </Caption>
+
+      <Group>
+        <Flex direction="column" gap="xl">
+          {viewWidth.tabletPlus && (
+            <Card className={viewWidth.tabletPlus.className}>
+              <Box padding="system">
+                Додаткова колонка (видно лише на tabletPlus)
+              </Box>
+            </Card>
+          )}
+
+          <Card>
+            <Box padding="system">
+              Основний вміст
+            </Box>
+          </Card>
+        </Flex>
+      </Group>
+    </Flex>
+  );
+  ```
+</Playground>

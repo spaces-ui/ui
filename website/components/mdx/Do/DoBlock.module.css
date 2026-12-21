@@ -1,0 +1,25 @@
+.block {
+  margin-block-start: var(--spaces--spacing_size_xl);
+  background-color: var(--spaces--color_background_tertiary);
+  border: 1px solid var(--spaces_docs--color_stroke_separator_secondary);
+  border-radius: var(--spaces--spacing_size_m);
+}
+
+.footer {
+  background-color: var(--spaces--color_background_secondary);
+  border-block-start: 1px solid var(--spaces_docs--color_stroke_separator_secondary);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.positiveFooter {
+  color: var(--spaces--color_text_positive);
+}
+
+.warningFooter {
+  color: var(--spaces--color_icon_warning);
+}
+
+.negativeFooter {
+  color: var(--spaces--color_text_negative);
+}

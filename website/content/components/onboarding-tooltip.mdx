@@ -1,0 +1,97 @@
+---
+description: Підказка для знайомства з новими функціями інтерфейсу.
+tags: overlay
+---
+
+<Overview group="utils">
+
+# OnboardingTooltip [tag:component]
+
+Підказка для знайомства з новими функціями інтерфейсу.
+
+</Overview>
+
+> Для показу спливної підказки після натискання або наведення використовуйте [`Tooltip`](/components/tooltip).
+
+import { OnboardingTooltipWrapper } from '@/components/wrappers';
+
+<Playground hide Wrapper={OnboardingTooltipWrapper}>
+  ```jsx
+  <OnboardingTooltip shown disableFlipMiddleware disableShiftMiddleware placement="bottom" description="Оновлений розділ допоможе знайти друзів">
+    <Icon20UserCheckOutline />
+  </OnboardingTooltip>
+  ```
+</Playground>
+
+{/* @example-description: `OnboardingTooltip` знайомить користувача з оновленим розділом. */}
+<Playground Wrapper={OnboardingTooltipWrapper}>
+  ```jsx
+  <OnboardingTooltip shown description="Оновлений розділ допоможе знайти друзів">
+    <Icon20UserCheckOutline />
+  </OnboardingTooltip>
+  ```
+</Playground>
+
+## Коли показувати підказку [#concept]
+
+Показуйте підказку користувачеві один раз і зберігайте факт показу між сесіями. Радимо показувати її, щойно потрібний елемент з’являється в області перегляду. Для цього використовуйте [Intersection Observer API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API).
+
+> Показуйте по одній підказці. Відкривайте наступну після закриття поточної.
+
+## Використання
+
+Щоб додати підказку до елемента інтерфейсу, огорніть його в `OnboardingTooltip`.
+
+## OnboardingTooltipContainer [tag:component]
+
+Усередині [`Panel`](/components/panel), [`PanelHeader`](/components/panel-header) і [`FixedLayout`](/components/fixed-layout) позиціонування підказки налаштовується автоматично.
+
+В інших контейнерах використовуйте `OnboardingTooltipContainer`.
+
+- У контейнері з прокручуванням замініть один із непрокручуваних вкладених елементів на `OnboardingTooltipContainer`. Задайте йому `position: relative` або інше значення, відмінне від `static`.
+- Усередині елемента з `position: fixed` використовуйте `<OnboardingTooltipContainer fixed>`.
+
+## Колірні варіанти
+
+{/* @example-description: Демонстрація колірних варіантів `OnboardingTooltip` через властивість `appearance`. */}
+<Playground Wrapper={OnboardingTooltipWrapper}>
+  ```jsx
+  <OnboardingTooltip placement="bottom" description={`appearance="accent"`} appearance="accent">
+    <div style={{ width: 50, margin: 10 }}>
+      <Avatar />
+    </div>
+  </OnboardingTooltip>
+  <OnboardingTooltip placement="top" description={`appearance="neutral"`} appearance="neutral">
+    <div style={{ width: 50, margin: 10 }}>
+      <Avatar />
+    </div>
+  </OnboardingTooltip>
+  <OnboardingTooltip placement="bottom" description={`appearance="white`} appearance="white">
+    <div style={{ width: 50, margin: 10 }}>
+      <Avatar />
+    </div>
+  </OnboardingTooltip>
+  <OnboardingTooltip placement="top" description={`appearance="black"`} appearance="black">
+    <div style={{ width: 50, margin: 10 }}>
+      <Avatar />
+    </div>
+  </OnboardingTooltip>
+  <OnboardingTooltip
+    placement="bottom"
+    description={`appearance="inversion"`}
+    appearance="inversion"
+  >
+    <div style={{ width: 50, margin: 10 }}>
+      <Avatar />
+    </div>
+  </OnboardingTooltip>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+`OnboardingTooltip` з роллю `dialog` повинен мати доступне ім’я. Задайте його через `title`, `aria-label` або `aria-labelledby`, щоб скрінрідер міг оголосити призначення підказки.
+
+## Властивості й методи [#api]
+
+<PropsTable name="OnboardingTooltip" />

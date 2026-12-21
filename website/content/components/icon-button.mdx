@@ -1,0 +1,73 @@
+---
+description: Кнопка з іконкою без видимого тексту.
+---
+
+<Overview group="buttons">
+
+# IconButton [tag:component]
+
+Кнопка з іконкою без видимого тексту. Успадковує властивості [`Tappable`](/components/tappable), зокрема `onClick`, `disabled` і `href`. Властивість `label` задає підпис для скрінрідера.
+
+</Overview>
+
+{/* @example-description: Базова кнопка-іконка `IconButton` з підписом для скрінрідера через `label`. */}
+<Playground>
+  ```jsx
+  <IconButton label="Видалити" onClick={() => {}}>
+    <Icon16Delete />
+  </IconButton>
+  ```
+</Playground>
+
+## Вміст
+
+Передайте іконку в `children`. Рекомендовані розміри — 16, 24, 28 або 36 пікселів.
+
+## Доступність (a11y) [#a11y]
+
+Компонент використовує тег `<button>` типово й `<a>`, якщо задано `href`. Підтримує стандартні атрибути `aria-*`.
+
+> Якщо одночасно передано властивості `href` і `disabled`, компонент вимикає `href`,
+> щоб відповідати вимогам доступності. За можливості уникайте такої комбінації.
+
+Задайте підпис у `label`, щоб скрінрідер міг озвучити призначення кнопки.
+
+### Альтернативні способи:
+
+- Огорніть текст у `VisuallyHidden` і передайте його в `children` разом з іконкою.
+
+  ```jsx
+  <IconButton>
+    <VisuallyHidden>Пошук</VisuallyHidden>
+    <Icon16Search />
+  </IconButton>
+  ```
+
+- Задайте підпис в `aria-label`.
+
+  ```jsx
+  <IconButton aria-label="Пошук">
+    <Icon16Search />
+  </IconButton>
+  ```
+
+- Передайте підпис у `title`.
+
+  ```jsx
+  <IconButton title="Пошук">
+    <Icon16Search />
+  </IconButton>
+  ```
+
+- Розмістіть підпис в окремому елементі й вкажіть його `id` в `aria-labelledby`.
+
+  ```jsx
+  <span id="search-label">Пошук</span>
+  <IconButton aria-labelledby="search-label">
+  <Icon16Search />
+  </IconButton>
+  ```
+
+## Властивості й методи [#api]
+
+<PropsTable name="IconButton" />

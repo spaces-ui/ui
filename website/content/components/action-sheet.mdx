@@ -1,0 +1,232 @@
+---
+description: Спливне меню зі списком дій.
+keywords:
+  - ActionSheetItem
+---
+
+<Overview group="modals">
+
+# ActionSheet [tag:component]
+
+Спливне меню зі списком дій.
+Вигляд залежить від платформи й розміру екрана. На iOS компонент поводиться як [нативне меню дій](https://developer.apple.com/design/human-interface-guidelines/action-sheets/).
+Додавайте пункти меню за допомогою [`ActionSheetItem`](#action-sheet-item).
+
+</Overview>
+
+<Playground hide>
+
+```jsx
+<ActionSheet mode="sheet" onClosed={() => {}}>
+  <ActionSheetItem>Слухати далі</ActionSheetItem>
+  <ActionSheetItem>Поділитися</ActionSheetItem>
+  <ActionSheetItem>Скопіювати посилання</ActionSheetItem>
+</ActionSheet>
+```
+
+</Playground>
+
+{/* @example-description: Базовий приклад використання ActionSheet. */}
+<Playground>
+
+```jsx
+const [actionSheet, setActionSheet] = React.useState(null);
+const targetRef = React.useRef(null);
+
+function handleClose() {
+  setActionSheet(null);
+}
+
+function handleOpen() {
+  setActionSheet(
+    <ActionSheet toggleRef={targetRef} onClosed={handleClose}>
+      <ActionSheetItem>Слухати далі</ActionSheetItem>
+      <ActionSheetItem>Поділитися</ActionSheetItem>
+      <ActionSheetItem>Скопіювати посилання</ActionSheetItem>
+    </ActionSheet>,
+  );
+}
+
+return (
+  <>
+    {actionSheet}
+    <Button getRootRef={targetRef} onClick={handleOpen} aria-expanded={Boolean(actionSheet)}>
+      Туц-туц
+    </Button>
+  </>
+);
+```
+
+</Playground>
+
+Показуйте `ActionSheet`, коли треба запропонувати варіанти у відповідь на дію користувача. Наприклад, під час скасування редагування листа запропонуйте «Видалити зміни», «Зберегти чернетку» і «Повернутися до редагування».
+
+> Apple радить додавати в меню не більше чотирьох дій, включно зі «Скасувати».
+
+> Для підтвердження дій і попереджень використовуйте [`Alert`](/components/alert).
+
+## Обов’язкові властивості
+
+### `onClosed`
+
+Компонент викликає `onClosed` після завершення анімації закриття. Видаліть `ActionSheet` із DOM у цьому обробнику, інакше прозора підкладка заважатиме взаємодіяти зі сторінкою й повторно відкрити меню.
+
+Функція отримує об’єкт з інформацією про причину закриття:
+
+```jsx
+function handleClosed({ closedBy }) {
+  if (closedBy === 'action-item') {
+    // закриття сталося через вибір дії зі списку
+  } else if (closedBy === 'cancel-item') {
+    // закриття сталося через натискання кнопки скасування
+  } else {
+    // закриття сталося з інших причин (наприклад, клік поза спливним вікном)
+  }
+}
+```
+
+### `toggleRef` (якірний елемент)
+
+Передайте в `toggleRef` посилання на елемент, поруч з яким відкриється меню в режимі `menu`. Це посилання потрібне й тоді, коли компонент вибирає режим автоматично. Радимо передавати [ref-об’єкт](https://react.dev/learn/manipulating-the-dom-with-refs).
+
+## Режими відображення
+
+Властивість `mode` задає режим відображення. Типово компонент вибирає режим за розміром екрана.
+
+- `"sheet"` — вікно біля нижнього краю екрана. Типово на мобільних пристроях.
+- `"menu"` — меню біля якірного елемента. Типово на настільних пристроях.
+
+## Шапка
+
+Передайте заголовок меню в `title`, а опис — у `description`.
+
+```jsx
+<ActionSheet title="Виберіть дію" description="Це опис для списку дій">
+  <ActionSheetItem>Дія 1</ActionSheetItem>
+  <ActionSheetItem>Дія 2</ActionSheetItem>
+  <ActionSheetItem>Дія 3</ActionSheetItem>
+</ActionSheet>
+```
+
+## Позиціонування
+
+### `placement`
+
+`placement` задає бажане положення меню відносно якірного елемента. Властивість діє в режимі `menu`, зокрема й під час автоматичного вибору режиму. Якщо в заданому положенні бракує місця, компонент вибирає інше. Підтримуються значення бібліотеки [Floating UI](https://floating-ui.com/docs/tutorial#placements).
+
+### `popupOffsetDistance`
+
+Властивість `popupOffsetDistance` задає відступ від якірного елемента в пікселях.
+
+## Стилізація спливної панелі
+
+Використовуйте `slotProps.dropdown.style` і `slotProps.dropdown.className`, щоб налаштувати панель
+із заголовком і списком дій у режимах `menu` і `sheet`:
+
+```jsx
+<ActionSheet
+  toggleRef={toggleRef}
+  onClosed={handleClosed}
+  slotProps={{ dropdown: { style: { maxWidth: 350 } } }}
+>
+  <ActionSheetItem>Дія</ActionSheetItem>
+</ActionSheet>
+```
+
+Обмеження ширини через `style` самого `ActionSheet` звужує також підкладку й область кліку назовні.
+Перенесіть такі стилі в `slotProps.dropdown.style`, щоб підкладка займала всю доступну область.
+У режимі `menu` стилі слота мають пріоритет над однойменними стилями з `style`.
+
+## Браузерні події
+
+### Click Event
+
+Типово подія `click` не спливає. Передайте `allowClickPropagation`, щоб батьківські елементи отримували подію, наприклад для аналітики.
+
+## Керування фокусом
+
+### `autoFocus`
+
+Під час відкриття меню компонент типово переводить фокус на перший інтерактивний елемент. Щоб вимкнути автоматичне встановлення фокусу, передайте `autoFocus={false}`.
+
+Щоб перевести фокус на контейнер меню, передайте `autoFocus="root"`. Так можна уникнути появи підказки в першого інтерактивного елемента одразу під час відкриття.
+
+### `restoreFocus`
+
+Після закриття меню компонент типово повертає фокус на останній активний елемент. Щоб вимкнути відновлення фокусу, передайте `restoreFocus={false}`.
+
+У `restoreFocus` також можна передати функцію. Поверніть `HTMLElement`, щоб перевести фокус на цей елемент, `false`, щоб не відновлювати його, або `true`, щоб застосувати типову поведінку.
+
+### `timeout`
+
+Задає затримку (у мілісекундах) під час встановлення й відновлення фокусу.
+
+## Кнопка «Скасувати» [#cancel-item]
+
+Згідно з рекомендаціями **Apple**, в `ActionSheet` має бути варіант дії «Скасувати», що закриває вікно без виконання додаткових дій.
+
+Передайте власну кнопку «Скасувати» в `iosCloseItem`. Типово `ActionSheet` використовує `ActionSheetDefaultIosCloseItem`.
+
+> Властивість діє лише на iOS у режимі `sheet`, зокрема й під час автоматичного вибору режиму.
+
+```jsx
+import { ActionSheet, ActionSheetDefaultIosCloseItem } from '@spaces-ui/ui';
+
+<ActionSheet
+  iosCloseItem={<ActionSheetDefaultIosCloseItem>{cancelLabel}</ActionSheetDefaultIosCloseItem>}
+>
+  {/* ActionSheetItem */}
+  {/* ActionSheetItem */}
+  {/* ActionSheetItem */}
+</ActionSheet>;
+```
+
+Щоб налаштувати стандартну кнопку, передайте її властивості в `slotProps.iosCloseItem`.
+
+```jsx
+<ActionSheet
+  slotProps={{
+    iosCloseItem: {
+      children: cancelLabel,
+    },
+  }}
+>
+  {/* ActionSheetItem */}
+  {/* ActionSheetItem */}
+  {/* ActionSheetItem */}
+</ActionSheet>;
+```
+
+## ActionSheetDefaultIosCloseItem [#action-sheet-default-ios-close-item]
+
+Кнопка «Скасувати» для `ActionSheet` на iOS.
+
+Радимо використовувати цей компонент замість застарілих `mode="cancel"` і `isCancelItem` в `ActionSheetItem`.
+
+<Playground>
+  ```jsx
+  <ActionSheetDefaultIosCloseItem>Скасувати</ActionSheetDefaultIosCloseItem>
+  ```
+</Playground>
+
+## ActionSheetItem [#action-sheet-item]
+
+import ActionSheetItemContent from './_partials/action-sheet-item-content.mdx';
+
+<ActionSheetItemContent />
+
+## Доступність (a11y) [#a11y]
+
+- Типово `ActionSheet` встановлює `role="dialog"` і `aria-modal="true"`. Поки діалог відкритий, з рештою сторінки взаємодіяти не можна. Щоб змінити значення цих атрибутів, передайте їх компоненту.
+- Укажіть `aria-expanded` на елементі, який відкриває меню.
+- З `selectable={true}` задайте всім `ActionSheetItem` однаковий `name`, щоб пунктами можна було переміщатися як групою радіокнопок.
+- Для пункту, який можна вибрати, компонент використовує тег `label`, в інших випадках — `div`.
+
+## Властивості й методи [#api]
+
+<PropsTable name={["ActionSheet", "ActionSheetItem"]}>
+### ActionSheet [#action-sheet-api]
+
+### ActionSheetItem [#action-sheet-item-api]
+
+</PropsTable>

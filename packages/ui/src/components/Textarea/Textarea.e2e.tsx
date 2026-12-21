@@ -1,0 +1,48 @@
+import { test } from '@spaces-ui-e2e/test';
+import { Platform } from '../../lib/platform';
+test('Textarea', async ({ mount, expectScreenshotClippedToContent, componentPlaygroundProps }) => {
+  await mount('TextareaPlayground', componentPlaygroundProps);
+  await expectScreenshotClippedToContent();
+});
+
+test.describe('Textarea', () => {
+  test.use({
+    onlyForPlatforms: [Platform.ANDROID],
+    onlyForColorSchemes: ['light'],
+  });
+
+  test('fits size to content', async ({
+    mount,
+    page,
+    expectScreenshotClippedToContent,
+    componentPlaygroundProps,
+  }) => {
+    await mount('TextareaStatePlayground', componentPlaygroundProps);
+
+    await page.locator('#textarea').fill('1\n2\n3\n4\n5\n6\n7\n8');
+
+    await page.locator('#textarea').blur(); // so the outline does not flake
+
+    await expectScreenshotClippedToContent();
+
+    for (let i = 0; i < 12; i++) {
+      await page.press('#textarea', 'Backspace');
+    }
+
+    await page.locator('#textarea').blur(); // so the outline does not flake
+
+    await expectScreenshotClippedToContent();
+  });
+
+  test('State: Focus Visible', async ({
+    mount,
+    page,
+    expectScreenshotClippedToContent,
+    componentPlaygroundProps,
+  }) => {
+    await mount('TextareaStatePlayground', componentPlaygroundProps);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.keyboard.press('Tab');
+    await expectScreenshotClippedToContent();
+  });
+});

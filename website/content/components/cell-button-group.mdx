@@ -1,0 +1,97 @@
+---
+description: Група кнопок CellButton із роздільниками.
+tags: buttons, list
+---
+
+<Overview group="layout">
+
+# CellButtonGroup [tag:component]
+
+Група кнопок [`CellButton`](/components/cell-button) для пов’язаних дій у списку.
+
+Пов’язані компоненти:
+
+- [`CellButton`](/components/cell-button)
+
+</Overview>
+
+{/* @example-description: Група з двох `CellButton` із роздільником для пов’язаних дій. */}
+<Playground>
+  ```jsx
+  <CellButtonGroup>
+    <CellButton appearance="negative" centered onClick={() => {}}>
+      Поскаржитися
+    </CellButton>
+    <CellButtonGroup.Separator />
+    <CellButton centered onClick={() => {}}>
+      Скасувати
+    </CellButton>
+  </CellButtonGroup>
+  ```
+</Playground>
+
+## Особливості використання
+
+- Розмір, колір і стан задавайте на самих кнопках.
+- Група займає всю доступну ширину. Кнопки ділять її порівну.
+- Як роздільник використовуйте підкомпонент [`CellButtonGroup.Separator`](#separator).
+
+### Поєднання з іншими компонентами
+
+Усередині однієї групи можна поєднувати різні варіанти `CellButton`.
+
+{/* @example-description: Комбінація кнопок у групі: звичайна й кнопка з іконкою в `before`. */}
+<Playground>
+  ```jsx
+  <CellButtonGroup>
+    <CellButton appearance="negative" centered onClick={() => {}}>
+      Центрована
+    </CellButton>
+    <CellButtonGroup.Separator />
+    <CellButton before={<Icon24Add />} centered onClick={() => {}}>
+      З іконкою
+    </CellButton>
+  </CellButtonGroup>
+  ```
+</Playground>
+
+## CellButtonGroup.Separator [#separator] [tag:component]
+
+Роздільник між кнопками. Підтримує всі властивості [`Separator`](/components/separator), крім:
+
+- `direction` (фіксовано `horizontal`);
+- `padding` (автоматично адаптовано).
+
+## Обмеження
+
+`CellButtonGroup` розташовує кнопки лише горизонтально. Для вертикальної розкладки використовуйте [`ButtonGroup`](/components/button-group).
+
+## Доступність (a11y) [#a11y]
+
+Для забезпечення доступності радимо:
+
+- групувати логічно пов’язані дії;
+- використовувати семантичні заголовки за потреби:
+
+  ```jsx
+  <Group header={<Header>Дії з профілем</Header>}>
+    <CellButtonGroup>{/* ...*/}</CellButtonGroup>
+  </Group>
+  ```
+
+- додавати пояснення для скрінрідерів:
+
+  ```jsx
+  <CellButtonGroup role="group" aria-label="Дії із замовленням">
+    {/* ...*/}
+  </CellButtonGroup>
+  ```
+
+## Властивості й методи [#api]
+
+<PropsTable name="CellButtonGroup">
+### CellButtonGroup [#cell-button-group-api]
+
+### CellButtonGroup.Separator [#cell-button-group-separator-api]
+
+</PropsTable>

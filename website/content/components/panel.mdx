@@ -1,0 +1,94 @@
+---
+description: Окремий екран застосунку.
+keywords:
+  - PanelSpinner
+---
+
+<Overview group="navigation">
+# Panel [tag:component]
+
+Окремий екран застосунку.
+
+Пов’язані сторінки:
+
+- [View](/components/view)
+- [Навігація](/overview/navigation)
+
+</Overview>
+
+import { FixedLayoutWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базовий екран `Panel` із шапкою й основним вмістом. */}
+<Playground Wrapper={FixedLayoutWrapper} style={{ height: 415, overflow: 'hidden' }}>
+
+```jsx
+<Panel>
+  <PanelHeader>Заголовок екрана</PanelHeader>
+  <Placeholder stretched>Вміст екрана</Placeholder>
+</Panel>
+```
+
+</Playground>
+
+## Візуальне оформлення
+
+### Тип відображення
+
+Властивість `mode` задає оформлення панелі.
+
+- `"card"` оформлює панель як картку з тінню й заокругленими кутами.
+- `"plain"` прибирає тінь і заокруглення.
+
+Типово оформлення залежить від [`viewWidth`](/overview/adaptivity#viewwidth).
+
+| `viewWidth`    | `mode`    |
+| -------------- | --------- |
+| `SMALL_TABLET` | `"card"`  |
+| `MOBILE`       | `"plain"` |
+
+### Центрування вмісту
+
+Щоб вирівняти вміст за центром панелі, передайте `centered`.
+
+{/* @example-description: Центрований вміст `Panel` через властивість `centered`. */}
+<Playground Wrapper={FixedLayoutWrapper} style={{ height: 415, overflow: 'hidden' }}>
+
+```jsx
+<Panel centered>
+  <PanelHeader>Заголовок екрана</PanelHeader>
+  <div>Центрований вміст</div>
+</Panel>
+```
+
+</Playground>
+
+### Фон сторінки
+
+Передайте `disableBackground`, щоб зробити фон панелі прозорим.
+
+{/* @example-description: Панель із вимкненим фоном через `disableBackground`. */}
+<Playground Wrapper={FixedLayoutWrapper} style={{ height: 415, overflow: 'hidden' }}>
+
+```jsx
+<Panel disableBackground>
+  <PanelHeader>Заголовок екрана</PanelHeader>
+  <Placeholder stretched>За мною немає фону</Placeholder>
+</Panel>
+```
+
+</Playground>
+
+## PanelSpinner [tag:component]
+
+import PanelSpinnerContent from './_partials/panel-spinner-content.mdx';
+
+<PanelSpinnerContent />
+
+## Властивості й методи [#api]
+
+<PropsTable name={["Panel", "PanelSpinner"]}>
+### Panel [#panel-api]
+
+### PanelSpinner [#panel-spinner-api]
+
+</PropsTable>

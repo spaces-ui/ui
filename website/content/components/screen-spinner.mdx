@@ -1,0 +1,170 @@
+---
+description: Індикатор завантаження, який блокує інтерфейс до завершення операції.
+tags: loading
+---
+
+<Overview group="feedback">
+# ScreenSpinner [tag:component]
+
+Показує [`Spinner`](/components/spinner) поверх інтерфейсу й блокує взаємодію з ним до завершення асинхронної операції.
+
+</Overview>
+
+<Playground hide>
+  ```jsx
+  <ScreenSpinner.Container>
+    <ScreenSpinner.Loader />
+    <ScreenSpinner.SwapIcon />
+  </ScreenSpinner.Container>
+  ```
+</Playground>
+
+{/* @example-description: Базовий `ScreenSpinner` з оверлеєм і закриттям у стані `cancelable`. */}
+<Playground>
+
+```jsx
+const [spinner, setSpinner] = React.useState(null);
+
+const showSpinner = () => {
+  setSpinner(<ScreenSpinner state="cancelable" mode="overlay" onClick={() => setSpinner(null)} />);
+};
+
+return (
+  <>
+    <Button onClick={showSpinner}>Показати індикатор</Button>
+    {spinner}
+  </>
+);
+```
+
+</Playground>
+
+## Підкомпоненти
+
+Зберіть індикатор із підкомпонентів, якщо хочете керувати його частинами окремо й самостійно налаштовувати розміщення або блокування прокручування.
+
+{/* @example-description: Складання `ScreenSpinner` із підкомпонентів `Container`, `Loader` і `SwapIcon`. */}
+<Playground>
+  ```jsx
+  <ScreenSpinner.Container>
+    <ScreenSpinner.Loader />
+    <ScreenSpinner.SwapIcon />
+  </ScreenSpinner.Container>
+  ```
+</Playground>
+
+### ScreenSpinner.Container
+
+Контейнер для всіх частин індикатора.
+
+### ScreenSpinner.Loader
+
+Індикатор завантаження.
+
+### ScreenSpinner.SwapIcon
+
+Контейнер для іконок.
+
+## Вигляд
+
+Типово використовується `mode="shadow"`. Для індикатора поверх кольорових елементів або фотографій використовуйте `mode="overlay"`.
+
+{/* @example-description: Варіант `ScreenSpinner` у режимі `overlay` для контрастного фону. */}
+<Playground>
+  ```jsx
+  <ScreenSpinner.Container mode="overlay">
+    <ScreenSpinner.Loader />
+    <ScreenSpinner.SwapIcon />
+  </ScreenSpinner.Container>
+  ```
+</Playground>
+
+## Стани
+
+Задається властивістю `state`.
+
+- `"loading"` — операція виконується (типово);
+- `"cancelable"` — операція виконується, і її можна скасувати;
+- `"done"` — успішне завершення процесу;
+- `"error"` — завершення процесу з помилкою;
+- `"custom"` — користувацький варіант стану процесу.
+
+Іконка залежить від стану. Для власної іконки задайте `state="custom"` і передайте іконку в [`customIcon`](#custom-icon).
+
+{/* @example-description: Демонстрація станів `ScreenSpinner`: loading, cancelable, done, error і custom. */}
+<Playground>
+  ```jsx
+  <ScreenSpinner.Container>
+    <ScreenSpinner.Loader />
+    <ScreenSpinner.SwapIcon />
+  </ScreenSpinner.Container>
+  <ScreenSpinner.Container state="cancelable">
+    <ScreenSpinner.Loader />
+    <ScreenSpinner.SwapIcon />
+  </ScreenSpinner.Container>
+  <ScreenSpinner.Container state="done">
+    <ScreenSpinner.Loader />
+    <ScreenSpinner.SwapIcon />
+  </ScreenSpinner.Container>
+  <ScreenSpinner.Container state="error">
+    <ScreenSpinner.Loader />
+    <ScreenSpinner.SwapIcon />
+  </ScreenSpinner.Container>
+  <ScreenSpinner.Container state="custom" customIcon={<Icon56CheckCircleOutline />}>
+    <ScreenSpinner.Loader />
+    <ScreenSpinner.SwapIcon />
+  </ScreenSpinner.Container>
+  ```
+</Playground>
+
+## Супровідний текст
+
+Передайте видимий текст під іконкою в `label`. Якщо під іконкою немає тексту, передайте її опис для асистивних технологій у `children`.
+
+## Користувацькі іконки [#custom-icon]
+
+Передайте іконку в `customIcon` і задайте `state="custom"`.
+
+```jsx
+import { ScreenSpinner } from '@spaces-ui/ui';
+import { Icon56CheckCircleOutline } from '@spaces-ui/icons';
+
+<ScreenSpinner state="custom" customIcon={<Icon56CheckCircleOutline />} />;
+```
+
+## Керування порталами
+
+Spaces UI використовує [портали](https://react.dev/reference/react-dom/createPortal) для рендерингу `ScreenSpinner`.
+
+Властивість `usePortal` дає змогу налаштовувати портали:
+
+- `true` (типово) — поміщає індикатор у `portalRoot` з `AppRoot` або в `document.body`, якщо `portalRoot` не задано.
+- `false` або `null` — розміщує індикатор там, де ви додали його в дерево компонентів.
+
+Також можна вказати конкретний `DOM`-елемент (отриманий, наприклад, через `document.getElementById`)
+або посилання на `DOM`-елемент ([`ref`-об’єкт](https://react.dev/learn/manipulating-the-dom-with-refs)).
+
+## Доступність (a11y) [#a11y]
+
+Щоб скрінрідер оголосив стан завантаження, задайте атрибути [`aria-busy`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) та [`aria-live`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live) на `SplitLayout` або іншому кореневому компоненті області, що оновлюється.
+
+Скрінрідер читає видимий текст із `label`. Якщо `label` не задано, передайте візуально прихований текст у `children`.
+
+З `state="cancelable"` задайте доступне ім’я кнопки скасування через `cancelLabel`.
+
+### disableAnimation
+
+Щоб вимкнути анімацію індикатора, передайте `disableAnimation`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="ScreenSpinner">
+### ScreenSpinner [#screen-spinner-api]
+
+### ScreenSpinner.Container [#screen-spinner-container-api]
+
+### ScreenSpinner.Loader [#screen-spinner-loader-api]
+
+### ScreenSpinner.SwapIcon [#screen-spinner-swap-icon-api]
+
+</PropsTable>

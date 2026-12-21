@@ -1,0 +1,80 @@
+Кнопка для шапки [`PanelHeader`](/components/panel-header). Передайте її в `before` або `after`.
+
+{/* @example-description: Базовий `PanelHeaderButton` з іконкою дії в шапці. */}
+<Playground>
+  ```jsx
+  <PanelHeaderButton aria-label="Сповіщення">
+    <Icon28Notifications />
+  </PanelHeaderButton>
+  ```
+</Playground>
+
+### Вміст
+
+Передайте [іконку](/icons/) або текст у `children`. Текстові кнопки частіше використовують на iOS, іноді й на Android.
+
+Для планшетів і настільних пристроїв рекомендований розмір іконки — `24px`, для мобільних — `28px`. Для вибору розміру можна використати [`AdaptiveIconRenderer`](/components/adaptive-icon-renderer).
+
+Щоб розмістити кілька кнопок у ряд, об’єднайте їх у `React.Fragment`.
+
+{/* @example-description: Кілька кнопок у шапці, згрупованих через `React.Fragment`. */}
+<Playground>
+  ```jsx
+  <React.Fragment>
+    <PanelHeaderButton aria-label="Налаштування">
+      <Icon28SettingsOutline />
+    </PanelHeaderButton>
+    <PanelHeaderButton aria-label="Сповіщення">
+      <Icon28Notifications />
+    </PanelHeaderButton>
+  </React.Fragment>
+  ```
+</Playground>
+
+### Пресети
+
+#### PanelHeaderBack [#panel-header-back]
+
+Кнопка повернення на попередній екран усередині [`View`](/components/view). Компонент вибирає іконку за платформою. Текст із `label` видно на `web` та iOS. На Android він доступний скрінрідерам. Властивості `hideLabelOnWeb` і `hideLabelOnIOS` приховують текст візуально на відповідних платформах, зберігаючи його для скрінрідерів.
+
+{/* @example-description: Кнопка повернення `PanelHeaderBack` з платформною іконкою. */}
+<Playground>
+  ```jsx
+  <PanelHeaderBack />
+  ```
+</Playground>
+
+#### PanelHeaderClose [#panel-header-close]
+
+Кнопка «Скасувати». Передайте в `onClick` обробник, який закриє модальне вікно або перемкне активний [`View`](/components/view) у [`Root`](/components/root).
+
+На iOS кнопка показує текст із `label`. На Android і настільних пристроях вона показує `<Icon28CancelOutline />` або `<Icon24CancelOutline />`, а текст із `label` доступний скрінрідерам.
+
+{/* @example-description: Вигляд кнопки «Скасувати» (`PanelHeaderClose`). */}
+<Playground>
+  ```jsx
+  <PanelHeaderClose />
+  ```
+</Playground>
+
+#### PanelHeaderEdit [#panel-header-edit]
+
+Кнопка редагування. Властивість `isActive` показує, чи ввімкнено режим редагування. Щоб змінити підписи, передайте `editLabel` і `doneLabel`. На iOS підписи видно, а на Android і настільних пристроях вони доступні скрінрідерам.
+
+{/* @example-description: Кнопка редагування `PanelHeaderEdit` з перемикним станом. */}
+<Playground>
+  ```jsx
+  <PanelHeaderEdit />
+  ```
+</Playground>
+
+#### PanelHeaderSubmit [#panel-header-submit]
+
+Кнопка «Готово» для збереження результату й закриття поточного модального вікна або поточного [`View`](/components/view) усередині [`Root`](/components/root). На iOS кнопка показує текст із `label`. На Android і настільних пристроях вона показує `<Icon28DoneOutline />` або `<Icon24DoneOutline />`, а текст із `label` доступний скрінрідерам.
+
+{/* @example-description: Кнопка підтвердження `PanelHeaderSubmit` для завершення дії. */}
+<Playground>
+  ```jsx
+  <PanelHeaderSubmit />
+  ```
+</Playground>

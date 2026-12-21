@@ -1,0 +1,58 @@
+.root {
+  position: relative;
+  inline-size: 100%;
+  margin-block: var(--spaces--spacing_size_3xl);
+  overflow: auto;
+  background-color: rgb(127, 143, 160, 0.08);
+  border: 1px solid var(--spaces_docs--color_stroke_separator_secondary);
+  border-radius: 8px;
+
+  --spaces_docs--code-background: transparent;
+  --spaces_docs--code-inline-padding: 0px;
+  --spaces_docs--code-block-padding: 0px;
+}
+
+.pre {
+  flex: 1;
+  max-block-size: 460px;
+  padding-block: var(--spaces--spacing_size_xl);
+  padding-inline: var(--spaces--spacing_size_xl);
+  contain: paint;
+  overflow-x: auto;
+  font-size: 14px;
+  -webkit-font-smoothing: auto;
+}
+
+.wrap {
+  white-space: pre-wrap;
+}
+
+/* stylelint-disable-next-line selector-max-type */
+.wrap > code {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: flex;
+  column-gap: var(--spaces--spacing_size_xs);
+  color: var(--spaces--color_icon_tertiary);
+}
+
+.floatingButton {
+  float: inline-end;
+  margin-block-start: calc(-1 * var(--spaces--spacing_size_l));
+  margin-inline-start: var(--spaces--spacing_size_s);
+  margin-inline-end: calc(-1 * var(--spaces--spacing_size_l));
+}
+
+/* stylelint-disable-next-line selector-max-type */
+.wrap > .floatingButton + code {
+  display: block;
+}
+
+.header {
+  padding-inline: var(--spaces--spacing_size_m) 0;
+  background-color: rgb(127, 143, 160, 0.05);
+  border-block-end: 1px solid var(--spaces_docs--color_stroke_separator_secondary);
+}

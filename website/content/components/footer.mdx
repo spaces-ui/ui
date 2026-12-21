@@ -1,0 +1,56 @@
+---
+description: Підвал усієї сторінки або поточного екрана.
+---
+
+<Overview group="layout">
+
+# Footer [tag:component]
+
+Підвал усієї сторінки або поточного екрана.
+
+</Overview>
+
+{/* @example-description: Базовий підвал `Footer`. */}
+<Playground>
+  ```jsx
+  <Panel>
+    <Group>
+      <Cell before={<Avatar />} subtitle="Вебсайт" onClick={() => void 0}>
+        Команда Spaces UI
+      </Cell>
+      <Cell before={<Avatar />} subtitle="Музикант" onClick={() => void 0}>
+        Robbie Williams
+      </Cell>
+      <Cell before={<Avatar />} subtitle="Видавничий дім" onClick={() => void 0}>
+        Видавництво «Простір»
+      </Cell>
+    </Group>
+    <Footer>Copyright Spaces UI</Footer>
+  </Panel>
+  ```
+</Playground>
+
+#### Ключові правила
+
+| Сценарій                   | Рішення                       | Чому це важливо                       |
+| -------------------------- | ----------------------------- | ---------------------------------- |
+| Глобальний підвал сторінки | Один підвал на сторінку       | Відповідає рекомендаціям WAI-ARIA |
+| Кілька підвалів            | Додати `aria-label` кожному   | Скрінрідери розрізняють розділи  |
+| Декоративний елемент       | `<Footer Component="div">`    | Елемент лишається декоративним   |
+
+### Доступність (a11y) [#a11y]
+
+#### Семантична роль
+
+Типово компонент використовує HTML-тег `<footer>` і додає `role="contentinfo"` [для Safari 13 і старіших версій](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/footer#accessibility).
+
+Призначений для:
+
+- контактної інформації;
+- посилань на розділи сайту;
+- копірайту та юридичних даних;
+- відомостей про вміст.
+
+## Властивості й методи [#api]
+
+<PropsTable name="Footer" />

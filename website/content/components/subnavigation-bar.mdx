@@ -1,0 +1,71 @@
+---
+description: Горизонтальна панель для навігації підрозділами й керування вмістом.
+keywords:
+  - SubnavigationButton
+---
+
+<Overview group="navigation">
+
+# SubnavigationBar [tag:component]
+
+Горизонтальна панель із кнопками для навігації підрозділами або керування вмістом.
+Стрілки показують, що частину кнопок можна побачити, прокрутивши панель.
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базовий `SubnavigationBar` із набором кнопок для швидкого перемикання між розділами. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <SubnavigationBar>
+    <SubnavigationButton onClick={() => {}}>Мій розмір</SubnavigationButton>
+    <SubnavigationButton onClick={() => {}}>У наявності</SubnavigationButton>
+    <SubnavigationButton onClick={() => {}}>Високий рейтинг</SubnavigationButton>
+    <SubnavigationButton onClick={() => {}}>Вибране</SubnavigationButton>
+  </SubnavigationBar>
+  ```
+</Playground>
+
+## Коли використовувати
+
+- Для перемикання між пов’язаними підрозділами.
+- Для ввімкнення фільтрів або вибору сортування.
+- Для відкриття модальних вікон.
+- Для групування дій, коли місця мало.
+
+## Режими роботи
+
+### Фіксована ширина
+
+З `fixed={true}` панель рівномірно розподіляє простір між елементами й вимикає горизонтальне прокручування.
+
+Радимо використовувати 2–5 елементів. Для довгих підписів налаштуйте `textLevel` у `SubnavigationButton`.
+
+### Горизонтальне прокручування
+
+З `fixed={false}` (типово) панель підтримує горизонтальне прокручування.
+Підтримує [властивості з HorizontalScroll](/components/horizontal-scroll):
+
+- `showArrows` — керування видимістю стрілок;
+- `getScrollToLeft` і `getScrollToRight` — налаштування прокручування ліворуч і праворуч;
+- `scrollAnimationDuration` — тривалість анімації прокручування.
+
+## Доступність (a11y) [#a11y]
+
+Компонент використовує список `ul` і огортає кожен елемент у `li`.
+
+## SubnavigationButton [#subnavigation-button] [tag:component]
+
+import SubnavigationButtonContent from './_partials/subnavigation-button-content.mdx';
+
+<SubnavigationButtonContent />
+
+## Властивості й методи [#api]
+
+<PropsTable name={["SubnavigationBar", "SubnavigationButton"]}>
+### SubnavigationBar [#subnavigation-bar-api]
+
+### SubnavigationButton [#subnavigation-button-api]
+
+</PropsTable>

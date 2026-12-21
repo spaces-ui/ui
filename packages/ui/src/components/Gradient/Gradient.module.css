@@ -1,0 +1,17 @@
+.host {
+  background: linear-gradient(to bottom, var(--spaces_internal--Gradient_gradient));
+
+  --spaces_internal--Gradient_gradient: var(--spaces--gradient);
+}
+
+.toBottom {
+  background: linear-gradient(to top, var(--spaces_internal--Gradient_gradient));
+}
+
+.modeTint {
+  --spaces_internal--Gradient_gradient: var(--spaces--gradient_tint);
+}
+
+.modeOverlay {
+  --spaces_internal--Gradient_gradient: var(--spaces--gradient_black);
+}

@@ -1,0 +1,60 @@
+/*
+ * Styles reused in AppRoot and in portals.
+ *
+ * Avoid putting geometry and background styles here
+ * so as not to affect modals and other floating elements.
+ * Such styles belong directly in AppRoot.
+ */
+.host {
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+  font-family: var(--spaces--font_family_base);
+  color: var(--spaces--color_text_primary);
+  color-scheme: var(--spaces--colors_scheme);
+}
+
+.densityCompact {
+  --spaces_internal--panel_header_height: var(--spaces--size_panel_header_height--compact);
+}
+
+@media (--density-compact) {
+  .densityNone {
+    --spaces_internal--panel_header_height: var(--spaces--size_panel_header_height--compact);
+  }
+}
+
+.userSelectNone {
+  user-select: none;
+}
+
+/**
+ * A hack for webkit-based browsers: on iOS <= 14.* contenteditable elements
+ * become uneditable if user-select: none is set higher up the tree;
+ */
+.userSelectNone [contenteditable] {
+  user-select: text;
+}
+
+@media (--pointer-has-not) {
+  .pointerNone {
+    user-select: none;
+  }
+
+  .pointerNone [contenteditable] {
+    user-select: text;
+  }
+}
+
+.embedded {
+  /* In this mode the parent (app__root--embeded)
+   * used to have overflow-x: hidden.
+   * It was added for the embedded mode
+   * and later moved.
+   * But now, since the main styles, including
+   * transform: translate3d(0, 0, 0), are on AppRoot,
+   * it does not seem to make sense.
+   * At least no examples
+   * of overflow breaking in embedded mode
+   * have been found so far */
+  overflow: auto;
+}

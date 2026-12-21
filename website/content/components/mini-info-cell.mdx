@@ -1,0 +1,158 @@
+---
+description: Компактний рядок для метаданих, статусів, коротких сповіщень і швидких дій.
+tags: list
+---
+
+<Overview group="data-display">
+
+# MiniInfoCell [tag:component]
+
+Компактний рядок для метаданих, статусів, коротких сповіщень і швидких дій.
+
+</Overview>
+
+{/* @example-description: Базовий `MiniInfoCell` з іконкою й багаторядковим текстом у режимі `textWrap="full"`. */}
+<Playground>
+  ```jsx
+  <MiniInfoCell before={<Icon20ArticleOutline />} textWrap="full">
+    Spaces UI — це бібліотека React-компонентів для створення застосунків із
+    широкими можливостями й відкритим кодом.
+  </MiniInfoCell>
+  ```
+</Playground>
+
+## Основні властивості
+
+{/* @example-description: Приклад `MiniInfoCell` із вмістом у `before/after`, акцентним режимом і скороченим перенесенням тексту. */}
+<Playground>
+  ```jsx
+  <MiniInfoCell
+    before={<Icon20ArticleOutline />}
+    after={<Avatar size={24} initials="СД" />}
+    mode="accent"
+    textWrap="short"
+  >
+    Місце роботи: Команда Spaces UI
+  </MiniInfoCell>
+  ```
+</Playground>
+
+## Структура елемента
+
+### Візуальні елементи
+
+- `before` — іконка розміром 20 пікселів ліворуч.
+- `after` — вміст праворуч (`<UsersStack size="s" />` або `<Avatar size={24} />`).
+
+### Текстові режими
+
+Властивість `textWrap` керує перенесенням тексту:
+
+- `nowrap` — до одного рядка з трьома крапками в разі переповнення;
+- `short` — до трьох рядків із трьома крапками в разі переповнення;
+- `full` — весь текст із перенесеннями.
+
+## Режими відображення
+
+### `mode="base"` (типово)
+
+Стандартний стиль для інформації:
+
+{/* @example-description: Стандартний режим `MiniInfoCell` для показу нейтральної інформації. */}
+<Playground>
+  ```jsx
+  <MiniInfoCell before={<Icon20GlobeOutline />}>example.com/team</MiniInfoCell>
+  ```
+</Playground>
+
+### `mode="accent"`
+
+Акцентне виділення:
+
+{/* @example-description: Акцентний режим `MiniInfoCell` для виділення важливого значення. */}
+<Playground>
+  ```jsx
+  <MiniInfoCell mode="accent" before={<Icon20WorkOutline />}>
+    Місце роботи: Команда Spaces UI
+  </MiniInfoCell>
+  ```
+</Playground>
+
+### `mode="add"`
+
+Заклик до дії:
+
+{/* @example-description: Режим `add` із шевроном для додавання інформації, якої бракує. */}
+<Playground>
+  ```jsx
+  <MiniInfoCell mode="add" before={<Icon20EducationOutline />} onClick={() => {}} chevron>
+    Укажіть місце навчання
+  </MiniInfoCell>
+  ```
+</Playground>
+
+### `mode="more"`
+
+Індикатор додаткової інформації:
+
+{/* @example-description: Режим `more` для переходу до докладної інформації. */}
+<Playground>
+  ```jsx
+  <MiniInfoCell mode="more" before={<Icon20InfoCircleOutline />} onClick={() => {}} chevron>
+    Докладна інформація
+  </MiniInfoCell>
+  ```
+</Playground>
+
+## Особливості
+
+### Шеврон (chevron)
+
+Використовуйте для інтерактивних елементів:
+
+{/* @example-description: Окремий приклад `chevron` для клікабельного рядка налаштувань. */}
+<Playground>
+  ```jsx
+  <MiniInfoCell chevron onClick={() => {}} before={<Icon20GearOutline />}>
+    Налаштування профілю
+  </MiniInfoCell>
+  ```
+</Playground>
+
+## Рекомендації
+
+- Використовуйте іконки розміром 20 пікселів;
+- У режимі `add` передайте обробник `onClick`;
+- У режимі `nowrap` використовуйте короткий текст;
+- Для пов’язаних рядків використовуйте спільний `Group` із відступами.
+
+## Стан завантаження
+
+Передайте заглушку іконки розміром `20px` у `before`, а заглушку тексту — у `children`.
+
+{/* @example-description: Заглушка `MiniInfoCell` з іконкою й текстовим рядком. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <MiniInfoCell before={<Skeleton width={20} height={20} borderRadius="50%" />} aria-busy>
+      <Skeleton width={220} />
+    </MiniInfoCell>
+  </Group>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+- Для клікабельних елементів додавайте `aria-label`.
+
+- Поєднуйте із семантичними тегами:
+
+  ```jsx
+  <MiniInfoCell Component="a" href="/settings">
+    {/*...*/}
+  </MiniInfoCell>
+  ```
+
+## Властивості й методи [#api]
+
+<PropsTable name="MiniInfoCell" />

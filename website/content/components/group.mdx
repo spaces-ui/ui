@@ -1,0 +1,139 @@
+---
+description: Контейнер для пов’язаних елементів інтерфейсу.
+tags: list
+keywords:
+  - Header
+  - Footer
+  - Group.ExpandedContent
+---
+
+<Overview group="layout">
+
+# Group [tag:component]
+
+Контейнер для пов’язаних елементів інтерфейсу. Задає спільні відступи, оформлення й роздільники.
+
+</Overview>
+
+{/* @example-description: Базова група `Group` із заголовком, основним вмістом і підвалом. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Group header={<Header>Заголовок групи</Header>} separator="hide">
+    <Box padding="system">
+      <Text>Вміст групи</Text>
+    </Box>
+    <Footer>Підвал групи</Footer>
+  </Group>
+  ```
+</Playground>
+
+## Вкладені Group
+
+Для вкладеного `Group` зазвичай використовують `mode="plain"`. Цей режим робить фон прозорим і приховує рамку.
+
+{/* @example-description: Вкладені групи `Group` у режимі `plain` для сегментації списку налаштувань. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Group separator="hide">
+    <Group layoutMode="plain">
+      <SimpleCell indicator="+7 ••• •• •• 96" before={<Icon28PhoneOutline />} onClick={() => {}}>
+        Номер телефону
+      </SimpleCell>
+      <SimpleCell indicator="g•••@gmail.com" before={<Icon28MailOutline />} onClick={() => {}}>
+        Email
+      </SimpleCell>
+    </Group>
+    <Group layoutMode="plain">
+      <SimpleCell
+        indicator="Оновлено 3 роки тому"
+        before={<Icon28KeyOutline />}
+        onClick={() => {}}
+      >
+        Пароль
+      </SimpleCell>
+      <SimpleCell indicator="Увімк." before={<Icon28CheckShieldDeviceOutline />} onClick={() => {}}>
+        Підтвердження входу
+      </SimpleCell>
+      <SimpleCell indicator="2" before={<Icon28DevicesOutline />} onClick={() => {}}>
+        Прив’язані пристрої
+      </SimpleCell>
+    </Group>
+  </Group>
+  ```
+</Playground>
+
+## Header [tag:component]
+
+import HeaderContent from './_partials/header-content.mdx';
+
+<HeaderContent />
+
+## Group.ExpandedContent [#group-expanded-content] [tag:component]
+
+Компенсує внутрішні відступи `Group`.
+
+{/* @example-description: `Group.ExpandedContent` для прокручування `HorizontalScroll` без горизонтальних відступів групи. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Group header={<Header>Прибираємо для HorizontalScroll відступи Group по горизонталі</Header>}>
+    <Group.ExpandedContent direction="inline">
+      <HorizontalScroll showArrows>
+        {Array.from({ length: 20 }).map((_, index) => {
+          return (
+            <HorizontalCell key={index} header={index}>
+              <Avatar size={56} />
+            </HorizontalCell>
+          );
+        })}
+      </HorizontalScroll>
+    </Group.ExpandedContent>
+  </Group>
+  ```
+</Playground>
+
+## Підкомпонентний підхід
+
+Щоб зібрати `Group` частинами, використовуйте підкомпоненти.
+
+- `Group.Container` задає заокруглення й внутрішні відступи. Приймає основні властивості `Group`, крім `header` і `description`.
+- `Group.Header` виводить заголовок і відповідає властивості `header`. Усередину радимо передавати [`Header`](#header).
+- `Group.Description` додає підпис унизу групи й відповідає властивості `description`.
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Складання `Group` з підкомпонентів `Container`, `Header` і `Description`. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Group.Container separator="hide">
+    <Group.Header>
+      <Header>Адреси</Header>
+    </Group.Header>
+    <CellButton onClick={() => {}}>Додати домашню адресу</CellButton>
+    <CellButton onClick={() => {}}>Додати робочу адресу</CellButton>
+    <Group.Description>
+      Для використання в застосунках і сервісах, які ви підключили. Ці
+      адреси бачите лише Ви.
+    </Group.Description>
+  </Group.Container>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name={["Group", "Header", "Footer"]}>
+
+### Group [#group-api]
+
+### Group.Container [#group-container-api]
+
+### Group.Header [#group-header-api]
+
+### Group.Description [#group-description-api]
+
+### Group.ExpandedContent [#group-expanded-content-api]
+
+### Header [#header-api]
+
+### Footer [#footer-api]
+
+</PropsTable>

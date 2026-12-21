@@ -1,0 +1,43 @@
+---
+description: Група перемикачів Radio, розташованих у рядок або стовпець.
+tags: selection, forms
+---
+
+<Overview group="layout">
+
+# RadioGroup [tag:component]
+
+Об’єднує перемикачі [`Radio`](/components/radio) у групу. Їх можна розташувати в рядок або стовпець.
+
+Пов’язані компоненти:
+
+- [`Radio`](/components/radio)
+
+</Overview>
+
+{/* @example-description: Базова група `RadioGroup` із кількома варіантами вибору й неактивною опцією. */}
+<Playground>
+  ```jsx
+  <RadioGroup>
+    <Radio name="fit" value="classic">
+      Classic
+    </Radio>
+    <Radio name="fit" value="regular">
+      Regular
+    </Radio>
+    <Radio name="fit" value="slim" disabled description="Немає в наявності">
+      Slim
+    </Radio>
+  </RadioGroup>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Група використовує `role="radiogroup"`, підтримує стандартні атрибути `aria-*` і дає змогу перемикатися між варіантами клавішами зі стрілками.
+
+Задайте ім’я групи через `aria-labelledby` або `aria-label`. Для додаткового опису використовуйте `aria-describedby`. Якщо вибір обов’язковий, передайте `aria-required={true}`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="RadioGroup" />

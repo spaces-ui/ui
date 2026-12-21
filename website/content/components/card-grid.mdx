@@ -1,0 +1,88 @@
+---
+description: Адаптивна сітка карток Card.
+tags: card
+---
+
+<Overview group="layout">
+
+# CardGrid [tag:component]
+
+Адаптивна сітка карток [`Card`](/components/card). Розмір визначає кількість карток у ряду.
+
+Пов’язані компоненти:
+
+- [Card](/components/card)
+- [ContentCard](/components/content-card)
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базова сітка `CardGrid` розміру `s` з трьома картками однакових пропорцій. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <CardGrid size="s">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 92}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 92}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 92}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardGrid>
+  ```
+</Playground>
+
+## Розмір карток
+
+Властивість `size` задає кількість карток у ряду. Рекомендовані пропорції залежать від розміру.
+Щоб задати пропорції карток, використовуйте [`AspectRatio`](/components/aspect-ratio), як у прикладі вище.
+
+| Розмір | Пропорції                      | Сітка      | Типове застосування   |
+| :----: | ------------------------------ | ---------- | ----------------------- |
+|  `s`   | висота 92% (≈1:1.08) від ширини | Три в ряд  | Квадратні елементи   |
+|  `m`   | висота 62% (≈1:1.61) від ширини | Дві в ряд  | Горизонтальні картки |
+|  `l`   | висота 30% (≈1:3.33) від ширини | Одна в ряд | Широкі банери        |
+
+{/* @example-description: Порівняння розмірів сітки `m` і `l` для різних сценаріїв компонування карток. */}
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <CardGrid size="m">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 62}>
+        <div />
+      </AspectRatio>
+    </Card>
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 62}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardGrid>
+  <CardGrid size="l">
+    <Card mode="shadow">
+      <AspectRatio ratio={100 / 30}>
+        <div />
+      </AspectRatio>
+    </Card>
+  </CardGrid>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+- Типово використовується семантичний тег `<ul>`.
+- Для окремих сіток поза списками змінюйте тег через `Component`.
+- Додавайте `ARIA`-ролі за потреби.
+
+## Властивості й методи [#api]
+
+<PropsTable name="CardGrid" />

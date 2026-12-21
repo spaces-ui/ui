@@ -1,0 +1,64 @@
+---
+description: Компонент обмежує кількість рядків тексту й позначає обрізаний кінець трьома крапками.
+---
+
+<Overview group="typography">
+
+# EllipsisText [tag:component]
+
+Компонент обмежує кількість рядків тексту. Якщо текст не вміщується, у кінці з’являються три крапки.
+
+</Overview>
+
+{/* @example-description: Обмеження довгого тексту з показом трьох крапок у разі переповнення. */}
+<Playground>
+  ```jsx
+  <EllipsisText maxWidth={200}>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+    labore et dolore magna aliqua.
+  </EllipsisText>
+  ```
+</Playground>
+
+## Типографіка
+
+Передайте типографічний компонент, наприклад [`Text`](/components/text) або [`Paragraph`](/components/paragraph), у властивість `Component`.
+
+{/* @example-description: Використання `EllipsisText` з типографічним компонентом через властивість `Component`. */}
+<Playground>
+  ```jsx
+  <EllipsisText Component={Footnote} maxWidth={100}>
+    Дрібний текст приховано за трьома крапками
+  </EllipsisText>
+  ```
+</Playground>
+
+## Відомі обмеження [#limitations]
+
+Щоб `EllipsisText` працював, обмежте ширину найближчого батьківського елемента, якщо її ще не обмежено.
+
+Наприклад, у [`HorizontalCell`](/components/horizontal-cell) з `size="auto"` ширину не обмежено. У прикладі її обмежено шириною зображення.
+
+{/* @example-description: Обмеження тексту в `HorizontalCell` з явним `maxWidth` для коректного ellipsis. */}
+<Playground>
+  ```jsx
+  <HorizontalCell
+    size="auto"
+    title={
+      <EllipsisText maxWidth={100} maxLines={2}>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit
+      </EllipsisText>
+    }
+  >
+    <Image
+      size={100}
+      borderRadius="l"
+      src="https://placehold.co/400x400/png"
+    />
+  </HorizontalCell>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Typography/EllipsisText/EllipsisText" />

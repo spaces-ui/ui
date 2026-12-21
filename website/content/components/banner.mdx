@@ -1,0 +1,161 @@
+---
+description: Банер для важливих сповіщень і промоматеріалів.
+tags: notification
+---
+
+<Overview group="data-display">
+# Banner [tag:component]
+
+Банер для важливих сповіщень і промоматеріалів.
+
+</Overview>
+
+{/* @example-description: Банер з аватаром, заголовком, підзаголовком і кнопкою. */}
+<Playground>
+  ```jsx
+  <Banner
+    before={<Avatar size={48} initials="ЄХ" />}
+    title="Нове сповіщення"
+    subtitle="У вас 5 нових повідомлень"
+    actions={<Button mode="primary">Переглянути</Button>}
+  />
+  ```
+</Playground>
+
+## Режими відображення
+
+Типово банер використовує `mode="tint"`. Щоб додати фонове зображення, передайте `mode="image"`.
+
+{/* @example-description: Banner у режимі image з кнопкою поверх фону. */}
+<Playground>
+  ```jsx
+  <Banner
+    mode="image"
+    title="Мої досягнення"
+    subtitle="Розблоковано 9 із 36"
+    background={
+      <div
+        style={{
+          backgroundColor: '#65c063',
+          backgroundImage:
+            'url(https://placehold.co/400x400/png)',
+          backgroundPosition: 'right bottom',
+          backgroundSize: 320,
+          backgroundRepeat: 'no-repeat',
+        }}
+      />
+    }
+    actions={<Button appearance="overlay">Докладніше</Button>}
+  />
+  ```
+</Playground>
+
+## Блоки вмісту
+
+### Права секція (`after`)
+
+Підтримує такі варіанти:
+
+- `dismiss` — кнопка закриття;
+- `chevron` — індикатор переходу;
+- `ReactNode` — користувацький елемент.
+
+{/* @example-description: Індикатор переходу `chevron` праворуч від вмісту. */}
+<Playground>
+  ```jsx
+  <Banner
+    title="Більше цікавих подкастів у каталозі"
+    subtitle="Знайдіть подкасти, цікаві саме вам!"
+    after="chevron"
+  />
+  ```
+</Playground>
+
+### Ліва секція (`before`)
+
+{/* @example-description: Зображення ліворуч від вмісту. */}
+<Playground>
+  ```jsx
+  <Banner
+    before={
+      <Image
+        size={96}
+        src="https://placehold.co/400x400/png"
+      />
+    }
+    title="Концерт у Палаці спорту"
+    subtitle="Великий концерт"
+    after="dismiss"
+    actions={<Button>Докладніше</Button>}
+  />
+  ```
+</Playground>
+
+### Текстові елементи
+
+Компонент підтримує такі текстові елементи:
+
+- `title` — основний заголовок;
+- `subtitle` — додатковий текст;
+- `extraSubtitle` — розширений опис.
+
+{/* @example-description: Банер із багаторядковим текстовим вмістом і посиланням усередині `subtitle`. */}
+<Playground>
+  ```jsx
+  <Banner
+    title="Телефон очікує підтвердження"
+    subtitle={
+      <React.Fragment>
+        Новий номер +380 •• ••• •• 96 буде збережено через сім днів.
+        <br />
+        <Link href="#">Прискорте процес</Link>, якщо у Вас є
+        <br />
+        доступ до старого номера.
+      </React.Fragment>
+    }
+  />
+  ```
+</Playground>
+
+## Дії
+
+Передайте кнопки дій в `actions`.
+
+{/* @example-description: Кілька дій у `Banner` через `ButtonGroup` у блоці `actions`. */}
+<Playground>
+  ```jsx
+  <Banner
+    before={
+      <Avatar src="https://placehold.co/400x400/png" />
+    }
+    extraSubtitle="Хочете, щоб вам менше заважали? Увімкніть режим «невидимка»!"
+    actions={
+      <ButtonGroup mode="horizontal" gap="m">
+        <Button>Увімкнути</Button>
+        <Button mode="link">Докладніше</Button>
+      </ButtonGroup>
+    }
+  />
+  ```
+</Playground>
+
+## Стан завантаження
+
+Щоб зберегти розташування елементів `Banner` під час завантаження, передайте заглушки в `before`, `title`, `subtitle` і `actions`.
+
+{/* @example-description: Заглушка `Banner` із зображенням, текстом і дією. */}
+<Playground>
+  ```jsx
+  <Banner
+    before={<Skeleton width={48} height={48} borderRadius="50%" />}
+    title={<Skeleton width={140} />}
+    subtitle={<Skeleton width={200} />}
+    actions={<Skeleton width={96} height={28} />}
+    aria-busy
+  />
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Banner" />

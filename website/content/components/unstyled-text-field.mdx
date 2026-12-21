@@ -1,0 +1,38 @@
+---
+description: Поле введення зі скинутими стилями браузера.
+tags: forms
+---
+
+<Overview group="utils">
+
+# UnstyledTextField [tag:component]
+
+`UnstyledTextField` скидає типові стилі браузера для `<input>` і `<textarea>`. [Про стилі браузера](https://www.geeksforgeeks.org/what-is-a-user-agent-stylesheet/).
+
+</Overview>
+
+{/* @example-description: Базовий `UnstyledTextField` як поле введення без користувацьких і браузерних стилів. */}
+<Playground>
+  ```jsx
+  <FormItem top="Текст" htmlFor="unstyled-text-field-unstyled-text">
+    <UnstyledTextField
+      id="unstyled-text-field-unstyled-text"
+      as="input"
+      name="unstyled-text"
+      placeholder="Стилів немає..."
+    />
+  </FormItem>
+  ```
+</Playground>
+
+Використовуйте компонент як основу для поля введення з власними стилями.
+
+## Обов’язкові властивості
+
+### Тег компонента [#component-tag]
+
+У властивості `as` укажіть тег поля введення, `"textarea"` або `"input"`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="UnstyledTextField" />

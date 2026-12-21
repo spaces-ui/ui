@@ -1,0 +1,169 @@
+Кнопка або посилання всередині [`SubnavigationBar`](/components/subnavigation-bar). Використовуйте її, щоб перемикати підрозділи, застосовувати фільтри або відкривати модальні вікна.
+
+{/* @example-description: Одиночна кнопка `SubnavigationButton` з іконкою в слоті `before`. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SubnavigationButton onClick={() => {}} before={<Icon24FavoriteOutline />}>
+    Вибране
+  </SubnavigationButton>
+  ```
+</Playground>
+
+### Стани
+
+Властивість `selected` виділяє кнопку поточного розділу або застосованого фільтра.
+
+{/* @example-description: Приклад стану `selected` у `SubnavigationButton` усередині панелі навігації. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SubnavigationBar>
+    <SubnavigationButton selected onClick={() => {}}>
+      Вибрано
+    </SubnavigationButton>
+    <SubnavigationButton onClick={() => {}}>Не вибрано</SubnavigationButton>
+  </SubnavigationBar>
+  ```
+</Playground>
+
+### Режими відображення
+
+Властивість `mode` задає режим відображення.
+
+- `primary` — акцентна кнопка.
+- `secondary` — кнопка з напівпрозорим фоном.
+- `outline` — кнопка з обведенням.
+- `tertiary` — кнопка без фону.
+
+### Вигляд
+
+Властивість `appearance` задає кольорове оформлення.
+
+#### `accent`
+
+{/* @example-description: Порівняння режимів `primary`, `secondary`, `outline` і `tertiary` з `appearance="accent"`. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SubnavigationBar>
+    <SubnavigationButton mode="primary" appearance="accent" selected onClick={() => {}}>
+      primary accent selected
+    </SubnavigationButton>
+    <SubnavigationButton mode="primary" appearance="accent" onClick={() => {}}>
+      primary accent
+    </SubnavigationButton>
+  </SubnavigationBar>
+  <SubnavigationBar>
+    <SubnavigationButton mode="secondary" appearance="accent" selected onClick={() => {}}>
+      secondary accent selected
+    </SubnavigationButton>
+    <SubnavigationButton mode="secondary" appearance="accent" onClick={() => {}}>
+      secondary accent
+    </SubnavigationButton>
+  </SubnavigationBar>
+  <SubnavigationBar>
+    <SubnavigationButton mode="outline" appearance="accent" selected onClick={() => {}}>
+      outline accent selected
+    </SubnavigationButton>
+    <SubnavigationButton mode="outline" appearance="accent" onClick={() => {}}>
+      outline accent
+    </SubnavigationButton>
+  </SubnavigationBar>
+  <SubnavigationBar>
+    <SubnavigationButton mode="tertiary" appearance="accent" selected onClick={() => {}}>
+      tertiary accent selected
+    </SubnavigationButton>
+    <SubnavigationButton mode="tertiary" appearance="accent" onClick={() => {}}>
+      tertiary accent
+    </SubnavigationButton>
+  </SubnavigationBar>
+  ```
+</Playground>
+
+#### `neutral`
+
+{/* @example-description: Порівняння режимів `primary`, `secondary`, `outline` і `tertiary` з `appearance="neutral"`. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SubnavigationBar>
+    <SubnavigationButton mode="primary" appearance="neutral" selected onClick={() => {}}>
+      primary neutral selected
+    </SubnavigationButton>
+    <SubnavigationButton mode="primary" appearance="neutral" onClick={() => {}}>
+      primary neutral
+    </SubnavigationButton>
+  </SubnavigationBar>
+  <SubnavigationBar>
+    <SubnavigationButton mode="secondary" appearance="neutral" selected onClick={() => {}}>
+      secondary neutral selected
+    </SubnavigationButton>
+    <SubnavigationButton mode="secondary" appearance="neutral" onClick={() => {}}>
+      secondary neutral
+    </SubnavigationButton>
+  </SubnavigationBar>
+  <SubnavigationBar>
+    <SubnavigationButton mode="outline" appearance="neutral" selected onClick={() => {}}>
+      outline neutral selected
+    </SubnavigationButton>
+    <SubnavigationButton mode="outline" appearance="neutral" onClick={() => {}}>
+      outline neutral
+    </SubnavigationButton>
+  </SubnavigationBar>
+  <SubnavigationBar>
+    <SubnavigationButton mode="tertiary" appearance="neutral" selected onClick={() => {}}>
+      tertiary neutral selected
+    </SubnavigationButton>
+    <SubnavigationButton mode="tertiary" appearance="neutral" onClick={() => {}}>
+      tertiary neutral
+    </SubnavigationButton>
+  </SubnavigationBar>
+  ```
+</Playground>
+
+### Розміри й вміст
+
+Властивість `size` задає розмір кнопки.
+
+- `s` — компактний;
+- `m` — стандартний;
+- `l` — збільшений.
+
+Властивість `textLevel` окремо задає розмір тексту (`1` — великий, `3` — дрібний). Використовуйте її, якщо треба змінити текст у режимі `fixed` у [`SubnavigationBar`](/components/subnavigation-bar).
+
+{/* @example-description: Приклад розмірів `SubnavigationButton` (`s`, `m`, `l`). */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SubnavigationButton size="s" onClick={() => {}}>
+    size="s"
+  </SubnavigationButton>
+  <SubnavigationButton size="m" onClick={() => {}}>
+    size="m"
+  </SubnavigationButton>
+  <SubnavigationButton size="l" onClick={() => {}}>
+    size="l"
+  </SubnavigationButton>
+  ```
+</Playground>
+
+### Додаткові елементи
+
+- `before` — іконка перед текстом (рекомендований розмір `24px`).
+- `after` — лічильник або бейдж (радимо використовувати лише `Counter size="s"` або `Badge`).
+- `chevron` — додає стрілку-індикатор праворуч.
+
+{/* @example-description: Кнопка з додатковими елементами: `before`, `after` з лічильником і `chevron`. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SubnavigationButton
+    before={<Icon24Filter />}
+    selected
+    chevron
+    after={
+      <Counter size="s">
+        <VisuallyHidden>Застосовано: </VisuallyHidden>3
+      </Counter>
+    }
+    onClick={() => {}}
+  >
+    Фільтри
+  </SubnavigationButton>
+  ```
+</Playground>

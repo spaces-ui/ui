@@ -1,0 +1,94 @@
+---
+description: Перемикач між двома станами, наприклад увімкнено й вимкнено.
+tags: selection
+---
+
+<Overview group="forms">
+
+# Switch [tag:component]
+
+Перемикач між двома станами, наприклад «Увімкнено» й «Вимкнено».
+Приймає властивості нативного `<input type="checkbox">` і підтримує налаштування внутрішніх елементів.
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базовий перемикач `Switch`. */}
+<Playground Wrapper={BlockWrapper} style={{ width: 270 }}>
+  ```jsx
+  <SelectionControl>
+    <SelectionControl.Label>Сповіщення</SelectionControl.Label>
+    <Switch id="switch-notifications-enabled" name="notifications-enabled" />
+  </SelectionControl>
+  ```
+</Playground>
+
+## Режим роботи
+
+Перемикач підтримує контрольований і неконтрольований режими. [Документація React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не вказуйте `checked`. Початковий стан можна задати через `defaultChecked`.
+У контрольованому режимі передайте поточний стан у `checked` й оновлюйте його в обробнику `onChange`.
+
+```jsx
+// Неконтрольований стан, типово "вибрано"
+<Switch defaultChecked />;
+
+// Контрольований стан, значення "не вибрано"
+const [checked, setChecked] = React.useState(false);
+
+<Switch checked={checked} onChange={(event) => setChecked(event.target.checked)} />;
+```
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує перемикач і показує, що він недоступний.
+
+{/* @example-description: Приклад неактивного `Switch` у стані `disabled`. */}
+<Playground>
+  ```jsx
+  <Switch defaultChecked disabled />
+  ```
+</Playground>
+
+## Кастомізація
+
+Через `slotProps` передавайте властивості кореневому контейнеру й прихованому `input`. Можна задати CSS-класи,
+атрибути `data-*` і `aria-*`, обробники подій або `getRootRef` для доступу до DOM-елемента.
+
+{/* @example-description: Кастомізація `Switch` через `slotProps` для кореня й внутрішнього `input`. */}
+<Playground>
+  ```jsx
+  const inputRef = React.useRef();
+
+  return (
+    <Switch
+      defaultChecked
+      className="my-root-class"
+      data-testid="switch-root"
+      id="switch-input-id"
+      slotProps={{
+        root: {
+          id: 'switch-root-id',
+        },
+        input: {
+          className: 'my-input-class',
+          'aria-label': 'switch',
+          getRootRef: inputRef,
+        },
+      }}
+    />
+  )
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Перемикач дотримується рекомендацій WAI-ARIA для ролі `switch`. [Шаблон Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/).
+
+## Властивості й методи [#api]
+
+<PropsTable name="Switch" />

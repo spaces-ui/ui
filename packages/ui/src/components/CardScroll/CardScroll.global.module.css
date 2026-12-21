@@ -1,0 +1,21 @@
+.spacesInternalCardScroll .cardHost {
+  flex-shrink: 0;
+  margin-inline-end: var(--spaces--size_cardgrid_padding--regular);
+}
+
+.spacesInternalCardScroll .cardHost:last-of-type {
+  margin-inline-end: 0;
+}
+
+.spacesInternalCardScrollSizeS .cardHost {
+  inline-size: 40%;
+}
+
+.spacesInternalCardScrollSizeM .cardHost {
+  inline-size: 62%;
+}
+
+.spacesInternalCardScrollSizeL .cardHost {
+  inline-size: calc(100% - var(--spaces--size_base_padding_horizontal--regular) * 2);
+  margin-inline-end: var(--spaces--size_base_padding_horizontal--regular);
+}

@@ -1,0 +1,898 @@
+'use client';
+
+import * as React from 'react';
+import { classNames } from '@spaces-ui/utils';
+import { getRequiredValueByKey } from '../../helpers/getValueByKey';
+import { useAdaptivity } from '../../hooks/useAdaptivity';
+import { useExternRef } from '../../hooks/useExternRef';
+import { useMergeProps } from '../../hooks/useMergeProps';
+import { callMultiple } from '../../lib/callMultiple';
+import type { Placement } from '../../lib/floating';
+import { defaultFilterFn, type FilterFn } from '../../lib/select';
+import { useIsomorphicLayoutEffect } from '../../lib/useIsomorphicLayoutEffect';
+import { preventDefault } from '../../lib/utils';
+import type { HasDataAttribute, HasRootRef } from '../../types';
+import {
+  CustomSelectDropdown,
+  type CustomSelectDropdownProps,
+} from '../CustomSelectDropdown/CustomSelectDropdown';
+import { CustomSelectOption } from '../CustomSelectOption/CustomSelectOption';
+import type { FormFieldProps } from '../FormField/FormField';
+import type { NativeSelectProps } from '../NativeSelect/NativeSelect';
+import {
+  NOT_SELECTED,
+  remapFromNativeValueToSelectValue,
+  type SelectValue,
+} from '../NativeSelect/helpers';
+import { RootComponent } from '../RootComponent/RootComponent';
+import { Footnote } from '../Typography/Footnote/Footnote';
+import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden';
+import type { CustomSelectClearButtonProps } from './CustomSelectClearButton';
+import {
+  CustomSelectInput,
+  type CustomSelectInputProps,
+} from './CustomSelectInput/CustomSelectInput';
+import {
+  checkDeprecatedProps,
+  checkMixControlledAndUncontrolledState,
+  checkOptionsValueType,
+  filter,
+  findSelectedIndex,
+  getOptionByValue,
+} from './helpers';
+import { useAfterItems } from './hooks/useAfterItems';
+import { useDropdownOpenedController } from './hooks/useDropdownOpenedController';
+import { useFocusedOptionController } from './hooks/useFocusedOptionController';
+import { useInputKeyboardController } from './hooks/useInputKeyboardController';
+import { useInputValueController } from './hooks/useInputValueController';
+import { useScrollListController } from './hooks/useScrollListController';
+import { useSelectedOptionController } from './hooks/useSelectedOptionController';
+import type {
+  CustomSelectOptionInterface,
+  CustomSelectRenderOption,
+  MousePosition,
+  PopupDirection,
+} from './types';
+import styles from './CustomSelect.module.css';
+
+const densityClassNames = {
+  none: styles.densityNone,
+  compact: styles.densityCompact,
+};
+
+function defaultRenderOptionFn<T extends CustomSelectOptionInterface>({
+  option,
+  ...props
+}: CustomSelectRenderOption<T>): React.ReactNode {
+  return <CustomSelectOption {...props} />;
+}
+
+function isMousePositionChanged(event: React.MouseEvent, prevPosition: MousePosition) {
+  return (
+    Math.abs(prevPosition.x - event.clientX) >= 1 || Math.abs(prevPosition.y - event.clientY) >= 1
+  );
+}
+
+const FETCH_STATUS_RESET_DELAY = 2000;
+
+const FetchingStatus = ({
+  fetching = false,
+  options,
+  fetchingInProgressLabel = 'Loading options...',
+  fetchingCompletedLabel = `Options loaded: ${options.length}`,
+}: Pick<
+  SelectProps,
+  'fetching' | 'fetchingInProgressLabel' | 'fetchingCompletedLabel' | 'options'
+>) => {
+  const [status, setStatus] = React.useState<'fetching' | 'loaded' | 'none'>('none');
+
+  const content = getRequiredValueByKey(status, {
+    fetching: fetchingInProgressLabel,
+    loaded:
+      typeof fetchingCompletedLabel === 'function'
+        ? fetchingCompletedLabel(options.length)
+        : fetchingCompletedLabel,
+    none: '',
+  });
+
+  useIsomorphicLayoutEffect(
+    function updateStatus() {
+      if (fetching) {
+        setStatus('fetching');
+        return;
+      } else {
+        let timeoutId: ReturnType<typeof setTimeout>;
+        setStatus((prevStatus) => {
+          if (prevStatus === 'fetching') {
+            timeoutId = setTimeout(() => setStatus('none'), FETCH_STATUS_RESET_DELAY);
+            return 'loaded';
+          }
+          return prevStatus;
+        });
+        return () => {
+          clearTimeout(timeoutId);
+        };
+      }
+    },
+    [fetching],
+  );
+
+  return <VisuallyHidden aria-live="polite">{content}</VisuallyHidden>;
+};
+
+export type { CustomSelectClearButtonProps };
+
+export interface SelectProps<
+  OptionInterfaceT extends CustomSelectOptionInterface = CustomSelectOptionInterface,
+> extends Omit<NativeSelectProps, 'slotProps'>,
+    Omit<FormFieldProps, 'maxHeight' | 'mode'>,
+    Pick<CustomSelectDropdownProps, 'overscrollBehavior'>,
+    Pick<CustomSelectInputProps, 'minLength' | 'maxLength' | 'pattern' | 'form' | 'readOnly'> {
+  /**
+   * Props that can be passed into the component:
+   * - `root`: props passed to the component root;
+   * - `select`: props passed to the native `select`;
+   * - `input`: props passed to the native `input`.
+   */
+  slotProps?:
+    | (NativeSelectProps['slotProps'] & {
+        input?:
+          | (React.InputHTMLAttributes<HTMLInputElement> &
+              HasDataAttribute &
+              HasRootRef<HTMLInputElement>)
+          | undefined;
+      })
+    | undefined;
+  /**
+   * @deprecated Since 7.9.0. Use `slotProps={ input: { getRootRef: ... } }` instead.
+   *
+   * Ref to the inner input component.
+   */
+  getSelectInputRef?: React.Ref<HTMLInputElement> | undefined;
+  /**
+   * If `true`, clicking `CustomSelect` shows a text field for searching `options`. By default, the search
+   * uses `option.label`.
+   */
+  searchable?: boolean | undefined;
+  /**
+   * Text shown when `options` is empty.
+   */
+  emptyText?: string | undefined;
+  /**
+   * Text field change event.
+   */
+  onInputChange?: ((e: React.ChangeEvent<HTMLInputElement>) => void) | undefined;
+  /**
+   * List of options.
+   */
+  options: OptionInterfaceT[];
+  /**
+   * Custom filter function. By default, the search uses `option.label`.
+   */
+  filterFn?: false | FilterFn<OptionInterfaceT> | undefined;
+  /**
+   * Dropdown opening direction.
+   */
+  popupDirection?: PopupDirection | undefined;
+  /**
+   * Render prop for custom option rendering.
+   * The argument object contains the [option props](https://spaces-ui.github.io/ui/components/custom-select#custom-select-option-api).
+   *
+   * > ⚠️  Important: the option `disabled` prop must be set only through the `options` prop.
+   * > Do not set the `disabled` prop on options bypassing `options`, otherwise `CustomSelect` will not know the current state
+   * of the option.
+   */
+  renderOption?: (props: CustomSelectRenderOption<OptionInterfaceT>) => React.ReactNode | undefined;
+  /**
+   * Render prop for custom rendering of the dropdown content.
+   * `defaultDropdownContent` contains the list of options as a scrollable block.
+   */
+  renderDropdown?: ({
+    defaultDropdownContent,
+  }: {
+    defaultDropdownContent: React.ReactNode;
+  }) => React.ReactNode;
+  /**
+   * If `true`, a spinner is drawn in the dropdown instead of the options. With both `renderDropdown` and `fetching: true`,
+   * `renderDropdown` "wins".
+   */
+  fetching?: boolean | undefined;
+  /**
+   * Dropdown close handler.
+   */
+  onClose?: VoidFunction | undefined;
+  /**
+   * Dropdown open handler.
+   */
+  onOpen?: VoidFunction | undefined;
+  /**
+   * Custom clear button.
+   * Must accept the required `onClick` prop.
+   */
+  ClearButton?: React.ComponentType<CustomSelectClearButtonProps> | undefined;
+  /**
+   * If `true`, a clear button is shown on the right.
+   */
+  allowClearButton?: boolean | undefined;
+  /**
+   * Sets the `data-testid` attribute of the clear button.
+   */
+  clearButtonTestId?: string | undefined;
+  /**
+   * Dropdown offset.
+   */
+  dropdownOffsetDistance?: number | undefined;
+  /**
+   * The dropdown width depends on its content.
+   */
+  dropdownAutoWidth?: boolean | undefined;
+  /**
+   * Use a Portal to render the dropdown.
+   */
+  forceDropdownPortal?: boolean | undefined;
+  /**
+   * Disables the default max height.
+   */
+  noMaxHeight?: boolean | undefined;
+  /**
+   * Sets the `data-testid` attribute of the element showing the selected `CustomSelect` option text or the placeholder.
+   */
+  labelTextTestId?: string | undefined;
+  /**
+   * @deprecated Since 7.9.0. Use `slotProps={ select: { 'data-testid': ... } }` instead.
+   *
+   * Sets the `data-testid` attribute of the native `select` element.
+   */
+  nativeSelectTestId?: string | undefined;
+  /**
+   * `keyDown` event handler of the input.
+   */
+  onInputKeyDown?: ((e: React.KeyboardEvent, isOpen: boolean) => void) | undefined;
+  /**
+   * @deprecated Since 8.0.0. Will be removed in 9.0.0.
+   *
+   * Enables the mode in which screen readers read the selected `CustomSelect` value correctly.
+   * In this mode the value typed in the input is not reset on blur.
+   */
+  accessible?: boolean | undefined /* TODO [>=v9] remove the prop */;
+  /**
+   * Text label announcing data loading to screen reader users. Default: `"Loading options..."`.
+   */
+  fetchingInProgressLabel?: string | undefined;
+  /**
+   * Text label announcing the end of data loading to screen reader users. Default: `"Options loaded: ${options.length}"`.
+   */
+  fetchingCompletedLabel?: string | ((optionsCount: number) => string) | undefined;
+  /**
+   * @deprecated Will be removed in 10.0.0, use `selectType`.
+   *
+   * Display mode.
+   *
+   * - `default` — shows the background, the border and the placeholder text, if any.
+   * - `plain` — shows only the placeholder text.
+   */
+  mode?: 'default' | 'plain' | undefined;
+}
+
+/**
+ * @see https://spaces-ui.github.io/ui/components/custom-select
+ */
+export function CustomSelect<OptionInterfaceT extends CustomSelectOptionInterface>(
+  props: SelectProps<OptionInterfaceT>,
+): React.ReactNode {
+  const {
+    // FormFieldProps
+    status,
+    before,
+    after,
+
+    // CustomSelectDropdownProps
+    overscrollBehavior,
+
+    // SelectProps
+    children,
+    getSelectInputRef,
+    searchable = false,
+    emptyText = 'Nothing found',
+    'onInputChange': onInputChangeProp,
+    'options': options,
+    filterFn = defaultFilterFn,
+    popupDirection = 'bottom',
+    'renderOption': renderOptionProp = defaultRenderOptionFn,
+    renderDropdown,
+    fetching,
+    onClose,
+    onOpen,
+    ClearButton,
+    allowClearButton = false,
+    clearButtonTestId,
+    dropdownOffsetDistance = 0,
+    dropdownAutoWidth = false,
+    forceDropdownPortal,
+    noMaxHeight = false,
+    labelTextTestId,
+    nativeSelectTestId,
+    'onInputKeyDown': onInputKeyDownProp,
+    accessible = true,
+    fetchingInProgressLabel,
+    fetchingCompletedLabel,
+
+    // NativeSelectProps
+    'value': selectValue,
+    defaultValue,
+    onChange,
+    getRef,
+    multiline,
+    placeholder,
+    'icon': iconProp,
+    selectType,
+    mode,
+    align,
+    form,
+
+    // Input props
+    minLength,
+    maxLength,
+    pattern,
+    autoFocus,
+    disabled,
+    id,
+    'readOnly': readOnlyProp,
+
+    // Select props
+    required,
+    name,
+    'onClick': onSelectClick,
+    'onFocus': onSelectFocus,
+    'onBlur': onSelectBlur,
+
+    // other
+    'aria-labelledby': ariaLabelledBy,
+
+    slotProps,
+    ...restProps
+  } = props;
+
+  if (process.env.NODE_ENV === 'development') {
+    checkOptionsValueType(options);
+    checkDeprecatedProps(props);
+  }
+
+  const { density = 'none' } = useAdaptivity();
+
+  const {
+    onClick: onRootClick,
+    onMouseMove: onRootMouseMove,
+    onMouseDown: onRootMouseDown,
+    getRootRef: rootRef,
+    ...rootRest
+  } = useMergeProps<
+    Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> &
+      HasDataAttribute &
+      HasRootRef<HTMLDivElement>
+  >(restProps, slotProps?.root);
+
+  const { getRootRef: getSelectRef, ...selectRest } = useMergeProps(
+    {
+      getRootRef: getRef,
+      required,
+      name,
+      form,
+      onClick: onSelectClick,
+      onFocus: onSelectFocus,
+      onBlur: onSelectBlur,
+    },
+    slotProps?.select,
+  );
+
+  const {
+    getRootRef: getInputRef,
+    onChange: onChangeInput,
+    onFocus: onInputFocus,
+    onBlur: onInputBlur,
+    onKeyDown: onNativeInputKeyDown,
+    onClick: onNativeInputClick,
+    readOnly,
+    ...inputRest
+  } = useMergeProps(
+    {
+      getRootRef: getSelectInputRef,
+      onChange: onInputChangeProp,
+      minLength,
+      maxLength,
+      pattern,
+      autoFocus,
+      disabled,
+      id,
+      readOnly: readOnlyProp,
+      placeholder,
+    },
+    slotProps?.input,
+  );
+
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const handleRootRef = useExternRef(containerRef, rootRef);
+  const selectElRef = useExternRef(getSelectRef);
+  const selectInputRef = useExternRef(getInputRef);
+
+  const propsValue = React.useMemo<SelectValue | undefined>(() => {
+    if (selectValue === undefined) {
+      return undefined;
+    }
+    return getOptionByValue(options, selectValue)?.value ?? null;
+  }, [options, selectValue]);
+
+  const [isControlledOutside, setIsControlledOutside] = React.useState(selectValue !== undefined);
+  const [popperPlacement, setPopperPlacement] = React.useState<Placement>(popupDirection);
+
+  const {
+    nativeSelectValue,
+    setNativeSelectValue,
+    selectedOptionValue,
+    setSelectedOptionValue,
+    onNativeSelectChange,
+  } = useSelectedOptionController({
+    value: propsValue,
+    defaultValue,
+    isControlledOutside,
+    allowClearButton,
+    onChange,
+  });
+
+  const selected = React.useMemo(
+    () => options.find((option) => option.value === selectedOptionValue),
+    [options, selectedOptionValue],
+  );
+
+  const {
+    inputValue,
+    isInputValueChanged,
+    onInputChange,
+    resetInputValue,
+    resetInputValueBySelectedOption,
+  } = useInputValueController({
+    options,
+    accessible,
+    selectedValue: selectedOptionValue,
+    onInputChange: onChangeInput,
+  });
+
+  const filteredOptions = React.useMemo(
+    () => filter(options, searchable && isInputValueChanged ? inputValue : '', filterFn),
+    [filterFn, inputValue, isInputValueChanged, options, searchable],
+  );
+
+  const { scrollToElement, optionsWrapperRef, scrollBoxRef } = useScrollListController();
+
+  const {
+    focusedOptionValue,
+    setFocusedOptionValue,
+    resetFocusedOption,
+    focusOptionByIndex,
+    focusOption,
+    selectFocusedValue,
+  } = useFocusedOptionController({
+    selectedOptionValue,
+    filteredOptions,
+    scrollToElement,
+  });
+
+  const scrollToSelectedOption = () => {
+    scrollToElement(findSelectedIndex(filteredOptions, selectedOptionValue), true);
+  };
+
+  const [opened, open, close, toggleOpened] = useDropdownOpenedController({
+    onOpen: callMultiple(selectFocusedValue, onOpen),
+    onOpened: scrollToSelectedOption,
+    onClose,
+    onClosed: accessible ? resetInputValueBySelectedOption : resetInputValue,
+  });
+
+  React.useEffect(
+    function updateOptionsValue() {
+      const value =
+        propsValue !== undefined
+          ? propsValue
+          : remapFromNativeValueToSelectValue(nativeSelectValue);
+      setSelectedOptionValue(value);
+      setFocusedOptionValue(value);
+    },
+    [propsValue, nativeSelectValue, setFocusedOptionValue, setSelectedOptionValue],
+  );
+
+  React.useEffect(
+    function syncIsControlledState() {
+      setIsControlledOutside((oldIsControlled) => {
+        const newIsControlled = propsValue !== undefined;
+        checkMixControlledAndUncontrolledState(oldIsControlled, newIsControlled);
+        return newIsControlled;
+      });
+    },
+    [propsValue],
+  );
+
+  useIsomorphicLayoutEffect(() => {
+    if (
+      filteredOptions.some(({ value }) => nativeSelectValue === value) ||
+      (allowClearButton && nativeSelectValue === NOT_SELECTED.NATIVE)
+    ) {
+      const event = new Event('change', { bubbles: true });
+
+      selectElRef.current?.dispatchEvent(event);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nativeSelectValue]);
+
+  const openedClassNames = React.useMemo(
+    () =>
+      (opened &&
+        dropdownOffsetDistance === 0 &&
+        (popperPlacement.includes('top') ? styles.popUp : styles.popDown)) ||
+      undefined,
+    [dropdownOffsetDistance, opened, popperPlacement],
+  );
+
+  const selectOption = React.useCallback(
+    (value: Exclude<SelectValue, null>) => {
+      setNativeSelectValue(value ?? NOT_SELECTED.NATIVE);
+      close();
+
+      const shouldTriggerOnChangeWhenControlledAndInnerValueIsOutOfSync =
+        isControlledOutside && propsValue !== nativeSelectValue && nativeSelectValue === value;
+
+      if (shouldTriggerOnChangeWhenControlledAndInnerValueIsOutOfSync) {
+        const event = new Event('change', { bubbles: true });
+        selectElRef.current?.dispatchEvent(event);
+      }
+    },
+    [close, setNativeSelectValue, isControlledOutside, propsValue, nativeSelectValue, selectElRef],
+  );
+
+  const selectFocused = React.useCallback(() => {
+    if (focusedOptionValue === null) {
+      return;
+    }
+
+    selectOption(focusedOptionValue);
+  }, [focusedOptionValue, selectOption]);
+
+  const handleInputKeyDown = useInputKeyboardController({
+    opened,
+    open,
+    close,
+    resetFocusedOption,
+    selectFocused,
+    focusOption,
+    scrollBoxRef,
+    onInputKeyDown: onInputKeyDownProp,
+  });
+
+  const onBlur = React.useCallback(() => {
+    close();
+    const event = new Event('focusout', { bubbles: true });
+    selectElRef.current?.dispatchEvent(event);
+  }, [close, selectElRef]);
+
+  const onFocus = React.useCallback(() => {
+    const event = new Event('focusin', { bubbles: true });
+    selectElRef.current?.dispatchEvent(event);
+  }, [selectElRef]);
+
+  const handleOptionClick = React.useCallback(
+    (e: React.MouseEvent<HTMLElement>) => {
+      const index = Array.prototype.indexOf.call(
+        e.currentTarget.parentNode?.children,
+        e.currentTarget,
+      );
+      const option = filteredOptions[index];
+
+      if (option && !option.disabled) {
+        selectOption(option.value);
+      }
+    },
+    [filteredOptions, selectOption],
+  );
+
+  const lastMousePositionRef = React.useRef<MousePosition>({ x: 0, y: 0 });
+  const focusOptionOnMouseMove = React.useCallback(
+    (e: React.MouseEvent<HTMLElement>, index: number) => {
+      if (isMousePositionChanged(e, lastMousePositionRef.current)) {
+        focusOptionByIndex(index, false);
+      }
+    },
+    [focusOptionByIndex],
+  );
+
+  const popupAriaId = React.useId();
+  const renderOption = React.useCallback(
+    (option: OptionInterfaceT, index: number) => {
+      const hovered = option.value === focusedOptionValue;
+      const selected = option.value === selectedOptionValue;
+
+      return (
+        <React.Fragment key={`${typeof option.value}-${option.value}`}>
+          {renderOptionProp({
+            /**
+             * The compiler goes crazy because of the ref inside focusOptionOnMouseMove.
+             * Workaround: pass the ref in props for render props.
+             */
+            ...(false
+              ? {
+                  __SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED: lastMousePositionRef,
+                }
+              : {}),
+            option,
+            hovered,
+            children: option.label,
+            selected,
+            disabled: option.disabled,
+            onClick: handleOptionClick,
+            onMouseDown: preventDefault,
+            // Use `onMouseMove` instead of `onMouseEnter/onMouseOver`.
+            // Because if the cursor is over the list during keyboard navigation,
+            // the first automatic list scroll fires MouseOver/MouseEnter,
+            // whose handler focuses the option under the cursor even though the user may have moved further down the list with the keyboard, which is confusing.
+            // The event coordinates change by a couple of pixels compared to the previous call,
+            // so they cannot be used to ignore such an event.
+            // mousemove has no such problem, which makes keyboard and mouse hover behavior identical to `<select>`.
+            onMouseMove: (e) => focusOptionOnMouseMove(e, index),
+            id: `${popupAriaId}-${option.value}`,
+            ...option,
+          })}
+        </React.Fragment>
+      );
+    },
+    [
+      focusedOptionValue,
+      selectedOptionValue,
+      renderOptionProp,
+      handleOptionClick,
+      popupAriaId,
+      focusOptionOnMouseMove,
+    ],
+  );
+
+  const resolvedContent = React.useMemo(() => {
+    const defaultDropdownContent =
+      filteredOptions.length > 0 ? (
+        <div ref={optionsWrapperRef}>{filteredOptions.map(renderOption)}</div>
+      ) : (
+        <Footnote className={styles.empty}>{emptyText}</Footnote>
+      );
+
+    if (typeof renderDropdown === 'function') {
+      return renderDropdown({ defaultDropdownContent });
+    } else {
+      return defaultDropdownContent;
+    }
+  }, [emptyText, filteredOptions, optionsWrapperRef, renderDropdown, renderOption]);
+
+  const afterItems = useAfterItems({
+    value: propsValue,
+    nativeSelectValue,
+    isControlledOutside,
+    opened,
+    allowClearButton,
+    ClearButton,
+    onClearButtonClick: () => {
+      setNativeSelectValue(NOT_SELECTED.NATIVE);
+      resetInputValue();
+      selectInputRef.current && selectInputRef.current.focus();
+    },
+    clearButtonTestId,
+    disabled: inputRest.disabled,
+    readOnly,
+    icon: iconProp,
+    searchable,
+    inputValue,
+    onInputClear: () => {
+      resetInputValue();
+      selectInputRef.current && selectInputRef.current.focus();
+    },
+  });
+
+  const passClickAndFocusToInputOnClick = React.useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      // The outer wrapper of CustomSelect used to be a <label>, so a click anywhere in CustomSelect,
+      // even where there was no interactive element, focused the <input> and passed the click to it.
+      // Since CustomSelect is no longer wrapped in a <label>, we simulate <label> behavior for its wrapper:
+      // pass focus and the click to the <input> if the user clicked in the wrapper area.
+      // We no longer wrap it in a <label>, because that makes the screen reader
+      // read the selected option text twice on focus if CustomSelect is linked to an external <label>.
+      // Reproduced in some Chrome versions when navigating the page with arrows.
+      // We agreed with an accessibility specialist to remove the <label> wrappers from Select and CustomSelect
+
+      if (!selectInputRef.current) {
+        return;
+      }
+
+      const clickTargetIsNotAnInput = e.target !== selectInputRef.current;
+      if (clickTargetIsNotAnInput) {
+        selectInputRef.current.click();
+
+        const inputIsNotFocused =
+          selectInputRef.current.ownerDocument.activeElement !== selectInputRef.current;
+        if (inputIsNotFocused) {
+          selectInputRef.current.focus();
+        }
+      }
+    },
+    [selectInputRef],
+  );
+
+  const preventInputBlurWhenClickInsideFocusedSelectArea = (
+    e: React.MouseEvent<HTMLDivElement>,
+  ) => {
+    // Since the input is no longer wrapped in an empty label, a click inside the wrapper
+    // but outside the input (for example, on the dropdown icon) removes focus from the input.
+    // To prevent the input blur in that case, we prevent the wrapper's mousedown event
+    const isInputFocused =
+      selectInputRef.current?.ownerDocument.activeElement === selectInputRef.current;
+    if (isInputFocused) {
+      e.preventDefault();
+    }
+  };
+
+  const ariaActiveDescendantId = focusedOptionValue !== null ? focusedOptionValue : undefined;
+
+  const selectInputAriaProps: React.HTMLAttributes<HTMLElement> = {
+    'role': 'combobox',
+    'aria-controls': popupAriaId,
+    'aria-expanded': opened,
+    'aria-activedescendant':
+      ariaActiveDescendantId && opened ? `${popupAriaId}-${ariaActiveDescendantId}` : undefined,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-haspopup': 'listbox',
+    'aria-autocomplete': 'none',
+  };
+
+  const resetOptionFocusOnMouseLeave = React.useCallback(
+    (event: React.MouseEvent) => {
+      // In Chrome, if the user's mouse is over the select input
+      // and they open the options with the keyboard while one of the options
+      // is already selected, the selected option visibly gets focus
+      // but loses it right away.
+      // This happens because onMouseLeave is called at that moment, and the option focus reset
+      // is tied to it. Ideally the focus should stay.
+      // We do not care about onMouseLeave if the mouse did not move.
+      if (isMousePositionChanged(event, lastMousePositionRef.current)) {
+        resetFocusedOption();
+      }
+    },
+    [resetFocusedOption],
+  );
+
+  const updateLastMousePosition = (e: React.MouseEvent) => {
+    lastMousePositionRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const onClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    onRootClick?.(event);
+    passClickAndFocusToInputOnClick(event);
+  };
+
+  const onMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
+    onRootMouseDown?.(event);
+    preventInputBlurWhenClickInsideFocusedSelectArea(event);
+  };
+
+  const onMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    onRootMouseMove?.(event);
+    updateLastMousePosition(event);
+  };
+
+  const onCustomSelectInputFocus = (event: React.FocusEvent<HTMLInputElement>) => {
+    onFocus();
+    onInputFocus?.(event);
+  };
+
+  const onCustomSelectInputBlur = (event: React.FocusEvent<HTMLInputElement>) => {
+    onBlur();
+    onInputBlur?.(event);
+  };
+
+  return (
+    <RootComponent
+      baseClassName={classNames(styles.host, density !== 'regular' && densityClassNames[density])}
+      getRootRef={handleRootRef}
+      onClick={onClick}
+      onMouseDown={onMouseDown}
+      onMouseMove={onMouseMove}
+      {...rootRest}
+    >
+      <CustomSelectInput
+        fetching={fetching}
+        searchable={searchable}
+        accessible={accessible}
+        before={before}
+        after={
+          after ? (
+            <React.Fragment>
+              {after}
+              {afterItems}
+            </React.Fragment>
+          ) : (
+            afterItems
+          )
+        }
+        selectType={selectType || mode || 'default'}
+        align={align}
+        status={status}
+        multiline={multiline}
+        labelTextTestId={labelTextTestId}
+        slotProps={{
+          root: { className: openedClassNames },
+          input: {
+            autoComplete: 'off',
+            autoCapitalize: 'none',
+            autoCorrect: 'off',
+            spellCheck: 'false',
+            getRootRef: selectInputRef,
+            onChange: onInputChange,
+            value: inputValue,
+            readOnly: readOnly || !searchable,
+            placeholder,
+            onFocus: onCustomSelectInputFocus,
+            onBlur: onCustomSelectInputBlur,
+            onKeyDown: !readOnly
+              ? callMultiple(handleInputKeyDown, onNativeInputKeyDown)
+              : onNativeInputKeyDown,
+            onClick: !readOnly
+              ? callMultiple(toggleOpened, onNativeInputClick)
+              : onNativeInputClick,
+            ...selectInputAriaProps,
+            ...inputRest,
+          },
+        }}
+      >
+        {selected?.label}
+      </CustomSelectInput>
+
+      <FetchingStatus
+        fetching={fetching}
+        options={filteredOptions}
+        fetchingInProgressLabel={fetchingInProgressLabel}
+        fetchingCompletedLabel={fetchingCompletedLabel}
+      />
+      <RootComponent
+        Component="select"
+        baseClassName={styles.control}
+        tabIndex={-1}
+        value={nativeSelectValue}
+        aria-hidden
+        data-testid={nativeSelectTestId}
+        onChange={onNativeSelectChange}
+        getRootRef={selectElRef}
+        {...selectRest}
+      >
+        {(allowClearButton || nativeSelectValue === NOT_SELECTED.NATIVE) && (
+          <option key={NOT_SELECTED.NATIVE} value={NOT_SELECTED.NATIVE} />
+        )}
+        {options.map((item) => (
+          <option key={`${item.value}`} value={item.value} />
+        ))}
+      </RootComponent>
+      {opened && (
+        <CustomSelectDropdown
+          targetRef={containerRef}
+          placement={popperPlacement}
+          scrollBoxRef={scrollBoxRef}
+          onPlacementChange={setPopperPlacement}
+          onMouseLeave={resetOptionFocusOnMouseLeave}
+          fetching={fetching}
+          overscrollBehavior={overscrollBehavior}
+          offsetDistance={dropdownOffsetDistance}
+          autoWidth={dropdownAutoWidth}
+          forcePortal={forceDropdownPortal}
+          noMaxHeight={noMaxHeight}
+          role="listbox"
+          id={popupAriaId}
+          aria-labelledby={ariaLabelledBy}
+          tabIndex={-1}
+        >
+          {resolvedContent}
+        </CustomSelectDropdown>
+      )}
+    </RootComponent>
+  );
+}

@@ -1,0 +1,7 @@
+@import '@spaces-ui/tokens/themes/spacesBase/cssVars/declarations/onlyVariables.css';
+@import '@spaces-ui/tokens/themes/spacesBase/cssVars/declarations/onlyVariablesLocal.css';
+@import '@spaces-ui/tokens/themes/spacesBaseDark/cssVars/declarations/onlyVariablesLocal.css';
+@import '@spaces-ui/tokens/themes/spacesIOS/cssVars/declarations/onlyVariablesLocal.css';
+@import '@spaces-ui/tokens/themes/spacesIOSDark/cssVars/declarations/onlyVariablesLocal.css';
+@import '@spaces-ui/tokens/themes/spacesWeb/cssVars/declarations/onlyVariablesLocal.css';
+@import '@spaces-ui/tokens/themes/spacesWebDark/cssVars/declarations/onlyVariablesLocal.css';

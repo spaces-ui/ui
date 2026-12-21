@@ -1,0 +1,101 @@
+---
+description: Заглушка для порожнього стану або помилки.
+tags: loading
+---
+
+<Overview group="data-display">
+
+# Placeholder [tag:component]
+
+Заглушка для порожнього стану або помилки.
+
+</Overview>
+
+{/* @example-description: Базовий `Placeholder` для порожнього стану із заголовком і описом. */}
+<Playground>
+  ```jsx
+  <Placeholder title="Знаходьте друзів">
+    Тут відображатимуться люди, яких ви додасте в друзі
+  </Placeholder>
+  ```
+</Playground>
+
+## Повноекранний режим (stretched)
+
+Передайте `stretched`, щоб розмістити заглушку по центру порожнього екрана й привернути увагу до його стану.
+
+## Показ кількох кнопок
+
+Щоб показати кілька кнопок, передайте в `action` групу [`ButtonGroup`](/components/button-group).
+
+{/* @example-description: `Placeholder` із кількома діями в `ButtonGroup` усередині `action`. */}
+<Playground>
+  ```jsx
+  <Placeholder
+    title="Знаходьте друзів"
+    action={
+      <ButtonGroup mode="vertical" align="center">
+        <Button size="m">Знайти друзів</Button>
+        <Button size="m" mode="tertiary">
+          Докладніше
+        </Button>
+      </ButtonGroup>
+    }
+  >
+    Тут відображатимуться люди, яких ви додасте в друзі.
+  </Placeholder>
+  ```
+</Playground>
+
+> Додавайте до трьох кнопок. Виділіть основну дію, решту оформте як допоміжні.
+
+## Рекомендації щодо використання
+
+- Використовуйте контурні іконки розміром від `56px`. Такі іконки з `@spaces-ui/icons` мають у назві `Outline`.
+- Використовуйте кнопки розміру `l` у режимі `primary` або `tertiary`.
+- Вмикайте `stretched` на екранах без іншого вмісту.
+- Розміщуйте інтерактивні елементи в `action`.
+
+## Підкомпоненти [#subcomponents]
+
+Заглушку також можна зібрати з окремих підкомпонентів.
+
+{/* @example-description: Складання `Placeholder` із підкомпонентів `Container`, `Icon`, `Title`, `Description`, `Actions`. */}
+<Playground>
+  ```jsx
+  <Placeholder.Container>
+    <Placeholder.Icon>
+      <Icon56UserAddOutline />
+    </Placeholder.Icon>
+    <Placeholder.Title>Знаходьте друзів</Placeholder.Title>
+    <Placeholder.Description>
+      Тут відображатимуться люди, яких ви додасте в друзі.
+    </Placeholder.Description>
+    <Placeholder.Actions>
+      <ButtonGroup mode="vertical" align="center">
+        <Button size="m">Знайти друзів</Button>
+        <Button size="m" mode="tertiary">
+          Приховати
+        </Button>
+      </ButtonGroup>
+    </Placeholder.Actions>
+  </Placeholder.Container>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Placeholder">
+### Placeholder [#placeholder-api]
+
+### Placeholder.Container [#placeholder-container-api]
+
+### Placeholder.Icon [#placeholder-icon-api]
+
+### Placeholder.Title [#placeholder-title-api]
+
+### Placeholder.Description [#placeholder-description-api]
+
+### Placeholder.Actions [#placeholder-actions-api]
+
+</PropsTable>

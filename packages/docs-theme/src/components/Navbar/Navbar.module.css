@@ -1,0 +1,72 @@
+.root {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  inline-size: 100%;
+  block-size: var(--spaces_docs--navbar-height);
+  color: var(--spaces--color_text_primary);
+  background-color: var(--spaces--color_background_content);
+  border-block-end: var(--spaces--size_border--regular) solid
+    var(--spaces_docs--color_stroke_separator_secondary);
+  box-shadow: 0 8px 30px 0 rgb(0, 0, 0, 0.04);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-inline-size: var(--spaces_docs--max-width);
+  padding-block: var(--spaces--spacing_size_m);
+  padding-inline: var(--spaces--spacing_size_m);
+  margin-inline: auto;
+}
+
+@media (--viewWidth-desktopPlus) {
+  .navbar {
+    padding-block: var(--spaces--spacing_size_xl);
+    padding-inline: var(--spaces--spacing_size_2xl);
+  }
+}
+
+.extraContent {
+  display: flex;
+  column-gap: var(--spaces--spacing_size_m);
+  align-items: center;
+}
+
+/* Spaces UI overrides must work regardless of the CSS chunk loading order. */
+@media (--viewWidth-tabletMinus) {
+  .navbar .links {
+    display: none;
+  }
+}
+@media (--viewWidth-tablet) {
+  .navbar .links {
+    display: none;
+  }
+}
+
+.logo {
+  color: var(--spaces--color_text_primary);
+}
+
+.menuButton {
+  margin-inline-end: var(--spaces--spacing_size_m);
+}
+
+@media (--viewWidth-desktopPlus) {
+  .navbar .menuButton {
+    display: none;
+  }
+}
+
+.versions {
+  display: none;
+}
+
+@media (--viewWidth-desktopPlus) {
+  .versions {
+    display: block;
+    margin-inline-start: var(--spaces--spacing_size_xl);
+  }
+}

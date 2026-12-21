@@ -1,0 +1,51 @@
+---
+description: Градієнтна підкладка для розділення елементів або виділення області інтерфейсу.
+tags: layout
+---
+
+<Overview group="utils">
+
+# Gradient [tag:component]
+
+Градієнтна підкладка для створення плавного переходу, розділення елементів або виділення області інтерфейсу.
+
+</Overview>
+
+{/* @example-description: Градієнтна підкладка поверх вмісту для візуального акценту. */}
+<Playground>
+  ```jsx
+  <Gradient
+    mode="overlay"
+    to="top"
+    style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }}
+  />
+  <Placeholder
+    icon={<Avatar size={56} />}
+    title="Олексій Мельник"
+    action={<Button size="m">Редагувати</Button>}
+  >
+    Студент
+  </Placeholder>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Підкладка має роль `presentation`. Вона декоративна, тому окремі атрибути ARIA для неї не потрібні. Розміщуйте важливу інформацію в семантичних елементах.
+
+```jsx
+// ❌ Погано (градієнт містить текст)
+<Gradient>
+ <Text>Важлива інформація</Text>
+</Gradient>
+
+// ✅ Добре (текст винесено окремо)
+<div style={{ position: 'relative' }}>
+ <Gradient />
+ <Text>Важлива інформація</Text>
+</div>
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="Gradient" />

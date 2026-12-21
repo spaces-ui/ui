@@ -1,0 +1,106 @@
+---
+description: Календар для вибору дати й часу. Підтримує обмеження доступних дат і локалізацію.
+tags: forms
+---
+
+<Overview group="dates">
+
+# Calendar [tag:component]
+
+Календар для вибору дати й часу. Підтримує обмеження доступних дат і локалізацію.
+
+</Overview>
+
+{/* @example-description: Базовий календар для вибору однієї дати. */}
+
+<Playground>
+  ```jsx
+  <Calendar />
+  ```
+</Playground>
+
+## Застосування компонента
+
+> Намагайтеся використовувати на мобільних пристроях зменшену версію компонента (властивість `size="s"`).
+
+
+Для введення дати й часу в поле зі спливним календарем використовуйте [`DateInput`](/components/date-input).
+
+Для вибору діапазону дат використовуйте [`CalendarRange`](/components/calendar-range).
+
+## Режим роботи
+
+Докладніше про режими роботи читайте в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+У неконтрольованому режимі не передавайте `value`. Щоб задати початкове значення, використовуйте `defaultValue`.
+У контрольованому режимі задавайте значення через `value` і обробляйте його зміни в `onChange`.
+
+```jsx
+// Неконтрольований стан
+<Calendar defaultValue={new Date()} />;
+
+// Контрольований стан
+const [date, setDate] = React.useState(new Date());
+
+<Calendar value={date} onChange={setDate} />;
+```
+
+## Вибір часу
+
+Щоб увімкнути вибір часу, використовуйте властивість `enableTime`.
+
+> Вибір часу недоступний, коли `size="s"`.
+
+{/* @example-description: Календар із вибором часу через `enableTime`. */}
+
+<Playground>
+  ```jsx
+  <Calendar defaultValue={new Date()} enableTime />
+  ```
+</Playground>
+
+## Часові пояси
+
+Передайте в `timezone` ідентифікатор часового поясу з [бази IANA](https://data.iana.org/time-zones/tzdb-2021a/zone1970.tab). Компонент перетворює всі дати на вказаний часовий пояс.
+
+## Локалізація
+
+Щоб змінити підписи, використовуйте `changeDayLabel`, `changeHoursLabel` та інші властивості `*Label`.
+
+> Назви місяців і днів тижня залежать від `locale` у [`ConfigProvider`](/components/config-provider).
+
+### Підтримка локалей
+
+Назви місяців і днів тижня формуються за допомогою [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat).
+У деяких середовищах (наприклад, у [Chromium](https://issues.chromium.org/issues/40075497)) для локалей `kk` (казахська) і `ka` (грузинська)
+даних немає, через що дати відображаються типовою мовою.
+
+Щоб додати підтримку цих локалей, використовуйте поліфіл [`@formatjs/intl-datetimeformat`](https://www.npmjs.com/package/@formatjs/intl-datetimeformat).
+
+
+<PackageManagers
+  npm="npm install @formatjs/intl-datetimeformat"
+  yarn="yarn add @formatjs/intl-datetimeformat"
+  pnpm="pnpm add @formatjs/intl-datetimeformat"
+/>
+
+Імпортуйте поліфіл і дані потрібних локалей до рендерингу застосунку:
+
+```js
+import "@formatjs/intl-datetimeformat/polyfill.js";
+import "@formatjs/intl-datetimeformat/locale-data/kk.js";
+import "@formatjs/intl-datetimeformat/locale-data/ka.js";
+```
+
+> Докладніше про налаштування поліфілу читайте в [його документації](https://formatjs.github.io/docs/polyfills/intl-datetimeformat/).
+
+## Доступність (a11y) [#a11y]
+
+Компонент підтримує навігацію з клавіатури й додає атрибути `aria-*` інтерактивним елементам.
+
+Під час використання компонента переконайтеся, що всі текстові мітки
+(`changeDayLabel`, `changeHoursLabel` та інші властивості `*Label`) коректно описують дії для користувачів скрінрідерів.
+
+## Властивості й методи [#api]
+
+<PropsTable name="Calendar" />

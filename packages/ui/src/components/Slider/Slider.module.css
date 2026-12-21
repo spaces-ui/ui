@@ -1,0 +1,104 @@
+.host {
+  position: relative;
+  block-size: var(--spaces_internal--slider_thumb_size);
+  cursor: pointer;
+
+  --spaces_internal--Slider_start_value: 0;
+  --spaces_internal--Slider_end_value: 0;
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: var(--spaces--opacity_disable);
+}
+
+.track,
+.trackFill {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  block-size: 2px;
+  border-radius: 1px;
+}
+
+.track {
+  inline-size: 100%;
+  background-color: var(--spaces--color_track_background);
+}
+
+.trackFill {
+  inline-size: calc(var(--spaces_internal--Slider_start_value) * 1%);
+  background: var(--spaces--color_background_accent);
+}
+
+.multiple .trackFill {
+  inset-inline-start: calc(var(--spaces_internal--Slider_start_value) * 1%);
+  inset-inline-end: calc((100 - var(--spaces_internal--Slider_end_value)) * 1%);
+  inline-size: auto;
+}
+
+.thumbs {
+  position: relative;
+  block-size: 100%;
+  margin-inline: calc(var(--spaces_internal--slider_thumb_size) / 2);
+  isolation: isolate;
+}
+
+.thumb {
+  inset-block-start: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.rtl .thumb {
+  transform: translate(50%, -50%);
+}
+
+.thumbStart {
+  inset-inline-start: calc(var(--spaces_internal--Slider_start_value) * 1%);
+}
+
+.thumbEnd {
+  inset-inline-start: calc(var(--spaces_internal--Slider_end_value) * 1%);
+}
+
+.sizeL {
+  --spaces_internal--slider_thumb_size: 28px;
+}
+
+.sizeM {
+  --spaces_internal--slider_thumb_size: 20px;
+}
+
+.sizeS {
+  --spaces_internal--slider_thumb_size: 16px;
+}
+
+/**
+ * density="compact"
+ */
+
+.densityCompact.sizeL {
+  --spaces_internal--slider_thumb_size: 24px;
+}
+
+.densityCompact.sizeM {
+  --spaces_internal--slider_thumb_size: 16px;
+}
+
+.densityCompact.sizeS {
+  --spaces_internal--slider_thumb_size: 12px;
+}
+
+@media (--density-compact) {
+  .densityNone.sizeL {
+    --spaces_internal--slider_thumb_size: 24px;
+  }
+
+  .densityNone.sizeM {
+    --spaces_internal--slider_thumb_size: 16px;
+  }
+
+  .densityNone.sizeS {
+    --spaces_internal--slider_thumb_size: 12px;
+  }
+}

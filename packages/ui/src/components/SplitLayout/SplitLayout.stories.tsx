@@ -1,0 +1,269 @@
+import * as React from 'react';
+import {
+  Icon56MentionOutline,
+  Icon56MessageReadOutline,
+  Icon56UsersOutline,
+} from '@spaces-ui/icons';
+import type { Meta, StoryFn } from '@storybook/react';
+import { useAdaptivityConditionalRender } from '../../hooks/useAdaptivityConditionalRender';
+import { useModalManager } from '../../hooks/useModalManager';
+import { usePlatform } from '../../hooks/usePlatform';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Accordion } from '../Accordion/Accordion';
+import { Alert } from '../Alert/Alert';
+import { Avatar } from '../Avatar/Avatar';
+import { Button } from '../Button/Button';
+import { Cell } from '../Cell/Cell';
+import { CellButton } from '../CellButton/CellButton';
+import { Group } from '../Group/Group';
+import { ModalPageHeader } from '../ModalPageHeader/ModalPageHeader';
+import { Panel } from '../Panel/Panel';
+import { PanelHeader } from '../PanelHeader/PanelHeader';
+import { Placeholder } from '../Placeholder/Placeholder';
+import { Separator } from '../Separator/Separator';
+import { SplitCol } from '../SplitCol/SplitCol';
+import { View } from '../View/View';
+import { SplitLayout, type SplitLayoutProps } from './SplitLayout';
+
+const panels = ['panel 1', 'panel 2', 'panel 3'];
+const modals = ['modal 1', 'modal 2'];
+
+const story: Meta<SplitLayoutProps> = {
+  title: 'Layout/SplitLayout',
+  component: SplitLayout,
+  parameters: createStoryParameters('SplitLayout', CanvasFullLayout, DisableCartesianParam, {
+    liveCodeEditor: {
+      scope: {
+        panels,
+        modals,
+        AdditionalContent,
+      },
+    },
+  }),
+  tags: ['Layout'],
+};
+
+export default story;
+
+type Story = StoryFn<SplitLayoutProps>;
+
+export const Playground: Story = ({ children, ...restProps }: SplitLayoutProps) => {
+  const platform = usePlatform();
+  const { viewWidth } = useAdaptivityConditionalRender();
+  const [modalsApi, modalsHolder] = useModalManager({
+    saveHistory: false,
+  });
+  const [panel, setPanel] = React.useState(panels[0]);
+  const [popout, setPopout] = React.useState<React.ReactNode | null>(null);
+
+  const isWeb = platform === 'web';
+
+  function openModal1() {
+    modalsApi.openModalPage({
+      id: modals[0],
+      header: <ModalPageHeader>Modal 1</ModalPageHeader>,
+      children: (
+        <Group>
+          <CellButton onClick={openModal2}>Modal 2</CellButton>
+        </Group>
+      ),
+    });
+  }
+  function openModal2() {
+    modalsApi.openModalPage({
+      id: modals[1],
+      header: <ModalPageHeader>Modal 2</ModalPageHeader>,
+      children: (
+        <Group>
+          <CellButton onClick={openModal1}>Modal 1</CellButton>
+        </Group>
+      ),
+    });
+  }
+  return (
+    <React.Fragment>
+      <SplitLayout center header={!isWeb && <PanelHeader delimiter="none" />} {...restProps}>
+        {viewWidth.tabletPlus && (
+          <SplitCol className={viewWidth.tabletPlus.className} fixed width={280} maxWidth={280}>
+            <Panel>
+              {!isWeb && <PanelHeader />}
+              <Group>
+                {panels.map((i) => (
+                  <Cell
+                    key={i}
+                    disabled={i === panel}
+                    style={
+                      i === panel
+                        ? {
+                            backgroundColor: 'var(--spaces--color_background_secondary)',
+                            borderRadius: 8,
+                          }
+                        : {}
+                    }
+                    onClick={() => setPanel(i)}
+                  >
+                    {i}
+                  </Cell>
+                ))}
+                <Separator />
+                <Cell onClick={openModal1}>modal 1</Cell>
+                <Cell onClick={openModal2}>modal 2</Cell>
+                <Cell
+                  onClick={() =>
+                    setPopout(<Alert title="Alert!" onClosed={() => setPopout(null)} />)
+                  }
+                >
+                  alert
+                </Cell>
+              </Group>
+            </Panel>
+          </SplitCol>
+        )}
+
+        <SplitCol width="100%" maxWidth="560px" stretchedOnMobile autoSpaced>
+          <View activePanel={panel}>
+            <Panel id={panels[0]}>
+              <PanelHeader after={<Avatar size={36} />}>Panel 1</PanelHeader>
+              <Group>
+                <Placeholder
+                  icon={<Icon56UsersOutline />}
+                  title="Community notifications"
+                  action={<Button size="m">Connect communities</Button>}
+                >
+                  Connect the communities you want to get notifications from
+                </Placeholder>
+                <Separator />
+                <Placeholder icon={<Icon56MentionOutline />}>
+                  Enter the page address in the search field
+                </Placeholder>
+                {children}
+                <AdditionalContent />
+              </Group>
+            </Panel>
+
+            <Panel id={panels[1]}>
+              <PanelHeader after={<Avatar size={36} />}>Panel 2</PanelHeader>
+              <Group>
+                <Placeholder>Access denied</Placeholder>
+                <Separator />
+                <Placeholder title="Find friends" action={<Button size="m">Find friends</Button>}>
+                  People you add as friends will appear here
+                </Placeholder>
+              </Group>
+            </Panel>
+
+            <Panel id={panels[2]}>
+              <PanelHeader after={<Avatar size={36} />}>Panel 3</PanelHeader>
+              <Group>
+                <Placeholder
+                  icon={<Icon56MessageReadOutline />}
+                  action={
+                    <Button size="m" mode="tertiary">
+                      Show all messages
+                    </Button>
+                  }
+                >
+                  No unread
+                  <br />
+                  messages
+                </Placeholder>
+              </Group>
+            </Panel>
+          </View>
+        </SplitCol>
+      </SplitLayout>
+      {popout}
+      {modalsHolder}
+    </React.Fragment>
+  );
+};
+
+export const Empty: Story = () => {
+  const { viewWidth } = useAdaptivityConditionalRender();
+  return (
+    <SplitLayout>
+      {viewWidth.tabletPlus && (
+        <SplitCol fixed width={280} maxWidth={280} className={viewWidth.tabletPlus.className}>
+          <div
+            style={{
+              padding: 12,
+              height: '100%',
+              boxSizing: 'border-box',
+              color: 'white',
+              backgroundColor: 'tomato',
+            }}
+          >
+            Fixed column on the left
+          </div>
+        </SplitCol>
+      )}
+      <SplitCol>
+        <div
+          style={{
+            padding: 12,
+            height: '1000px',
+            boxSizing: 'border-box',
+            color: 'white',
+            backgroundColor: 'steelblue',
+          }}
+        >
+          Column on the right
+          {viewWidth.tabletMinus && (
+            <p className={viewWidth.tabletMinus.className}>
+              ⚠️ the left column is hidden by the adaptivity condition
+            </p>
+          )}
+        </div>
+      </SplitCol>
+    </SplitLayout>
+  );
+};
+
+function AdditionalContent() {
+  return (
+    <Accordion>
+      <Accordion.Summary>Lorem ipsum dolor?</Accordion.Summary>
+      <Accordion.Content>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis aliquid voluptate
+        voluptatem corrupti cumque id sint officiis rem tempora commodi ad esse nemo facilis, ipsa
+        fugiat explicabo illum adipisci aperiam? Lorem ipsum dolor sit amet consectetur adipisicing
+        elit. Blanditiis aliquid voluptate voluptatem corrupti cumque id sint officiis rem tempora
+        commodi ad esse nemo facilis, ipsa fugiat explicabo illum adipisci aperiam? Lorem ipsum
+        dolor sit amet consectetur adipisicing elit. Blanditiis aliquid voluptate voluptatem
+        corrupti cumque id sint officiis rem tempora commodi ad esse nemo facilis, ipsa fugiat
+        explicabo illum adipisci aperiam? Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Blanditiis aliquid voluptate voluptatem corrupti cumque id sint officiis rem tempora commodi
+        ad esse nemo facilis, ipsa fugiat explicabo illum adipisci aperiam? Lorem ipsum dolor sit
+        amet consectetur adipisicing elit. Blanditiis aliquid voluptate voluptatem corrupti cumque
+        id sint officiis rem tempora commodi ad esse nemo facilis, ipsa fugiat explicabo illum
+        adipisci aperiam? Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis
+        aliquid voluptate voluptatem corrupti cumque id sint officiis rem tempora commodi ad esse
+        nemo facilis, ipsa fugiat explicabo illum adipisci aperiam? Lorem ipsum dolor sit amet
+        consectetur adipisicing elit. Blanditiis aliquid voluptate voluptatem corrupti cumque id
+        sint officiis rem tempora commodi ad esse nemo facilis, ipsa fugiat explicabo illum adipisci
+        aperiam? Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis aliquid
+        voluptate voluptatem corrupti cumque id sint officiis rem tempora commodi ad esse nemo
+        facilis, ipsa fugiat explicabo illum adipisci aperiam? Lorem ipsum dolor sit amet
+        consectetur adipisicing elit. Blanditiis aliquid voluptate voluptatem corrupti cumque id
+        sint officiis rem tempora commodi ad esse nemo facilis, ipsa fugiat explicabo illum adipisci
+        aperiam? Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis aliquid
+        voluptate voluptatem corrupti cumque id sint officiis rem tempora commodi ad esse nemo
+        facilis, ipsa fugiat explicabo illum adipisci aperiam? Lorem ipsum dolor sit amet
+        consectetur adipisicing elit. Blanditiis aliquid voluptate voluptatem corrupti cumque id
+        sint officiis rem tempora commodi ad esse nemo facilis, ipsa fugiat explicabo illum adipisci
+        aperiam? Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis aliquid
+        voluptate voluptatem corrupti cumque id sint officiis rem tempora commodi ad esse nemo
+        facilis, ipsa fugiat explicabo illum adipisci aperiam? Lorem ipsum dolor sit amet
+        consectetur adipisicing elit. Blanditiis aliquid voluptate voluptatem corrupti cumque id
+        sint officiis rem tempora commodi ad esse nemo facilis, ipsa fugiat explicabo illum adipisci
+        aperiam? Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis aliquid
+        voluptate voluptatem corrupti cumque id sint officiis rem tempora commodi ad esse nemo
+        facilis, ipsa fugiat explicabo illum adipisci aperiam? Lorem ipsum dolor sit amet
+        consectetur adipisicing elit. Blanditiis aliquid voluptate voluptatem corrupti cumque id
+        sint officiis rem tempora commodi ad esse nemo facilis, ipsa fugiat explicabo illum adipisci
+        aperiam?
+      </Accordion.Content>
+    </Accordion>
+  );
+}

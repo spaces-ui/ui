@@ -1,0 +1,140 @@
+---
+description: Перші кроки зі Spaces UI — кнопка, навігація між екранами й адаптивні колонки.
+---
+
+<Overview type="doc">
+# Використання
+
+Підключіть Spaces UI, потім додайте в застосунок кнопку, переходи між екранами й адаптивну верстку. Приклади використовують той самий шаблон React + TypeScript + Vite, що й інструкція зі встановлення. [Встановлення](/overview/install) · [Шаблон React + TypeScript + Vite](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts)
+
+</Overview>
+
+## Перша кнопка [#quick-start]
+
+Замініть вміст `src/App.tsx` прикладом із компонентом [`Button`](/components/button).
+
+```jsx filename="src/App.tsx"
+import { Button } from '@spaces-ui/ui';
+
+export default function App() {
+  return (
+    <Button mode="outline" size="l">
+      Привіт, світе!
+    </Button>
+  );
+}
+```
+
+На сторінці з’явиться кнопка «Привіт, світе!».
+
+import { BlockWrapper } from '@/components/wrappers';
+
+<Playground Wrapper={BlockWrapper}>
+  ```jsx
+  <Button mode="outline" size="l">
+    Привіт, світе!
+  </Button>
+  ```
+</Playground>
+
+## Навігаційні шари [#navigation]
+
+Опишіть екрани «Стрічка» і «Профіль» за допомогою `Panel`. Компонент `View` показує екран, чий ідентифікатор передано в `activePanel`. Кнопки в прикладі змінюють цей ідентифікатор. [Навігація](/overview/navigation)
+
+<Playground Wrapper={FixedLayoutWrapper} style={{ maxWidth: 320, height: 415, overflow: 'hidden' }}>
+
+```jsx
+import { useState } from 'react';
+import {
+  SplitLayout,
+  SplitCol,
+  View,
+  Panel,
+  PanelHeader,
+  Group,
+  CellButton,
+  usePlatform,
+} from '@spaces-ui/ui';
+
+const [activePanel, setActivePanel] = useState('feed-panel');
+const platform = usePlatform();
+
+return (
+  <SplitLayout header={platform !== 'web' && <PanelHeader delimiter="none" />}>
+    <SplitCol width="100%" stretchedOnMobile autoSpaced>
+      <View activePanel={activePanel}>
+        <Panel id="feed-panel">
+          <PanelHeader>Стрічка</PanelHeader>
+          <Placeholder
+            action={
+              <Button onClick={() => setActivePanel('profile-panel')}>Перейти до Профілю</Button>
+            }
+            stretched
+          >
+            <Icon56NewsfeedOutline />
+          </Placeholder>
+        </Panel>
+        <Panel id="profile-panel">
+          <PanelHeader>Профіль</PanelHeader>
+          <Placeholder
+            action={<Button onClick={() => setActivePanel('feed-panel')}>Повернутися до Стрічки</Button>}
+            stretched
+          >
+            <Icon56UserCircleOutline />
+          </Placeholder>
+        </Panel>
+      </View>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+</Playground>
+
+## Багатоколонковий інтерфейс [#multiple-columns]
+
+Використовуйте `SplitLayout` для багатоколонкової верстки й `SplitCol` для кожної колонки. У прикладі праву колонку видно за будь-якої ширини, а ліва з’являється за ширини вікна від 1024 пікселів. [`SplitLayout`](/components/split-layout) · [`SplitCol`](/components/split-layout#split-col) · [Навігація](/overview/navigation)
+
+import { FixedLayoutWrapper } from '@/components/wrappers';
+
+<Playground Wrapper={FixedLayoutWrapper}>
+
+```jsx
+const { viewWidth } = useAdaptivityConditionalRender();
+
+return (
+  <SplitLayout>
+    {viewWidth.tabletPlus && (
+      <SplitCol fixed width={280} maxWidth={280} className={viewWidth.tabletPlus.className}>
+        <div
+          style={{
+            padding: 12,
+            color: 'white',
+            backgroundColor: 'tomato',
+          }}
+        >
+          Фіксована колонка ліворуч
+        </div>
+      </SplitCol>
+    )}
+    <SplitCol>
+      <div
+        style={{
+          padding: 12,
+          color: 'white',
+          backgroundColor: 'steelblue',
+        }}
+      >
+        Колонка праворуч
+        {viewWidth.tabletMinus && (
+          <p className={viewWidth.tabletMinus.className}>
+            ⚠️ колонку ліворуч приховано за умовою адаптивності
+          </p>
+        )}
+      </div>
+    </SplitCol>
+  </SplitLayout>
+);
+```
+
+</Playground>

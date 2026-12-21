@@ -1,0 +1,124 @@
+---
+description: Кнопка у вигляді рядка для списку дій або меню налаштувань.
+tags: list
+---
+
+<Overview group="buttons">
+
+# CellButton [tag:component]
+
+Кнопка у вигляді рядка для списку дій або меню налаштувань.
+
+Пов’язані компоненти:
+
+- [`CellButtonGroup`](/components/cell-button-group)
+
+</Overview>
+
+{/* @example-description: Базовий приклад `CellButton` для дії в списку. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CellButton onClick={() => {}}>Додати родича</CellButton>
+  ```
+</Playground>
+
+## Візуальне оформлення
+
+### Колір
+
+Задається властивістю `appearance`.
+
+#### `"neutral"`
+
+Нейтральний колір кнопки. Його можна використовувати як альтернативний акцентний колір.
+
+{/* @example-description: `CellButton` з нейтральним оформленням `appearance="neutral"`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CellButton onClick={() => {}} appearance="neutral">
+    Приховати розділ
+  </CellButton>
+  ```
+</Playground>
+
+#### `"accent"`
+
+Акцентний колір залежить від колірної схеми.
+
+{/* @example-description: `CellButton` з акцентним оформленням `appearance="accent"`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CellButton onClick={() => {}} appearance="accent">
+    Додати родича
+  </CellButton>
+  ```
+</Playground>
+
+#### `"negative"`
+
+Колір критичних дій (найчастіше червоний).
+
+{/* @example-description: `CellButton` з критичним оформленням `appearance="negative"`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CellButton onClick={() => {}} appearance="negative">
+    Видалити бесіду
+  </CellButton>
+  ```
+</Playground>
+
+### Вирівнювання
+
+Передайте `centered`, щоб вирівняти вміст кнопки за центром.
+
+{/* @example-description: Центрований вміст кнопки з іконкою через `centered`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CellButton onClick={() => {}} centered before={<Icon24Add />}>
+    Центрована кнопка
+  </CellButton>
+  ```
+</Playground>
+
+### Додатковий вміст
+
+Приклад із додатковим вмістом:
+
+{/* @example-description: Кнопка з розширеним вмістом: іконка, підзаголовок і лічильник. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <CellButton
+    before={<Icon28WalletOutline />}
+    subtitle="Баланс: 500 балів"
+    after={<Counter>3</Counter>}
+    onClick={() => {}}
+  >
+    Гаманець
+  </CellButton>
+  ```
+</Playground>
+## Доступність (a11y) [#a11y]
+
+- Для іконок без тексту використовуйте `aria-label`.
+- Поєднуйте із семантичними тегами:
+
+  ```jsx
+  <CellButton Component="a" href="/settings">
+    Налаштування
+  </CellButton>
+  ```
+
+- Для скрінрідерів:
+
+  ```jsx
+  <CellButton>
+    Створити документ
+    <VisuallyHidden>Натисніть Enter для активації</VisuallyHidden>
+  </CellButton>
+  ```
+
+- Також варто ознайомитися з рекомендаціями щодо доступності компонента [`SimpleCell`](/components/simple-cell#a11y)
+
+## Властивості й методи [#api]
+
+<PropsTable name="CellButton" />

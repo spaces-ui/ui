@@ -1,0 +1,131 @@
+.content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transform: translateX(
+    calc(
+      -1px *
+      var(--spaces_internal_Removable_remove_offset) *
+      var(--spaces_internal_Removable_remove_offset_direction)
+    )
+  );
+
+  --spaces_internal_Removable_remove_offset: 0;
+  --spaces_internal_Removable_remove_offset_direction: 1;
+}
+
+.withPadding {
+  padding-inline-start: var(--spaces--size_base_padding_horizontal--regular);
+}
+
+.rtl {
+  --spaces_internal_Removable_remove_offset_direction: -1;
+}
+
+.action {
+  position: relative;
+  flex-grow: 0;
+  flex-shrink: 0;
+  color: var(--spaces--color_icon_secondary);
+  border: 0;
+}
+
+.ios .action.indentation,
+.action.indentation {
+  inline-size: 44px;
+}
+
+.ios .action.indentation {
+  margin-inline: 2px;
+}
+
+.alignStart .action {
+  align-self: flex-start;
+}
+
+/**
+ * iOS
+ */
+.ios {
+  overflow: hidden;
+}
+
+.remove {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 100%;
+  block-size: 100%;
+  padding-block: 0;
+  padding-inline: 10px;
+  font-size: 15px;
+  line-height: 45px;
+  color: var(--spaces_internal--white);
+  background-color: var(--spaces--color_background_negative);
+  border: 0;
+  border-radius: 0;
+}
+
+.removeIn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.toggle {
+  display: block;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-block: 0;
+  margin-inline: 2px;
+  background: none;
+}
+
+.toggleIn {
+  position: relative;
+  display: flex;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.toggleIn::after {
+  inline-size: 22px;
+  block-size: 22px;
+  content: '';
+  background-color: var(--spaces--color_background_negative);
+  border-radius: 50%;
+}
+
+.toggleIn::before {
+  position: absolute;
+  display: block;
+  inline-size: 12px;
+  block-size: 2px;
+  content: '';
+  background-color: var(--spaces_internal--white);
+}
+
+.ios .content {
+  padding-inline: 0 var(--spaces--size_base_padding_horizontal--regular);
+  transition: transform 0.6s var(--spaces--animation_easing_platform);
+}
+
+@media (--reduce-motion) {
+  .ios .content {
+    transition: none;
+  }
+}
+
+.indent .action {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.offset {
+  display: none;
+}

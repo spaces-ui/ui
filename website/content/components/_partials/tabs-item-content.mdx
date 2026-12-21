@@ -1,0 +1,84 @@
+Елемент вкладки. Автоматично успадковує режим відображення (`mode`) від батьківського компонента [`Tabs`](/components/tabs).
+
+{/* @example-description: Базовий елемент вкладки `TabsItem`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <TabsItem>Фото</TabsItem>
+  ```
+</Playground>
+
+### Стани
+
+#### `selected`
+
+Властивість `selected` позначає вкладку вибраною.
+
+{/* @example-description: Приклад вибраної вкладки з `selected`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <TabsItem selected>Фото</TabsItem>
+  ```
+</Playground>
+
+#### `disabled`
+
+Властивість `disabled` робить вкладку недоступною й змінює її вигляд.
+
+{/* @example-description: Приклад недоступної вкладки з `disabled`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <TabsItem disabled>Фото</TabsItem>
+  ```
+</Playground>
+
+### Додатковий вміст
+
+#### Іконки
+
+- `before` — іконка перед текстом:
+  - Для `mode="default"` використовуйте іконки `24px`;
+  - Для інших режимів (`accent`, `secondary`) — іконки `20px`.
+- `after` — іконка після тексту (наприклад, `<Icon16Dropdown />`).
+
+{/* @example-description: Вкладка з додатковим вмістом у слотах `before` і `after`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <TabsItem before={<Icon24BugOutline />} after={<Icon16Dropdown />}>
+    Фото
+  </TabsItem>
+  ```
+</Playground>
+
+#### Статус
+
+Передайте в `status` число або компонент, щоб показати стан вкладки.
+
+- `React.ReactElement` — компонент `Badge` або `Counter` (з `size="s"`).
+- `number` — показує текстовий блок із числом.
+
+{/* @example-description: Вкладка зі статусом через `Counter` у властивості `status`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <TabsItem
+    status={
+      <Counter mode="primary" appearance="accent-red" size="s">
+        12
+      </Counter>
+    }
+  >
+    Фото
+  </TabsItem>
+  ```
+</Playground>
+
+### Стани взаємодії
+
+Компонент підтримує всі стандартні стани з [`Tappable`](/components/tappable):
+
+- `hoverMode` — стиль під час наведення;
+- `activeMode` — стиль під час активації;
+- `focusVisibleMode` — стиль під час фокусу.
+
+### Особливості використання
+
+Використовуйте `TabsItem` усередині [`Tabs`](/components/tabs). Укажіть `id` вкладки й зв’яжіть її з вмістом через `aria-controls`. Див. документацію [`Tabs`](/components/tabs).

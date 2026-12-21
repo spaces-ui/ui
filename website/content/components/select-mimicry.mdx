@@ -1,0 +1,69 @@
+---
+description: Кнопка, оформлена як випадний список.
+tags: selection
+---
+
+<Overview group="forms">
+
+# SelectMimicry [tag:component]
+
+Кнопка, оформлена як випадний список.
+Використовуйте, коли елемент має виглядати як [`Select`](/components/select) і виконувати свою дію після натискання, наприклад відкривати модальне вікно.
+
+</Overview>
+
+{/* @example-description: Базовий `SelectMimicry` з показом вибраного значення. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SelectMimicry>Значення</SelectMimicry>
+  ```
+</Playground>
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і показує, що він недоступний.
+
+{/* @example-description: `SelectMimicry` у неактивному стані з плейсхолдером. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <SelectMimicry placeholder="Виберіть значення" disabled />
+  ```
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Використовуйте `"error"` для помилки й `"valid"` для успішної перевірки.
+
+> Якщо ви використовуєте `SelectMimicry` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+{/* @example-description: `SelectMimicry` із результатами перевірки `error` і `valid`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <SelectMimicry status="error">Значення</SelectMimicry>
+  <SelectMimicry status="valid">Значення</SelectMimicry>
+  ```
+</Playground>
+
+## Стан завантаження
+
+Передайте `Skeleton` у `children` і `after`, щоб замінити вибране значення й стрілку.
+
+{/* @example-description: `SelectMimicry` із заглушкою замість вибраного значення. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SelectMimicry after={<Skeleton width={16} />} aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Компонент приймає стандартні атрибути `aria-*`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="SelectMimicry" />

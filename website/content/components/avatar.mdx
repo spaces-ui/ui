@@ -1,0 +1,180 @@
+---
+description: Аватар користувача з фотографією, ініціалами або графікою. Успадковує всі властивості HTML-елемента `<img>`.
+tags: media
+---
+
+<Overview group="data-display">
+# Avatar [tag:component]
+
+Аватар користувача з фотографією, ініціалами або графікою. Успадковує всі властивості HTML-елемента `<img>`.
+
+</Overview>
+
+## Основні варіанти
+
+### Зображення
+
+Для зображення компонент використовує стандартний `<img>`.
+
+{/* @example-description: Аватар із фотографією й альтернативним текстом. */}
+<Playground>
+  ```jsx
+  <Avatar src="https://avatars.githubusercontent.com/u/61377022?s=50" alt="Фото користувача" />
+  ```
+</Playground>
+
+### Ініціали
+
+Відображаються, якщо зображення не вдалося завантажити або передано порожню властивість `src`.
+
+{/* @example-description: Ініціали в аватарі без фотографії. */}
+<Playground>
+  ```jsx
+  <Avatar initials="ІП" />
+  ```
+</Playground>
+
+Рекомендації щодо використання ініціалів:
+
+- рекомендована довжина — не більше 2 символів;
+- розмір шрифту автоматично адаптується під розмір аватара.
+
+#### Градієнтний фон
+
+У компоненті є шість градієнтів для фону ініціалів.
+
+{/* @example-description: Аватар з ініціалами на градієнтному фоні. */}
+<Playground>
+  ```jsx
+  <Avatar initials="ІП" gradientColor={6} />
+  ```
+</Playground>
+
+Щоб задати свій градієнт, використовуйте `className` або `style`.
+
+```jsx
+<Avatar gradientColor="custom" style={{ backgroundImage: 'linear-gradient(...)' }} />
+```
+
+> Може стати в пригоді функція [`calcInitialsAvatarColor`](#calcinitialsavatarcolor).
+
+## Розміри
+
+{/* @example-description: Сітка аватарів різних розмірів. */}
+<Playground>
+  ```jsx
+  {return [16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72, 80, 88, 96].map((size) => (
+    <Avatar key={size} src="https://avatars.githubusercontent.com/u/32414396?s=100" size={size} />
+  ))}
+  ```
+</Playground>
+
+## Додаткові елементи
+
+### Бейдж
+
+{/* @example-description: Аватар із користувацьким бейджем у кутку для додаткової індикації. */}
+<Playground>
+  ```jsx
+  <Avatar src="https://avatars.githubusercontent.com/u/26322098?s=56" size={56}>
+    <Avatar.Badge background="stroke">
+      <Icon20GiftCircleFillRed />
+    </Avatar.Badge>
+  </Avatar>
+  ```
+</Playground>
+
+> Може стати в пригоді функція [`getBadgeIconSizeByImageBaseSize`](/components/image-base#getbadgeiconsizebyimagebasesize).
+
+### Готовий пресет бейджа
+
+`Avatar.BadgeWithPreset` показує готові варіанти бейджа. Властивість `preset` приймає `online` для іконки `Icon12Circle` і `online-mobile` для `Icon12OnlineMobile`.
+
+{/* @example-description: Використання готових пресетів бейджа для показу статусу «онлайн». */}
+<Playground>
+  ```jsx
+  <Avatar src="https://avatars.githubusercontent.com/u/14944123?s=50" size={48}>
+    <Avatar.BadgeWithPreset preset="online" />
+  </Avatar>
+  <Avatar src="https://avatars.githubusercontent.com/u/7431217?s=50" size={48}>
+    <Avatar.BadgeWithPreset preset="online-mobile" />
+  </Avatar>
+  ```
+</Playground>
+
+### Іконка-заглушка
+
+Якщо зображення не завантажиться, компонент покаже іконку-заглушку. Добирайте розмір іконки за розміром аватара.
+
+{/* @example-description: Приклад передавання власної іконки-заглушки для стану без зображення. */}
+<Playground>
+  ```jsx
+  <Avatar fallbackIcon={<Icon3218CircleOutline />} />
+  ```
+</Playground>
+
+> Може стати в пригоді функція [`getFallbackIconSizeByImageBaseSize`](/components/image-base#getfallbackiconsizebyimagebasesize).
+
+### Накладання [#overlay]
+
+{/* @example-description: Аватар із постійним накладанням та іконкою дії (наприклад, зміна фото). */}
+<Playground>
+  ```jsx
+  <Avatar src="https://avatars.githubusercontent.com/u/91548592?s=50">
+    <Avatar.Overlay theme="dark" visibility="always">
+      <Icon24Camera />
+    </Avatar.Overlay>
+  </Avatar>
+  ```
+</Playground>
+
+> Може стати в пригоді функція [`getOverlayIconSizeByImageBaseSize`](/components/image-base#getoverlayiconsizebyimagebasesize).
+
+> Властивість `visibility` підкомпонента `Avatar.Overlay` типово залежить від наявності вказівника на пристрої. На мобільних накладання показано завжди, на настільних — лише під час наведення на аватар.
+
+## Допоміжні функції
+
+### calcInitialsAvatarColor
+
+Використовуйте `calcInitialsAvatarColor`, щоб вибрати градієнт за ідентифікатором користувача. Функція обчислює номер градієнта за формулою `user_id % 6 + 1`. Наприклад, для `user_id={106}` вона вибере п’ятий градієнт (`"l-blue"`).
+
+```jsx
+import { calcInitialsAvatarColor } from '@spaces-ui/ui';
+
+// userId визначено десь вище
+<Avatar initials="ІП" gradientColor={calcInitialsAvatarColor(userId)} />;
+```
+
+## Особливості
+
+Компонент підтримує такі можливості:
+
+- автоматична адаптація розміру шрифту для ініціалів;
+- підтримка всіх стандартних HTML-атрибутів `<img>`;
+- збереження пропорцій зображення під час зміни розмірів.
+
+## Стан завантаження
+
+Задайте заглушці той самий розмір, що й у `Avatar`, і вкажіть `borderRadius="50%"`.
+
+{/* @example-description: Кругла заглушка для `Avatar` розміром `48px`. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватар завантажується" />
+  </Group>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Avatar">
+### Avatar [#avatar-api]
+
+### Avatar.Badge [#avatar-badge-api]
+
+### Avatar.BadgeWithPreset [#avatar-badge-with-preset-api]
+
+### Avatar.Overlay [#avatar-overlay-api]
+
+</PropsTable>

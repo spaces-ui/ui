@@ -1,0 +1,19 @@
+/**
+ * The selectors below are intentionally scoped to the `.host` class.
+ *
+ * Without an ancestor class, `.input ~ *` is checked by the style engine on every element
+ * of the document, and all previous siblings have to be scanned for each of them.
+ * The Bloom filter does not help here (fast-reject = 0), so on pages
+ * with large subtrees (for example, an email with a wide table) the rule
+ * becomes a noticeable cost in Recalculate Style even with zero matches.
+ */
+
+/* stylelint-disable-next-line selector-max-universal -- hide the icon */
+.host > .input ~ * {
+  display: none;
+}
+
+/* stylelint-disable-next-line selector-max-universal -- show the icon when checked */
+.host > .input:checked ~ * {
+  display: block;
+}

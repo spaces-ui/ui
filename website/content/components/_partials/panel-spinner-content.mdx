@@ -1,0 +1,46 @@
+import { FixedLayoutWrapper } from '@/components/wrappers';
+
+Індикатор завантаження всередині екрана. Компонент центрує індикатор і додає стандартні відступи.
+
+{/* @example-description: Використання `PanelSpinner` для індикації завантаження всередині панелі. */}
+<Playground Wrapper={FixedLayoutWrapper} style={{ height: 415, overflow: 'hidden' }}>
+
+```jsx
+<Panel centered>
+  <PanelHeader>PanelSpinner</PanelHeader>
+  <PanelSpinner />
+</Panel>
+```
+
+</Playground>
+
+### Властивості
+
+Успадковує всі властивості компонента [`Spinner`](/components/spinner).
+
+- `size` — розмір індикатора.
+- `disableAnimation` — вимкнення анімації.
+- `noColor` — успадкування кольору.
+
+#### Висота компонента
+
+Властивість `height` задає висоту області індикатора.
+
+```jsx
+<PanelSpinner height={300} />
+```
+
+### Коли використовувати
+
+- Під час завантаження вмісту всередині екрана.
+- Коли потрібен центрований спінер із відступами.
+- Для індикації завантаження всієї сторінки вкажіть потрібну висоту через `height`.
+
+### Альтернативи
+
+- [`Spinner`](/components/spinner) — для індикації завантаження всередині елемента.
+- [`ScreenSpinner`](/components/screen-spinner) — для індикації завантаження поверх інтерфейсу.
+
+### Доступність (a11y) [#a11y]
+
+Дотримуйтеся рекомендацій із доступності для [`Spinner`](/components/spinner).

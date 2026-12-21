@@ -1,0 +1,106 @@
+---
+description: Повзунок для вибору значення або діапазону на горизонтальній шкалі.
+tags: selection
+---
+
+<Overview group="forms">
+
+# Slider [tag:component]
+
+На горизонтальній шкалі один повзунок вибирає значення, а два — межі діапазону.
+
+</Overview>
+
+import { BlockWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базовий `Slider` з одним повзунком і початковим значенням. */}
+<Playground Wrapper={BlockWrapper} style={{ width: 270 }}>
+  ```jsx
+  <Slider defaultValue={30} />
+  ```
+</Playground>
+
+## Режим роботи
+
+- У неконтрольованому режимі компонент зберігає значення сам. Щоб задати початкове значення, передайте `defaultValue`.
+- У контрольованому режимі передайте поточне значення в `value` й оновлюйте його в обробнику `onChange`.
+
+Докладніше про режими роботи в [документації React](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable).
+
+```jsx
+// Неконтрольований стан
+<Slider step={0.2} min={0} max={1} defaultValue={0.4} />;
+
+// Контрольований стан
+const [valueStep, setValueStep] = useState(0.4);
+
+<Slider step={0.2} min={0} max={1} value={valueStep} onChange={setValueStep} />;
+```
+
+## Діапазон значень
+
+Щоб задати діапазон значень, передайте `multiple={true}`.
+
+Передайте масив із двох чисел `[m, n]` у `defaultValue` для неконтрольованого режиму або у `value` для контрольованого. `m` — значення початкового повзунка, `n` — кінцевого.
+
+{/* @example-description: Діапазонний `Slider` з двома повзунками через `multiple={true}`. */}
+<Playground Wrapper={BlockWrapper} style={{ width: 270 }}>
+  ```jsx
+  <Slider defaultValue={[25, 75]} multiple />
+  ```
+</Playground>
+
+## Розміри повзунків
+
+Задається властивістю `size`.
+
+- `"s"` — малий;
+- `"m"` — середній;
+- `"l"` — великий (типово).
+
+Розміри повзунків залежать від `density`. У режимі `density="regular"` вони більші, ніж з `density="compact"`.
+
+## Спливна підказка
+
+Передайте `withTooltip`, щоб під час наведення або фокусу з’являлася підказка з поточним значенням. Текст підказки задає компонент.
+
+{/* @example-description: `Slider` зі спливною підказкою поточного значення через `withTooltip`. */}
+<Playground Wrapper={BlockWrapper} style={{ width: 270 }}>
+  ```jsx
+  <Slider defaultValue={30} withTooltip />
+  ```
+</Playground>
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і показує, що він недоступний.
+
+{/* @example-description: `Slider` у неактивному стані `disabled`. */}
+<Playground Wrapper={BlockWrapper} style={{ maxWidth: 270 }}>
+  ```jsx
+  <Slider defaultValue={30} disabled />
+  ```
+</Playground>
+
+## Тестування (e2e) [#e2e]
+
+Щоб знаходити повзунки в тестах, задайте тестові ідентифікатори.
+
+- `startThumbTestId` — ідентифікатор початкового повзунка.
+- `endThumbTestId` — ідентифікатор кінцевого повзунка, лише з `multiple={true}`.
+
+```jsx
+<Slider multiple startThumbTestId="startSlider" endThumbTestId="endSlider" />
+```
+
+## Доступність (a11y) [#a11y]
+
+`Slider` використовує HTML-елемент `input[type="range"]`. Значення можна змінювати стрілками ліворуч і праворуч. Компонент приймає стандартні атрибути `aria-*`.
+
+Щоб скрінрідер оголошував призначення повзунка, задайте ім’я через `aria-label` або `aria-labelledby`. Типово він читає числове значення. Щоб змінити його озвучування, передайте `aria-valuetext` або функцію `getAriaValueText`, яка отримує поточне значення повзунка. `aria-valuetext` зручно використовувати в контрольованому режимі, `getAriaValueText` — у неконтрольованому.
+
+## Властивості й методи [#api]
+
+<PropsTable name="Slider" />

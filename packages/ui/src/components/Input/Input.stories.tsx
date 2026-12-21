@@ -1,0 +1,26 @@
+import type { Meta, StoryFn } from '@storybook/react';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import { getFormFieldIconsPresets } from '../../testing/presets/getFormFieldIconsPresets';
+import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Input, type InputProps } from './Input';
+
+const iconsPresets = getFormFieldIconsPresets();
+
+const story: Meta<InputProps> = {
+  title: 'Forms/Input',
+  component: Input,
+  parameters: createStoryParameters('Input', CanvasFullLayout, DisableCartesianParam),
+  argTypes: {
+    before: iconsPresets,
+    after: iconsPresets,
+  },
+  tags: ['Forms and inputs'],
+};
+
+export default story;
+
+export const Playground: StoryFn<InputProps> = (props: InputProps) => <Input {...props} />;
+
+Playground.args = {
+  'aria-label': 'Write a message...',
+};

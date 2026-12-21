@@ -1,0 +1,155 @@
+---
+description: Спливна підказка.
+tags: overlay
+---
+
+<Overview group="modals">
+
+# Tooltip [tag:component]
+
+`Tooltip` відкриває підказку під час наведення на елемент у `children` або після натискання на нього на мобільному пристрої.
+Для посилання або іншого інтерактивного елемента всередині підказки увімкніть `enableInteractive`.
+
+</Overview>
+
+<Playground hide>
+  ```jsx
+  <Tooltip hideWhenReferenceHidden strategy="absolute" disableFlipMiddleware placement="bottom" description="Привіт" shown>
+    <Button>Наведи</Button>
+  </Tooltip>
+  ```
+</Playground>
+
+{/* @example-description: Базовий `Tooltip` з текстовою підказкою праворуч від якірного елемента. */}
+<Playground>
+  ```jsx
+  <Tooltip placement="right" description="Привіт">
+    <Button>Наведи</Button>
+  </Tooltip>
+  ```
+</Playground>
+
+## Інтерактивна підказка
+
+Властивість `action` дає змогу додати в підказку інтерактивний елемент. Встановіть `enableInteractive`,
+щоб під час наведення на вміст підказка лишалася відкритою. Властивість `closable` додає кнопку закриття.
+
+{/* @example-description: Підказка з посиланням на документацію й кнопкою закриття. */}
+<Playground>
+  ```jsx
+  <Tooltip
+    title="Як працюють підказки"
+    description="Дізнайтеся більше про компонент Tooltip і його можливості."
+    action={
+      <Button size="s" href="https://spaces-ui.github.io/ui/components/tooltip">
+        Докладніше
+      </Button>
+    }
+    enableInteractive
+    closable
+  >
+    <Button>Наведи</Button>
+  </Tooltip>
+  ```
+</Playground>
+
+## Користувацька стрілка
+
+Передайте власний компонент стрілки в `ArrowIcon`.
+
+Створюючи стрілку, зважайте на такі вимоги.
+
+1. Намалюйте стрілку так, щоб вона вказувала вгору.
+2. Щоб на деяких екранах між стрілкою й підказкою не з’являвся зазор, розтягніть криву за висотою на `1px` і на стільки ж збільште висоту в `height` і `viewBox`.
+3. Компонент має приймати стандартні SVG-атрибути.
+4. SVG і вкладені елементи мають успадковувати колір через `fill="currentColor"`.
+5. Якщо стрілка перекриває якірний елемент, збільште відступ між ним і підказкою.
+
+{/* @example-description: Підказка з власною SVG-стрілкою через `ArrowIcon`. */}
+<Playground>
+
+```jsx
+const ARROW_HEIGHT = 11;
+
+const CustomIcon = (props) => {
+  return (
+    <svg
+      width="80"
+      height={ARROW_HEIGHT}
+      viewBox={`0 0 80 ${ARROW_HEIGHT}`}
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <path d="M40 0C33 5.5 20 10 0 10v1h80v-1C60 10 47 5.5 40 0Z" fill="currentColor" />
+    </svg>
+  );
+};
+
+return (
+  <Tooltip
+    description="Цей тултип має власну стрілку"
+    offsetByCrossAxis={ARROW_HEIGHT}
+    arrowPadding={6}
+    ArrowIcon={CustomIcon}
+    shown
+  >
+    <Button>Якір</Button>
+  </Tooltip>
+);
+```
+
+</Playground>
+
+## Хук useTooltip [#use-tooltip]
+
+Хук `useTooltip` пов’язує підказку з якірним елементом через `anchorRef` без передавання елемента в `children`.
+
+{/* @example-description: Використання хука `useTooltip` для прив’язки підказки до елемента через `anchorRef`. */}
+<Playground>
+
+```jsx
+const { anchorRef, anchorProps, tooltip } = useTooltip({
+  placement: 'right',
+  description: 'Привіт',
+});
+
+return (
+  <>
+    {tooltip}
+    <Button getRootRef={anchorRef} {...anchorProps}>
+      Наведи на мене
+    </Button>
+  </>
+);
+```
+
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+### Використання `disableTriggerOnFocus`
+
+З `disableTriggerOnFocus` підказка відкривається лише під час наведення. Користувачі клавіатури й скрінрідерів не зможуть відкрити її під час фокусу.
+
+Використовуйте цю властивість лише для декоративних елементів з `aria-hidden`.
+
+```jsx
+<Tooltip
+  aria-hidden="true"
+  disableTriggerOnFocus
+  description="Якась інформація"
+  aria-label="Тултип із якоюсь інформацією"
+>
+  <Button>Якір</Button>
+</Tooltip>
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="Tooltip">
+
+### Tooltip [#tooltip-api]
+
+### useTooltip [#use-tooltip-api]
+
+</PropsTable>

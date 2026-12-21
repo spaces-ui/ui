@@ -1,0 +1,71 @@
+.spacesInternalSplitColViewWidthTabletPlus.spacesInternalSplitColSpacedAuto
+  .cardScrollHostWithPaddings {
+  --spaces_internal--CardScroll_horizontal_padding: 16px;
+}
+
+.spacesInternalSplitColViewWidthTabletPlus.spacesInternalSplitColSpacedAuto
+  .cardScrollSizeL
+  .cardHost {
+  inline-size: calc(100% - 32px);
+  margin-inline-end: 16px;
+}
+
+.spacesInternalSplitColViewWidthTabletPlus.spacesInternalSplitColSpacedAuto
+  .cardScrollSizeL
+  .cardHost:last-of-type {
+  margin-inline-end: 0;
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .spacesInternalSplitColViewWidthNone.spacesInternalSplitColSpacedAuto
+    .cardScrollHostWithPaddings {
+    --spaces_internal--CardScroll_horizontal_padding: 16px;
+  }
+
+  .spacesInternalSplitColViewWidthNone.spacesInternalSplitColSpacedAuto .cardScrollSizeL .cardHost {
+    inline-size: calc(100% - 32px);
+    margin-inline-end: 16px;
+  }
+
+  .spacesInternalSplitColViewWidthNone.spacesInternalSplitColSpacedAuto
+    .cardScrollSizeL
+    .cardHost:last-of-type {
+    margin-inline-end: 0;
+  }
+}
+
+.spacesInternalSplitColViewWidthTabletPlus.spacesInternalSplitColSpacedAuto
+  .splitColAndroidHeaderNoBefore:not(.splitColModalPageHeaderIn)
+  .splitColPanelHeaderContent {
+  padding-inline-start: 0;
+}
+
+.spacesInternalSplitColViewWidthTabletPlus.spacesInternalSplitColSpacedAuto
+  .splitColAndroidHeaderNoAfter:not(.splitColModalPageHeaderIn)
+  .splitColPanelHeaderContent {
+  padding-inline-end: 0;
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .spacesInternalSplitColViewWidthNone.spacesInternalSplitColSpacedAuto
+    .splitColAndroidHeaderNoBefore:not(.splitColModalPageHeaderIn)
+    .splitColPanelHeaderContent {
+    padding-inline-start: 0;
+  }
+
+  .spacesInternalSplitColViewWidthNone.spacesInternalSplitColSpacedAuto
+    .splitColAndroidHeaderNoAfter:not(.splitColModalPageHeaderIn)
+    .splitColPanelHeaderContent {
+    padding-inline-end: 0;
+  }
+}
+
+.splitColAndroidHeaderNoBefore,
+.splitColAndroidHeaderNoAfter,
+.splitColPanelHeaderContent {
+  /* PanelHeader target markers. */
+}
+
+.splitColModalPageHeaderIn {
+  /* ModalPageHeader marker for SplitCol styles. */
+}

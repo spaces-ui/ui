@@ -1,0 +1,38 @@
+services:
+  package_ui:
+    image: ${IMAGE}
+    ipc: host
+    extra_hosts:
+      - host.docker.internal:host-gateway # allows network calls between docker container and the host. See https://forums.docker.com/t/how-to-reach-localhost-on-host-from-docker-container/113321
+    user: root
+    working_dir: /repo/packages/ui
+    command: sh -c "
+      if ! command -v corepack > /dev/null 2>&1; then
+        npm install --global --force corepack@0.36.0;
+      fi &&
+      corepack enable &&
+      YARN_ENABLE_SCRIPTS=false yarn install --immutable &&
+      node --run ${RUN_SCRIPT_COMMAND:-test:e2e:ci} ${UPDATE_SNAPSHOTS_FLAG:+-- }${UPDATE_SNAPSHOTS_FLAG:-}
+      "
+    volumes:
+      - ../../:/repo
+      # Exclude node_modules.
+      - /repo/node_modules
+      - /repo/packages/ui/node_modules
+      # Cache node_modules installed inside the container and cache directories.
+      - yarn_cache:/yarn
+      - root_node_modules_cache:/repo/node_modules
+      - package_ui_node_modules_cache:/repo/packages/ui/node_modules
+      # Exclude everything the container does not need.
+      - /repo/.git
+      - /repo/.husky
+      - /repo/.cache
+      - /repo/.swc
+      - /repo/packages/ui/.swc
+    ports:
+      - 127.0.0.1:4300:4300
+
+volumes:
+  yarn_cache:
+  root_node_modules_cache:
+  package_ui_node_modules_cache:

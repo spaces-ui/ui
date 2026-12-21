@@ -1,0 +1,48 @@
+.iconButtonFormItemRemovable .iconButtonRemovableContent > .iconButtonHost,
+.iconButtonFormLayoutGroupRemovable .iconButtonRemovableContent > .iconButtonHost,
+.iconButtonFormFieldAfter .iconButtonHost {
+  display: flex;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--spaces--size_field_height--regular);
+  block-size: var(--spaces--size_field_height--regular);
+  border-radius: var(--spaces--size_border_radius--regular);
+}
+
+/* stylelint-disable selector-pseudo-class-disallowed-list */
+.iconButtonFormFieldAfter
+  .iconButtonHost
+  :global(.spacesIcon):global(.spacesIcon):global(.spacesIcon) {
+  padding: 0;
+}
+
+.iconButtonFormFieldAfter .iconButtonDensityCompact {
+  inline-size: var(--spaces--size_field_height--compact);
+  block-size: var(--spaces--size_field_height--compact);
+}
+
+.iconButtonFormItemRemovable .iconButtonRemovableContent > .iconButtonDensityCompact,
+.iconButtonFormLayoutGroupRemovable .iconButtonRemovableContent > .iconButtonDensityCompact {
+  block-size: var(--spaces--size_field_height--compact);
+}
+
+@media (--density-compact) {
+  .iconButtonFormFieldAfter .iconButtonDensityNone {
+    inline-size: var(--spaces--size_field_height--compact);
+    block-size: var(--spaces--size_field_height--compact);
+  }
+
+  .iconButtonFormItemRemovable .iconButtonRemovableContent > .iconButtonDensityNone,
+  .iconButtonFormLayoutGroupRemovable .iconButtonRemovableContent > .iconButtonDensityNone {
+    block-size: var(--spaces--size_field_height--compact);
+  }
+}
+
+.iconButtonSimpleCellAfter .iconButtonHost:last-child {
+  margin-inline-end: -12px;
+}
+
+.iconButtonSimpleCellAfter .iconButtonIos:last-child {
+  margin-inline-end: -9px;
+}

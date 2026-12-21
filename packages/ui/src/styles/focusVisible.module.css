@@ -1,0 +1,49 @@
+/**
+ * Utility classes that replace a separate component for imitating
+ * the :focus-visible state.
+ */
+.focusVisible {
+  --spaces_internal--outline_width: 2px;
+}
+
+/* stylelint-disable selector-max-universal */
+.focusVisible:focus,
+.focusVisible:focus-visible,
+.focusVisible *:focus,
+.focusVisible *:focus-visible {
+  outline: none;
+}
+/* stylelint-enable selector-max-universal */
+.focusVisible.focusVisibleModeOutside {
+  --spaces_internal--outline_offset_from: 0;
+  --spaces_internal--outline_offset_to: var(--spaces_internal--outline_width);
+}
+
+.focusVisible.focusVisibleModeInside {
+  --spaces_internal--outline_offset_from: calc(-2 * var(--spaces_internal--outline_width));
+  --spaces_internal--outline_offset_to: calc(-1 * var(--spaces_internal--outline_width));
+}
+
+.focusVisible.focusVisibleFocused.focusVisibleModeInside,
+.focusVisible.focusVisibleFocused.focusVisibleModeOutside {
+  outline: var(--spaces_internal--outline);
+  outline-offset: var(--spaces_internal--outline_offset_to);
+  animation: animationOutlineOffset 0.1s ease-in-out 0.01s forwards;
+}
+
+@media (--reduce-motion) {
+  .focusVisible.focusVisibleFocused.focusVisibleModeInside,
+  .focusVisible.focusVisibleFocused.focusVisibleModeOutside {
+    animation: none;
+  }
+}
+
+@keyframes animationOutlineOffset {
+  0% {
+    outline-offset: var(--spaces_internal--outline_offset_from);
+  }
+
+  100% {
+    outline-offset: var(--spaces_internal--outline_offset_to);
+  }
+}

@@ -1,0 +1,85 @@
+.host {
+  display: inline-flex;
+  max-inline-size: 100%; /* [Note 2] Keeps the block within the container (related to [Note 4]) */
+}
+
+.stretched {
+  display: flex;
+  inline-size: 100%;
+}
+
+.modeVertical {
+  flex-direction: column;
+}
+
+.modeHorizontal {
+  flex-direction: row;
+  /* so blocks do not stretch to the full container height */
+  align-items: flex-start;
+}
+
+/* stylelint-disable selector-max-universal */
+
+/* "gap" for mode="vertical" */
+.modeVertical.gapSpace {
+  row-gap: var(--spaces--size_button_group_gap_space--regular);
+}
+
+.modeVertical.gapS {
+  row-gap: var(--spaces--size_button_group_gap_small--regular);
+}
+
+.modeVertical.gapM {
+  row-gap: var(--spaces--size_button_group_gap_medium--regular);
+}
+
+/* "gap" for mode="horizontal" */
+.modeHorizontal > *:not(.host) {
+  /**
+   * [Note 4]
+   *
+   * In a Flexbox context `min-width` defaults to `auto`,
+   * so items overflow the container.
+   *
+   * Details: https://stackoverflow.com/a/66689926/2903061
+   */
+  min-inline-size: 0;
+}
+
+.modeHorizontal.gapSpace {
+  column-gap: var(--spaces--size_button_group_gap_space--regular);
+}
+
+.modeHorizontal.gapS {
+  column-gap: var(--spaces--size_button_group_gap_small--regular);
+}
+
+.modeHorizontal.gapM {
+  column-gap: var(--spaces--size_button_group_gap_medium--regular);
+}
+
+/* stylelint-enable selector-max-universal */
+
+.modeVertical.alignLeft {
+  align-items: flex-start;
+}
+
+.modeVertical.alignCenter {
+  align-items: center;
+}
+
+.modeVertical.alignRight {
+  align-items: flex-end;
+}
+
+.modeHorizontal.alignLeft {
+  justify-content: flex-start;
+}
+
+.modeHorizontal.alignCenter {
+  justify-content: center;
+}
+
+.modeHorizontal.alignRight {
+  justify-content: flex-end;
+}

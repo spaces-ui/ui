@@ -1,0 +1,22 @@
+/*
+ * !!!Attention!!!
+ * This file is used only by the linter, in the stylelint rule csstools/value-no-unknown-custom-properties.
+ *
+ * The variable values are made up.
+ *
+ * The file contains tokens that are possible in spaces-tokens by type, but
+ * are missing from the base spaces-tokens themes that stylelint validates against.
+ * But they are needed to support Spaces UI adaptivity.
+ *
+ * Spaces UI may be used with themes that contain valid spaces-tokens tokens that are missing from
+ * the base theme.
+ *
+ * Currently tokens are validated against a ready-made base theme.
+ *
+ * We need a way to generate the list of css variables in spaces-tokens from the types, to have the full list of possible variables and not depend only on the tokens used in one of the themes.
+ * */
+
+:root {
+  --spaces--font_headline1--font_weight--compact: 0;
+  --spaces--font_headline2--font_weight--compact: 0;
+}

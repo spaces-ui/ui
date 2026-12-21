@@ -1,0 +1,75 @@
+/* Row Gap */
+
+.rowGap2xs {
+  --spaces_internal--row_gap: var(--spaces--spacing_size_2xs);
+}
+
+.rowGapXs {
+  --spaces_internal--row_gap: var(--spaces--spacing_size_xs);
+}
+
+.rowGapS {
+  --spaces_internal--row_gap: var(--spaces--spacing_size_s);
+}
+
+.rowGapM {
+  --spaces_internal--row_gap: var(--spaces--spacing_size_m);
+}
+
+.rowGapL {
+  --spaces_internal--row_gap: var(--spaces--spacing_size_l);
+}
+
+.rowGapXl {
+  --spaces_internal--row_gap: var(--spaces--spacing_size_xl);
+}
+
+.rowGap2xl {
+  --spaces_internal--row_gap: var(--spaces--spacing_size_2xl);
+}
+
+.rowGap3xl {
+  --spaces_internal--row_gap: var(--spaces--spacing_size_3xl);
+}
+
+.rowGap4xl {
+  --spaces_internal--row_gap: var(--spaces--spacing_size_4xl);
+}
+
+/* Column Gap */
+
+.columnGap2xs {
+  --spaces_internal--column_gap: var(--spaces--spacing_size_2xs);
+}
+
+.columnGapXs {
+  --spaces_internal--column_gap: var(--spaces--spacing_size_xs);
+}
+
+.columnGapS {
+  --spaces_internal--column_gap: var(--spaces--spacing_size_s);
+}
+
+.columnGapM {
+  --spaces_internal--column_gap: var(--spaces--spacing_size_m);
+}
+
+.columnGapL {
+  --spaces_internal--column_gap: var(--spaces--spacing_size_l);
+}
+
+.columnGapXl {
+  --spaces_internal--column_gap: var(--spaces--spacing_size_xl);
+}
+
+.columnGap2xl {
+  --spaces_internal--column_gap: var(--spaces--spacing_size_2xl);
+}
+
+.columnGap3xl {
+  --spaces_internal--column_gap: var(--spaces--spacing_size_3xl);
+}
+
+.columnGap4xl {
+  --spaces_internal--column_gap: var(--spaces--spacing_size_4xl);
+}

@@ -1,0 +1,111 @@
+---
+description: Сітка для одного, двох, трьох або чотирьох аватарів.
+tags: media
+---
+
+<Overview group="data-display">
+
+# GridAvatar [tag:component]
+
+Сітка для одного, двох, трьох або чотирьох аватарів.
+
+</Overview>
+
+## Використання
+
+Передавайте масив посилань на зображення у властивість `src`:
+
+{/* @example-description: Базовий `GridAvatar` із чотирма зображеннями учасників. */}
+<Playground>
+  ```jsx
+  <GridAvatar
+    src={[
+      'https://avatars.githubusercontent.com/u/61377022?s=50',
+      'https://avatars.githubusercontent.com/u/5850354?s=50',
+      'https://avatars.githubusercontent.com/u/7431217?s=50',
+      'https://avatars.githubusercontent.com/u/14944123?s=50',
+    ]}
+  />
+  ```
+</Playground>
+
+Розмір комірок залежить від кількості аватарів.
+
+- Один займає всю область.
+- Два займають по половині.
+- Із трьох один займає половину, решта — по чверті.
+- Чотири займають по чверті.
+
+{/* @example-description: Порівняння розкладки `GridAvatar` для 1, 2, 3 і 4 зображень. */}
+<Playground>
+  ```jsx
+  <GridAvatar src={['https://avatars.githubusercontent.com/u/61377022?s=50']} />
+  <GridAvatar
+    src={[
+      'https://avatars.githubusercontent.com/u/61377022?s=50',
+      'https://avatars.githubusercontent.com/u/5850354?s=50',
+    ]}
+  />
+  <GridAvatar
+    src={[
+      'https://avatars.githubusercontent.com/u/61377022?s=50',
+      'https://avatars.githubusercontent.com/u/7431217?s=50',
+      'https://avatars.githubusercontent.com/u/5850354?s=50',
+    ]}
+  />
+  <GridAvatar
+    src={[
+      'https://avatars.githubusercontent.com/u/61377022?s=50',
+      'https://avatars.githubusercontent.com/u/5850354?s=50',
+      'https://avatars.githubusercontent.com/u/7431217?s=50',
+      'https://avatars.githubusercontent.com/u/14944123?s=50',
+    ]}
+  />
+  ```
+</Playground>
+
+## Додавання індикатора
+
+Використовуйте підкомпонент `Badge` для індикаторів:
+
+{/* @example-description: `GridAvatar` із бейджем у кутку для додаткової індикації. */}
+<Playground>
+  ```jsx
+  <GridAvatar
+    src={[
+      'https://avatars.githubusercontent.com/u/5850354?s=50',
+      'https://avatars.githubusercontent.com/u/14944123?s=50',
+    ]}
+  >
+    <GridAvatar.Badge background="stroke">
+      <Icon20GiftCircleFillRed />
+    </GridAvatar.Badge>
+  </GridAvatar>
+  ```
+</Playground>
+
+## Обмеження [#limitations]
+
+У `src` передавайте від одного до чотирьох зображень. Компонент ігнорує решту.
+
+## Стан завантаження
+
+Якщо кількість зображень ще невідома, використовуйте одну круглу заглушку того самого розміру, що й `GridAvatar`.
+
+{/* @example-description: Кругла заглушка для `GridAvatar` розміром `48px`. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватари завантажуються" />
+  </Group>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="GridAvatar">
+### GridAvatar [#grid-avatar-api]
+
+### GridAvatar.Badge [#grid-avatar-badge-api]
+
+</PropsTable>

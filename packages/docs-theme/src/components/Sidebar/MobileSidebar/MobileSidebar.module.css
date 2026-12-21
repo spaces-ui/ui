@@ -1,0 +1,122 @@
+.root {
+  position: fixed;
+  inset-block-start: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  /* TODO: move to the common file with all the sizes? */
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  inline-size: 380px;
+  background-color: var(--spaces_docs--color_background_content);
+  border-radius: var(--spaces--size_border_radius--regular);
+  will-change: transform;
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .root {
+    inline-size: 320px;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  /* TODO move to the common file with all the sizes? */
+  z-index: 29;
+  background-color: var(--spaces--color_overlay_primary);
+  opacity: 0;
+  transition: opacity 0.8s;
+  will-change: opacity;
+}
+
+.backdropShow {
+  animation: animationSidebarFadeIn var(--spaces--animation_duration_l) ease both;
+}
+
+.backdropHide {
+  animation: animationSidebarFadeOut var(--spaces--animation_duration_l) ease both;
+}
+
+.rootShow {
+  animation: animationSidebarTranslateIn var(--spaces--animation_duration_l) ease both;
+}
+
+.rootHide {
+  animation: animationSidebarTranslateOut var(--spaces--animation_duration_l) ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rootShow {
+    animation-name: animationSidebarFadeIn;
+  }
+
+  .rootHide {
+    animation-name: animationSidebarFadeOut;
+  }
+}
+
+.inner {
+  flex-grow: 1;
+  padding-block-start: 0;
+  padding-block-end: var(--spaces--spacing_size_2xl);
+  padding-inline: var(--spaces--spacing_size_l);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+/*
+  Animations
+ */
+
+@keyframes animationSidebarTranslateIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes animationSidebarTranslateOut {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes animationSidebarFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+@keyframes animationSidebarFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.extra {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  column-gap: var(--spaces--spacing_size_xl);
+  padding-block: var(--spaces--spacing_size_2xl);
+  padding-inline: var(--spaces--spacing_size_l);
+}
+
+.extra > :first-child {
+  flex: 1 1 auto;
+}

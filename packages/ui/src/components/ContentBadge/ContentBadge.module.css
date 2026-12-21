@@ -1,0 +1,188 @@
+.host {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+
+  /**
+   * In a Flexbox context `min-width` defaults to `auto`,
+   * so items overflow the container.
+   *
+   * Details: https://stackoverflow.com/a/66689926/2903061
+   */
+  min-inline-size: 0;
+  block-size: auto;
+  color: var(--spaces_internal_ContentBadge--color);
+  isolation: isolate;
+
+  --spaces_internal_ContentBadge--backgroundOpacity: 1;
+}
+
+.iconSlot {
+  color: var(--spaces_internal_ContentBadge--iconColor, inherit);
+}
+
+.sizeS {
+  min-block-size: 16px;
+  padding-block: 1px;
+  padding-inline: 4px;
+  border-radius: 4px;
+}
+
+.sizeM {
+  column-gap: 4px;
+  min-block-size: 20px;
+  padding-block: 3px;
+  padding-inline: 6px;
+  border-radius: 6px;
+}
+
+.singleIconSlotSizeM {
+  padding-block: 1px;
+  margin-inline: -2px;
+}
+
+.sizeL {
+  column-gap: 6px;
+  min-block-size: 28px;
+  padding-block: 6px;
+  padding-inline: 8px;
+  border-radius: 8px;
+}
+
+.iconSlotSizeL {
+  margin-inline-start: -2px;
+  margin-inline-end: -2px;
+}
+
+.singleIconSlotSizeL {
+  margin-block: -2px;
+  margin-inline: -4px;
+}
+
+.capsule {
+  border-radius: 48px;
+}
+
+/* mode="primary" */
+.modePrimary {
+  background-color: var(--spaces_internal_ContentBadge--background);
+}
+
+/* mode="secondary" */
+.modeSecondary::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background-color: var(--spaces_internal_ContentBadge--background);
+  border-radius: inherit;
+  opacity: var(--spaces_internal_ContentBadge--backgroundOpacity, 1);
+}
+
+/* mode="outline" */
+.modeOutline::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background-color: var(--spaces_internal_ContentBadge--background);
+  border: 1px solid var(--spaces_internal_ContentBadge--borderColor);
+  border-radius: inherit;
+}
+
+.outlineOverlay::before {
+  border-width: 0;
+}
+
+/* appearance="accent" */
+.primaryAccent {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_contrast);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_contrast);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_background_accent);
+}
+
+.secondaryAccent {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_accent);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_accent);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_background_secondary_alpha);
+}
+
+.outlineAccent {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_accent);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_accent);
+  --spaces_internal_ContentBadge--borderColor: var(--spaces--color_stroke_accent);
+}
+
+/* appearance="neutral" */
+.primaryNeutral {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_contrast);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_icon_secondary);
+}
+
+.secondaryNeutral {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_primary);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_primary);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_background_secondary_alpha);
+}
+
+.outlineNeutral {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_secondary);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_secondary);
+  --spaces_internal_ContentBadge--borderColor: var(--spaces--color_icon_secondary);
+}
+
+/* appearance="accent-green" */
+.primaryAccentGreen {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_contrast);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_contrast);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_accent_green);
+}
+
+.secondaryAccentGreen {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_accent_green);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_background_positive_tint);
+}
+
+.outlineAccentGreen {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_accent_green);
+  --spaces_internal_ContentBadge--borderColor: var(--spaces--color_accent_green);
+}
+
+/* appearance="accent-red" */
+.primaryAccentRed {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_contrast);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_contrast);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_accent_red);
+}
+
+.secondaryAccentRed {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_accent_red);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_background_negative_tint);
+}
+
+.outlineAccentRed {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_accent_red);
+  --spaces_internal_ContentBadge--borderColor: var(--spaces--color_accent_red);
+}
+
+/* appearance="overlay" */
+.primaryOverlay {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_contrast);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_contrast);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_overlay_primary);
+}
+
+.secondaryOverlay {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_contrast);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_contrast);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_overlay_secondary);
+}
+
+.outlineOverlay {
+  --spaces_internal_ContentBadge--color: var(--spaces--color_text_contrast);
+  --spaces_internal_ContentBadge--iconColor: var(--spaces--color_icon_contrast);
+  --spaces_internal_ContentBadge--background: var(--spaces--color_overlay_primary);
+}

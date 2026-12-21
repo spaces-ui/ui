@@ -1,0 +1,16 @@
+/**
+ * ⚠ WARNING️ ⚠
+ *
+ * If the container where `Popper` is positioned has `position: relaitve`, then when:
+ * 1. We passed `sameWidth`.
+ * 2. We position `Popper` with `position: absolute`.
+ * 3. We use `height: 100%` or `height: 100vh` to stretch the page to the full height.
+ * 4. There is NO scrollbar.
+ * the `offsetWidth` of `targetRef` is calculated incorrectly on the first `effect()` call of the `sameWdith` modifier,
+ *  namely the scrollbar width is subtracted from `offsetWidth`, although there is no scrollbar on the page (see item 4)
+ *
+ * The second and later calls fix it.
+ */
+.host {
+  z-index: var(--spaces--z_index_popout);
+}

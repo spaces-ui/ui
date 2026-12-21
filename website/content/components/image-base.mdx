@@ -1,0 +1,189 @@
+---
+description: Базовий компонент для зображень з індикаторами та іншими елементами поверх них.
+tags: media
+---
+
+<Overview group="data-display">
+
+# ImageBase [tag:component]
+
+Базовий компонент для [`Avatar`](/components/avatar) та [`Image`](/components/image). Приймає стандартні атрибути `<img>` і дає змогу розміщувати елементи поверх зображення.
+
+</Overview>
+
+{/* @example-description: Базовий `ImageBase` для показу зображення фіксованого розміру. */}
+<Playground>
+  ```jsx
+  <ImageBase
+    size={96}
+    src="https://placehold.co/400x400/png"
+  />
+  ```
+</Playground>
+
+## Адаптивні розміри [#sizes]
+
+Для квадратного контейнера задайте `size`. Якщо ширина й висота різняться, використовуйте `widthSize` і `heightSize`.
+
+Атрибути `width` і `height` задають розміри самого зображення.
+
+Використовуйте попередньо визначені розміри (`16 | 20 | 24 | 28 | 32 | 36 | 40 | 44 | 48 | 56 | 64 | 72 | 80 | 88 | 96`).
+
+Щоб дизайн-система могла обчислити радіус заокруглення, задавайте свої розміри числом або рядком у пікселях, наприклад `"33px"`.
+
+### Збереження пропорцій
+
+Увімкніть `keepAspectRatio` і задайте одну сторону, щоб зберегти початкові пропорції зображення.
+
+Щоб зайняти всю ширину або висоту контейнера, передайте `"100%"` у `widthSize` або `heightSize` відповідно.
+
+{/* @example-description: Збереження початкових пропорцій зображення через `keepAspectRatio`. */}
+<Playground>
+  ```jsx
+  <ImageBase
+    keepAspectRatio
+    widthSize="200px"
+    src="https://placehold.co/400x400/png"
+  />
+  ```
+</Playground>
+
+## Додаткові елементи
+
+### Іконка-заглушка
+
+Якщо зображення не завантажується, компонент показує іконку з `fallbackIcon`. Добирайте її розмір за розміром зображення.
+
+{/* @example-description: `ImageBase` із власною іконкою-заглушкою для відсутнього зображення. */}
+<Playground>
+  ```jsx
+  <ImageBase size={96} fallbackIcon={<Icon3218CircleOutline />} />
+  ```
+</Playground>
+
+> Для добору розміру використовуйте [`getFallbackIconSizeByImageBaseSize`](#getfallbackiconsizebyimagebasesize).
+
+### Індикатор
+
+Індикатор у правому нижньому куті компонента:
+
+{/* @example-description: Додавання бейджа в `ImageBase` через підкомпонент `ImageBase.Badge`. */}
+<Playground>
+  ```jsx
+  <ImageBase
+    size={96}
+    src="https://placehold.co/400x400/png"
+  >
+    <ImageBase.Badge background="stroke">
+      <Icon24StarCircleFillGreen />
+    </ImageBase.Badge>
+  </ImageBase>
+  ```
+</Playground>
+
+> Для добору розміру використовуйте [`getBadgeIconSizeByImageBaseSize`](#getbadgeiconsizebyimagebasesize).
+
+### Накладання
+
+Використовуйте `ImageBase.Overlay`, щоб додати шар поверх зображення.
+
+{/* @example-description: Накладання дії поверх зображення через `ImageBase.Overlay`. */}
+<Playground>
+  ```jsx
+  <ImageBase
+    size={96}
+    src="https://placehold.co/400x400/png"
+  >
+    <ImageBase.Overlay visibility="always">
+      <Icon24AddOutline />
+    </ImageBase.Overlay>
+  </ImageBase>
+  ```
+</Playground>
+
+Властивість `visibility` задає видимість накладання. Типово на пристроях із вказівником накладання з’являється під час наведення (`"on-hover"`). На пристроях без вказівника його видно завжди.
+
+Властивість `theme` задає колір накладання. Типово компонент успадковує тему застосунку.
+
+> Для добору розміру використовуйте [`getOverlayIconSizeByImageBaseSize`](#getoverlayiconsizebyimagebasesize).
+
+### Позиціонований компонент
+
+Використовуйте `ImageBase.FloatElement`, щоб розмістити елемент у потрібній точці поверх зображення.
+
+{/* @example-description: Довільний плаваючий елемент поверх зображення через `ImageBase.FloatElement`. */}
+<Playground>
+  ```jsx
+  <ImageBase
+    size={96}
+    src="https://placehold.co/400x400/png"
+  >
+    <ImageBase.FloatElement placement="top-end" inlineIndent="xs" blockIndent="xs">
+      <Button size="s" mode="primary" after={<Icon16MoreHorizontal />} />
+    </ImageBase.FloatElement>
+  </ImageBase>
+  ```
+</Playground>
+
+## Допоміжні функції
+
+### getBadgeIconSizeByImageBaseSize
+
+Функція `getBadgeIconSizeByImageBaseSize` добирає розмір іконки індикатора за правилами дизайн-системи. Наприклад, для зображення 28 × 28 пікселів вона повертає розмір 12 × 12 пікселів.
+
+```jsx
+import { ImageBaseContext, getBadgeIconSizeByImageBaseSize } from '@spaces-ui/ui';
+
+// Переконайтеся, що використовуєте контекст у компоненті або хуку, розташованому нижче `ImageBase`.
+const { size } = React.useContext(ImageBaseContext);
+const iconSize = getBadgeIconSizeByImageBaseSize(size);
+// АБО якщо розмір зображення статичний і завжди дорівнює одному значенню
+const iconSize = getFallbackIconSizeByImageBaseSize(56);
+
+// Тепер використовуйте iconSize для вибору іконки в потрібному розмірі
+```
+
+### getOverlayIconSizeByImageBaseSize
+
+Функція `getOverlayIconSizeByImageBaseSize` добирає розмір іконки накладання. Наприклад, для зображення 32 × 32 пікселі вона повертає розмір 20 × 20 пікселів.
+
+```jsx
+import { ImageBaseContext, getOverlayIconSizeByImageBaseSize } from '@spaces-ui/ui';
+
+// Переконайтеся, що використовуєте контекст у компоненті або хуку, розташованому нижче `ImageBase`.
+const { size } = React.useContext(ImageBaseContext);
+const iconSize = getOverlayIconSizeByImageBaseSize(size);
+// АБО якщо розмір зображення статичний і завжди дорівнює одному значенню
+const iconSize = getFallbackIconSizeByImageBaseSize(56);
+
+// Тепер використовуйте iconSize для вибору іконки в потрібному розмірі
+```
+
+### getFallbackIconSizeByImageBaseSize
+
+Функція `getFallbackIconSizeByImageBaseSize` добирає розмір іконки-заглушки. Наприклад, для зображення 32 × 32 пікселі вона повертає розмір 20 × 20 пікселів.
+
+```jsx
+import { ImageBaseContext, getFallbackIconSizeByImageBaseSize } from '@spaces-ui/ui';
+
+// Переконайтеся, що використовуєте контекст у компоненті або хуку, розташованому нижче `ImageBase`.
+const { size } = React.useContext(ImageBaseContext);
+const iconSize = getFallbackIconSizeByImageBaseSize(size);
+// АБО якщо розмір зображення статичний і завжди дорівнює одному значенню
+const iconSize = getFallbackIconSizeByImageBaseSize(56);
+
+// Тепер використовуйте iconSize для вибору іконки в потрібному розмірі
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="ImageBase">
+### ImageBase [#image-base-api]
+
+### ImageBase.Badge [#image-base-badge-api]
+
+### ImageBase.Overlay [#image-base-overlay-api]
+
+### ImageBase.FloatElement [#image-base-float-element-api]
+
+</PropsTable>

@@ -1,0 +1,141 @@
+---
+description: Шапка панелі із заголовком і додатковими елементами.
+keywords:
+  - PanelHeaderButton
+  - PanelHeaderBack
+  - PanelHeaderClose
+  - PanelHeaderEdit
+  - PanelHeaderSubmit
+  - PanelHeaderContent
+---
+
+<Overview group="navigation">
+
+# PanelHeader [tag:component]
+
+Шапка [`Panel`](/components/panel) із заголовком і додатковими елементами.
+
+Пов’язані компоненти:
+
+- [`Panel`](/components/panel)
+- [`PanelHeaderContext`](/components/panel-header-context)
+
+</Overview>
+
+import { FixedLayoutWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базова шапка `PanelHeader` із вмістом у `before/after` і заголовком. */}
+<Playground Wrapper={FixedLayoutWrapper}>
+  ```jsx
+  <PanelHeader before={<PanelHeaderClose />} after={<Avatar size={36} />} delimiter="none">
+    Стартовий екран
+  </PanelHeader>
+  ```
+</Playground>
+
+## Заголовок
+
+Передайте заголовок у `children`. На iOS заголовок вирівнюється за центром, на інших платформах — за лівим краєм.
+
+Через `typographyProps` можна, наприклад, змінити тег заголовка властивістю `Component` або додати атрибути `data-*`. Типово заголовок використовує тег `span`.
+
+> Для заголовка з підзаголовком, іконкою або аватаром передайте в `children` підкомпонент [`PanelHeaderContent`](#panel-header-content).
+
+## Вміст на початку
+
+У `before` передайте елементи ліворуч від заголовка, наприклад іконки «Назад» або «Закрити», текстові кнопки для iOS чи `Avatar` розміром `28px` або `36px`.
+
+## Вміст у кінці
+
+В `after` передайте елементи праворуч від заголовка, наприклад іконки або `Avatar` розміром `28px` чи `36px`. Шапка автоматично додасть відступи між іконками.
+
+## Вигляд
+
+### Прозорий фон
+
+Щоб зробити фон прозорим, передайте `transparent`.
+
+{/* @example-description: `PanelHeader` із прозорим фоном через властивість `transparent`. */}
+<Playground Wrapper={FixedLayoutWrapper}>
+  ```jsx
+  <PanelHeader
+    before={<PanelHeaderClose />}
+    after={<Avatar size={36} />}
+    transparent
+    delimiter="none"
+  >
+    Стартовий екран
+  </PanelHeader>
+  ```
+</Playground>
+
+## Позиціонування
+
+### Плаваюча шапка
+
+З `float` вміст панелі розміщується без урахування висоти шапки.
+
+Властивість `fixed` керує положенням шапки під час прокручування.
+
+- З `true` шапка лишається зверху під час прокручування вмісту.
+- З `false` шапка прокручується разом із вмістом.
+
+На платформі `web` типове значення — `false`, на інших — `true`.
+
+## Роздільник
+
+Властивість `delimiter` керує роздільником під шапкою.
+
+- `"none"` прибирає роздільник.
+- `"separator"` додає лінію на платформі `web` і на мобільних пристроях з Android або iOS.
+- `"spacing"` додає відступ на планшетах і комп’ютерах на платформах `android` та `ios`.
+- `"auto"` автоматично вибирає лінію або відступ за умовами для `"separator"` і `"spacing"`.
+
+Передайте `delimiter="spacing"`, якщо шапку вже відокремлює від вмісту інший елемент. Наприклад, усередині `PanelHeader` може бути [`Search`](/components/search) або [`Tabs`](/components/tabs), а одразу після нього — `Search` або [`Banner`](/components/banner). На мобільних пристроях лінії не буде, а на планшетах і комп’ютерах збережеться відступ.
+
+{/* @example-description: Приклад використання `delimiter="spacing"` для коректного розділення шапки й вмісту. */}
+<Playground Wrapper={FixedLayoutWrapper}>
+  ```jsx
+  <Panel>
+    <PanelHeader delimiter="spacing" before={<PanelHeaderClose />} after={<Avatar size={36} />}>
+      Стартовий екран
+    </PanelHeader>
+    <Group layoutMode="plain" separator="hide">
+      <Box padding="system">
+        <Text>Вміст</Text>
+      </Box>
+    </Group>
+  </Panel>
+  ```
+</Playground>
+
+## PanelHeaderButton [#panel-header-button] [tag:component]
+
+import PanelHeaderButtonContent from './_partials/panel-header-button-content.mdx';
+
+<PanelHeaderButtonContent />
+
+## PanelHeaderContent [#panel-header-content] [tag:component]
+
+import PanelHeaderContentContent from './_partials/panel-header-content-content.mdx';
+
+<PanelHeaderContentContent />
+
+## Властивості й методи [#api]
+
+<PropsTable name={["PanelHeader", "PanelHeaderButton", "PanelHeaderBack", "PanelHeaderClose", "PanelHeaderEdit", "PanelHeaderSubmit", "PanelHeaderContent"]}>
+### PanelHeader [#panel-header-api]
+
+### PanelHeaderButton [#panel-header-button-api]
+
+### PanelHeaderBack [#panel-header-back-api]
+
+### PanelHeaderClose [#panel-header-close-api]
+
+### PanelHeaderEdit [#panel-header-edit-api]
+
+### PanelHeaderSubmit [#panel-header-submit-api]
+
+### PanelHeaderContent [#panel-header-content-api]
+
+</PropsTable>

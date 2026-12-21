@@ -1,0 +1,161 @@
+---
+description: Компонент для навігації між основними розділами через закріплену нижню панель.
+keywords:
+  - Tabbar
+  - TabbarItem
+---
+
+<Overview group="navigation">
+
+# Epic [tag:component]
+
+Компонент для навігації між основними розділами через закріплену нижню панель [`Tabbar`](#tabbar). Приймає набір компонентів [`Root`](/components/root) або [`View`](/components/view).
+
+Пов’язані сторінки:
+
+- [Навігація](/overview/navigation)
+
+</Overview>
+
+import { FixedLayoutWrapper } from '@/components/wrappers';
+
+{/* @example-description: Базова навігація через `Epic` з двома історіями та нижнім `Tabbar`. */}
+<Playground Wrapper={FixedLayoutWrapper} style={{ maxWidth: 320, height: 415 }}>
+
+```jsx
+const [activeStory, setActiveStory] = useState('feed');
+return (
+  <Epic
+    activeStory={activeStory}
+    tabbar={
+      <Tabbar>
+        <TabbarItem
+          label="Стрічка"
+          selected={activeStory === 'feed'}
+          onClick={() => setActiveStory('feed')}
+        >
+          <Icon28NewsfeedOutline />
+        </TabbarItem>
+        <TabbarItem
+          label="Профіль"
+          selected={activeStory === 'profile'}
+          onClick={() => setActiveStory('profile')}
+        >
+          <Icon28UserCircleOutline />
+        </TabbarItem>
+      </Tabbar>
+    }
+  >
+    <View id="feed" activePanel="feed-panel">
+      <Panel id="feed-panel">
+        <PanelHeader>Стрічка</PanelHeader>
+        <Placeholder stretched>
+          <Icon56NewsfeedOutline />
+        </Placeholder>
+      </Panel>
+    </View>
+    <View id="profile" activePanel="profile-panel">
+      <Panel id="profile-panel">
+        <PanelHeader>Профіль</PanelHeader>
+        <Placeholder stretched>
+          <Icon56UserCircleOutline />
+        </Placeholder>
+      </Panel>
+    </View>
+  </Epic>
+);
+```
+
+</Playground>
+
+## Коли використовувати? [#when-to-use]
+
+- Ви розробляєте мобільний застосунок ([`viewWidth <= SMALL_TABLET`](/overview/adaptivity#viewwidth)).
+- У дизайні передбачено панель для переходу між основними розділами.
+
+## Застосування компонента
+
+Передайте в `Epic` компоненти [`View`](/components/view) або [`Root`](/components/root), кожному задайте унікальний `id`. Передайте `id` активного розділу у властивість `activeStory`.
+
+```text
+Epic
+  └─ View N
+    └─ Panel N
+      └─ PanelHeader
+      └─ <content>
+  └─ Root N
+    └─ View N
+      └─ Panel N
+        └─ PanelHeader
+        └─ <content>
+```
+
+## Tabbar
+
+import TabbarContent from './_partials/tabbar-content.mdx';
+
+<TabbarContent />
+
+## TabbarItem [#tabbar-item]
+
+import TabbarItemContent from './_partials/tabbar-item-content.mdx';
+
+<TabbarItemContent />
+
+## Адаптивність
+
+Якщо в настільній версії замість нижньої панелі передбачено меню, приховайте `tabbar` за допомогою хука [`useAdaptivityConditionalRender`](/components/use-adaptivity-conditional-render).
+
+```jsx showLineNumbers
+export default function App() {
+  const { viewWidth } = useAdaptivityConditionalRender();
+
+  return (
+    <Epic
+      activeStory={activeStory}
+      tabbar={
+        viewWidth.tabletPlus && (
+          <Tabbar className={viewWidth.tabletPlus.className}>
+            <TabbarItem label="Стрічка" selected onClick={() => setActiveStory('feed')}>
+              <Icon28NewsfeedOutline />
+            </TabbarItem>
+            <TabbarItem label="Профіль" onClick={() => setActiveStory('profile')}>
+              <Icon28UserCircleOutline />
+            </TabbarItem>
+          </Tabbar>
+        )
+      }
+    >
+      <View id="feed" activePanel="feed-panel">
+        <Panel id="feed-panel">
+          <PanelHeader>Стрічка</PanelHeader>
+          <Placeholder stretched>
+            <Icon28NewsfeedOutline />
+          </Placeholder>
+        </Panel>
+      </View>
+      <View id="profile" activePanel="profile-panel">
+        <Panel id="profile-panel">
+          <PanelHeader>Профіль</PanelHeader>
+          <Placeholder stretched>
+            <Icon28UserCircleOutline />
+          </Placeholder>
+        </Panel>
+      </View>
+    </Epic>
+  );
+}
+```
+
+Див. [приклад заміни `tabbar` на меню](/overview/navigation#example-app).
+
+## Властивості й методи [#api]
+
+<PropsTable name={["Epic", "Tabbar", "TabbarItem"]}>
+### Epic [#epic-api]
+
+### Tabbar [#tabbar-api]
+
+### TabbarItem [#tabbar-item-api]
+
+</PropsTable>

@@ -1,0 +1,19 @@
+import { withCartesian } from '@project-tools/storybook-addon-cartesian';
+import type { Meta, StoryFn } from '@storybook/react';
+import { CanvasFullLayout } from '../../../storybook/constants';
+import { createStoryParameters } from '../../../testing/storybook/createStoryParameters';
+import { Subhead, type SubheadProps } from './Subhead';
+
+const story: Meta<SubheadProps> = {
+  title: 'Typography/Subhead',
+  component: Subhead,
+  parameters: createStoryParameters('Subhead', CanvasFullLayout),
+  decorators: [withCartesian],
+  tags: ['Typography'],
+};
+
+export default story;
+
+export const Playground: StoryFn<SubheadProps> = (args: SubheadProps) => (
+  <Subhead {...args}>Subhead</Subhead>
+);

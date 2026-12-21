@@ -1,0 +1,15 @@
+.spacesInternalViewIos .panelIn {
+  padding-block: 0 var(--spaces_internal--safe_area_inset_bottom);
+  padding-inline: var(--spaces_internal--safe_area_inset_left)
+    var(--spaces_internal--safe_area_inset_right);
+}
+
+.viewIosNoMotion .panelHost .panelIn {
+  animation: none;
+}
+
+.panelHost,
+.panelIn,
+.viewIosNoMotion {
+  /* Cross-component markers. */
+}

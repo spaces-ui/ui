@@ -1,0 +1,36 @@
+import type { Meta, StoryFn } from '@storybook/react';
+import { CanvasFullLayout, DisableCartesianParam } from '../../../storybook/constants';
+import { getAvatarUrl } from '../../../testing/mock';
+import { createFieldWithPresets } from '../../../testing/presets';
+import { Avatar } from '../../Avatar/Avatar';
+import type { ChipProps } from './Chip';
+import { Chip } from './Chip';
+
+const story: Meta<ChipProps> = {
+  title: 'Data Display/Chip',
+  component: Chip,
+  parameters: { ...CanvasFullLayout, ...DisableCartesianParam },
+  argTypes: {
+    before: createFieldWithPresets({
+      iconSizes: ['20'],
+      additionalPresets: {
+        Avatar: <Avatar size={20} src={getAvatarUrl('user_xyz')} />,
+      },
+    }),
+    after: createFieldWithPresets({
+      iconSizes: ['16'],
+    }),
+  },
+  tags: ['Data display'],
+};
+
+export default story;
+
+type Story = StoryFn<ChipProps>;
+
+export const Playground: Story = (args: ChipProps) => <Chip {...args} />;
+
+Playground.args = {
+  value: 'chip',
+  children: 'Chip Value',
+};

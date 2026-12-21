@@ -1,0 +1,26 @@
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--spaces--color_icon_tertiary);
+  transition: color 0.15s var(--spaces--animation_easing_platform);
+}
+
+.input:checked ~ .icon {
+  color: var(--spaces--color_icon_accent);
+}
+
+.icon .pin {
+  transform: scale(0);
+  transform-origin: center;
+  transition: transform 0.15s var(--spaces--animation_easing_platform);
+}
+
+@media (--reduce-motion) {
+  .icon .pin {
+    transition: none;
+  }
+}
+
+.input:checked ~ .icon .pin {
+  transform: none;
+}

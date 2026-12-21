@@ -1,0 +1,99 @@
+---
+description: Область для завантаження файлів перетягуванням.
+---
+
+<Overview group="forms">
+
+# DropZone [tag:component]
+
+Область для завантаження файлів перетягуванням.
+
+</Overview>
+
+{/* @example-description: Базова зона перетягування файлів з обробкою `onDrop` і списком імен файлів. */}
+<Playground>
+
+```jsx
+<DropZone.Grid>
+  <DropZone
+    onDragOver={(event) => {
+      event.preventDefault();
+    }}
+    onDrop={(event) => {
+      event.preventDefault();
+
+      const files = event.dataTransfer.files;
+      const fileNames = Array.from(files).map((file) => file.name);
+      alert(`Файли: \n${fileNames.join('\n')}`);
+    }}
+  >
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+</DropZone.Grid>
+```
+
+</Playground>
+
+## Структура
+
+`DropZone.Grid` розміщує кілька зон завантаження в сітці. Властивість `direction` задає напрямок — рядок або стовпець. У стовпці перша зона займає всю доступну ширину.
+
+{/* @example-description: Сітка з кількох `DropZone` у рядок через `DropZone.Grid`. */}
+<Playground>
+
+```jsx
+<DropZone.Grid direction="row">
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+  <DropZone>
+    <Placeholder title="Швидке надсилання">Перетягніть файл сюди для швидкого надсилання.</Placeholder>
+  </DropZone>
+</DropZone.Grid>
+```
+
+</Playground>
+
+## Функція-рендер
+
+Передайте функцію в `children`, щоб змінювати оформлення зони під час перетягування. Параметр `active` показує, чи перебуває файл над зоною.
+
+{/* @example-description: Власний стан зони завантаження через функцію-рендер і прапорець `active`. */}
+<Playground>
+
+```jsx
+<DropZone
+  onDragOver={(event) => {
+    event.preventDefault();
+  }}
+  onDrop={(event) => {
+    event.preventDefault();
+  }}
+>
+  {({ active }) => (
+    <Placeholder
+      icon={<Icon56CameraOutline fill={active ? 'var(--spaces--color_icon_accent)' : undefined} />}
+      title="Завантаження файлів"
+    >
+      {active ? 'Відпустіть файли тут.' : 'Перетягніть файл сюди.'}
+    </Placeholder>
+  )}
+</DropZone>
+```
+
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="DropZone">
+### DropZone [#drop-zone-api]
+
+### DropZone.Grid [#drop-zone-grid-api]
+
+</PropsTable>

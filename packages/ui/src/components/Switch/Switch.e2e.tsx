@@ -1,0 +1,25 @@
+import { test } from '@spaces-ui-e2e/test';
+import { Platform } from '../../lib/platform';
+test('Switch', async ({ mount, expectScreenshotClippedToContent, componentPlaygroundProps }) => {
+  await mount('SwitchPlayground', componentPlaygroundProps);
+  await expectScreenshotClippedToContent();
+});
+
+test.describe('Switch', () => {
+  test.use({
+    onlyForPlatforms: [Platform.ANDROID],
+    onlyForColorSchemes: ['light'],
+  });
+
+  test('State: Focus Visible', async ({
+    mount,
+    page,
+    expectScreenshotClippedToContent,
+    componentPlaygroundProps,
+  }) => {
+    await mount('SwitchFocusVisiblePlayground', componentPlaygroundProps);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.keyboard.press('Tab');
+    await expectScreenshotClippedToContent();
+  });
+});

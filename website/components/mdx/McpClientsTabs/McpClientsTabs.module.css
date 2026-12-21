@@ -1,0 +1,11 @@
+.root {
+  margin-block: 16px;
+}
+
+.tabs {
+  margin-block-end: 12px;
+}
+
+.panel {
+  margin-trim: block;
+}

@@ -1,0 +1,67 @@
+---
+description: Картка для списку з горизонтальним прокручуванням.
+tags: list
+---
+
+<Overview group="data-display">
+
+# HorizontalCell [tag:component]
+
+Картка для [`HorizontalScroll`](/components/horizontal-scroll). Враховує відступи поточної платформи й підтримує кілька розмірів.
+
+Пов’язані компоненти:
+
+- [`HorizontalScroll`](/components/horizontal-scroll)
+
+</Overview>
+
+{/* @example-description: Базовий `HorizontalCell` із зображенням, заголовком і підзаголовком. */}
+<Playground>
+  ```jsx
+  <HorizontalCell size="l" title="Awesome Mix Vol.2" subtitle="New Tribute Kings">
+    <Image size={128} src="https://placehold.co/400x400/png" />
+  </HorizontalCell>
+  ```
+</Playground>
+
+## Вміст
+
+Виберіть `size` за вмістом картки й потрібною шириною.
+
+| Розмір (`size`)   | Рекомендований вміст           | Макс. ширина  |
+| ----------------- | ------------------------------ | ------------- |
+| `s`               | `<Avatar size={56} />`         | `56px`        |
+| `m`               | `<Image size={88} />`          | `88px`        |
+| `l`               | `<Image size={128} />`         | `128px`       |
+| `xl`              | Широкі зображення              | `220px`       |
+| `auto`            | Вміст довільної ширини         | не обмежена   |
+| Числове значення  | Будь-які користувацькі розміри | задається явно |
+
+## Стан завантаження
+
+Покажіть кілька `HorizontalCell` із заглушками зображення й заголовка, щоб зберегти розміри елементів списку.
+
+{/* @example-description: Горизонтальний список `HorizontalCell` із заглушками. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide" style={{ width: '100%' }}>
+    <HorizontalScroll>
+      <Flex>
+        {[1, 2, 3, 4].map((item) => (
+          <HorizontalCell key={item} title={<Skeleton width={48} />}>
+            <Skeleton
+              width={56}
+              height={56}
+              borderRadius="var(--spaces--size_border_radius--regular)"
+            />
+          </HorizontalCell>
+        ))}
+      </Flex>
+    </HorizontalScroll>
+  </Group>
+  ```
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="HorizontalCell" />

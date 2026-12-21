@@ -1,0 +1,34 @@
+import * as React from 'react';
+import type { Meta, StoryFn } from '@storybook/react';
+import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
+import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Button } from '../Button/Button';
+import { Div } from '../Div/Div';
+import { Popper, type PopperProps } from './Popper';
+
+const story: Meta<PopperProps> = {
+  title: 'Modals/Popper',
+  component: Popper,
+  parameters: createStoryParameters('Popper', CanvasFullLayout, DisableCartesianParam),
+  tags: ['Modals'],
+};
+
+export default story;
+
+export const Playground: StoryFn<PopperProps> = (args: PopperProps) => {
+  const [shown, setShown] = React.useState(args.shown || false);
+
+  const buttonRef = React.useRef(null);
+  return (
+    <React.Fragment>
+      <Button getRootRef={buttonRef} onClick={() => setShown(!shown)}>
+        {shown ? 'Close' : 'Open'}
+      </Button>
+      {shown && (
+        <Popper usePortal={false} offsetByMainAxis={8} {...args} targetRef={buttonRef}>
+          <Div>Hello</Div>
+        </Popper>
+      )}
+    </React.Fragment>
+  );
+};

@@ -1,0 +1,78 @@
+Пункт навігації з іконкою й необов’язковим підписом. Передайте іконку в `children`, а підпис — у `label`. Зазвичай використовують іконку розміром `28px`.
+
+{/* @example-description: Приклад `TabbarItem` з іконкою й текстовим підписом. */}
+<Playground>
+  ```jsx
+  <TabbarItem label="Профіль">
+    <Icon28UserCircleOutline />
+  </TabbarItem>
+  ```
+</Playground>
+
+Щоб розташувати іконку й підпис горизонтально або вертикально, задайте `mode` у
+[`Tabbar`](/components/epic#tabbar-align).
+
+### Вибраний стан
+
+Передайте `selected`, щоб виділити поточний розділ.
+
+{/* @example-description: Вибраний `TabbarItem` з текстом для скрінрідера через `VisuallyHidden`. */}
+<Playground>
+  ```jsx
+  <TabbarItem selected>
+    {/* Цей текст озвучить скрінрідер */}
+    <VisuallyHidden>Профіль</VisuallyHidden>
+    <Icon28UserCircleOutline />
+  </TabbarItem>
+  ```
+</Playground>
+
+### Індикатор
+
+Щоб додати лічильник або індикатор сповіщення, передайте в `indicator` компонент `Counter` з `size="s"` або `Badge`.
+
+{/* @example-description: `TabbarItem` з індикатором сповіщення, переданим у властивість `indicator`. */}
+<Playground>
+  ```jsx
+  <TabbarItem indicator={<Badge />}>
+    {/* Цей текст озвучить скрінрідер */}
+    <VisuallyHidden>Профіль</VisuallyHidden>
+    <Icon28UserCircleOutline />
+  </TabbarItem>
+  ```
+</Playground>
+
+### Тег компонента [#component-tag]
+
+Типово компонент використовує тег `a`, якщо передано `href`, а в інших випадках — `button`. Властивість `Component` дає змогу вибрати інший тег.
+
+### Доступність (a11y) [#a11y]
+
+Якщо в пункту немає видимого підпису `label`, задайте ім’я для скрінрідерів. Передайте в `children` іконку й компонент `VisuallyHidden` з текстом.
+
+```jsx
+import { Icon28UserCircleOutline } from '@spaces-ui/icons';
+import { TabbarItem, VisuallyHidden } from '@spaces-ui/ui';
+
+<TabbarItem>
+  {/* Цей текст озвучить скрінрідер */}
+  <VisuallyHidden>Профіль</VisuallyHidden>
+  <Icon28UserCircleOutline />
+</TabbarItem>;
+```
+
+Можна також указати текст в `aria-label` або передати в `aria-labelledby` ідентифікатор елемента з підписом.
+
+```jsx
+<TabbarItem aria-label="Профіль">
+  <Icon28UserCircleOutline />
+</TabbarItem>
+```
+
+```jsx
+<span id="my-label">Профіль</span>
+
+<TabbarItem aria-labelledby="my-label">
+  <Icon28UserCircleOutline />
+</TabbarItem>
+```

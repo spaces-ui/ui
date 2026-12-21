@@ -1,0 +1,37 @@
+---
+description: Елемент із текстом і необов’язковою кнопкою видалення.
+tags: status
+---
+
+<Overview group="data-display">
+
+# Chip [tag:component]
+
+Елемент із текстом і необов’язковою кнопкою видалення.
+Використовується для показу вибраних значень у [`ChipsInput`](/components/chips-input) і [`ChipsSelect`](/components/chips-select).
+
+</Overview>
+
+{/* @example-description: Базовий `Chip` із кнопкою видалення вибраного значення. */}
+<Playground>
+  ```jsx
+  <Chip onRemove={() => alert('Обробник видалення')}>Drummatix</Chip>
+  ```
+</Playground>
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+- `"primary"` — основний режим. Використовується для стандартного показу елементів;
+- `"secondary"` — другорядний режим зі зниженою контрастністю. Використовується для менш важливої інформації або коли треба візуально відокремити її від фону.
+
+## Доступність (a11y) [#a11y]
+
+З `readOnly` компонент встановлює `aria-readonly`, з `disabled` — `aria-disabled`.
+
+Компонент формує доступне ім’я кнопки видалення з тексту в `removeLabel` і `children`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="ChipsInputBase/Chip/Chip" />

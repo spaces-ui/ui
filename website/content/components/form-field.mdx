@@ -1,0 +1,151 @@
+---
+description: Обгортка для полів введення з іконками й статусом перевірки.
+---
+
+<Overview group="forms">
+
+# FormField [tag:component]
+
+Обгортка для полів введення, яка додає іконки й показує статус перевірки. На `FormField` побудовано [`Input`](/components/input), [`Select`](/components/select) і [`Textarea`](/components/textarea). Використовуйте її також для власних полів.
+
+</Overview>
+
+{/* @example-description: Базовий `FormField` із власним полем введення на основі `UnstyledTextField`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField>
+    <UnstyledTextField
+      as="input"
+      name="location"
+      placeholder="Введіть локацію"
+      style={{ padding: 8 }}
+    />
+  </FormField>
+  ```
+</Playground>
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+- `"default"` — стандартний режим відображення з фоном, обведенням і текстом-підказкою;
+- `"plain"` — спрощений режим із текстом-підказкою без фону й обведення.
+
+{/* @example-description: Порівняння режимів `FormField`: стандартний `default` і спрощений `plain`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField before={<Icon20LocationMapOutline />} mode="default">
+    <UnstyledTextField as="input" name="location" placeholder="Введіть локацію" />
+  </FormField>
+  <FormField before={<Icon20LocationMapOutline />} mode="plain">
+    <UnstyledTextField as="input" name="location" placeholder="Введіть локацію" />
+  </FormField>
+  ```
+</Playground>
+
+## Вміст на початку/в кінці
+
+Властивості `before` і `after` додають елементи до й після поля введення. Зазвичай у них передають іконки.
+
+Дотримуйтеся таких рекомендацій:
+
+- використовуйте іконки таких розмірів: `12px`, `16px`, `20px`, `24px` і `28px`;
+- для інтерактивних іконок використовуйте компонент [`IconButton`](/components/icon-button).
+
+{/* @example-description: Поле з іконкою ліворуч та інтерактивною кнопкою праворуч через `before/after`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField
+    before={<Icon20LocationMapOutline />}
+    after={
+      <IconButton aria-label="Вибрати локацію" onClick={() => alert('Діалог із локаціями')}>
+        <Icon16DropdownOutline />
+      </IconButton>
+    }
+  >
+    <UnstyledTextField as="input" name="location" placeholder="Введіть локацію" />
+  </FormField>
+  ```
+</Playground>
+
+### Вирівнювання іконок
+
+Вертикальне вирівнювання іконок задають дві властивості:
+
+- `beforeAlign` — вирівнювання лівої іконки;
+- `afterAlign` — вирівнювання правої іконки.
+
+Доступні значення:
+
+- `"center"` — за центром (типове значення);
+- `"start"` — за верхнім краєм;
+- `"end"` — за нижнім краєм.
+
+{/* @example-description: Налаштування вертикального вирівнювання іконки в `after` для багаторядкового поля. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField after={<Icon20CopyOutline />} afterAlign="center">
+    <UnstyledTextField
+      as="textarea"
+      name="location"
+      rows={3}
+      placeholder="Введіть локацію"
+      style={{ padding: 8 }}
+    />
+  </FormField>
+  ```
+</Playground>
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` блокує взаємодію з компонентом і змінює його вигляд.
+
+{/* @example-description: `FormField` у стані `disabled` без можливості редагування. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField disabled>
+    <UnstyledTextField
+      as="input"
+      name="location"
+      placeholder="Введіть локацію"
+      style={{ padding: 8 }}
+    />
+  </FormField>
+  ```
+</Playground>
+
+## Валідація
+
+Властивість `status` показує результат перевірки поля. Значення `"error"` позначає помилку, `"valid"` — успішну перевірку.
+
+> Якщо ви використовуєте `FormField` разом із [`FormItem`](/components/form-item), вам достатньо вказати властивість `status` лише у
+> [`FormItem`](/components/form-item).
+
+{/* @example-description: Валідація `FormField` зі статусами `valid` і `error`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <FormField status="valid">
+    <UnstyledTextField
+      as="input"
+      name="location"
+      defaultValue="Львів"
+      style={{ padding: 8 }}
+    />
+  </FormField>
+  <FormField status="error">
+    <UnstyledTextField as="input" name="location" defaultValue="Київ" style={{ padding: 8 }} />
+  </FormField>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+`FormField` змінює оформлення під час наведення й отримання фокусу. Компонент підтримує стандартні атрибути доступності HTML.
+
+Додайте підпис до поля через `top` у `FormItem` або огорніть `FormField` в HTML-тег `<label>`. Якщо треба пояснити помилку або підтвердити успішну перевірку, використовуйте `bottom` у `FormItem` або зв’яжіть поле з поясненням через `aria-describedby`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="FormField" />

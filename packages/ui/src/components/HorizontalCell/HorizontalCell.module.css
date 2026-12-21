@@ -1,0 +1,119 @@
+.host {
+  display: flex;
+}
+
+.image {
+  display: flex;
+  justify-content: center;
+}
+
+.body {
+  max-inline-size: inherit;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+/* Override the selector in `Tappable` with `withBorder` */
+.host .body {
+  border-radius: var(--spaces--size_border_radius--regular);
+}
+
+.content {
+  max-inline-size: inherit;
+  text-overflow: ellipsis;
+  color: var(--spaces--color_text_primary);
+  word-break: break-word;
+}
+
+.subtitle {
+  color: var(--spaces--color_text_secondary);
+}
+
+.content .subtitle {
+  margin-block-start: 2px;
+}
+
+.sized .body,
+.customSize .body {
+  inline-size: var(--spaces_internal--cell_width);
+}
+
+.sizeS {
+  --spaces_internal--side_cell_gap: calc(
+    var(--spaces--size_base_padding_horizontal--regular) -
+    var(--spaces--spacing_size_m)
+  );
+  --spaces_internal--cell_width: 72px;
+}
+
+.noPadding {
+  --spaces_internal--side_cell_gap: 0px;
+}
+
+.image {
+  padding-block: 4px;
+  padding-inline: var(--spaces--spacing_size_s);
+}
+
+.content {
+  padding-block: 2px 8px;
+  padding-inline: 6px;
+  text-align: start;
+}
+
+.textAlignCenter {
+  text-align: center;
+}
+
+.textAlignEnd {
+  text-align: end;
+}
+
+.sizeS .image {
+  padding-block: 4px;
+  padding-inline: var(--spaces--spacing_size_m);
+}
+
+.sizeS .content {
+  padding-block: 2px 8px;
+  padding-inline: 4px;
+}
+
+.sizeM {
+  --spaces_internal--cell_width: 100px;
+}
+
+.sizeL {
+  --spaces_internal--cell_width: 140px;
+}
+
+.sizeXL {
+  --spaces_internal--cell_width: 232px;
+}
+
+.sizeAuto {
+  inline-size: auto;
+}
+
+.host:first-child::before,
+.host:last-child::after {
+  min-inline-size: var(--spaces_internal--side_cell_gap);
+  content: '';
+}
+
+.sized:first-child,
+.sized:last-child {
+  max-inline-size: calc(var(--spaces_internal--cell_width) + var(--spaces_internal--side_cell_gap));
+}
+
+.sized:first-child:last-child {
+  max-inline-size: calc(
+    var(--spaces_internal--cell_width) +
+    (2 * (var(--spaces_internal--side_cell_gap)))
+  );
+}
+
+.sized:first-child .body,
+.sized:last-child .body {
+  max-inline-size: var(--spaces_internal--cell_width);
+}

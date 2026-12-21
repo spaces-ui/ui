@@ -1,0 +1,44 @@
+---
+description: Компонент перевизначає локаль для вкладених елементів.
+tags: provider
+---
+
+<Overview group="configuration">
+
+# LocaleProvider [tag:component]
+
+Компонент перевизначає локаль для вкладених елементів.
+
+</Overview>
+
+## Локаль
+
+Передайте в `value` рядок із [мовною міткою BCP 47](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry).
+
+```jsx
+<LocaleProvider value="en">
+  {/* частина вашого застосунку, що потребує перевизначення локалі */}
+</LocaleProvider>
+```
+
+## Хук useLocale [#use-locale]
+
+Хук `useLocale` повертає поточну локаль.
+
+```jsx
+import { useLocale } from '@spaces-ui/ui';
+```
+
+```jsx
+const locale = useLocale();
+```
+
+## Властивості й методи [#api]
+
+<PropsTable name="LocaleProvider">
+
+### LocaleProvider [#locale-provider-api]
+
+### useLocale [#use-locale-api]
+
+</PropsTable>

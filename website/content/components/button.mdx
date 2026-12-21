@@ -1,0 +1,324 @@
+---
+description: Кнопка для виконання дії або переходу на іншу сторінку.
+---
+
+<Overview group="buttons">
+
+# Button [tag:component]
+
+Кнопка для виконання дії або переходу на іншу сторінку.
+Типово компонент використовує тег `button`. Якщо передати `href`, компонент використовує `a`.
+
+Пов’язані компоненти:
+
+- [`ButtonGroup`](/components/button-group)
+
+</Overview>
+
+{/* @example-description: Кнопка з текстом. */}
+<Playground>
+  ```jsx
+  <Button>Кнопка</Button>
+  ```
+</Playground>
+
+## Режими відображення
+
+Задається властивістю `mode`.
+
+- `"primary"` — акцентна кнопка для основних дій (наприклад, «Зберегти», «Надіслати», «Відкрити»);
+- `"secondary"` — другорядна кнопка для важливих, але не основних дій (наприклад, «Скасувати», «Редагувати»). Часто використовується в парі з `primary`;
+- `"outline"` — другорядна кнопка з обведенням і середнім акцентом. Підходить, коли треба зберегти візуальну легкість інтерфейсу або коли фон `secondary` зливається з фоном інтерфейсу чи банера;
+- `"tertiary"` — кнопка без фону з низьким акцентом для дій із мінімальним впливом на інтерфейс (наприклад, «Допомога», «Докладніше», «Довідка»). Застосовується, коли `primary` і `secondary` уже задано;
+- `"link"` — візуально як `tertiary`, але без фону й бічних відступів. Зручна в шапках або в ряду з елементами інтерфейсу, де потрібен невеликий відступ між об’єктами.
+
+## Візуальне оформлення
+
+### Колір
+
+Задається властивістю `appearance`.
+
+#### `"accent"`
+
+Акцентний колір залежить від колірної схеми.
+
+{/* @example-description: Усі mode з appearance="accent". */}
+<Playground>
+  ```jsx
+  <Button appearance="accent" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="accent" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="accent" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="accent" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="accent" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"accent-invariable"`
+
+Однаковий акцентний колір у світлій і темній схемах.
+
+{/* @example-description: mode з accent-invariable. */}
+<Playground>
+  ```jsx
+  <Button appearance="accent-invariable" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="accent-invariable" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="accent-invariable" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="accent-invariable" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="accent-invariable" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"positive"`
+
+Колір для дії підтвердження (найчастіше зелений).
+
+{/* @example-description: appearance="positive" в усіх mode. */}
+<Playground>
+  ```jsx
+  <Button appearance="positive" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="positive" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="positive" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="positive" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="positive" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"negative"`
+
+Колір критичних дій (найчастіше червоний).
+
+{/* @example-description: Приклади критичного стилю `appearance="negative"` для різних `mode`. */}
+<Playground>
+  ```jsx
+  <Button appearance="negative" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="negative" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="negative" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="negative" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="negative" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"neutral"`
+
+Нейтральний колір, який може слугувати альтернативним акцентним.
+
+{/* @example-description: Нейтральна палітра кнопок `appearance="neutral"` в усіх режимах відображення. */}
+<Playground>
+  ```jsx
+  <Button appearance="neutral" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="neutral" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="neutral" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="neutral" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="neutral" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+#### `"overlay"`
+
+Колір для кнопок поверх кольорових елементів або фото.
+
+import { OverlayButtonWrapper } from '@/components/wrappers';
+
+{/* @example-description: Кнопки `appearance="overlay"` для розміщення поверх зображень і кольорових фонів. */}
+<Playground Wrapper={OverlayButtonWrapper}>
+  ```jsx
+  <Button appearance="overlay" mode="primary">
+    Primary
+  </Button>
+  <Button appearance="overlay" mode="outline">
+    Outline
+  </Button>
+  <Button appearance="overlay" mode="secondary">
+    Secondary
+  </Button>
+  <Button appearance="overlay" mode="tertiary">
+    Tertiary
+  </Button>
+  <Button appearance="overlay" mode="link">
+    Link
+  </Button>
+  ```
+</Playground>
+
+### Заокруглення
+
+Передайте `rounded`, щоб повністю заокруглити кнопку.
+
+{/* @example-description: Заокруглені кнопки: текстова й кнопка-іконка з `rounded`. */}
+<Playground>
+  ```jsx
+  <Button rounded>Rounded</Button>
+  <Button before={<Icon12Add />} rounded aria-label="Додати" />
+  ```
+</Playground>
+
+## Розміри
+
+Задається властивістю `size`.
+
+Розмір залежить від щільності інтерфейсу `density`. З `density="compact"` кнопки кожного розміру менші, ніж з `density="regular"`.
+
+{/* @example-description: Порівняння розмірів `s/m/l` у режимах адаптивності `compact` і `regular`. */}
+<Playground direction="column">
+  ```jsx
+  <AdaptivityProvider density="compact">
+    <Flex gap="m" align="center">
+      <Button size="s">s</Button>
+      <Button size="m">m</Button>
+      <Button size="l">l</Button>
+    </Flex>
+  </AdaptivityProvider>
+  <AdaptivityProvider density="regular">
+    <Flex gap="m" align="center">
+      <Button size="s">s</Button>
+      <Button size="m">m</Button>
+      <Button size="l">l</Button>
+    </Flex>
+  </AdaptivityProvider>
+  ```
+</Playground>
+
+## Стани
+
+### `disabled`
+
+Властивість `disabled` робить кнопку недоступною й змінює її вигляд.
+
+{/* @example-description: Кнопка в стані `disabled` без можливості взаємодії. */}
+<Playground>
+  ```jsx
+  <Button disabled>Button</Button>
+  ```
+</Playground>
+
+### `loading`
+
+Властивість `loading` замінює вміст кнопки індикатором завантаження. Використовуйте її для дій, які виконуються із затримкою.
+
+⚠️ **Важливо для доступності**: з `loading={true}` компонент автоматично встановлює для `aria-label` значення `loadingLabel` (типово `Loading...`), щоб скрінрідер оголосив контекст завантаження. Значення можна перевизначити через `loadingLabel`.
+
+{/* @example-description: Стан завантаження кнопки з типовим і власним `loadingLabel`. */}
+<Playground>
+  ```jsx
+<Button loading>Зберегти</Button>
+<Button loading loadingLabel="Збереження даних...">Зберегти</Button>
+  ```
+</Playground>
+
+## Вирівнювання
+
+Задається властивістю `align`.
+
+{/* @example-description: Вирівнювання вмісту кнопки за лівим краєм, центром і правим краєм. */}
+<Playground>
+  ```jsx
+  <Button align="left">Left</Button>
+  <Button align="center">Center</Button>
+  <Button align="right">Right</Button>
+  ```
+</Playground>
+
+## Вміст на початку/в кінці
+
+Передайте іконку або інший вміст у `before`, щоб розмістити його ліворуч від тексту, або в `after`, щоб розмістити праворуч.
+
+Рекомендації щодо розміру іконок:
+
+- `size="s"` — `12px`;
+- `size="m"` — `16px`;
+- `size="l"` — `24px`.
+
+Для `size="l"` у `before`/`after` також підійде компонент `Counter`.
+
+`before`/`after` можна використовувати без `children` — вийде кнопка лише з іконкою. Такі кнопки потребують додаткових дій для доступності — див. розділ [`a11y`](#a11y).
+
+{/* @example-description: Додавання вмісту в `before/after`: іконки й лічильник у кнопках різних розмірів. */}
+<Playground>
+  ```jsx
+  <Button after={<Icon12Like />} size="s" aria-label="Додати до вибраного" />
+  <Button before={<Icon16Add />} size="m">
+    Додати
+  </Button>
+  <Button after={<Counter>16</Counter>} size="l">
+    Відкрити
+  </Button>
+  ```
+</Playground>
+
+## Доступність (a11y) [#a11y]
+
+Компонент використовує нативний тег `button` для дії й `a` для посилання.
+
+Підтримуються всі стандартні атрибути `aria` на випадок, якщо треба перевизначити стандартну поведінку.
+
+Якщо одночасно передати `href` і `disabled`, Spaces UI не передає `href` тегу `a`, вимикаючи взаємодію. За можливості не передавайте `href` і `disabled` разом — це не відповідає `a11y`.
+
+Для кнопки лише з іконкою (`before`/`after` без `children`) обов’язково додайте `aria-label`. Ще краще — використати `VisuallyHidden` із потрібним текстом: це універсальніше для асистивних технологій.
+
+```jsx
+// добре
+<Button before={<Icon16Search />} size="m" aria-label="Знайти" />
+
+// ще краще
+<Button before={<Icon16Search />} size="m">
+  <VisuallyHidden>Знайти</VisuallyHidden>
+</Button>
+```
+
+### disableSpinnerAnimation
+
+Властивість `disableSpinnerAnimation` вимикає анімацію, коли `loading={true}`.
+
+## Властивості й методи [#api]
+
+<PropsTable name="Button" />

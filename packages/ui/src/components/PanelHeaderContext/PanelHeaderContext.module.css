@@ -1,0 +1,194 @@
+.anchor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.host {
+  --spaces_internal--PanelHeaderContext__fade_display: none;
+}
+
+.menu {
+  /* Safe area insets are tied to the physical sides of the screen. */
+  /* stylelint-disable csstools/use-logical */
+  padding-right: var(--spaces_internal--safe_area_inset_right);
+  padding-left: var(--spaces_internal--safe_area_inset_left);
+  /* stylelint-enable csstools/use-logical */
+}
+
+.viewWidthSmallTabletMinus {
+  --spaces_internal--PanelHeaderContext__fade_display: block;
+}
+
+@media (--viewWidth-smallTabletMinus) {
+  .viewWidthNone {
+    --spaces_internal--PanelHeaderContext__fade_display: block;
+  }
+}
+
+.in {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 8px;
+}
+
+.fade {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 0;
+  display: var(--spaces_internal--PanelHeaderContext__fade_display);
+  inline-size: 100%;
+  block-size: var(--spaces_internal--PanelHeaderContext__fade_height, 0);
+  background: rgb(0, 0, 0, 0.4);
+}
+
+.tabbarBackdrop {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  z-index: var(--spaces_internal--z_index_panel_header_context);
+  pointer-events: none;
+}
+
+.tabbarBackdrop .fade {
+  display: block;
+  block-size: 100%;
+  pointer-events: auto;
+}
+
+.opened .fade {
+  animation: animationPanelHeaderContextFadeIn var(--spaces--animation_duration_m) ease both;
+}
+
+.closing .fade {
+  animation: animationPanelHeaderContextFadeOut var(--spaces--animation_duration_m) ease both;
+}
+
+.opened .in {
+  animation: animationPanelHeaderContextTranslateIn var(--spaces--animation_duration_m) ease both;
+}
+
+.closing .in {
+  animation: animationPanelHeaderContextTranslateOut var(--spaces--animation_duration_m) ease both;
+}
+
+@media (--reduce-motion) {
+  .opened .in {
+    animation-name: animationPanelHeaderContextFadeIn;
+  }
+
+  .closing .in {
+    animation-name: animationPanelHeaderContextFadeOut;
+  }
+}
+
+.content {
+  overflow: hidden;
+  background: var(--spaces--color_background_content);
+}
+
+.ios .in {
+  padding: 0;
+}
+
+/**
+ * This refers to
+ * platform !== 'ios' ||
+ * (platform === 'ios' && isDesktop)
+ */
+.host:not(.ios) .content,
+.viewWidthSmallTabletPlus.ios .content {
+  padding-block: 8px;
+  padding-inline: 0;
+  border-radius: 12px;
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .viewWidthNone.ios .content {
+    padding-block: 8px;
+    padding-inline: 0;
+    border-radius: 12px;
+  }
+}
+
+/*
+ Desktop
+ */
+
+.viewWidthSmallTabletPlus .in {
+  padding-block: 12px;
+  padding-inline: 8px;
+}
+
+.viewWidthSmallTabletPlus .content {
+  border-radius: 12px;
+}
+
+.viewWidthSmallTabletPlus .content {
+  box-shadow:
+    0 0 4px rgb(0, 0, 0, 0.08),
+    0 8px 8px rgb(0, 0, 0, 0.16);
+}
+
+@media (--viewWidth-smallTabletPlus) {
+  .viewWidthNone .in {
+    padding-block: 12px;
+    padding-inline: 8px;
+  }
+
+  .viewWidthNone .content {
+    border-radius: 12px;
+  }
+
+  .viewWidthNone .content {
+    box-shadow:
+      0 0 4px rgb(0, 0, 0, 0.08),
+      0 8px 8px rgb(0, 0, 0, 0.16);
+  }
+}
+
+/*
+  Animations
+ */
+
+@keyframes animationPanelHeaderContextTranslateIn {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes animationPanelHeaderContextTranslateOut {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes animationPanelHeaderContextFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+@keyframes animationPanelHeaderContextFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,175 @@
+---
+description: Контейнер для налаштування відступів, розмірів, позиціонування й поведінки у flex-розкладці.
+---
+
+<Overview group="layout">
+
+# Box [tag:component]
+
+Контейнер для налаштування відступів, розмірів, позиціонування й поведінки у flex-розкладці. У властивостях відступів можна використовувати токени дизайн-системи Spaces UI.
+
+</Overview>
+
+## Коли використовувати [#when-to-use]
+
+Використовуйте `Box`, щоб додати відступи, задати ширину й висоту елемента, розмістити його в потрібній позиції або налаштувати його поведінку всередині flex-контейнера.
+
+{/* @example-description: Контейнер `Box` із внутрішніми відступами з токенів Spaces UI. */}
+<Playground>
+  ```jsx
+  <Group header={<Header>Заголовок групи</Header>} separator="hide">
+    <Box paddingInline="var(--spaces--size_base_padding_horizontal--regular)" paddingBlock="m">
+      <Text>
+        <strong>Порада:</strong> Використовуйте Box замість звичайних div-елементів, коли вам потрібні
+        layout-властивості. Це забезпечить узгодженість із дизайн-системою Spaces UI та спростить підтримку
+        коду.
+      </Text>
+    </Box>
+  </Group>
+  ```
+</Playground>
+
+## Властивості розкладки [#layout-props]
+
+### Відступи [#padding-and-margin]
+
+Властивості `padding*` задають внутрішні відступи, а `margin*` — зовнішні. Вони приймають такі значення.
+
+- токени дизайн-системи Spaces UI (`'2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl', '4xl'`);
+- стандартні CSS-значення (`'inherit'`, `'initial'`, `'unset'`);
+- числові значення (буде перетворено на пікселі);
+- будь-яке допустиме рядкове значення (`"2rem", "10%"`, CSS-змінні).
+- `'system'` — лише для `padding*`. Задає системні відступи Spaces UI з `--spaces--size_base_padding_vertical--regular` і `--spaces--size_base_padding_horizontal--regular`.
+
+{/* @example-description: Використання `paddingInline` і `paddingBlock` для незалежного налаштування відступів за осями. */}
+<Playground>
+  ```jsx
+  <Card Component="div">
+    <Box paddingInline="2xl" paddingBlock="2rem">
+      <Text>Є можливість задати відступи з усіх боків</Text>
+    </Box>
+  </Card>
+  ```
+</Playground>
+
+### Розміри [#size]
+
+Властивості `*Size` задають ширину й висоту компонента, а також їхні мінімальні й максимальні значення. Вони приймають такі значення.
+
+- стандартні CSS-значення (`'auto'`, `'max-content'`, `'min-content'`, `'fit-content'`, `'inherit'`, `'initial'`, `'unset'`);
+- числові значення в пікселях;
+- будь-яке допустиме рядкове значення (`"200px", "50%"`, CSS-змінні).
+
+{/* @example-description: Обмеження ширини й висоти контейнера через `inlineSize` і `blockSize`. */}
+<Playground>
+  ```jsx
+  <Card Component="div">
+    <Box padding="m" inlineSize="100px" blockSize="70px">
+      <Icon56GhostOutline />
+    </Box>
+  </Card>
+  ```
+</Playground>
+
+### Позиціонування [#position]
+
+Властивість `position` задає тип позиціонування, а властивості `inset*` — зміщення.
+
+Властивість `position` приймає значення `'static', 'relative', 'absolute', 'fixed'`.
+
+Властивості з префіксом `inset*` приймають:
+
+- токени дизайн-системи Spaces UI (`'2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl', '4xl'`);
+- стандартні CSS-значення (`'auto'`, `'inherit'`, `'initial'`, `'unset'`);
+- числові значення (буде перетворено на пікселі);
+- будь-яке допустиме рядкове значення (`"2rem", "10%"`, CSS-змінні).
+
+{/* @example-description: Абсолютно позиціонований `Box` для розміщення елемента поверх картки. */}
+<Playground>
+  ```jsx
+  <Card Component="div">
+    <Box padding="4xl" maxInlineSize={200}>
+      Демонстрація абсолютно позиціонованого блока з іконкою
+    </Box>
+    <Box position="absolute" insetInlineEnd="m" insetBlockStart="m">
+      <Icon16MoreVertical />
+    </Box>
+  </Card>
+  ```
+</Playground>
+
+### Flex-властивості [#flex-props]
+
+Flex-властивості (`flexGrow`, `flexShrink` і `flexBasis`) дають змогу керувати поведінкою компонента всередині `flex`-контейнера.
+
+Ці властивості приймають стандартні CSS-значення (`'inherit'`, `'initial'`, `'unset'`).
+
+Властивості `flexGrow` і `flexShrink` також приймають числові значення.
+
+`flexBasis` додатково приймає:
+
+- `'auto'`, `'max-content'`, `'min-content'`, `'fit-content'`, `'content'`;
+- числові значення (буде перетворено на пікселі);
+- будь-яке допустиме рядкове значення (`"2rem", "10%"`, CSS-змінні).
+
+{/* @example-description: Демонстрація `flexBasis` для керування розміром елемента всередині `Flex`-контейнера. */}
+<Playground>
+  ```jsx
+  <Flex direction="column">
+    <Box>1</Box>
+    <Box flexBasis={50}>2</Box>
+    <Box>3</Box>
+  </Flex>
+  ```
+</Playground>
+
+### Переповнення [#overflow]
+
+Властивості `overflow*` задають, як показувати вміст за межами компонента.
+Вони приймають стандартні CSS-значення переповнення, як-от `'visible'`, `'hidden'`, `'clip'`, `'scroll'`, `'auto'`, `'inherit'`, `'initial'`, `'unset'`.
+
+```jsx
+<Box
+  style={{
+    border: '1px solid var(--spaces--color_separator_primary)',
+    padding: '16px',
+    margin: '16px 0',
+    borderRadius: '8px',
+    backgroundColor: 'var(--spaces--color_background_secondary)',
+  }}
+>
+  <strong>📏 Одиниці вимірювання:</strong> Усі властивості приймають значення дизайн-системи Spaces UI
+  (`'2xs'`, `'xs'`, `'s'`, `'m'`, `'l'`, `'xl'`, `'2xl'`, `'3xl'`, `'4xl'`), CSS-значення (`'auto'`,
+  `'inherit'`, `'initial'`, `'unset'`) або числові значення в пікселях.
+</Box>
+```
+
+## Порівняння з іншими компонентами [#comparison]
+
+### Box vs Flex
+
+- **Box** — універсальний контейнер із відступами, які можна налаштувати, підходить для створення ізольованих блоків,
+  може бути нащадком компонента `Flex`;
+- **[`Flex`](/components/flex)** — спеціалізований контейнер для створення flex-блоків, підтримує всі flex-властивості.
+
+### Box vs div
+
+- **Box** — надає декларативний API на базі дизайн-токенів Spaces UI;
+- **div** — потребує ручного керування стилями й класами (через властивості `style`/`class`).
+
+```jsx
+<Box padding="m" inlineSize={300} position="relative">
+  Вміст
+</Box>
+
+<div style={{ padding: 'var(--spaces--spacing_m)', width: 300, position: 'relative' }}>Вміст</div>
+```
+
+### Box vs Spacing
+
+- **Box** — для створення контейнерів із будь-якими layout-властивостями;
+- **[`Spacing`](/components/spacing)** — виключно для створення відступів між елементами.
+
+## Властивості й методи [#api]
+
+<PropsTable name="Box" />

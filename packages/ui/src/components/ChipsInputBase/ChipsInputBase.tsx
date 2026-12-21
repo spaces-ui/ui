@@ -1,0 +1,420 @@
+'use client';
+
+import * as React from 'react';
+import { isHTMLElement } from '@spaces-ui/floating-ui/utils/dom';
+import { classNames } from '@spaces-ui/utils';
+import { useAdaptivity } from '../../hooks/useAdaptivity';
+import { useExternRef } from '../../hooks/useExternRef';
+import { useMergeProps } from '../../hooks/useMergeProps';
+import { getHorizontalFocusGoTo, isKeyboardEventComposing, Keys } from '../../lib/accessibility';
+import {
+  contains as checkTargetIsInputEl,
+  contains,
+  getActiveElementByAnotherElement,
+} from '../../lib/dom';
+import { warnOnce } from '../../lib/warnOnce';
+import { FormField } from '../FormField/FormField';
+import { FormFieldClearButton } from '../FormFieldClearButton/FormFieldClearButton';
+import { Text } from '../Typography/Text/Text';
+import { DEFAULT_INPUT_VALUE, DEFAULT_VALUE, renderChipDefault } from './constants';
+import {
+  getChipOptionIndexByHTMLElement,
+  getChipOptionIndexByValueProp,
+  getChipOptionValueByHTMLElement,
+  getNextChipOptionIndexByNavigateToProp,
+  isInputValueEmpty,
+} from './helpers';
+import type { ChipOption, ChipOptionValue, ChipsInputBasePrivateProps, NavigateTo } from './types';
+import styles from './ChipsInputBase.module.css';
+
+const warn = warnOnce('ChipsInputBase');
+
+const densityClassNames = {
+  none: styles.densityNone,
+  compact: styles.densityCompact,
+} as const;
+
+export const ChipsInputBase = <O extends ChipOption>({
+  // FormFieldProps
+  getRef,
+  before,
+  after,
+  status,
+  mode,
+  maxHeight,
+
+  // option
+  value = DEFAULT_VALUE,
+  onAddChipOption,
+  'onRemoveChipOption': onRemoveChipOptionProp,
+  renderChip = renderChipDefault,
+
+  // input
+  'inputValue': inputValueProp = DEFAULT_INPUT_VALUE,
+  addOnBlur,
+  onInputChange,
+  autoFocus,
+  'disabled': disabledProp,
+  'readOnly': readOnlyProp,
+  'onFocus': onFocusProp,
+  'onBlur': onBlurProp,
+  'id': idProp,
+  'placeholder': placeholderProp,
+
+  // clear
+  ClearButton = FormFieldClearButton,
+  clearButtonShown,
+  clearButtonTestId,
+  onClear,
+
+  // a11y
+  chipsListLabel = 'Selected items',
+  'aria-label': ariaLabel = '',
+
+  slotProps,
+  ...restProps
+}: ChipsInputBasePrivateProps<O>): React.ReactNode => {
+  const { density = 'none' } = useAdaptivity();
+
+  /* istanbul ignore if: not covered by tests */
+  if (process.env.NODE_ENV === 'development' && getRef) {
+    warn('The `getRef` prop is deprecated, use `slotProps={ input: { getRootRef: ... } }`');
+  }
+
+  const {
+    onClick: onRootClick,
+    onMouseDown: onRootMouseDown,
+    ...rootRest
+  } = useMergeProps(restProps, slotProps?.root);
+
+  const {
+    getRootRef: getInputRef,
+    onBlur,
+    placeholder,
+    readOnly,
+    disabled,
+    id,
+    value: inputValue = DEFAULT_INPUT_VALUE,
+    ...inputRest
+  } = useMergeProps(
+    {
+      getRootRef: getRef,
+      className: styles.el,
+      value: inputValueProp,
+      onChange: onInputChange,
+      disabled: disabledProp,
+      readOnly: readOnlyProp,
+      onFocus: onFocusProp,
+      onBlur: onBlurProp,
+      id: idProp,
+      placeholder: placeholderProp,
+      autoFocus,
+    },
+    slotProps?.input,
+  );
+
+  const idGenerated = React.useId();
+  const inputRef = useExternRef(getInputRef);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const listboxRef = React.useRef<HTMLDivElement>(null);
+  const rowRef = React.useRef<HTMLDivElement>(null);
+
+  const valueLength = value.length;
+  const withPlaceholder = valueLength === 0;
+  const [lastFocusedChipOptionIndex, setLastFocusedChipOptionIndex] = React.useState(0);
+
+  const resetChipOptionFocusToInputEl = (inputEl: HTMLInputElement) => {
+    setLastFocusedChipOptionIndex(0);
+    inputEl.focus();
+  };
+
+  const moveFocusToChipOption = (
+    currentIndex: number,
+    navigateTo: NavigateTo,
+    listboxEl: HTMLElement,
+  ) => {
+    const index = getNextChipOptionIndexByNavigateToProp(currentIndex, navigateTo, valueLength);
+    // eslint-disable-next-line no-restricted-properties
+    const foundEl = listboxEl.querySelector<HTMLElement>(`[data-index="${index}"]`);
+
+    if (foundEl) {
+      setLastFocusedChipOptionIndex(index);
+      foundEl.focus();
+    }
+  };
+
+  const removeChipOption = (o: O | ChipOptionValue, index: number) => {
+    /* istanbul ignore if: impossible case (this function is never called during SSR) */
+    if (!inputRef.current || !listboxRef.current) {
+      return;
+    }
+
+    if (valueLength > 1) {
+      if (index === valueLength - 1) {
+        moveFocusToChipOption(index, 'prev', listboxRef.current);
+      } else {
+        moveFocusToChipOption(index, 'next', listboxRef.current);
+      }
+    } else {
+      resetChipOptionFocusToInputEl(inputRef.current);
+    }
+
+    onRemoveChipOptionProp(o);
+  };
+
+  const handleListboxKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const targetEl = event.target;
+    /* istanbul ignore if: impossible case (this function is never called during SSR) */
+    if (
+      event.defaultPrevented ||
+      isKeyboardEventComposing(event) ||
+      !listboxRef.current ||
+      !isHTMLElement(targetEl)
+    ) {
+      return;
+    }
+
+    switch (event.key) {
+      case Keys.ENTER: {
+        if (
+          !readOnly &&
+          checkTargetIsInputEl(targetEl, inputRef.current) &&
+          inputRef.current &&
+          !isInputValueEmpty(inputRef.current)
+        ) {
+          event.preventDefault();
+          onAddChipOption(inputRef.current.value);
+        }
+        break;
+      }
+      case Keys.DELETE:
+      case Keys.BACKSPACE: {
+        if (!readOnly && valueLength > 0) {
+          if (!checkTargetIsInputEl(targetEl, inputRef.current)) {
+            event.preventDefault();
+            removeChipOption(
+              getChipOptionValueByHTMLElement(targetEl),
+              getChipOptionIndexByHTMLElement(targetEl),
+            );
+          } else if (event.key === Keys.BACKSPACE && isInputValueEmpty(inputRef.current)) {
+            event.preventDefault();
+            moveFocusToChipOption(
+              getChipOptionIndexByHTMLElement(targetEl),
+              'last',
+              listboxRef.current,
+            );
+          }
+        }
+        break;
+      }
+      case Keys.HOME:
+      case Keys.END:
+      case Keys.ARROW_UP:
+      case Keys.ARROW_LEFT:
+      case Keys.ARROW_DOWN:
+      case Keys.ARROW_RIGHT: {
+        if (valueLength !== 0 && !checkTargetIsInputEl(targetEl, inputRef.current)) {
+          event.preventDefault();
+          moveFocusToChipOption(
+            getChipOptionIndexByHTMLElement(targetEl),
+            getHorizontalFocusGoTo(event.key),
+            listboxRef.current,
+          );
+        }
+        break;
+      }
+    }
+  };
+
+  const handleInputBlur = (event: React.FocusEvent<HTMLInputElement>) => {
+    if (onBlur) {
+      onBlur(event);
+    }
+
+    if (addOnBlur && !event.defaultPrevented && inputRef.current) {
+      onAddChipOption(inputRef.current.value);
+    }
+  };
+
+  const handleChipRemove = (event: React.MouseEvent, v: ChipOptionValue) => {
+    event.preventDefault();
+    event.stopPropagation();
+    removeChipOption(v, getChipOptionIndexByValueProp(v, value));
+  };
+
+  const handleRootClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const activeElement = getActiveElementByAnotherElement(event.currentTarget);
+    if (event.defaultPrevented || contains(event.currentTarget, activeElement)) {
+      return;
+    }
+
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
+
+  const handleClear = React.useCallback(() => {
+    if (inputRef.current) {
+      resetChipOptionFocusToInputEl(inputRef.current);
+    }
+    onClear();
+  }, [inputRef, onClear]);
+
+  const clearButton = React.useMemo(() => {
+    if (clearButtonShown) {
+      return (
+        <ClearButton onClick={handleClear} disabled={disabled} data-testid={clearButtonTestId} />
+      );
+    }
+    return undefined;
+  }, [ClearButton, clearButtonShown, clearButtonTestId, disabled, handleClear]);
+
+  const afterItems = React.useMemo(() => {
+    if (clearButton || after) {
+      return (
+        <>
+          {clearButton}
+          {after}
+        </>
+      );
+    }
+    return undefined;
+  }, [after, clearButton]);
+
+  const inputId = id || `chips-input-base-generated-id-${idGenerated}`;
+
+  const handleRootMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    // If a chip was clicked, preventDefault is not needed, since text selection will not happen.
+    // A click in the container or the row between chips is a click in the field, not in a chip
+    if (
+      isHTMLElement(e.target) &&
+      contains(listboxRef.current, e.target) &&
+      e.target !== listboxRef.current &&
+      e.target !== rowRef.current
+    ) {
+      return;
+    }
+    const activeElement = getActiveElementByAnotherElement(e.currentTarget);
+    // When chip text is selected, do not call preventDefault, so the selection is cleared
+    if (contains(listboxRef.current, activeElement)) {
+      return;
+    }
+    // When the input itself is clicked, do not call preventDefault, otherwise text selection breaks
+    if (e.target === inputRef.current) {
+      return;
+    }
+    // Call preventDefault so that clicking the field outside the input does not make the field height jump
+    // because focus first leaves the input and then returns
+    e.preventDefault();
+  };
+
+  const onClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!disabled) {
+      handleRootClick(event);
+    }
+
+    onRootClick?.(event);
+  };
+
+  const onMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
+    handleRootMouseDown(event);
+    onRootMouseDown?.(event);
+  };
+
+  return (
+    <FormField
+      Component="div"
+      // role="group" is added so NVDA arrow navigation can find this block
+      // Without it aria-label is not read
+      role="group"
+      aria-label={ariaLabel}
+      disabled={disabled}
+      before={before}
+      after={afterItems}
+      status={status}
+      mode={mode}
+      maxHeight={maxHeight}
+      onClick={onClick}
+      onMouseDown={onMouseDown}
+      {...rootRest}
+    >
+      <div
+        className={classNames(
+          styles.host,
+          density !== 'regular' && densityClassNames[density],
+          withPlaceholder && styles.hasPlaceholder,
+          inputValue && styles.hasInputValue,
+        )}
+        ref={containerRef}
+        onKeyDown={disabled ? undefined : handleListboxKeyDown}
+      >
+        <div
+          className={styles.listBox}
+          // for a11y
+          ref={listboxRef}
+          // An empty table without rows is useless to a screen reader: the role appears together with the chips
+          role={valueLength > 0 ? 'grid' : undefined}
+          aria-disabled={valueLength > 0 ? disabled : undefined}
+          aria-readonly={valueLength > 0 ? readOnly : undefined}
+          aria-label={valueLength > 0 ? chipsListLabel : undefined}
+        >
+          {/* A single row: chips are cells. Unlike listbox, grid allows
+              interactive content inside a cell, such as the chip remove button. */}
+          {valueLength > 0 && (
+            <div ref={rowRef} role="row" className={styles.row}>
+              {value.map((option, index) => (
+                <React.Fragment key={`${typeof option.value}-${option.value}`}>
+                  {renderChip(
+                    {
+                      /**
+                       * The compiler goes crazy because of the ref inside handleChipRemove.
+                       * Workaround: pass the ref in props for render props.
+                       */
+                      ...(false
+                        ? { '__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED': inputRef }
+                        : {}),
+                      'Component': 'div',
+                      'value': option.value,
+                      'label': option.label,
+                      'disabled': option.disabled || disabled,
+                      'readOnly': option.readOnly || readOnly,
+                      'className': styles.chip,
+                      'onRemove': handleChipRemove,
+                      // to make this chip easier to find in the DOM
+                      'data-index': index,
+                      'data-value': option.value,
+                      'data-value-type': typeof option.value,
+                      // for a11y
+                      'tabIndex': lastFocusedChipOptionIndex === index ? 0 : -1,
+                      'role': 'gridcell',
+                      'aria-colindex': index + 1,
+                      'aria-description': 'Use Backspace or Delete to remove',
+                    },
+                    option,
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          )}
+        </div>
+        <Text
+          autoCapitalize="none"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          aria-label={ariaLabel}
+          Component="input"
+          type="text"
+          id={inputId}
+          getRootRef={inputRef}
+          disabled={disabled}
+          readOnly={readOnly}
+          value={inputValue}
+          placeholder={withPlaceholder ? placeholder : undefined}
+          onBlur={handleInputBlur}
+          {...inputRest}
+        />
+      </div>
+    </FormField>
+  );
+};

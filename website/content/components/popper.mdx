@@ -1,0 +1,109 @@
+---
+description: Низькорівневий компонент для розміщення випадного блока поруч із якорем.
+tags: overlay
+---
+
+<Overview group="modals">
+
+# Popper [tag:component]
+
+Низькорівневий компонент для розміщення випадного блока поруч із якорем.
+
+</Overview>
+
+<Playground hide>
+
+```jsx
+const buttonRef = React.useRef(null);
+
+return (
+  <React.Fragment>
+    <Button getRootRef={buttonRef}>
+      Закрити
+    </Button>
+    <Popper usePortal={false} targetRef={buttonRef} disableFlipMiddleware>
+      Привіт
+    </Popper>
+  </React.Fragment>
+);
+```
+
+</Playground>
+
+{/* @example-description: Базовий `Popper`, позиціонований відносно кнопки-якоря через `targetRef`. */}
+<Playground>
+
+```jsx
+const [shown, setShown] = React.useState(false);
+const buttonRef = React.useRef(null);
+
+return (
+  <React.Fragment>
+    <Button getRootRef={buttonRef} onClick={() => setShown(!shown)}>
+      {shown ? 'Закрити' : 'Відкрити'}
+    </Button>
+    {shown && (
+      <Popper usePortal={false} targetRef={buttonRef}>
+        Привіт
+      </Popper>
+    )}
+  </React.Fragment>
+);
+```
+
+</Playground>
+
+## Віртуальний елемент
+
+Замість посилання на DOM-елемент `Popper` приймає віртуальний елемент — об’єкт із методом `getBoundingClientRect()`. Щоб створити об’єкт із координатами для цього методу, використовуйте [`DOMRect.fromRect()`](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/fromRect_static).
+
+{/* @example-description: Позиціонування `Popper` від віртуального елемента за координатами курсора. */}
+<Playground>
+
+```jsx
+const [virtualElement, setVirtualElement] = React.useState(() =>
+  DOMRect.fromRect({
+    x: -200,
+    y: -200,
+    width: 10,
+    height: 10,
+  }),
+);
+
+const handleClick = (event) => {
+  setVirtualElement(({ width, height }) =>
+    DOMRect.fromRect({
+      x: event.clientX,
+      y: event.clientY,
+      width,
+      height,
+    }),
+  );
+};
+
+return (
+  <>
+    <Box padding="system" onClick={handleClick}>Натисни в будь-яке місце цього тексту</Box>
+    <Popper
+      arrow
+      arrowProps={{ iconStyle: { color: 'green' } }}
+      placement="bottom"
+      usePortal={false}
+      style={{ padding: '9px 12px', backgroundColor: 'green', color: '#fff' }}
+      targetRef={{
+        getBoundingClientRect() {
+          return virtualElement;
+        },
+      }}
+    >
+      Привіт
+    </Popper>
+  </>
+);
+```
+
+</Playground>
+
+## Властивості й методи [#api]
+
+<PropsTable name="Popper" />

@@ -1,0 +1,138 @@
+---
+description: Контейнер для розміщення елементів за допомогою CSS Flexbox.
+---
+
+<Overview group="layout">
+
+# Flex [tag:component]
+
+Контейнер для розміщення елементів за допомогою [CSS Flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox).
+
+</Overview>
+
+{/* @example-description: Базовий `Flex` з горизонтальним вирівнюванням елементів за центром і відступом між ними. */}
+<Playground>
+  ```jsx
+  <Flex gap="m" justify="center">
+    <Avatar size={48} initials="ДС" gradientColor="orange" />
+    <Avatar size={48} initials="ІМ" gradientColor="yellow" />
+    <Avatar size={48} initials="ВЖ" gradientColor="violet" />
+    <Avatar size={48} initials="ЄМ" gradientColor="green" />
+  </Flex>
+  ```
+</Playground>
+
+## Напрямок головної осі
+
+Властивість `direction` задає напрямок головної осі й відповідає CSS-властивості `flex-direction`.
+
+- `"row"` — елементи розташовуються в ряд зліва направо (для мов `ltr`) або справа наліво (для мов `rtl`) (типово);
+- `"column"` — елементи розташовуються в стовпець.
+
+### Інвертований напрямок
+
+Задається властивістю `reverse`.
+
+- `true` — застосовується інвертований порядок, еквівалентно `CSS`-властивостям `flex-direction: row-reverse` і `flex-direction: column-reverse`,
+  залежно від вказаного `direction`;
+- `false` — інвертований порядок не застосовується (типово).
+
+## Відступ між елементами
+
+Задається властивістю `gap`.
+
+Передайте число в пікселях або значення з дизайн-системи (`"2xs" | "xs" | "s" | "m" | "l" | "xl" | "2xl" | "3xl" | "4xl"`).
+
+Одне значення задає однаковий відступ між рядками й стовпцями. Щоб задати різні відступи, передайте масив `[row, column]`.
+
+## Вирівнювання вмісту
+
+### Вирівнювання за головною віссю
+
+Задається властивістю `justify` й еквівалентно `CSS`-властивості `justify-content`.
+
+- `"start"` — елементи розташовуються на початку головної осі;
+- `"end"` — елементи розташовуються в кінці головної осі;
+- `"center"` — елементи розташовуються по центру головної осі;
+- `"space-around"` — елементи розташовуються рівномірно за головною віссю, з відступом по боках;
+- `"space-between"` — елементи розташовуються рівномірно за головною віссю, перший і останній елементи притискаються до країв контейнера;
+- `"space-evenly"` — елементи розташовуються так, що відстань між будь-якими двома сусідніми елементами однакова.
+
+### Вирівнювання за допоміжною віссю
+
+Задається властивістю `align` й еквівалентно `CSS`-властивості `align-items`.
+
+- `"start"` — елементи розташовуються на початку допоміжної осі;
+- `"end"` — елементи розташовуються в кінці допоміжної осі;
+- `"center"` — елементи розташовуються по центру допоміжної осі;
+- `"stretch"` — елементи розтягуються на весь доступний простір за допоміжною віссю;
+- `"baseline"` — елементи розташовуються за базовою лінією.
+
+## Перенесення рядків
+
+Типово дочірні елементи компонента `Flex` переносяться на наступний рядок у разі переповнення контейнера.
+
+Властивість `noWrap` керує перенесенням дочірніх елементів.
+
+- `true` — елементи лишаються в одному рядку й можуть виходити за межі контейнера (`flex-wrap: nowrap`);
+- `false` — елементи переносяться на наступний рядок (`flex-wrap: wrap`, типово).
+
+## Відступи навколо контейнера
+
+Задається властивістю `margin`.
+
+- `"none"` — відступів немає (типово);
+- `"auto"` — увімкнено платформні відступи.
+
+Значення `margin="auto"` потрібне, щоб візуально вирівняти вміст у `Flex` з іншими компонентами Spaces UI (наприклад, [`Header`](/components/group#header) і [`SimpleCell`](/components/simple-cell)). Тому воно зазвичай актуальне лише для верхньорівневих компонентів `Flex`.
+
+{/* @example-description: Використання `margin="auto"` для вирівнювання вмісту `Flex` усередині `Group`. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" header={<Header size="s">Друзі</Header>}>
+    <Flex gap="m" justify="center" margin="auto">
+      <Avatar size={48} initials="ДС" gradientColor="orange" />
+      <Avatar size={48} initials="ІМ" gradientColor="yellow" />
+      <Avatar size={48} initials="ВЖ" gradientColor="violet" />
+      <Avatar size={48} initials="ЄМ" gradientColor="green" />
+    </Flex>
+  </Group>
+  ```
+</Playground>
+
+## ~Flex.Item~ [tag:component]
+
+> Підкомпонент застарів. Використовуйте [`Box`](/components/box), який тепер приймає всі властивості `Flex.Item`.
+
+`Flex.Item` огортає окремий елемент `Flex`, щоб задати йому власні flex-властивості, наприклад `flex-basis`.
+
+{/* @example-description: Порівняння застарілого `Flex.Item` і сучасного підходу через `Flex`/`Box` з `flexBasis`. */}
+<Playground>
+  ```jsx
+  <Flex gap="m" justify="center" margin="auto">
+    <Card Component="div">Колонка</Card>
+    <Flex.Item flexBasis={100}>
+      <Card Component="div">Ширина 100px</Card>
+    </Flex.Item>
+    <Flex flexBasis={100}>
+      <Card Component="div">Я краще ширина 100px</Card>
+    </Flex>
+    <Card Component="div">Колонка</Card>
+  </Flex>
+  ```
+</Playground>
+
+## Властивості компонентів розкладки
+
+> Компонент `Flex` має спільні властивості, які дають змогу керувати відступами, розмірами, позиціонуванням,
+> переповненням і flex-властивостями.
+> Докладніше в [документації `Box`](/components/box/#layout-props).
+
+## Властивості й методи [#api]
+
+<PropsTable name="Flex">
+### Flex [#flex-api]
+
+### Flex.Item [#flex-item-api]
+
+</PropsTable>

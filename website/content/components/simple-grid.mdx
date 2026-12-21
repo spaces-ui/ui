@@ -1,0 +1,77 @@
+---
+description: Сітка для розкладки елементів за рядками й стовпцями.
+---
+
+<Overview group="layout">
+
+# SimpleGrid [tag:component]
+
+Розташовує елементи за рядками й стовпцями за допомогою [CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout).
+
+</Overview>
+
+{/* @example-description: Базова сітка `SimpleGrid` із фіксованою кількістю колонок і відступами. */}
+<Playground>
+  ```jsx
+  <SimpleGrid gap="m" columns={3}>
+    <Avatar size={48} initials="ДС" gradientColor="orange" />
+    <Avatar size={48} initials="ІМ" gradientColor="yellow" />
+    <Avatar size={48} initials="ВЖ" gradientColor="violet" />
+    <Avatar size={48} initials="ЄМ" gradientColor="green" />
+    <Avatar size={48} initials="ВД" gradientColor="blue" />
+  </SimpleGrid>
+  ```
+</Playground>
+
+## Відступ між елементами
+
+Властивість `gap` приймає число в пікселях або значення з дизайн-системи (`"2xs" | "xs" | "s" | "m" | "l" | "xl" | "2xl" | "3xl" | "4xl"`). Одне значення задає однаковий відступ між рядками й стовпцями. Щоб задати їх окремо, передайте масив `[row, column]`.
+
+## Розподіл простору
+
+Щоб розділити простір на задану кількість стовпців, використовуйте `columns`. Щоб кількість стовпців залежала від доступної ширини, задайте їхню мінімальну ширину в `minColWidth`. Ці властивості використовуються окремо.
+
+## Вирівнювання вмісту
+
+### Вирівнювання за допоміжною віссю
+
+Задається властивістю `align` й еквівалентно `CSS`-властивості `align-items`.
+
+- `"start"` — елементи розташовуються на початку допоміжної осі;
+- `"end"` — елементи розташовуються в кінці допоміжної осі;
+- `"center"` — елементи розташовуються по центру допоміжної осі;
+- `"stretch"` — елементи розтягуються на весь доступний простір за допоміжною віссю;
+- `"baseline"` — елементи розташовуються за базовою лінією.
+
+## Відступи навколо контейнера
+
+Задається властивістю `margin`.
+
+- `"none"` — відступів немає (типово);
+- `"auto"` — увімкнено платформні відступи;
+- `"auto-inline"` — увімкнено платформні [`inline`](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_display/Flow_layout)-відступи;
+- `"auto-block"` — увімкнено платформні [`block`](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_display/Flow_layout)-відступи.
+
+Використовуйте `margin="auto"`, `"auto-inline"` або `"auto-block"`, щоб вирівняти вміст сітки із сусідніми компонентами, наприклад [`Header`](/components/group#header) або [`SimpleCell`](/components/simple-cell). Зазвичай ці значення потрібні для сітки верхнього рівня.
+
+{/* @example-description: Використання `SimpleGrid` з `margin="auto"` для вирівнювання всередині `Group`. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" header={<Header size="s">Друзі</Header>}>
+    <SimpleGrid gap="m" columns={2} margin="auto">
+      <Avatar size={48} initials="ДС" gradientColor="orange" />
+      <Avatar size={48} initials="ІМ" gradientColor="yellow" />
+      <Avatar size={48} initials="ВЖ" gradientColor="violet" />
+      <Avatar size={48} initials="ЄМ" gradientColor="green" />
+    </SimpleGrid>
+  </Group>
+  ```
+</Playground>
+
+## Властивості компонентів розкладки
+
+> `SimpleGrid` приймає спільні властивості розкладки для керування відступами, розмірами, позиціонуванням, переповненням і параметрами `flex`. [Властивості розкладки `Box`](/components/box/#layout-props).
+
+## Властивості й методи [#api]
+
+<PropsTable name="SimpleGrid" />

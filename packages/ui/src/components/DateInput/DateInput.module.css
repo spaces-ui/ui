@@ -1,0 +1,68 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  min-inline-size: inherit;
+  min-block-size: inherit;
+
+  --spaces_internal--DateInput_input_margin_inline_start: 10px;
+  --spaces_internal--DateInput_input_margin_inline_end: 14px;
+}
+
+.hasBefore .wrapper {
+  --spaces_internal--DateInput_input_margin_inline_start: 0px;
+}
+
+.hasAfter .wrapper {
+  --spaces_internal--DateInput_input_margin_inline_end: 0px;
+}
+
+.input {
+  z-index: var(--spaces_internal--z_index_form_field_element);
+  display: block;
+  flex-grow: 1;
+  align-self: center;
+  margin-inline: var(--spaces_internal--DateInput_input_margin_inline_start)
+    var(--spaces_internal--DateInput_input_margin_inline_end);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: text;
+  user-select: text;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.customValue {
+  position: absolute;
+  box-sizing: border-box;
+  align-self: center;
+  inline-size: calc(
+    100% -
+    var(--spaces_internal--DateInput_input_margin_inline_start) -
+    var(--spaces_internal--DateInput_input_margin_inline_end)
+  );
+  margin-inline: var(--spaces_internal--DateInput_input_margin_inline_start)
+    var(--spaces_internal--DateInput_input_margin_inline_end);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inputTimeDivider {
+  /* stylelint-disable-next-line declaration-no-important */
+  letter-spacing: 6px !important;
+}
+
+.densityCompact:not(.hasAfter) .wrapper {
+  --spaces_internal--DateInput_input_margin_inline_end: 22px;
+}
+
+@media (--density-compact) {
+  .densityNone:not(.hasAfter) .wrapper {
+    --spaces_internal--DateInput_input_margin_inline_end: 22px;
+  }
+}
