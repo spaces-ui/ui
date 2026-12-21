@@ -18,11 +18,11 @@ export function createSourceUrl(
 
 export function createStorybookUrl(componentName: string, group: string) {
   const storybookPath = `/story/${group}-${componentName.toLowerCase()}`;
-  return `${SPACES_UI_CONFIG.HOMEPAGE}/${SPACES_UI_CONFIG.VERSION}/playground?path=${encodeURIComponent(storybookPath)}`;
+  return `${SPACES_UI_CONFIG.HOMEPAGE}/playground/?path=${encodeURIComponent(storybookPath)}`;
 }
 
 export function createStorybookHomeUrl() {
-  return `${SPACES_UI_CONFIG.HOMEPAGE}/${SPACES_UI_CONFIG.VERSION}/playground`;
+  return `${SPACES_UI_CONFIG.HOMEPAGE}/playground/`;
 }
 
 export function createPageUrl(fsRoute: string) {

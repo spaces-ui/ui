@@ -33,7 +33,7 @@ export function HeadingLink({
         <a
           href={`#${id}`}
           className={styles.anchor}
-          aria-label={`Permanent link to the ${children} section`}
+          aria-label={`Постійне посилання на розділ «${children}»`}
         >
           {children}
           <Icon16Linked className={styles.anchorIcon} />

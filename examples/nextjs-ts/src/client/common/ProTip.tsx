@@ -7,7 +7,7 @@ export default function ProTip() {
     <Headline className={styles.proTip}>
       <Icon24LightbulbOutline className={styles.proTipIcon} />
       {'Tip: see other '}
-      <Link href="https://github.com/spaces-ui/ui/tree/master/examples">templates</Link>
+      <Link href="https://github.com/spaces-ui/ui/tree/main/examples">templates</Link>
       {' in the Spaces UI docs.'}
     </Headline>
   );

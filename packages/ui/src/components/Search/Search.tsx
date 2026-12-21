@@ -57,7 +57,7 @@ export interface SearchProps
     Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'onFocus' | 'onBlur'>,
     HasRootRef<HTMLDivElement> {
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ input: { getRootRef: ... } }` instead.
+   * @deprecated Use `slotProps={ input: { getRootRef: ... } }` instead.
    */
   getRef?: React.Ref<HTMLInputElement> | undefined;
   /**
@@ -108,7 +108,7 @@ export interface SearchProps
    */
   clearLabel?: string | undefined;
   /**
-   * @deprecated Since 8.1.0. Will be removed in **Spaces UI v10**. Use `slotProps={ clearButton: { 'data-testid': ... } }` instead.
+   * @deprecated Will be removed in a future major version. Use `slotProps={ clearButton: { 'data-testid': ... } }` instead.
    *
    * Sets the `data-testid` attribute of the clear button.
    */

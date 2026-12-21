@@ -13,19 +13,6 @@ export interface ThemeDefinitionProps {
   colorSchemeOptions: [ColorSchemeOptionProps, ColorSchemeOptionProps];
 }
 
-export interface TokensFilesProps {
-  name: string;
-  type: 'directory' | 'file';
-  files: TokensFilesProps[];
-}
-
-export interface TokensInfoProps {
-  name: string;
-  version: string;
-  type: 'npm';
-  files: TokensFilesProps[];
-}
-
 export interface ThemeValues {
   colorSchemeOptions: [ColorSchemeOptionProps, ColorSchemeOptionProps];
   baseForPlatform: PlatformType | null;

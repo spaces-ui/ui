@@ -112,7 +112,7 @@ export function MobileSidebar() {
           id="spaces-docs-mobile-sidebar"
           role="dialog"
           aria-modal="true"
-          aria-label="Documentation menu"
+          aria-label="Меню документації"
           tabIndex={-1}
           onKeyDown={(event) => {
             if (
@@ -135,13 +135,13 @@ export function MobileSidebar() {
                 mode="secondary"
                 appearance="neutral"
                 size="l"
-                aria-label="Close menu"
+                aria-label="Закрити меню"
                 onClick={() => setMenu(false)}
                 before={<Icon24CancelOutline />}
               />
             </div>
           </AdaptivityProvider>
-          <nav className={styles.inner} aria-label="Section contents">
+          <nav className={styles.inner} aria-label="Зміст розділу">
             <Menu directories={docsDirectories} mobileView />
           </nav>
         </aside>

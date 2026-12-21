@@ -21,8 +21,6 @@ export interface BoxProps extends RootComponentProps<HTMLElement>, LayoutProps {
 
 /**
  * @see https://spaces-ui.github.io/ui/components/box
- *
- * @since 7.9.0
  */
 export const Box = ({ className, style, display, ...restProps }: BoxProps) => {
   const resolvedProps = resolveLayoutProps(restProps);

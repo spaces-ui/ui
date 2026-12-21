@@ -37,7 +37,7 @@ function getViewWidthClassName(
   viewWidth: ViewWidthType | 'none',
   legacySizeX: SizeTypeValues | undefined,
 ) {
-  // TODO [>=10]: remove this condition
+  // TODO (next major): remove this condition
   if (legacySizeX !== undefined && legacySizeX === 'regular') {
     return styles.viewWidthSmallTabletPlus;
   }
@@ -84,9 +84,9 @@ export interface PanelHeaderProps
    */
   transparent?: boolean | undefined;
   /**
-   * @deprecated Since 7.4.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    */
-  shadow?: boolean | undefined; // TODO [>=9]: remove the unused prop
+  shadow?: boolean | undefined; // TODO (next major): remove the unused prop
   /**
    * The panel content ignores the header height.
    */

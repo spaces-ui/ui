@@ -36,7 +36,6 @@ export interface FormLayoutGroupProps
   segmented?: boolean | undefined;
   /**
    * Removes the outer margins around the component.
-   * @since 8.0.0
    */
   noPadding?: boolean | undefined;
 }

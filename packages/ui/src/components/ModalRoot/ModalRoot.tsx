@@ -7,7 +7,7 @@ import { ModalRootContext, ModalRootOverlayContext } from './ModalRootContext';
 import type { ModalRootProps } from './types';
 
 /**
- * @deprecated Since 8.0.0. The component is deprecated and will be removed in **Spaces UI v10**.
+ * @deprecated The component is deprecated and will be removed in a future major version.
  * Use the [useModalManager](/components/use-modal-manager) hook instead.
  * @see https://spaces-ui.github.io/ui/components/modal-root
  */

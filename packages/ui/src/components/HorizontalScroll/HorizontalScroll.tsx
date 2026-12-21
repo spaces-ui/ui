@@ -89,12 +89,12 @@ export interface HorizontalScrollProps
    */
   scrollOnAnyWheel?: boolean | undefined;
   /**
-   * @deprecated Since 8.0.0. Use `slotProps={ prevArrow: { 'data-testid': ... } }` instead.
+   * @deprecated Use `slotProps={ prevArrow: { 'data-testid': ... } }` instead.
    * Sets the `data-testid` attribute of the button that scrolls towards the previous item.
    */
   prevButtonTestId?: string | undefined;
   /**
-   * @deprecated Since 8.0.0. Use `slotProps={ nextArrow: { 'data-testid': ... } }` instead.
+   * @deprecated Use `slotProps={ nextArrow: { 'data-testid': ... } }` instead.
    * Sets the `data-testid` attribute of the button that scrolls towards the next item.
    */
   nextButtonTestId?: string | undefined;

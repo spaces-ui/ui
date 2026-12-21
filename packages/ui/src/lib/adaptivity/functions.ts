@@ -74,8 +74,8 @@ export function getViewHeightByMediaQueries(mediaQueries: MediaQueries): ViewHei
 }
 
 /**
- * @deprecated Since 8.0.0.
- * TODO [>=10]: Remove the utility.
+ * @deprecated
+ * TODO (next major): Remove the utility.
  */
 export function getSizeX(viewWidth: ViewWidthType): SizeTypeValues {
   return viewWidth <= ViewWidth.MOBILE ? 'compact' : 'regular';

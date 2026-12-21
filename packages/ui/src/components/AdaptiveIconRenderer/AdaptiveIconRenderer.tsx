@@ -15,7 +15,6 @@ export interface AdaptiveIconRendererProps {
 }
 
 /**
- * @since 5.4.0
  * @see https://spaces-ui.github.io/ui/components/adaptive-icon-renderer
  */
 export const AdaptiveIconRenderer = ({

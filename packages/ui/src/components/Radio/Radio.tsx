@@ -54,7 +54,7 @@ export interface RadioProps
       }
     | undefined;
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ input: { getRootRef: ... } }` instead.
+   * @deprecated Use `slotProps={ input: { getRootRef: ... } }` instead.
    */
   getRef?: React.Ref<HTMLInputElement> | undefined;
   /**
@@ -66,7 +66,7 @@ export interface RadioProps
    */
   titleAfter?: React.ReactNode | undefined;
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ root: {...} }` instead.
+   * @deprecated Use `slotProps={ root: {...} }` instead.
    *
    * Lets you pass data-* attributes to the label element.
    **/

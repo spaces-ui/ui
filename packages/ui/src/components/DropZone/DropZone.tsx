@@ -29,8 +29,6 @@ export interface DropZoneProps extends Omit<HTMLAttributesWithRootRef<HTMLDivEle
 /**
  * The component lets users upload files by dragging them into
  * an area on the page.
- *
- * @since 6.1.0
  * @see https://spaces-ui.github.io/ui/components/drop-zone
  */
 export const DropZone: React.FC<DropZoneProps> & {

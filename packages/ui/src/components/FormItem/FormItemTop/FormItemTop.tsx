@@ -10,8 +10,6 @@ export interface FormItemTopProps
 /**
  * Wrapper for a composite field header; aligns the content and sets the spacing.
  *
- * @since 6.1.0
- *
  */
 export const FormItemTop = (props: FormItemTopProps) => (
   <RootComponent {...props} baseClassName={styles.top} />

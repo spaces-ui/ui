@@ -16,8 +16,6 @@ export interface LocaleProviderProps {
 /**
  * Component that passes down the locale. The list can be found in the
  * [IANA language subtag registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry).
- *
- * @since 5.0.0
  * @see https://spaces-ui.github.io/ui/components/locale-provider
  */
 export function LocaleProvider({ value, children }: LocaleProviderProps): React.ReactNode {

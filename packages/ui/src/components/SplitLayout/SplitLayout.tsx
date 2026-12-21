@@ -13,7 +13,7 @@ const warn = warnOnce('SplitLayout');
 
 export interface SplitLayoutProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
   /**
-   * @deprecated Since 7.9.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    * Use `slotProps={ content: { getRootRef: ... } }` instead.
    */
   getRef?: React.Ref<HTMLDivElement> | undefined;
@@ -35,16 +35,16 @@ export interface SplitLayoutProps extends HTMLAttributesWithRootRef<HTMLDivEleme
   /**
    * Prop for rendering `Alert`, `ActionSheet` and `ScreenSpinner`.
    *
-   * @deprecated Since 7.0.0. Will be removed in **Spaces UI v9**.
-   * Since **Spaces UI v7** these components can be placed anywhere
+   * @deprecated Will be removed in a future major version.
+   * These components can be placed anywhere
    * in the app within `AppRoot`.
    */
   popout?: React.ReactNode | undefined;
   /**
    * Prop for rendering `ModalRoot`.
    *
-   * @deprecated Since 7.0.0. Will be removed in **Spaces UI v9**.
-   * Since **Spaces UI v7** `ModalRoot` can be placed anywhere
+   * @deprecated Will be removed in a future major version.
+   * `ModalRoot` can be placed anywhere
    * in the app within `AppRoot`.
    */
   modal?: React.ReactNode | undefined;

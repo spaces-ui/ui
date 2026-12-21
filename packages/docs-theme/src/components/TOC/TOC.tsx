@@ -59,7 +59,7 @@ export function TOC({ toc }: TOCProps) {
   return (
     <aside className={styles.root}>
       <Headline level="2" Component="p" className={styles.title}>
-        <Icon24ChevronDown /> CONTENTS
+        <Icon24ChevronDown /> ЗМІСТ
       </Headline>
       <nav className={styles.nav} aria-label="On this page">
         <ul>

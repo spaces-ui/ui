@@ -15,9 +15,9 @@ export interface SpacingProps extends HTMLAttributesWithRootRef<HTMLDivElement> 
    */
   size?: SpacingSizeProp | undefined;
   /**
-   * @deprecated 7.0.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    */
-  children?: React.ReactNode | undefined; // TODO [>=9]: remove the unused prop
+  children?: React.ReactNode | undefined; // TODO (next major): remove the unused prop
 }
 /**
  * @see https://spaces-ui.github.io/ui/components/spacing

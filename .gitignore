@@ -77,11 +77,6 @@ __diff_output__
 *.css.d.ts
 *.d.ts.map
 
-# Local Claude files; commands and skills are stored in the repository
-.claude/*
-!.claude/commands/
-!.claude/skills/
-
 # Shared project skills are stored in the repository
 .agents/*
 !.agents/skills/

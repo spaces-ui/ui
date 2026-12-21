@@ -23,7 +23,7 @@ function FooterLink({ children, href }: React.PropsWithChildren<{ href: string }
 export function FooterLinks() {
   return (
     <>
-      <LogoIcon />•<FooterLink href="/icons/">Іконки</FooterLink>•
+      <LogoIcon />•<FooterLink href="https://spaces-ui.github.io/icons/">Іконки</FooterLink>•
       <FooterLink href="https://spaces-ui.github.io/tokens/">Токени</FooterLink>
       <SupportBanner />
     </>

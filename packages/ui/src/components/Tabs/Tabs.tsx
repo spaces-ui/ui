@@ -23,13 +23,11 @@ export interface TabsProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
   mode?: 'default' | 'accent' | 'secondary' | undefined;
   /**
    * Scrolls the container to the active (`selected`) tab.
-   * @since 5.10.0
    */
   withScrollToSelectedTab?: boolean | undefined;
   /**
    * Controls horizontal alignment when scrolling to the active tab.
    * @see [scrollIntoView](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView)
-   * @since 5.10.0
    */
   scrollBehaviorToSelectedTab?: ScrollIntoViewOptions['inline'] | undefined;
   /**

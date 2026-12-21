@@ -24,6 +24,7 @@
     "@size-limit/file": "^14.3.0",
     "@size-limit/webpack": "^14.3.0",
     "@size-limit/webpack-css": "^14.3.0",
+    "@spaces-ui/tokens": "4.105.0",
     "@storybook/addon-a11y": "11.0.4",
     "@storybook/addon-designs": "13.0.0",
     "@storybook/addon-docs": "11.0.4",
@@ -44,7 +45,6 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
     "@vitest/utils": "^5.1.2",
-    "@spaces-ui/tokens": "4.105.0",
     "autoprefixer": "^10.7.1",
     "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
@@ -112,7 +112,11 @@
     "glob@npm:^13.0.1": "npm:^14.0.8",
     "katex": "npm:^0.18.2",
     "node-gyp/tar": "npm:^8.0.2",
-    "postcss@npm:8.4.31": "npm:^8.5.16"
+    "postcss@npm:8.4.31": "npm:^8.5.16",
+    "@spaces-ui/icons": "https://github.com/spaces-ui/icons/releases/download/v3.85.0/spaces-ui-icons-3.85.0.tgz",
+    "@spaces-ui/icons-sprite": "https://github.com/spaces-ui/icons/releases/download/v3.85.0/spaces-ui-icons-sprite-3.3.0.tgz",
+    "@spaces-ui/tokens": "https://github.com/spaces-ui/tokens/releases/download/v4.105.0/spaces-ui-tokens-4.105.0.tgz",
+    "@spaces-ui/utils": "https://github.com/spaces-ui/utils/releases/download/v2.0.2/spaces-ui-utils-2.0.2.tgz"
   },
   "scripts": {
     "tsc": "node ./node_modules/@typescript/native/bin/tsc",

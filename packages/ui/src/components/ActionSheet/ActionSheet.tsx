@@ -35,14 +35,14 @@ export type ActionSheetOnCloseReason =
 export type ActionSheetOnClosedReason = 'action-item' | 'cancel-item' | 'other';
 
 /**
- * @deprecated Since 8.0.0 the argument passed to `onClosed` is deprecated and will be removed in **Spaces UI v10**.
+ * @deprecated The argument passed to `onClosed` is deprecated and will be removed in a future major version.
  * Use the `onClose` prop to get the reason the popup was closed.
  */
 export interface ActionSheetOnCloseOptions {
   /**
    * Reason the popup element was closed.
    *
-   * @deprecated Since 8.0.0 the argument passed to `onClosed` is deprecated and will be removed in **Spaces UI v10**.
+   * @deprecated The argument passed to `onClosed` is deprecated and will be removed in a future major version.
    * Use the `onClose` prop to get the reason the popup was closed.
    */
   closedBy: ActionSheetOnClosedReason;
@@ -76,7 +76,7 @@ export interface ActionSheetProps
   /**
    * Popup close handler called after the close animation ends.
    *
-   * > Since 8.0.0 the argument passed to this function is deprecated and will be removed in **Spaces UI v10**.
+   * > The argument passed to this function is deprecated and will be removed in a future major version.
    * > Use the `onClose` prop to get the reason the popup was closed.
    */
   onClosed: (options: ActionSheetOnCloseOptions) => void;
@@ -105,13 +105,13 @@ export interface ActionSheetProps
    */
   mode?: 'sheet' | 'menu' | undefined;
   /**
-   * @deprecated Since 7.3.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    */
-  mount?: boolean | undefined; // TODO [>=9]: remove the unused prop
+  mount?: boolean | undefined; // TODO (next major): remove the unused prop
   /**
-   * @deprecated Since 7.3.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    */
-  disabled?: boolean | undefined; // TODO [>=9]: remove the unused prop
+  disabled?: boolean | undefined; // TODO (next major): remove the unused prop
 }
 
 /**

@@ -33,6 +33,11 @@ const meta: MetaRecord = {
       copyPage: false,
     },
   },
+  iconsCatalog: {
+    type: 'page',
+    title: 'Іконки',
+    href: 'https://spaces-ui.github.io/icons/',
+  },
   tokens: {
     type: 'page',
     title: 'Токени',

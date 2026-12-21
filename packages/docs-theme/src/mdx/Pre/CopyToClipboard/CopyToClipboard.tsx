@@ -36,7 +36,7 @@ export const CopyToClipboard = ({ getValue, className, ...props }: CopyToClipboa
   return (
     <IconButton
       onClick={handleClick}
-      label="Copy code"
+      label="Скопіювати код"
       className={classNames(className, copied && styles.copied)}
       {...props}
     >

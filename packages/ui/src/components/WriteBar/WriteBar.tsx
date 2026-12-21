@@ -39,7 +39,7 @@ export interface WriteBarProps
     Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'onFocus' | 'onBlur'>,
     HasRootRef<HTMLDivElement> {
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ textArea: { getRootRef: ... } }` instead.
+   * @deprecated Use `slotProps={ textArea: { getRootRef: ... } }` instead.
    */
   getRef?: React.Ref<HTMLTextAreaElement> | undefined;
   /**

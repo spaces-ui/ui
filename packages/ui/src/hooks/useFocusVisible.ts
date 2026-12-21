@@ -8,8 +8,6 @@ import { useKeyboardInputTracker } from './useKeyboardInputTracker';
  *
  * This hook is useful for indicating focus when the keyboard
  * is used for navigation
- *
- * @since 7.2.0
  */
 export function useFocusVisible(): {
   focusVisible: boolean;

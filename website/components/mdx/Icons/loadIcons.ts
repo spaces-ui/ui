@@ -9,7 +9,7 @@ import {
 let configPromise: Promise<ConfigData[]> | undefined;
 
 const loadDeprecatedIconNames = async () => {
-  const response = await fetch('https://esm.sh/@spaces-ui/icons@3/src/deprecated.json');
+  const response = await fetch('https://spaces-ui.github.io/icons/esm/deprecated.json');
   if (!response.ok) {
     throw new Error(`Failed to load deprecated icon names: ${response.status}`);
   }
@@ -50,8 +50,8 @@ export const loadIcons = () => {
     installReactImportMap();
     configPromise = Promise.all([
       import(
-        // @ts-expect-error: TS2307 Native browser import; the CDN module is excluded from the bundle.
-        /* webpackIgnore: true */ /* @vite-ignore */ 'https://esm.sh/@spaces-ui/icons@3/index.js'
+        // @ts-expect-error: TS2307 Native browser import; the hosted module is excluded from the bundle.
+        /* webpackIgnore: true */ /* @vite-ignore */ 'https://spaces-ui.github.io/icons/esm/index.js'
       ),
       loadDeprecatedIconNames().catch(() => new Set<string>()),
     ]).then(([icons, deprecatedIconNames]) => {

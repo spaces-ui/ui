@@ -66,8 +66,6 @@ export interface ScrollArrowProps
 
 /**
  * Arrow component. Used in [HorizontalScroll](#/HorizontalScroll) and [Gallery](#/Gallery).
- *
- * @since 5.4.0
  * @see https://spaces-ui.github.io/ui/components/scroll-arrow
  */
 export const ScrollArrow = ({

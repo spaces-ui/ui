@@ -11,14 +11,14 @@ import type {
 export interface DensityProps {
   /**
    * Horizontal screen size type.
-   * @deprecated Since 8.0.0. Will be removed in **Spaces UI v10** – use `sizeX="compact"` → `viewWidth={ViewWidth.MOBILE}` or `sizeX="compact"` → `viewWidth={ViewWidth.SMALL_TABLET}`.
+   * @deprecated Will be removed in a future major version – use `sizeX="compact"` → `viewWidth={ViewWidth.MOBILE}` or `sizeX="compact"` → `viewWidth={ViewWidth.SMALL_TABLET}`.
    */
-  sizeX?: SizeTypeValues | undefined; // TODO [>=10]: remove the prop
+  sizeX?: SizeTypeValues | undefined; // TODO (next major): remove the prop
   /**
    * Vertical screen size type.
-   * @deprecated Since 8.0.0. Will be removed in **Spaces UI v10** – use `density`.
+   * @deprecated Will be removed in a future major version – use `density`.
    */
-  sizeY?: SizeTypeValues | undefined; // TODO [>=10]: remove the prop
+  sizeY?: SizeTypeValues | undefined; // TODO (next major): remove the prop
   /**
    * Screen size type.
    */
@@ -39,9 +39,9 @@ export interface AdaptivityProps extends DensityProps {
    */
   hasPointer?: boolean | undefined;
   /**
-   * @deprecated Since 7.3.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    */
-  hasHover?: boolean | undefined; // TODO [>=9]: remove the unused prop
+  hasHover?: boolean | undefined; // TODO (next major): remove the unused prop
 }
 
 export const AdaptivityContext: React.Context<AdaptivityProps> =

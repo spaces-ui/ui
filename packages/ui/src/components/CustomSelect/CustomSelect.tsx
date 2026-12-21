@@ -144,7 +144,7 @@ export interface SelectProps<
       })
     | undefined;
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ input: { getRootRef: ... } }` instead.
+   * @deprecated Use `slotProps={ input: { getRootRef: ... } }` instead.
    *
    * Ref to the inner input component.
    */
@@ -239,7 +239,7 @@ export interface SelectProps<
    */
   labelTextTestId?: string | undefined;
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ select: { 'data-testid': ... } }` instead.
+   * @deprecated Use `slotProps={ select: { 'data-testid': ... } }` instead.
    *
    * Sets the `data-testid` attribute of the native `select` element.
    */
@@ -249,12 +249,12 @@ export interface SelectProps<
    */
   onInputKeyDown?: ((e: React.KeyboardEvent, isOpen: boolean) => void) | undefined;
   /**
-   * @deprecated Since 8.0.0. Will be removed in 9.0.0.
+   * @deprecated Will be removed in a future major version.
    *
    * Enables the mode in which screen readers read the selected `CustomSelect` value correctly.
    * In this mode the value typed in the input is not reset on blur.
    */
-  accessible?: boolean | undefined /* TODO [>=v9] remove the prop */;
+  accessible?: boolean | undefined /* TODO (next major): remove the prop */;
   /**
    * Text label announcing data loading to screen reader users. Default: `"Loading options..."`.
    */
@@ -264,7 +264,7 @@ export interface SelectProps<
    */
   fetchingCompletedLabel?: string | ((optionsCount: number) => string) | undefined;
   /**
-   * @deprecated Will be removed in 10.0.0, use `selectType`.
+   * @deprecated Will be removed in a future major version, use `selectType`.
    *
    * Display mode.
    *

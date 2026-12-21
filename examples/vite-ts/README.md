@@ -1,7 +1,7 @@
 # Spaces UI — Vite + TypeScript app template
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/spaces-ui/ui/tree/master/examples/vite-ts)
-[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/github/spaces-ui/ui/tree/master/examples/vite-ts)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/spaces-ui/ui/tree/main/examples/vite-ts)
+[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/github/spaces-ui/ui/tree/main/examples/vite-ts)
 
 A ready-to-use template for starting projects with Spaces UI, Vite and TypeScript.
 
@@ -53,4 +53,4 @@ node --run build
 ## Next steps
 
 1. Read the [Spaces UI documentation](https://spaces-ui.github.io/ui/)
-2. See [other examples](https://github.com/spaces-ui/ui/tree/master/examples) in the repository
+2. See [other examples](https://github.com/spaces-ui/ui/tree/main/examples) in the repository

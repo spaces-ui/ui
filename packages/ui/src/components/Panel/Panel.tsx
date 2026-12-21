@@ -21,7 +21,7 @@ function getViewWidthClassName(
   viewWidth: ViewWidthType | 'none',
   legacySizeX: SizeTypeValues | undefined,
 ) {
-  // TODO [>=10]: remove this condition
+  // TODO (next major): remove this condition
   if (legacySizeX !== undefined) {
     return legacySizeX === 'regular'
       ? stylesPanelHeaderGlobal.panelViewWidthSmallTabletPlus
@@ -137,7 +137,7 @@ function usePanelLayoutMode(
     return layoutMode;
   }
 
-  // TODO [>=10]: remove this condition
+  // TODO (next major): remove this condition
   if (legacySizeX !== undefined) {
     return legacySizeX === 'regular' ? 'card' : 'plain';
   }

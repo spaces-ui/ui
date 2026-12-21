@@ -26,7 +26,6 @@ export interface AspectRatioProps extends Omit<RootComponentProps<HTMLElement>, 
  * `AspectRatio` keeps a constant width-to-height ratio.
  * It can be used to show images, maps, videos and other media.
 
- * @since 5.5.0
  * @see https://spaces-ui.github.io/ui/components/aspect-ratio
  */
 export function AspectRatio({

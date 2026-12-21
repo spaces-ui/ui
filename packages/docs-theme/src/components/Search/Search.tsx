@@ -32,7 +32,7 @@ export function Search(props: SearchProps) {
     <>
       <Button
         size="l"
-        aria-label="Search"
+        aria-label="Пошук"
         mode="secondary"
         appearance="neutral"
         before={<Icon24Search />}

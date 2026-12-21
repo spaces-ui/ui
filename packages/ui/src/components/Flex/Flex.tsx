@@ -91,7 +91,7 @@ export interface FlexProps extends RootComponentProps<HTMLElement>, Omit<LayoutP
  */
 export const Flex: React.FC<FlexProps> & {
   /**
-   * @deprecated Since 7.11.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    * Use the `Box` component.
    */
   Item: typeof FlexItem;

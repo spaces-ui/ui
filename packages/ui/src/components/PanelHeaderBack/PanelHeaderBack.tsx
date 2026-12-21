@@ -26,7 +26,7 @@ function getViewWidthClassName(
   viewWidth: ViewWidthType | 'none',
   legacySizeX: SizeTypeValues | undefined,
 ) {
-  // TODO [>=10]: remove this condition
+  // TODO (next major): remove this condition
   if (legacySizeX !== undefined && legacySizeX === 'compact') {
     return styles.backViewWidthNone;
   }
@@ -85,7 +85,7 @@ export const PanelHeaderBack = ({
   const direction = useConfigDirection();
   const { sizeX: legacySizeX, viewWidth = 'none' } = useAdaptivity();
   // the label must also be hidden when platform === 'ios' && viewWidth < ViewWidth.SMALL_TABLET
-  // https://github.com/spaces-ui/ui/blob/master/src/components/PanelHeaderButton/PanelHeaderButton.css#L104
+  // https://github.com/spaces-ui/ui/blob/main/src/components/PanelHeaderButton/PanelHeaderButton.css#L104
   const showLabel =
     (platform === 'web' && !hideLabelOnWeb) || (platform === 'ios' && !hideLabelOnIOS);
 

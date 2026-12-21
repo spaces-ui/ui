@@ -13,8 +13,6 @@ export interface FormItemTopAsideProps
 /**
  * Renders extra content to the right of the field title.
  *
- * @since 6.1.0
- *
  */
 export const FormItemTopAside = ({ children, className, ...restProps }: FormItemTopAsideProps) => {
   return (

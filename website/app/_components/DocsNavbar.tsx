@@ -9,11 +9,6 @@ const additionalItems = [
     isActive: (activeRoute: string) =>
       ['/overview/', '/components/'].some((value) => activeRoute.includes(value)),
   },
-  {
-    title: 'Іконки',
-    href: '/icons',
-    isActive: (activeRoute: string) => activeRoute.includes('/icons'),
-  },
 ];
 
 export function DocsNavbar() {

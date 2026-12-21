@@ -81,13 +81,13 @@ export interface CalendarRangeProps
   /**
    * `aria-label` for changing the day.
    *
-   * @deprecated Since 7.4.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    *
    * Was used to set the aria-label of the calendar days container.
    * Now this container is a table (via role="grid") and
    * its aria-label renders the month and year currently open in the calendar.
    */
-  changeDayLabel?: string | undefined; // TODO [>=9]: remove the unused prop
+  changeDayLabel?: string | undefined; // TODO (next major): remove the unused prop
   /**
    * Day the week starts on.
    */
@@ -101,9 +101,9 @@ export interface CalendarRangeProps
    */
   shouldDisableDate?: ((value: Date) => boolean) | undefined;
   /**
-   * @deprecated Since 7.3.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    */
-  onClose?: (() => void) | undefined; // TODO [>=9]: remove the unused prop
+  onClose?: (() => void) | undefined; // TODO (next major): remove the unused prop
 }
 
 const getIsDaySelected = (day: Date, value?: DateRangeType | null) => {

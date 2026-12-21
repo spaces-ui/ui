@@ -43,7 +43,7 @@ export function SearchField({ searchOpen, setSearchOpen }: SearchFieldProps) {
         onClick={() => setSearchOpen(true)}
         aria-keyshortcuts={ariaKeyShortcuts}
       >
-        Search...
+        Пошук...
         {modifierKey && (
           <ContentBadge
             className={styles.kbd}

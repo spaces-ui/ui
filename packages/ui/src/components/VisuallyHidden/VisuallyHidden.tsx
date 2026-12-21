@@ -7,8 +7,6 @@ export type VisuallyHiddenProps<T> = RootComponentProps<T>;
 /**
  * A wrapper component. Hides content visually but keeps it
  * accessible to assistive technologies. Default: `span`.
- *
- * @since 5.4.0
  * @see https://spaces-ui.github.io/ui/components/visually-hidden
  */
 export const VisuallyHidden = <T,>({

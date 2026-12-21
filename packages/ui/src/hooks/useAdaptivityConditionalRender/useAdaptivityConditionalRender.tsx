@@ -24,7 +24,7 @@ import type {
  * @param viewWidth Value from the `useAdaptivityConditionalRender` hook
  * @param legacySizeXContext Value from the `useAdaptivity` hook
  *
- * TODO [>=10]: remove the function and move `viewWidth.smallTabletMinus` into the React element render.
+ * TODO (next major): remove the function and move `viewWidth.smallTabletMinus` into the React element render.
  */
 export const getAdaptivityConditionalRenderForSizeXCompact = (
   viewWidth: AdaptiveViewWidth,

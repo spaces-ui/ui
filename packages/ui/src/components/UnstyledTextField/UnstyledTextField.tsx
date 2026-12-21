@@ -45,8 +45,6 @@ export type UnstyledTextFieldProps =
  *
  * Used in <a href="?path=/story/forms-input--playground" data-prod-href="https://spaces-ui.github.io/ui/playground/?path=/story/forms-input--playground">Input</a> and <a href="?path=/story/forms-textarea--playground" data-prod-href="https://spaces-ui.github.io/ui/playground/?path=/story/forms-textarea--playground">Textarea</a>.
  *
- * @since 6.1.0
- *
  * @see https://spaces-ui.github.io/ui/components/unstyled-text-field
  *
  */

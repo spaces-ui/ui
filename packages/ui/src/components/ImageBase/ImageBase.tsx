@@ -96,7 +96,6 @@ export interface ImageBaseProps
   fallbackIcon?: React.ReactElement<ImageBaseExpectedIconProps> | undefined;
   /**
    * Disables the default background. Useful for images with transparency.
-   * @since 5.10.0
    */
   withTransparentBackground?: boolean | undefined;
   /**
@@ -137,9 +136,9 @@ export interface ImageBaseProps
       }
     | undefined;
   /**
-   * @deprecated Since 7.9.0. Will be removed in v9. Use `slotProps={ img: { getRootRef: ... } }`.
+   * @deprecated Will be removed in a future major version. Use `slotProps={ img: { getRootRef: ... } }`.
    */
-  getRef?: React.Ref<HTMLImageElement> | undefined; // TODO [>=9] Remove the prop
+  getRef?: React.Ref<HTMLImageElement> | undefined; // TODO (next major): Remove the prop
 }
 
 const getObjectFitClassName = (objectFit: React.CSSProperties['objectFit']) => {
@@ -214,7 +213,7 @@ export const ImageBase: React.FC<ImageBaseProps> & {
     /* istanbul ignore if: not covered by tests */
     if (getRef) {
       warn(
-        'The `getRef` prop is deprecated and will be removed in Spaces UI v9. Use `slotProps={ img: { getRootRef: ... } }`',
+        'The `getRef` prop is deprecated and will be removed in a future major version. Use `slotProps={ img: { getRootRef: ... } }`',
       );
     }
   }

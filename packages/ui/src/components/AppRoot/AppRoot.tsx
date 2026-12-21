@@ -70,8 +70,6 @@ export interface AppRootProps extends React.HTMLAttributes<HTMLDivElement> {
    * - `enabled-with-pointer` – allows text selection when the input device is a `pointer` (for example, a `mouse`), otherwise disables it;
    * - `disabled` – disables text selection;
    * - `enabled` – allows text selection.
-   *
-   * @since 6.2.0
    */
   userSelectMode?: AppRootUserSelectMode | undefined;
   /**

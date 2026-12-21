@@ -75,7 +75,7 @@ export interface RadioInputProps
       }
     | undefined;
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ input: { getRootRef: ... } }` instead.
+   * @deprecated Use `slotProps={ input: { getRootRef: ... } }` instead.
    */
   getRef?: React.Ref<HTMLInputElement> | undefined;
 }

@@ -17,8 +17,6 @@ export interface FormItemTopLabelProps
  * Renders the field title. By default the component is a `label` tag if `htmlFor` is passed.
  * Can be overridden with the `Component` prop.
  *
- * @since 6.1.0
- *
  */
 export const FormItemTopLabel = ({
   children,

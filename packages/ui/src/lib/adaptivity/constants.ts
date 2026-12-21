@@ -38,12 +38,12 @@ export type ViewHeightType = ValuesOfObject<typeof ViewHeight>;
  * - {@link https://www.figma.com/community | Figma Spaces UI – Adaptivity}
  * - {@link https://developer.apple.com/design/human-interface-guidelines/foundations/layout/ | Layout - Foundations - Human Interface Guidelines - Design}
  *
- * @deprecated Since 8.0.0. Will be removed in **Spaces UI v10** – use `DensityType`.
+ * @deprecated Will be removed in a future major version – use `DensityType`.
  */
 export const SizeType = {
   COMPACT: 'compact',
   REGULAR: 'regular',
-} as const; // TODO [>=10]: remove the constant
+} as const; // TODO (next major): remove the constant
 
 /**
  * Public API.
@@ -57,8 +57,8 @@ export const SizeType = {
 export const DensityType = SizeType;
 
 /**
- * @deprecated Since 8.0.0. Remove in **Spaces UI v10** – use `DensityType`.
- * TODO [>=10]: remove the type
+ * @deprecated Remove in a future major version – use `DensityType`.
+ * TODO (next major): remove the type
  */
 export type SizeTypeValues = ValuesOfObject<typeof SizeType>;
 

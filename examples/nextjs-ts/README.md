@@ -1,7 +1,7 @@
 # Spaces UI — Next.js + TypeScript app template
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/spaces-ui/ui/tree/master/examples/nextjs-ts)
-[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/github/spaces-ui/ui/tree/master/examples/nextjs-ts)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/spaces-ui/ui/tree/main/examples/nextjs-ts)
+[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/github/spaces-ui/ui/tree/main/examples/nextjs-ts)
 
 A ready-to-use template for starting projects with Spaces UI, Next.js and TypeScript with the App Router.
 
@@ -61,4 +61,4 @@ node --run build
 
 1. Read the [Spaces UI documentation](https://spaces-ui.github.io/ui/)
 2. Read the [Next.js documentation](https://nextjs.org/docs)
-3. See [other examples](https://github.com/spaces-ui/ui/tree/master/examples)
+3. See [other examples](https://github.com/spaces-ui/ui/tree/main/examples)

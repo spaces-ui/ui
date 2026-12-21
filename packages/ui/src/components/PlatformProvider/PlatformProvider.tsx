@@ -16,8 +16,6 @@ export interface PlatformProviderProps {
 
 /**
  * Component that overrides the platform for part of the app.
- *
- * @since 5.1.0
  * @see https://spaces-ui.github.io/ui/components/platform-provider
  */
 export function PlatformProvider({ value, children }: PlatformProviderProps): React.ReactNode {

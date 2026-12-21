@@ -47,7 +47,7 @@ export interface FixedLayoutProps extends HTMLAttributesWithRootRef<HTMLDivEleme
 /**
  * @see https://spaces-ui.github.io/ui/components/fixed-layout
  *
- * @deprecated Since 8.0.0. Will be removed in **Spaces UI v10**.
+ * @deprecated Will be removed in a future major version.
  * Use the `Box` component with `position="sticky"` and `insetBlockStart`/`insetBlockEnd`.
  */
 export const FixedLayout = ({
@@ -65,7 +65,7 @@ export const FixedLayout = ({
   /* istanbul ignore if: not covered by tests */
   if (process.env.NODE_ENV === 'development') {
     warn(
-      'The component is deprecated since v8.0.0 and will be removed in v10.0.0. Use `Box` with `position="sticky"` and `insetBlockStart`/`insetBlockEnd` instead.',
+      'The component is deprecated and will be removed in a future major version. Use `Box` with `position="sticky"` and `insetBlockStart`/`insetBlockEnd` instead.',
     );
   }
   const platform = usePlatform();

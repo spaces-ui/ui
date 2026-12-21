@@ -36,13 +36,13 @@ export type AdaptiveDeviceType = Record<
 
 export interface UseAdaptivityConditionalRender {
   /**
-   * @deprecated Since 8.0.0. Will be removed in **Spaces UI v10** – use `density`.
+   * @deprecated Will be removed in a future major version – use `density`.
    */
-  sizeX: AdaptiveDensityType; // TODO [>=10]: Remove the prop.
+  sizeX: AdaptiveDensityType; // TODO (next major): Remove the prop.
   /**
-   * @deprecated Since 8.0.0. Will be removed in **Spaces UI v10** – use `density`.
+   * @deprecated Will be removed in a future major version – use `density`.
    */
-  sizeY: AdaptiveDensityType; // TODO [>=10]: Remove the prop.
+  sizeY: AdaptiveDensityType; // TODO (next major): Remove the prop.
   density: AdaptiveDensityType;
   viewWidth: AdaptiveViewWidth;
   deviceType: AdaptiveDeviceType;

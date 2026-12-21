@@ -16,7 +16,6 @@ export interface DirectionProviderProps {
 /**
  * Component that passes down the content direction.
  * @see https://spaces-ui.github.io/ui/components/direction-provider
- * @since 7.2.0
  */
 export function DirectionProvider({ value, children }: DirectionProviderProps): React.ReactNode {
   return <ConfigProviderOverride direction={value}>{children}</ConfigProviderOverride>;

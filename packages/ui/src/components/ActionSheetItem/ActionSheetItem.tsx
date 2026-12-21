@@ -27,7 +27,7 @@ export interface ActionSheetItemProps
   /**
    * Defines the look of the action item.
    *
-   * > Since 8.0.0. The `"cancel"` value is deprecated and will be removed in **Spaces UI v10**.
+   * > The `"cancel"` value is deprecated and will be removed in a future major version.
    * > Use the `ActionSheetDefaultIosCloseItem` component or pass props through `slotProps.iosCloseItem` in `ActionSheet`.
    */
   mode?: 'default' | 'destructive' | 'cancel' | undefined;
@@ -90,7 +90,7 @@ export interface ActionSheetItemProps
    * Separates `ActionItem` from `CancelItem` to determine
    * what closed `ActionSheet`. Used in `ActionSheet.onClose()`.
    *
-   * @deprecated Since 8.0.0. The prop is deprecated and will be removed in **Spaces UI v10**.
+   * @deprecated The prop is deprecated and will be removed in a future major version.
    * Use the `ActionSheetDefaultIosCloseItem` component or pass props through `slotProps.iosCloseItem` in `ActionSheet`.
    */
   isCancelItem?: boolean | undefined;
@@ -132,12 +132,12 @@ export const ActionSheetItem = ({
   if (process.env.NODE_ENV === 'development') {
     if (mode === 'cancel') {
       warn(
-        'The `mode="cancel"` prop is deprecated and will be removed in Spaces UI v10. Use the `ActionSheetDefaultIosCloseItem` component or pass props through `slotProps.iosCloseItem` in `ActionSheet`.',
+        'The `mode="cancel"` prop is deprecated and will be removed in a future major version. Use the `ActionSheetDefaultIosCloseItem` component or pass props through `slotProps.iosCloseItem` in `ActionSheet`.',
       );
     }
     if (isCancelItemProp) {
       warn(
-        'The `isCancelItem` prop is deprecated and will be removed in Spaces UI v10. Use the `ActionSheetDefaultIosCloseItem` component or pass props through `slotProps.iosCloseItem` in `ActionSheet`.',
+        'The `isCancelItem` prop is deprecated and will be removed in a future major version. Use the `ActionSheetDefaultIosCloseItem` component or pass props through `slotProps.iosCloseItem` in `ActionSheet`.',
       );
     }
   }

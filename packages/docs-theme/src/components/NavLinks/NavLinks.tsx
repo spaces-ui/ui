@@ -22,7 +22,7 @@ function NavLinkItem({ type = 'prev', route, children, className }: NavLinkItemP
       href={route}
       className={classNames(styles.navLinkItem, className)}
     >
-      <Footnote>{type === 'next' ? 'Next' : 'Previous'}</Footnote>
+      <Footnote>{type === 'next' ? 'Далі' : 'Назад'}</Footnote>
       <div className={classNames(styles.navLink)}>{children}</div>
     </Tappable>
   );

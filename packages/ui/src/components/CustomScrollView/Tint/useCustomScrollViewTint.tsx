@@ -18,7 +18,6 @@ type UseCustomScrollViewTintResult<T = HTMLDivElement> = {
 
 /**
  * @see https://spaces-ui.github.io/ui/components/custom-scroll-view/#usecustomscrollviewtint
- * @since 8.4.0
  */
 export function useCustomScrollViewTint(): UseCustomScrollViewTintResult {
   const [hasTintTop, setHasTintTop] = React.useState(false);

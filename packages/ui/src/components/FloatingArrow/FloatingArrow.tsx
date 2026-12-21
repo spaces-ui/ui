@@ -54,8 +54,6 @@ export interface FloatingArrowProps
 
 /**
  * Arrow icon for popups.
- *
- * @since 7.0.0
  */
 export const FloatingArrow = ({
   offset,

@@ -56,7 +56,7 @@ export function Navbar({ logo, logoHref, additionalItems }: NavbarProps): React.
               mode="tertiary"
               appearance="neutral"
               className={styles.menuButton}
-              aria-label="Menu"
+              aria-label="Меню"
               aria-expanded={menu}
               aria-controls={menu ? 'spaces-docs-mobile-sidebar' : undefined}
               aria-haspopup="dialog"
@@ -67,7 +67,7 @@ export function Navbar({ logo, logoHref, additionalItems }: NavbarProps): React.
               className={styles.logo}
               hoverMode="opacity"
               activeMode="opacity"
-              aria-label="Spaces UI logo"
+              aria-label="Логотип Spaces UI"
               href={logoHref ?? additionalItems?.[0]?.href ?? '/'}
             >
               {logo}

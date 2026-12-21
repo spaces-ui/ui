@@ -75,7 +75,7 @@ export interface NativeSelectProps
       }
     | undefined;
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ select: { getRootRef: ... } }` instead.
+   * @deprecated Use `slotProps={ select: { getRootRef: ... } }` instead.
    */
   getRef?: React.Ref<HTMLSelectElement> | undefined;
   /**

@@ -22,7 +22,7 @@ export function Sidebar({ asPopover = false }: SidebarProps): React.ReactElement
     <>
       {!asPopover && (
         <div className={classNames(styles.root, styles.lessThenDesktopHidden)}>
-          <nav id="spaces-docs-sidebar" aria-label="Section contents" className={styles.inner}>
+          <nav id="spaces-docs-sidebar" aria-label="Зміст розділу" className={styles.inner}>
             <Menu directories={docsDirectories} />
           </nav>
         </div>

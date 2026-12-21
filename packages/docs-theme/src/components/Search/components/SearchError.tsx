@@ -7,7 +7,7 @@ interface SearchErrorProps {
 export function SearchError({ message }: SearchErrorProps) {
   return (
     <Div>
-      <FormStatus title="Something went wrong" mode="error">
+      <FormStatus title="Щось пішло не так" mode="error">
         {message}
       </FormStatus>
     </Div>

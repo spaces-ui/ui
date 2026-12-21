@@ -170,7 +170,7 @@ export interface DateRangeInputProps
    */
   restoreFocus?: boolean | (() => boolean | HTMLElement) | undefined;
   /**
-   * @deprecated Since 8.0.0. Will be removed in 9.0.0.
+   * @deprecated Will be removed in a future major version.
    *
    * Enables the mode in which DateRangeInput is accessible
    * to assistive technologies.
@@ -181,7 +181,7 @@ export interface DateRangeInputProps
    * - the calendar gets focus when opened; keyboard
    * focus is trapped and does not leave the calendar until it is closed.
    */
-  accessible?: boolean /* TODO [>=v9] remove the prop */ | undefined;
+  accessible?: boolean /* TODO (next major): remove the prop */ | undefined;
 }
 
 const elementsConfig = (index: number) => {

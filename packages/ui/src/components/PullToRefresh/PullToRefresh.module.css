@@ -76,7 +76,7 @@
   flex-grow: 1;
   flex-direction: column;
   overflow: hidden;
-  /* TODO [>=9]: use clip to avoid creating a scroll container context and breaking sticky elements */
+  /* TODO (next major): use clip to avoid creating a scroll container context and breaking sticky elements */
   overflow: clip;
   transition: transform 400ms var(--spaces--animation_easing_platform);
 }

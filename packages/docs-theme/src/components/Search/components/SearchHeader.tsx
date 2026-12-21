@@ -8,7 +8,7 @@ interface SearchHeaderProps {
 export function SearchHeader({ value, onChange }: SearchHeaderProps) {
   return (
     <ModalPageHeader>
-      <Search value={value} onChange={onChange} placeholder="Start searching..." noPadding />
+      <Search value={value} onChange={onChange} placeholder="Почніть пошук..." noPadding />
     </ModalPageHeader>
   );
 }

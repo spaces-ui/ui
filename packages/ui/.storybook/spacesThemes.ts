@@ -10,13 +10,13 @@ const commonProps = {
 
 export const spacesDarkTheme = create({
   base: 'dark',
-  brandImage: lightLogo,
+  brandImage: darkLogo,
   appPreviewBg: '#000',
   ...commonProps,
 });
 
 export const spacesLightTheme = create({
   base: 'light',
-  brandImage: darkLogo,
+  brandImage: lightLogo,
   ...commonProps,
 });

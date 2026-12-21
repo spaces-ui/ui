@@ -123,7 +123,7 @@ export interface ChipsInputBaseProps<O extends ChipOption = ChipOption>
     HasRootRef<HTMLDivElement>,
     HasAlign {
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ input: { getRootRef: ... } }` instead.
+   * @deprecated Use `slotProps={ input: { getRootRef: ... } }` instead.
    */
   getRef?: React.Ref<HTMLInputElement> | undefined;
   /**

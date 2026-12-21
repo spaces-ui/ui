@@ -8,8 +8,6 @@ export type MarkProps = HTMLAttributesWithRootRef<HTMLDivElement>;
 /**
  * The component highlights fragments of text,
  * for example when searching for certain words or highlighting text in a quote.
- *
- * @since 6.1.0
  * @see https://spaces-ui.github.io/ui/components/mark
  */
 export const Mark = (props: MarkProps): React.ReactNode => (

@@ -37,27 +37,27 @@ export const AdaptivityProvider = ({
     if (process.env.NODE_ENV === 'development') {
       if (sizeXProp !== undefined) {
         warn(
-          'The prop is deprecated since 8.0.0 and will be removed in **Spaces UI v10**. For backward compatibility, use `viewWidth={ViewWidth.MOBILE}` instead of `sizeX="compact"` and `viewWidth={ViewWidth.SMALL_TABLET}` instead of `sizeX="regular"`.',
+          'The prop is deprecated and will be removed in a future major version. For backward compatibility, use `viewWidth={ViewWidth.MOBILE}` instead of `sizeX="compact"` and `viewWidth={ViewWidth.SMALL_TABLET}` instead of `sizeX="regular"`.',
         );
       }
       if (sizeYProp !== undefined) {
         warn(
-          'The prop is deprecated since 8.0.0 and will be removed in **Spaces UI v10**. Use `density`.',
+          'The prop is deprecated and will be removed in a future major version. Use `density`.',
         );
       }
       if (hasHover !== undefined) {
         warn(
-          'The prop is deprecated since 7.3.0 and will be removed in **Spaces UI v9**. Use `hasPointer`.',
+          'The prop is deprecated and will be removed in a future major version. Use `hasPointer`.',
         );
       }
     }
 
-    // TODO [>=10]: remove this block
+    // TODO (next major): remove this block
     if (sizeXProp === undefined && viewWidth !== undefined) {
       nextProps.sizeX = getSizeX(viewWidth);
     }
 
-    // TODO [>=10]: remove sizeY
+    // TODO (next major): remove sizeY
     if (sizeYProp === undefined && densityProp === undefined) {
       if (isCompactByViewWidth(viewWidth, hasPointer) || isCompactByViewHeight(viewHeight)) {
         nextProps.sizeY = 'compact';

@@ -147,14 +147,12 @@ export interface ContentBadgeProps
  * on top of or next to other elements.
  *
  * Use `ContentBadge.IconSlot` to place icons inside `ContentBadge`.
- *
- * @since 6.1.0
  * @see https://spaces-ui.github.io/ui/components/content-badge
  */
 export const ContentBadge: React.FC<ContentBadgeProps> & {
   IconSlot: typeof ContentBadgeIconSlot;
   /**
-   * @deprecated Since 7.3.4. Use `IconSlot`.
+   * @deprecated Use `IconSlot`.
    */
   SlotIcon: typeof ContentBadgeIconSlot;
 } = ({

@@ -52,7 +52,6 @@ export interface CustomSelectInputProps
 }
 
 /**
- * @since 5.10.0
  * @private
  */
 export const CustomSelectInput = ({

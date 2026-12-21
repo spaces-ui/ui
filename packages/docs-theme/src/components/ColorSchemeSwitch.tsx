@@ -18,9 +18,9 @@ import { getSystemColorScheme } from '../contexts/color-scheme/helpers';
 import styles from './ColorSchemeSwitch.module.css';
 
 const SCHEME_LABEL_SWITCH = {
-  system: 'Switch to the light theme',
-  light: 'Switch to the dark theme',
-  dark: 'Switch to the system theme',
+  system: 'Увімкнути світлу тему',
+  light: 'Увімкнути темну тему',
+  dark: 'Увімкнути системну тему',
 };
 
 const SCHEMES = ['system', 'light', 'dark'] as const;

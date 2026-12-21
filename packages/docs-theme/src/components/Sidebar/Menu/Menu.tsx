@@ -177,7 +177,7 @@ function SearchableMenu(props: MenuProps): React.ReactElement {
         directories={filteredDirectories}
         selectedName={selectedName}
         id={listboxId}
-        label={!!search ? 'Search results' : undefined}
+        label={!!search ? 'Результати пошуку' : undefined}
       />
     </>
   );

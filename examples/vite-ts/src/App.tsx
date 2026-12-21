@@ -29,7 +29,7 @@ function ProTip() {
     <Headline inline>
       <Icon24LightbulbOutline className={styles.tipIcon} />
       {'Tip: see other '}
-      <Link href="https://github.com/spaces-ui/ui/tree/master/examples">templates</Link>
+      <Link href="https://github.com/spaces-ui/ui/tree/main/examples">templates</Link>
       {' in the Spaces UI docs.'}
     </Headline>
   );

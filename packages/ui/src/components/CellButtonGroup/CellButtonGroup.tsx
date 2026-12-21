@@ -7,8 +7,6 @@ import { CellButtonGroupSeparator } from './CellButtonGroupSeparator/CellButtonG
 export type CellButtonGroupProps = HTMLAttributesWithRootRef<HTMLDivElement>;
 
 /**
- * @since 7.2.0
- *
  * @see https://spaces-ui.github.io/ui/components/cell-button-group
  */
 export const CellButtonGroup = (props: CellButtonGroupProps): React.ReactNode => {

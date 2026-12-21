@@ -38,7 +38,7 @@ export interface PanelHeaderButtonProps extends Omit<TappableOmitProps, 'label'>
   /**
    * Button text or content.
    */
-  label?: React.ReactNode | undefined; // TODO [>=9]: add an indicator prop to separate the cases.
+  label?: React.ReactNode | undefined; // TODO (next major): add an indicator prop to separate the cases.
 }
 
 interface ButtonTypographyProps extends React.AllHTMLAttributes<HTMLElement> {

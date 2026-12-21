@@ -14,7 +14,7 @@ export function InstallTemplates() {
       <InstallTemplate
         title="Vite"
         before={<ViteLogo />}
-        href="https://github.com/spaces-ui/ui/tree/master/examples/vite-ts"
+        href="https://github.com/spaces-ui/ui/tree/main/examples/vite-ts"
         subtitle={
           <span>
             Використовуйте шаблон для
@@ -27,7 +27,7 @@ export function InstallTemplates() {
         title="Next.js"
         appearance="lime"
         before={<NextjsLogo />}
-        href="https://github.com/spaces-ui/ui/tree/master/examples/nextjs-ts"
+        href="https://github.com/spaces-ui/ui/tree/main/examples/nextjs-ts"
         subtitle={
           <span>
             Використовуйте шаблон для

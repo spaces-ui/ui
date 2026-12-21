@@ -4,16 +4,16 @@ import styles from '../../styles/adaptivity.module.css';
 export const forcedProps = { className: '' };
 
 /**
- * @deprecated Since 8.0.0.
- * TODO [>=10]: Remove the constant.
+ * @deprecated
+ * TODO (next major): Remove the constant.
  */
 export const sizeXCompactMediaQueryProps: ElementProps = {
   className: styles.viewWidthSmallTabletMinusMq,
 };
 
 /**
- * @deprecated Since 8.0.0.
- * TODO [>=10]: Remove the constant.
+ * @deprecated
+ * TODO (next major): Remove the constant.
  */
 export const sizeXRegularMediaQueryProps: ElementProps = {
   className: styles.viewWidthSmallTabletPlusMq,

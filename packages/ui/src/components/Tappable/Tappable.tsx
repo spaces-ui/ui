@@ -15,7 +15,7 @@ function getViewWidthClassName(
   viewWidth: ViewWidthType | 'none',
   legacySizeX: SizeTypeValues | undefined,
 ) {
-  // TODO [>=10]: remove this condition
+  // TODO (next major): remove this condition
   if (legacySizeX !== undefined && legacySizeX === 'compact') {
     return styles.withBorder;
   }
@@ -46,17 +46,17 @@ export interface TappableProps extends ClickableProps, StateProps {
    */
   borderRadiusMode?: 'auto' | 'inherit' | undefined;
   /**
-   * @deprecated Since 7.3.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    *
    * Use the `activeMode` prop.
    */
-  activeClassName?: string | undefined; // TODO [>=9]: remove the unused prop.
+  activeClassName?: string | undefined; // TODO (next major): remove the unused prop.
   /**
-   * @deprecated Since 7.3.0. Will be removed in **Spaces UI v9**.
+   * @deprecated Will be removed in a future major version.
    *
    * Use the `hoverMode` prop.
    */
-  hoverClassName?: string | undefined; // TODO [>=9]: remove the unused prop.
+  hoverClassName?: string | undefined; // TODO (next major): remove the unused prop.
 }
 
 /**

@@ -141,8 +141,6 @@ export interface SkeletonProps
  * > adapts to the font size automatically, so it fits
  * > perfectly into component slots that usually expect text.
  *
- * @since 6.1.0
- *
  * @see https://spaces-ui.github.io/ui/components/skeleton
  *
  */

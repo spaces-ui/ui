@@ -100,7 +100,7 @@
   }
 }
 
-/* TODO [>=9]: Get rid of the magic of rounding the first item */
+/* TODO (next major): Get rid of the magic of rounding the first item */
 
 .noBlockStartRoundingUndefined.viewWidthSmallTabletMinus.modeCard:first-of-type {
   border-start-start-radius: 0;
@@ -342,4 +342,4 @@
   margin-inline-start: 0;
 }
 
-/* TODO [>=9]: Get rid of the magic of rounding the first item */
+/* TODO (next major): Get rid of the magic of rounding the first item */

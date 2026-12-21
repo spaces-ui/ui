@@ -2,8 +2,7 @@
   "name": "Node.js",
   "image": "mcr.microsoft.com/devcontainers/typescript-node",
   "features": {
-    "git-lfs": "latest",
-    "ghcr.io/anthropics/devcontainer-features/claude-code": {}
+    "git-lfs": "latest"
   },
 
   "forwardPorts": [3000, 6006],
@@ -23,7 +22,7 @@
         "biomejs.biome",
         "stylelint.vscode-stylelint",
         "streetsidesoftware.code-spell-checker",
-        "streetsidesoftware.code-spell-checker-russian",
+        "streetsidesoftware.code-spell-checker-ukrainian",
 
         "vitest.explorer",
         "ms-playwright.playwright",

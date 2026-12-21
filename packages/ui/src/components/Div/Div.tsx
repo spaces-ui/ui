@@ -11,7 +11,7 @@ const warn = warnOnce('Div');
 /**
  * @see https://spaces-ui.github.io/ui/components/div
  *
- * @deprecated Since 7.9.0. Will be removed in **Spaces UI v9**.
+ * @deprecated Will be removed in a future major version.
  * Use the `Box` component instead.
  */
 export const Div = (props: DivProps): React.ReactNode => {

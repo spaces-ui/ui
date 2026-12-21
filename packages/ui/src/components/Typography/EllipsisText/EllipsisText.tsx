@@ -28,8 +28,6 @@ export interface EllipsisTextProps
 }
 
 /** The component truncates text content with an ellipsis.
- *
- * @since 6.1.0
  * @see https://spaces-ui.github.io/ui/components/ellipsis-text
  */
 const EllipsisText = ({

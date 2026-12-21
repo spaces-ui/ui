@@ -51,7 +51,7 @@ export interface TextareaProps
     HasAlign,
     FormFieldProps {
   /**
-   * @deprecated Since 7.9.0. Use `slotProps={ textArea: { getRootRef: ... } }` instead.
+   * @deprecated Use `slotProps={ textArea: { getRootRef: ... } }` instead.
    */
   getRef?: React.Ref<HTMLTextAreaElement> | undefined;
   /**

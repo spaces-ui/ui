@@ -13,13 +13,9 @@ export function RedirectHandler() {
      * 1 випадок
      * https://spaces-ui.github.io/ui/#/SplitLayout → https://spaces-ui.github.io/ui/components/split-layout
      * https://spaces-ui.github.io/ui/#/SplitCol → https://spaces-ui.github.io/ui/components/split-layout/#split-col-api
-     * https://spaces-ui.github.io/ui/7.5.0/#/SplitLayout → https://spaces-ui.github.io/ui/7.5.0/components/split-layout
-     * https://spaces-ui.github.io/ui/7.5.0/#/SplitCol → https://spaces-ui.github.io/ui/7.5.0/components/split-layout/#split-col-api
      *
      * 2 випадок
      * https://spaces-ui.github.io/ui → https://spaces-ui.github.io/ui/overview/get-started
-     * https://spaces-ui.github.io/ui/7.5.0 → https://spaces-ui.github.io/ui/7.5.0/overview/about
-     * https://spaces-ui.github.io/ui/7.10.0 → https://spaces-ui.github.io/ui/7.10.0/overview/about
      */
     function tryToRedirect() {
       const redirectFns = [getRedirectUrlForLegacyRoutes, getRedirectUrlForIndexPage];
@@ -27,7 +23,7 @@ export function RedirectHandler() {
       for (const getRedirectUrl of redirectFns) {
         const redirectUrl = getRedirectUrl(location);
         if (redirectUrl !== null) {
-          router.replace(withVersion(location, redirectUrl));
+          router.replace(`/${redirectUrl}`);
           break;
         }
       }
@@ -38,28 +34,15 @@ export function RedirectHandler() {
   return null;
 }
 
-/**
- * ✅ https://<url>/<version>
- * ❌ https://<url>/<version>/
- */
-function withVersion(location: Location, url: string) {
-  const [, version] = location.pathname.match(/^\/(\d+\.\d+\.\d+)$/) ?? [null, null];
-  return version !== null ? `${version}/${url}` : url;
-}
+const BASE_PATH = process.env.NEXT_PUBLIC_SPACES_UI_DOCS_BASE_PATH || '';
 
 /**
  * ✅ https://<url>
  * ✅ https://<url>/
- * ✅ https://<url>/<version>
- * ✅ https://<url>/<version>/
  * ❌ https://<url>/<page>
- * ❌ https://<url>/<version>/<page>
  */
 function getRedirectUrlForIndexPage(location: Location) {
-  if (location.pathname === '/' || /^\/(\d+\.\d+\.\d+)\/?$/.test(location.pathname)) {
-    return 'overview/get-started';
-  }
-  return null;
+  return location.pathname.replace(/\/$/, '') === BASE_PATH ? 'overview/get-started' : null;
 }
 
 function getRedirectUrlForLegacyRoutes(location: Location) {

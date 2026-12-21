@@ -21,8 +21,6 @@ const ARROW_HEIGHT_WITH_WHITE_SPACE = DEFAULT_ARROW_HEIGHT + PLATFORM_HEIGHT;
  * 2. Shift the SVG container by the platform height – done in CSS with `translateY(1px)`.
  *
  * This fixes a rendering artifact at some zoom levels.
- *
- * @since 7.0.0
  */
 export const DefaultIcon = (props: React.SVGAttributes<SVGSVGElement>): React.ReactNode => {
   return (

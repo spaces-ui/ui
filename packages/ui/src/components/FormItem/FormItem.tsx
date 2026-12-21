@@ -75,7 +75,6 @@ export interface FormItemProps
   removable?: boolean | 'indent' | undefined;
   /**
    * Removes the outer margins around the component.
-   * @since 5.8.0
    */
   noPadding?: boolean | undefined;
   /**

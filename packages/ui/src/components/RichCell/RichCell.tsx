@@ -76,7 +76,7 @@ export interface RichCellProps extends TappableOmitProps {
   /**
    * Text below `after`.
    *
-   * @deprecated Since 8.0.0. Will be removed in **Spaces UI v10**.
+   * @deprecated Will be removed in a future major version.
    * Use the `submeta` prop instead.
    */
   afterCaption?: React.ReactNode | undefined;
@@ -139,7 +139,9 @@ export const RichCell: React.FC<RichCellProps> & {
 
   /* istanbul ignore if: not covered by tests */
   if (process.env.NODE_ENV === 'development' && afterCaption) {
-    warn('The `afterCaption` prop is deprecated and will be removed in `v10`, use `submeta`');
+    warn(
+      'The `afterCaption` prop is deprecated and will be removed in a future major version, use `submeta`',
+    );
   }
 
   return (

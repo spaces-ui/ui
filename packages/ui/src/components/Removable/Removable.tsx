@@ -108,7 +108,6 @@ interface RemovableOwnProps
   align?: 'start' | 'center' | undefined;
   /**
    * Hides the button but keeps the gap.
-   * @since 5.4.0
    */
   indent?: boolean | undefined;
   /**

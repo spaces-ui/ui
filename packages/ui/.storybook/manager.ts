@@ -8,7 +8,7 @@ setStorybookThemeConfig({
 });
 
 setSourceButtonConfig({
-  baseUrl: 'https://github.com/spaces-ui/ui/tree/master/packages/ui',
+  baseUrl: 'https://github.com/spaces-ui/ui/tree/main/packages/ui',
   getUrl: (baseUrl, importPath) => {
     const pathWithoutFile = importPath.replace(/\/[^/]+\.stories\.tsx$/, '');
     const cleanPath = pathWithoutFile.replace(/^\.\//, '');

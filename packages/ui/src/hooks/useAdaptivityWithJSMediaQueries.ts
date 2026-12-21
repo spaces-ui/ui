@@ -26,7 +26,7 @@ import { usePlatform } from './usePlatform';
  * @param viewWidth Value from the `useAdaptivityWithJSMediaQueries` hook
  * @param legacySizeXContext Value from the `useAdaptivity` hook
  *
- * TODO [>=10]: remove the function and move the `viewWidth` check to where it is called.
+ * TODO (next major): remove the function and move the `viewWidth` check to where it is called.
  */
 export const isSizeXCompactFallback = (
   viewWidth: ViewWidthType,
